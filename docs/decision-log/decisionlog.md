@@ -79,6 +79,22 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-056` | `2026-11-16` | Case Accountability And Fee Responsibility Records | Accepted | `DOC-11` / `DOC-21` by concern | `d092fc3b773076bd3ef103469bc8965f6723f4e6` |
 | `DEC-2026-057` | `2026-11-16` | MVP Bank Evidence Without Mandatory Automatic Feed | Accepted | `DOC-10` | `d092fc3b773076bd3ef103469bc8965f6723f4e6` |
 | `DEC-2026-058` | `2026-11-18` | Adopted Entrance Splash And Start Restoration | Accepted | `DOC-06B` | `7d602f62def440ed158cd0549a193b8d4391abbd` |
+| `DEC-2026-059` | `2026-11-25` | Adopted Implementation Direction And UI-First Responsibilities | Accepted | `DOC-16` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-060` | `2026-11-25` | Flow Coordination, Session Authority And Actual-Caller Return | Accepted | `DOC-16` / `DOC-06B` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-061` | `2026-11-25` | One Editable Configuration Source And Effective History | Accepted | `DOC-16` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-062` | `2026-11-25` | Eligible Versioned App-Copy Publication | Accepted | `DOC-07` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-063` | `2026-11-25` | Phone And Email Login Proofs And Mandatory Assurance | Accepted | `DOC-06B` / `DOC-15` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-064` | `2026-11-25` | Static Splash Applicability | Accepted | `DOC-06B` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-065` | `2026-11-25` | Customer Update Identity Entry Cancellation | Accepted | `DOC-06B` / `DOC-15` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-066` | `2026-11-25` | Routine User Two-Step Choice Withdrawal | Accepted | `DOC-06B` / `DOC-15` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-067` | `2026-11-25` | Current Google And Apple Work Deferral | Accepted | `DOC-06B` / `DOC-15` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-068` | `2026-11-25` | Account Proof Revision And Original-Result Recovery | Accepted | `DOC-06B` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-069` | `2026-11-25` | Request-Centred Privacy Case Work | Accepted | `DOC-15` / `DOC-22` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-070` | `2026-11-25` | Phone-Local Privacy Copy And Protected Continuation | Accepted | `DOC-15` / `DOC-06B` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-071` | `2026-11-25` | Bill Add/Save And Pay-Time Limit Evaluation | Accepted | `DOC-05` / `DOC-06C` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-072` | `2026-11-25` | Cold Restart And Warm Foreground Return | Accepted | `DOC-06B` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+
+For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
 ## 4. Decision Record Template
 
@@ -2696,6 +2712,8 @@ DOC-09 consumes current approved configuration; DOC-22 executes approved configu
 
 No decision-ID-level supersession. Resolves the initial-value/configurability/zero-meaning portion of the earlier deferred C1 scope recorded in DEC-2026-051/052 and narrows the corresponding current OQs; their unrelated branding/engineering decisions remain unchanged.
 
+**2026-11-25 partial-supersession note:** [DEC-2026-071](#dec-2026-071---bill-addsave-and-pay-time-limit-evaluation), implemented by `88567b013a4e645c692a37d610ac416dd545c8f9`, supersedes only this record's old Save-admission comparator/restriction. The original accepted rule and then-effective rejection history remain preserved. Category names, initial C1 values, configurability, zero-disable meaning and Pay comparison are not globally superseded.
+
 **Remaining Open Items**
 
 Permitted adjustments, operating change mechanics, precision/FX, representation and actual configuration/acceptance/enablement evidence remain owner-defined. Official Evidence lists and other independent gates remain open where their owners require them.
@@ -2846,3 +2864,493 @@ Supersedes only the old current Entrance Carousel/Splash caller and build obliga
 **Remaining Open Items**
 
 Exact DOC-07 expression/mappings, provider/security mechanisms, platform rendering, responsive/accessibility and actual implementation/runtime/UAT/operating evidence remain owner-backed. No new promotion location/caller, recovery proof, session policy, implementation or readiness decision is inferred. Unrelated payment, Evidence, Payout, C1, fee, data and operations requirements remain unchanged.
+
+### `DEC-2026-059` - Adopted Implementation Direction And UI-First Responsibilities
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-16 — Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md), §§2.5/4.3–4.4/11 |
+| Affected documents | DOC-16; DOC-20; applicable DOC-06B/DOC-07/DOC-15/DOC-19 handoffs |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Material authority: `2026-11-20` (verified bounded engineering approval). Earlier bounded Root proposal/approval: turns `01a1f4d6-0c99-7870-9713-f168b7d49b22` and `01a1f4e8-7dff-72f3-8427-bd7a6f5eae3a`, approval message `01a1f4e8-7e5b-7310-809c-3f35ff853e83`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Adopt the bounded React Native/Expo TypeScript Mobile, React/TypeScript staff Admin, Rust/Axum modular backend and PostgreSQL direction. UI-first Page, navigation, Flow/session, capability and authoritative backend responsibilities remain distinct. Actual folders, interfaces, generators and code standards stay in the implementation repository, not a second canonical code tree.
+
+**Rationale**
+
+Record the explicitly accepted direction while retaining source ownership and implementation-boundary discipline.
+
+**Alternatives Considered**
+
+No new comparison round is reconstructed. This adoption selects no hosting, provider, software version, schema, security mechanism or production posture.
+
+**Consequences And Handoffs**
+
+DOC-16 owns the direction and boundaries; DOC-20 carries future evidence through ARC16-AC-010. Input shape or a staff interface cannot bypass backend authority.
+
+**Supersedes / Superseded By**
+
+Extends the later source contract beyond DEC-2026-052. That earlier record's statement that its own change selected no stack remains historical truth; it is not rewritten or globally superseded.
+
+**Remaining Open Items**
+
+Concrete implementation, dependency, provider, deployment, security, acceptance and readiness evidence remains separately owned.
+
+### `DEC-2026-060` - Flow Coordination, Session Authority And Actual-Caller Return
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-16 — Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md), §§4.3–4.4 |
+| Affected documents | DOC-16; DOC-06A/DOC-06B/DOC-06D; DOC-15; DOC-20; applicable DOC-19/DOC-22 handoffs |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Material authority: `2026-11-20` (verified bounded engineering approval). Earlier bounded Root proposal/approval: turns `01a1f4d6-0c99-7870-9713-f168b7d49b22` and `01a1f4e8-7dff-72f3-8427-bd7a6f5eae3a`, approval message `01a1f4e8-7e5b-7310-809c-3f35ff853e83`. Canonical-first human dispatch in The Coding Manager: turn `01a207a2-dfdc-7590-857a-4bd5ecb71855`, message `01a207a2-e071-7841-b701-470f4c216043`. Existing-Flow continuation instruction: human message `01a20711-9956-7b12-b420-2ead5dd12bde`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Use one effective Flow/navigation decision and session authority. Split Flow boundaries by functional volume, genuine reuse and total integration cost. Preserve actual-path Back, child completion/cancellation/pending return, current account/session/run/step checks and original unknown-operation recovery. Entering, resuming or animating a page does not replay an effect; Back does not undo submitted work.
+
+**Rationale**
+
+Preserve source-owned journeys and authority while removing competing control of progression and return.
+
+**Alternatives Considered**
+
+No replacement framework, route family, registration/payment sequence or technical representation is selected.
+
+**Consequences And Handoffs**
+
+DOC-06B retains route/caller truth; DOC-15/DOC-19 retain privacy/security controls. ARC16-AC-011 and DOC-20 require future asynchronous, branch, mounted-page and interruption evidence. Secrets do not become general Flow state.
+
+**Supersedes / Superseded By**
+
+Builds on existing platform principles and DEC-2026-052 without rewriting their history. The new cold/warm timing decision is recorded separately in DEC-2026-072.
+
+**Remaining Open Items**
+
+Exact implementation, lifecycle/native observations and operating effectiveness remain unperformed or separately gated.
+
+### `DEC-2026-061` - One Editable Configuration Source And Effective History
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-16 — Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md), §4.5 |
+| Affected documents | DOC-16; DOC-22 §17.1; DOC-20; applicable setting owners and DOC-18/DOC-19 |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Material authority: `2026-11-20` (verified bounded engineering approval). Earlier bounded Root proposal/approval: turns `01a1f4d6-0c99-7870-9713-f168b7d49b22` and `01a1f4e8-7dff-72f3-8427-bd7a6f5eae3a`, approval message `01a1f4e8-7e5b-7310-809c-3f35ff853e83`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Each setting and effective scope has one editable source: controlled configuration or the authoritative operation of an expressly owner-permitted Admin capability. Published snapshots, display values and caches are readers, not second writers. Compare replacement sources read-only first and disable the former writer before enabling its replacement. Rollback publishes a new version and preserves original issued and historical bases.
+
+**Rationale**
+
+Keep configuration authority and the effective basis explainable without competing writers.
+
+**Alternatives Considered**
+
+No generic Admin editing right, new setting value/range, storage product or migration mechanism is approved.
+
+**Consequences And Handoffs**
+
+DOC-22 executes only specifically permitted configuration; ARC16-AC-012 and DOC-20 require permission, validation, publication/readback, real-consumer, audit and rollback evidence where applicable. Changes do not extend issued deadlines or revive revoked context.
+
+**Supersedes / Superseded By**
+
+Extends bounded engineering/configuration principles recorded by DEC-2026-052; no global supersession or historical rewrite.
+
+**Remaining Open Items**
+
+Individual setting authority, implementation, permitted adjustment mechanics and operating evidence remain with their owners.
+
+### `DEC-2026-062` - Eligible Versioned App-Copy Publication
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-07 — Content, Disclosure & User Authorization Specification](../01-product/doc-07-content-disclosure-user-authorization-spec.md), §17.1 |
+| Affected documents | DOC-07 §17.1; DOC-16 §4.6; DOC-22 §18.10; DOC-20; applicable DOC-08/DOC-15/DOC-18/DOC-19 |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Material authority: `2026-11-20` (verified bounded engineering approval). Earlier bounded Root proposal/approval: turns `01a1f4d6-0c99-7870-9713-f168b7d49b22` and `01a1f4e8-7dff-72f3-8427-bd7a6f5eae3a`, approval message `01a1f4e8-7e5b-7310-809c-3f35ff853e83`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Permit compatible, versioned publication only of eligible already owner-approved Copy/Locale expression. Preserve immutable compatible versions, safe variables, current material-content requirements, one-source offline reading, old-App compatibility and new-version rollback. Typed business Outcomes and backend domain truth remain separate from presentation publication.
+
+**Rationale**
+
+Return the accepted publication capability to its formal owners rather than treating a handoff folder as a universal CMS grant.
+
+**Alternatives Considered**
+
+Arbitrary Semantic/Disclosure/CTA-intent editing, remote workflow/policy/permission/identity/financial changes and unsupported new native actions are excluded.
+
+**Consequences And Handoffs**
+
+DOC-16 supplies architecture, DOC-22 permitted execution and ARC16-AC-013/DOC-20 future publication/consumer/negative-path evidence. Original material terms, consent, quotes, issued communications and history remain explainable.
+
+**Supersedes / Superseded By**
+
+Extends eligible publication treatment without reopening DEC-2026-037's logical communication-contract architecture or transferring source-owner meaning.
+
+**Remaining Open Items**
+
+Exact mappings/Copy, implementation, authorized operation detail and compatibility/native/operating evidence remain separately owned.
+
+### `DEC-2026-063` - Phone And Email Login Proofs And Mandatory Assurance
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-06B — Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §§5.0/5.17.4 |
+| Affected documents | DOC-06B §5.0.2; DOC-06D §8; DOC-07 §15; DOC-15 §6; DOC-20; applicable DOC-19 |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Material authority: `2026-11-20` (verified OTP approval/delegation). Actual safe policy approval: UI message `01a1f85a-ee8d-7f63-848f-07dde04931b3`, turn `01a1f85a-ee2f-70e0-ac2d-b020402a0e75`, annotation `c4c8db1f-198b-4bfc-8cb1-941df0065d6d`; canonical delegation UI `01a1f875-d120-7a41-a953-93ced6386d16`. Canonical-first human dispatch in The Coding Manager: turn `01a207a2-dfdc-7590-857a-4bd5ecb71855`, message `01a207a2-e071-7841-b701-470f4c216043`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Ordinary Phone/Email Full Login retains independent recipient/input/code/resend bases. View-only tab switching neither sends nor invalidates/reset-times. Authorized resend replaces only its tab code; recipient revision invalidates only its relevant proof without resetting the issued resend base. Countdown limits resend, not valid-code verification. First ordinary accepted proof locks one account and voids other ordinary-tab proof; final login succeeds at most once after mandatory assurance. A new/untrusted device uses fresh separate proof for the locked account's other registered contact, not an earlier ordinary-tab code.
+
+**Rationale**
+
+Implement the approved independent-tab behavior without ambiguous account selection, duplicate results or weakened purpose/assurance boundaries.
+
+**Alternatives Considered**
+
+No email-based merge/link, automatic device unlink/removal, certified factor-class claim, provider choice or fixed resend duration is selected.
+
+**Consequences And Handoffs**
+
+Current authority, revision/purpose/step binding, neutral disclosure, safe early-resend refusal and original unknown-result reconciliation remain. Valid-session PIN and other proof purposes stay separate; DOC-06D/DOC-20 require future positive, concurrent and negative evidence.
+
+**Supersedes / Superseded By**
+
+Replaces the former view-switch proof invalidation behavior only. Routine user-choice cancellation is separately recorded in DEC-2026-066; mandatory step-up/security controls remain.
+
+**Remaining Open Items**
+
+Exact delivery/security mechanisms, anti-abuse implementation and handset/provider evidence remain separately gated.
+
+### `DEC-2026-064` - Static Splash Applicability
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-06B — Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §§5.0/5.17.4 |
+| Affected documents | DOC-05/DOC-06/DOC-06A/DOC-06B/DOC-06D; DOC-07; DOC-20; entry projections |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Canonical-first received-dispatch authority: `2026-11-23` (verified). Underlying human/annotation pointers below are retained without assigning unverified individual dates. Actual cancellation human message `01a20439-b6b0-7372-8a1d-55e5a587d4b7`, turn `01a20439-b637-78b1-b670-670df4fae001`. Canonical-first human dispatch in The Coding Manager: turn `01a207a2-dfdc-7590-857a-4bd5ecb71855`, message `01a207a2-e071-7841-b701-470f4c216043`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Current Splash is static and usable without an animation/playback gate, R8.4 timeline or animation-only delay. Preserve public Start, language, anonymous-safe Support/Terms and genuine bootstrap/session/authority checks.
+
+**Rationale**
+
+Express the explicit current cancellation while preserving legitimate entry and security evaluation.
+
+**Alternatives Considered**
+
+No new screen, promotion placement, hide/disable choice, rendering mechanism or visual evidence is inferred.
+
+**Consequences And Handoffs**
+
+DOC-06D/DOC-20 preserve future entry/accessibility/platform evidence. Existing frame IDs, earlier adoption and publication history remain provenance, not proof of the separate November 24 lifecycle policy.
+
+**Supersedes / Superseded By**
+
+Partially replaces only DEC-2026-058's current R8.4 artwork/playback/final-hold obligation. Its earlier Splash/Start restoration and other retained contracts remain historical. DEC-2026-072 separately changes only the qualifying cold Start trigger.
+
+**Remaining Open Items**
+
+Applicable exact Copy, responsive/accessibility, platform and runtime evidence remains open.
+
+### `DEC-2026-065` - Customer Update Identity Entry Cancellation
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-06B — Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §§5.0/5.17.4 |
+| Affected documents | DOC-05/DOC-06 family; DOC-07/DOC-08/DOC-15/DOC-22; SDM/Route Register/RTM/OQ/Glossary |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Canonical-first received-dispatch authority: `2026-11-23` (verified). Underlying human/annotation pointers below are retained without assigning unverified individual dates. Actual human `01a20439-b6b0-7372-8a1d-55e5a587d4b7`; third-batch human `01a206b7-02f3-7481-b91a-c990037b30f3`; Canonical-first human dispatch in The Coding Manager: turn `01a207a2-dfdc-7590-857a-4bd5ecb71855`, message `01a207a2-e071-7841-b701-470f4c216043`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Cancel current customer Update Identity capture and its action/pending-entry revival. Preserve all five historical/display identity labels and then-effective decisions, owner-permitted staff reset/dual control, first-time/allowed retry callers and every financial eligibility gate. No user may voluntarily re-verify or directly obtain Verified through a privacy case.
+
+**Rationale**
+
+Apply the explicit cancellation without erasing identity history or weakening independent controls.
+
+**Alternatives Considered**
+
+No new identity state, route, automatic Verified assignment or generic Admin override is authorized.
+
+**Consequences And Handoffs**
+
+DOC-08/SDM consume historical Update Required without a current Update Verification customer CTA; notification IDs and action-at-send history remain. DOC-15/DOC-22 preserve bounded correction/staff purposes.
+
+**Supersedes / Superseded By**
+
+Replaces only the customer Update Required/Verify Now capture clauses associated with DEC-2026-009. It does not supersede DEC-2026-023 staff reset/dual control or DEC-2026-022 first-time exception.
+
+**Remaining Open Items**
+
+Owner-permitted implementation, provider mapping, professional and acceptance evidence remains separately gated.
+
+### `DEC-2026-066` - Routine User Two-Step Choice Withdrawal
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-06B — Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §§5.0/5.17.4 |
+| Affected documents | DOC-05/DOC-06 family; DOC-07/DOC-15/DOC-20; current trace/projection consumers |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Canonical-first received-dispatch authority: `2026-11-23` (verified). Underlying human/annotation pointers below are retained without assigning unverified individual dates. Actual human UI `01a20445-c71f-7052-8c04-ab3848345357`, turn `01a20445-c6c1-7963-ad67-2693d748a818`, annotation `384f6258-ad86-44d9-9e5e-e6299c8cc5aa`. Canonical-first human dispatch in The Coding Manager: turn `01a207a2-dfdc-7590-857a-4bd5ecb71855`, message `01a207a2-e071-7841-b701-470f4c216043`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Remove the routine user-selectable Two-Step option. The human clarified that this choice was an AI-expanded scope, not their selected option. Retain eligible-session PIN, known-device signed-out/expired ordinary OTP, new-device other-contact verification and independent mandatory risk/contact/payment/privacy/security gates.
+
+**Rationale**
+
+Correct current scope faithfully without treating removal of the optional control as removal of assurance.
+
+**Alternatives Considered**
+
+No weakened mandatory gate, new factor class, security value, device-trust bypass or current optional setting is selected.
+
+**Consequences And Handoffs**
+
+Current owner clauses and acceptance no longer predicate mandatory new-device proof on an optional control being off. DOC-06B6.0.1 records that fidelity clarification without rewriting6.0.0 history.
+
+**Supersedes / Superseded By**
+
+Replaces only DEC-2026-009's routine user Two-Step-toggle treatment. DEC-2026-023 mandatory financial step-up and other retained controls are not superseded; old records remain as-of history.
+
+**Remaining Open Items**
+
+Exact mechanisms, implementation and operating assurance remain separately owned.
+
+### `DEC-2026-067` - Current Google And Apple Work Deferral
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-06B — Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §§5.0/5.17.4 |
+| Affected documents | DOC-05/DOC-06 family; DOC-07/DOC-08/DOC-15; route/trace/OQ/Glossary applicability |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Canonical-first received-dispatch authority: `2026-11-23` (verified). Underlying human/annotation pointers below are retained without assigning unverified individual dates. Actual human `01a20439-b6b0-7372-8a1d-55e5a587d4b7` and UI `01a20445-c71f-7052-8c04-ab3848345357`, annotation `c2481a6a-f66c-493d-a4aa-59c30f678ffc`. Canonical-first human dispatch in The Coding Manager: turn `01a207a2-dfdc-7590-857a-4bd5ecb71855`, message `01a207a2-e071-7841-b701-470f4c216043`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Defer current Google/Apple entry, provider registration work and linking/unlinking work/enablement. Retain future provider-neutral contracts, stable identity/no-email-merge constraints and compound current Phone/password/Support/biometric/device cases. Deferred clauses are neither current enablement nor PASS.
+
+**Rationale**
+
+Express the explicit present-work deferral without global feature retirement or lost future safeguards.
+
+**Alternatives Considered**
+
+No hidden-versus-disabled presentation, provider/API/environment or new login method is selected.
+
+**Consequences And Handoffs**
+
+Source owners and acceptance classify provider-dependent subcases as deferred while preserving current independent subcases and all stable IDs/history.
+
+**Supersedes / Superseded By**
+
+Qualifies current applicability of related DEC-2026-019/050 provider material; no global supersession or deletion of their future contracts/no-email-merge boundaries.
+
+**Remaining Open Items**
+
+Any later enablement requires its applicable owner/provider/security/acceptance evidence and authority.
+
+### `DEC-2026-068` - Account Proof Revision And Original-Result Recovery
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-06B — Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §§5.0/5.17.4 |
+| Affected documents | DOC-06A/DOC-06B/DOC-06D; DOC-07/DOC-15/DOC-20/DOC-22; applicable DOC-18/DOC-19/DOC-21 |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Canonical-first received-dispatch authority: `2026-11-23` (verified). Underlying human/annotation pointers below are retained without assigning unverified individual dates. Actual operation humans `01a2062c-54ef-7050-bdc7-e8f18700acff`, `01a20609-4a52-7ea1-b3ba-9d110ccccf9b`, `01a2068a-8ff2-77c3-8d5b-87518679230a`; Canonical-first human dispatch in The Coding Manager: turn `01a207a2-dfdc-7590-857a-4bd5ecb71855`, message `01a207a2-e071-7841-b701-470f4c216043`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Withdraw relevant/dependent incompatible ordinary registration proof when contact facts change; reverting values does not revive it. Reopening uncertain creation reconciles the original attempt and creates at most once. Where restart recovery needs it, preserve the original operation reference before effect and query that result before a backend-permitted new write/Retry. Late/superseded replies cannot overwrite newer account/session facts. First missing-phone verification does not demand a nonexistent passcode; unavailable-channel Support cannot bypass required authority.
+
+**Rationale**
+
+Preserve current proof and original-operation truth through interruption without duplicate effects or false results.
+
+**Alternatives Considered**
+
+No new identifier/schema/storage mechanism, unconditional retry, account merge or generic Support permission is chosen.
+
+**Consequences And Handoffs**
+
+Field-local/neutral error treatment, actual-caller return, valid non-secret input and independent replacement/Reset/financial assurance remain. Future unchanged provider-confirmed email retains its applicable deferred exception.
+
+**Supersedes / Superseded By**
+
+Clarifies and extends current owner recovery/revision handling; it does not rewrite confirmed account/financial history or remove existing proof/security boundaries.
+
+**Remaining Open Items**
+
+Exact mechanisms, recovery proof/operations and actual client/backend/negative-path evidence remain with their owners.
+
+### `DEC-2026-069` - Request-Centred Privacy Case Work
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-15 — Privacy, Data Protection & Record Retention Specification](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md), §13 |
+| Affected documents | DOC-15 §13; DOC-22 §24; DOC-06A/DOC-06B/DOC-06D; DOC-07/DOC-08/DOC-20; current SDM/RTM/OQ |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Canonical-first received-dispatch authority: `2026-11-23` (verified). Underlying human/annotation pointers below are retained without assigning unverified individual dates. Actual third-batch human `01a206b7-02f3-7481-b91a-c990037b30f3`; user-authorized received dispatch `fco_01a207a5-e475-7750-9598-3e9904c5c9e7`, Root turn `01a207a5-e474-75e3-af92-8e88a1bbcd4a`, paired with canonical-first human `01a207a2-e071-7841-b701-470f4c216043`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Within the approved privacy purpose and current authority, staff may assign/transfer/review the exact request, ask lawful supplementary questions and record correction/result and basis. Customer supplement/resubmission continues that same current request and permitted prompt. Preserve original/corrected references, actor/basis/history and partial/unable-result qualifications; reject stale/foreign work.
+
+**Rationale**
+
+Make the complete customer/Staff service journey reviewable without splitting or fabricating the original request.
+
+**Alternatives Considered**
+
+No new request type, staff grade, generic query/reveal permission, queue, machine-state taxonomy or direct Identity/Evidence/financial truth override is selected.
+
+**Consequences And Handoffs**
+
+DOC-15 owns purpose/access/correction, DOC-22 executes only the permitted workflow and DOC-18 retains business-history meaning. Existing display labels remain; DOC-06D/DOC-20 require future full-branch evidence, not a success-demo claim.
+
+**Supersedes / Superseded By**
+
+Extends current privacy service handling. It does not erase prior records, change retention direction, bypass access or revive cancelled customer identity capture.
+
+**Remaining Open Items**
+
+Professional/legal detail, permitted operational mechanics and implementation/decoder/branch evidence remain qualified.
+
+### `DEC-2026-070` - Phone-Local Privacy Copy And Protected Continuation
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-15 — Privacy, Data Protection & Record Retention Specification](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md), §13 |
+| Affected documents | DOC-15 §13; DOC-06B §5.17.4.4; DOC-06A/DOC-06D/DOC-07/DOC-08/DOC-20/DOC-22; SDM/RTM/OQ |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Canonical-first received-dispatch authority: `2026-11-23` (verified). Underlying human/annotation pointers below are retained without assigning unverified individual dates. Actual authorized received dispatch `fco_01a207a5-e475-7750-9598-3e9904c5c9e7` expressly specifies folder, phone AND email reauthentication, then download/save; actual human annotations `cffc2727-9b89-4100-a060-a84579467bc9`/`aae860b7-c22e-44f2-9933-d01eebef6169` and messages `01a2068a-8ff2-77c3-8d5b-87518679230a`/`01a20711-9956-7b12-b420-2ead5dd12bde` supply local delivery/Flow/caller treatment. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+For a current eligible completed request/export, choose a LOCAL phone folder, complete both fresh export-purpose phone/email proofs, and only then obtain/download and save the protected file. Only actual permitted write completion reports saved. No App file viewer is required. Keep the same request/export/account/session/caller through safe offline Retry/Cancel and existing-lock PIN continuation; expired, foreign, replacement or stale callback context cannot release/copy.
+
+**Rationale**
+
+Express the accepted ordered release/delivery and continuation contract without implying authentication or file-write success from navigation.
+
+**Alternatives Considered**
+
+No new factor class, provider, file format, platform path, expiry number, copy quota, universal picker-PIN gate or ordinary email attachment is selected.
+
+**Consequences And Handoffs**
+
+DOC-15 3.0.1 makes the accepted before-release order explicit; it is fidelity maintenance, not a new proof choice. Ordinary login/other-operation proofs cannot silently substitute. Native actual-write and full negative-path evidence remains future work.
+
+**Supersedes / Superseded By**
+
+Extends DEC-2026-009's retained protected, time-limited export gate rather than removing protection/retention. Do not claim old committed DOC-06B had selected both contacts. R6 remains an immutable prior-source as-of artifact, not repinned to later fidelity-only canonical hashes.
+
+**Remaining Open Items**
+
+Remaining professional/technical/decoder/native/actual-file-write evidence stays owner-backed and unperformed where recorded.
+
+### `DEC-2026-071` - Bill Add/Save And Pay-Time Limit Evaluation
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-05 — Master PRD & Feature Requirement Index](../01-product/doc-05-master-prd-feature-requirement-index.md), §§7.2–7.7 |
+| Affected documents | DOC-05/06/06A/06B/06C/06D/07/09/12/14/18/20; current route/trace/OQ/Glossary projections |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Material authority: `2026-11-24` (verified Founder instruction). Founder instruction: Code turn `01a20c27-9afb-7460-ad16-f5eae0225a5a`, human message `01a20c27-9f55-75a2-816b-b468cebefae8`. Additional C1 correction dispatch: `01a20c2e-eaf5-7ea0-a194-3d06ba3c529f`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+Add/Save retains Declaration and independent source/Save requirements but has no C1/G1/G2 admission evaluation, limit-based denial or payment-value/progression-count reservation. Pay evaluates enabled C1 on selected principal/allowed prepayment aggregate, G1 on the independent receiving-destination progression and G2 on confirmed monthly Bill principal plus proposed principal not already counted. Preserve strict boundaries, highest Tier only/all reasons, twelve HKD5,000 initial values, zero disabling only C1, Tier gates, Rent and financial truth.
+
+**Rationale**
+
+Apply the new prospective Save/Pay separation without double-counting or misrepresenting the genuinely accepted earlier policy.
+
+**Alternatives Considered**
+
+No arbitrary alternative-Pay fallback for independent Save failure, per-card limit bypass, new value/range/event mechanism or waiver of other gates is authorized.
+
+**Consequences And Handoffs**
+
+DOC-06C/DOC-07 preserve truthful independent failure/cancel/unknown recovery; DOC-09/12/14/18 consume owner facts/history; DOC-06D/DOC-20 map future boundary evidence. Old C1 Save rejections retain their then-effective basis.
+
+**Supersedes / Superseded By**
+
+Partially supersedes DEC-2026-054 ONLY as to the old Save-admission comparator/restriction. Category names/initial values/backend configurability/zero meaning, Pay comparator and historical decisions remain. This is a later change to real accepted policy, not a claim the old rule never existed.
+
+**Remaining Open Items**
+
+Operating/representation/professional/acceptance inputs and all independently owned gates remain open where recorded.
+
+### `DEC-2026-072` - Cold Restart And Warm Foreground Return
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-25` (record/source-commit date; material authority is separately identified below) |
+| Status | Accepted |
+| Primary owner | [DOC-06B — Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §§5.0.1–2/5.0.6 |
+| Affected documents | DOC-06A/DOC-06B/DOC-06D/DOC-20; app/authentication maps; Route Register/RTM/OQ/Glossary |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Founder approval | Material authority: `2026-11-24` (verified Founder instruction). Founder instruction: Code turn `01a20c27-9afb-7460-ad16-f5eae0225a5a`, human message `01a20c27-9f55-75a2-816b-b468cebefae8`. Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. |
+
+**Decision**
+
+On a qualifying cold process restart, a still-valid signed-in session, current eligible account/device and configured Login PIN use Splash only for bootstrap/loading/authority checks, then automatically open existing PIN without Start or chooser. In a still-running process, the same eligible session backgrounded under three minutes returns after safety revalidation to its original context without routine PIN solely for that interval; at/over three minutes apply existing lock/PIN rules. Process death within three minutes remains cold.
+
+**Rationale**
+
+Record the explicit new lifecycle distinction, separate from earlier Splash restoration, without converting timeout into ordinary Login or default Home.
+
+**Alternatives Considered**
+
+No new screen, route, factor, clock/storage mechanism, session lifetime or unconditional bypass is selected.
+
+**Consequences And Handoffs**
+
+Invalid/revoked/expired/logout/foreign or missing-PIN context is not admitted. Independent assurance/already-locked state, masking/secret cleanup, actual caller and no-effect return remain. DOC-06D/DOC-20 require future lifecycle/native evidence; old frames do not prove new timing/routing.
+
+**Supersedes / Superseded By**
+
+Changes only DEC-2026-058's qualifying-session Start-trigger aspect for cold re-entry; public Start/restoration/history remains. DEC-2026-064 separately handles the animation obligation. Do not globally supersede DEC-2026-058 or attribute this new timing rule to its earlier adoption.
+
+**Remaining Open Items**
+
+Exact lifecycle implementation and native/accessibility/security/operating evidence remain separately owned.

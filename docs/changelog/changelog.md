@@ -2327,3 +2327,63 @@ Exactly 37 paths were delivered: the 23 reviewed formal documents (DOC-01, DOC-0
 
 - Exact DOC-07 mappings, applicable provider/security mechanisms, platform rendering, responsive/accessibility, implementation/runtime/UAT, operating effectiveness and professional assurance remain with their owners. This restoration does not fill them or imply launch readiness.
 - Independent promotion capability and histories remain without a selected current Splash caller or new location. Historical source/record/helper material remains preserved, not relabelled current package QA. No unrelated policy, implementation or documentation programme is started.
+
+### `2026-11-25` - Coordinated Engineering, Account, Privacy And Bill Controls
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| Primary owner | DOC-16 for bounded engineering; DOC-06B for account/lifecycle; DOC-15/DOC-22 for privacy purpose/permitted execution; DOC-05/DOC-06C for Save/Pay |
+| Decision record | [DEC-2026-059](../decision-log/decisionlog.md#dec-2026-059---adopted-implementation-direction-and-ui-first-responsibilities), [DEC-2026-060](../decision-log/decisionlog.md#dec-2026-060---flow-coordination-session-authority-and-actual-caller-return), [DEC-2026-061](../decision-log/decisionlog.md#dec-2026-061---one-editable-configuration-source-and-effective-history), [DEC-2026-062](../decision-log/decisionlog.md#dec-2026-062---eligible-versioned-app-copy-publication), [DEC-2026-063](../decision-log/decisionlog.md#dec-2026-063---phone-and-email-login-proofs-and-mandatory-assurance), [DEC-2026-064](../decision-log/decisionlog.md#dec-2026-064---static-splash-applicability), [DEC-2026-065](../decision-log/decisionlog.md#dec-2026-065---customer-update-identity-entry-cancellation), [DEC-2026-066](../decision-log/decisionlog.md#dec-2026-066---routine-user-two-step-choice-withdrawal), [DEC-2026-067](../decision-log/decisionlog.md#dec-2026-067---current-google-and-apple-work-deferral), [DEC-2026-068](../decision-log/decisionlog.md#dec-2026-068---account-proof-revision-and-original-result-recovery), [DEC-2026-069](../decision-log/decisionlog.md#dec-2026-069---request-centred-privacy-case-work), [DEC-2026-070](../decision-log/decisionlog.md#dec-2026-070---phone-local-privacy-copy-and-protected-continuation), [DEC-2026-071](../decision-log/decisionlog.md#dec-2026-071---bill-addsave-and-pay-time-limit-evaluation), [DEC-2026-072](../decision-log/decisionlog.md#dec-2026-072---cold-restart-and-warm-foreground-return) |
+| Founder approval | Exact 23-file publication approved 2026-11-25 in Root turn `01a21177-ba0f-7da3-92bf-7f8766a95eb9`, human message `01a21177-bcc3-7783-b10d-9bd0bbb20e33`; required records included, push excluded. Earlier material instructions are individually attributed in the decision records; this is not a new alternatives exercise or push approval. |
+
+**Date basis:** This entry, its source commit and the new decision records are dated 2026-11-25 for local recording/publication. Verified material authority is November20 for engineering/OTP, the November23 canonical-first received dispatch for F–L and November24 for D1/D2; these are not a blanket November25 material-decision date or invented dates for individual undated annotations.
+
+**Files Changed**
+
+- [docs/01-product/doc-05-master-prd-feature-requirement-index.md](../01-product/doc-05-master-prd-feature-requirement-index.md)
+- [docs/01-product/doc-06-user-journey-ux-flow-service-blueprint.md](../01-product/doc-06-user-journey-ux-flow-service-blueprint.md)
+- [docs/01-product/doc-06a-core-user-journeys-service-blueprint.md](../01-product/doc-06a-core-user-journeys-service-blueprint.md)
+- [docs/01-product/doc-06b-navigation-ia-route-taxonomy.md](../01-product/doc-06b-navigation-ia-route-taxonomy.md)
+- [docs/01-product/doc-06c-bills-rent-tenancy-ux-module.md](../01-product/doc-06c-bills-rent-tenancy-ux-module.md)
+- [docs/01-product/doc-06d-ux-requirements-acceptance-test-matrix.md](../01-product/doc-06d-ux-requirements-acceptance-test-matrix.md)
+- [docs/01-product/doc-07-content-disclosure-user-authorization-spec.md](../01-product/doc-07-content-disclosure-user-authorization-spec.md)
+- [docs/01-product/doc-08-notification-receipt-communication-spec.md](../01-product/doc-08-notification-receipt-communication-spec.md)
+- [docs/02-payment-domain/doc-09-payment-domain-architecture.md](../02-payment-domain/doc-09-payment-domain-architecture.md)
+- [docs/03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md](../03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md)
+- [docs/05-risk-compliance-privacy/doc-14-aml-anti-cashout-fraud-dynamic-auth-risk-control-spec.md](../05-risk-compliance-privacy/doc-14-aml-anti-cashout-fraud-dynamic-auth-risk-control-spec.md)
+- [docs/05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md)
+- [docs/06-engineering/doc-16-technical-architecture-spec.md](../06-engineering/doc-16-technical-architecture-spec.md)
+- [docs/06-engineering/doc-18-data-model-transaction-state-audit-event-spec.md](../06-engineering/doc-18-data-model-transaction-state-audit-event-spec.md)
+- [docs/08-qa-release-operations/doc-20-testing-uat-golive-checklist.md](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md)
+- [docs/08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md)
+- [docs/diagrams/routes/payplus-app-route-map.md](../diagrams/routes/payplus-app-route-map.md)
+- [docs/diagrams/routes/payplus-authentication-route-map.md](../diagrams/routes/payplus-authentication-route-map.md)
+- [docs/glossary/glossary.md](../glossary/glossary.md)
+- [docs/traceability/open-questions-register.md](../traceability/open-questions-register.md)
+- [docs/traceability/requirements-traceability-matrix.md](../traceability/requirements-traceability-matrix.md)
+- [docs/traceability/route-register.md](../traceability/route-register.md)
+- [docs/traceability/status-display-reference-matrix.md](../traceability/status-display-reference-matrix.md)
+
+**Material Changes**
+
+- Committed locally the exact reviewed 23 coordinated source postimages, including earlier unpublished content rather than only the November 24 delta. Earlier content was present in DOC-05/06/06A/06B/06D/07/20 and authentication/route/RTM/OQ/Glossary projections; required DOC-08/15/16/22/SDM owners/consumers are included, not omitted behind broken HEAD-owner references.
+- Recorded bounded adopted implementation/UI-first/Flow/session, one editable configuration source and eligible versioned App-copy contracts, preserving implementation/provider/schema/security/readiness boundaries and owner-permitted Admin execution only.
+- Consolidated independent Phone/Email proof handling, current scope cancellations/provider deferral, account proof/original-result recovery and complete request-centred Staff/customer privacy/local-Copy journeys without new routes/statuses/roles or unsupported factor-class claims.
+- Changed Add/Save prospectively: no C1/G1/G2 admission evaluation or reservation. Pay keeps strict principal comparisons, non-double-counted G2 and highest Tier/all reasons. Preserve Category values/zero meaning, independent Save failures, Tier/Rent gates and then-effective old rejection history. Only DEC-2026-054's old Save portion is superseded; its Decision text and values/history remain intact.
+- Recorded cold automatic existing PIN versus safety-revalidated under-three-minute live-process original-context return and at/over-three-minute existing lock treatment. This is separate from earlier Splash restoration/static-applicability decisions, not proved by old frames.
+- Closed finite fidelity findings: restored still-open risk/Payee OQ traces; removed an obsolete optional-setting premise; qualified earlier review provenance; made privacy folder → both fresh export-purpose proofs → protected download/save order explicit. DOC-06B6.0.1 and DOC-15 3.0.1 have truthful November 25 patch metadata/history; old rows and formal statuses/ownership remain.
+
+**Checks Performed**
+
+- Three read-only Specialist lenses inspected complete current postimages and full diff, with truthful bounded deep-source coverage; affected closures and the separate WDR actual-final-byte result passed. Fresh independent Primary Review returned `REVIEW_EXECUTED - GATE_PASS`; coordinated integration validation passed before staging.
+- Validated the actual staged/committed tree `388b2a959c2595ff16ceb0a85f069a19e256f9f4`: 127 entries, exactly23 changed, all104 complement mode/type/object identities equal parent `294f80a1d1ebe8acd34baec65131e1b3241bf86e`; all23 clean-filtered blobs match reviewed postimages. Diff: +546/−231; whitespace passes.
+- Actual-tree source/AC handoffs, three local Markdown links/one fragment, 16 YAML/Control mirrors (160 fields), retained HEAD history/IDs and owner contracts passed. Source/structure checks are not rendered visual, App, native, provider, accessibility or professional assurance.
+- Raw source bytes stayed unchanged through commit: selected23 SHA-256 `a7ab78f8293b66e96517e2110afa32944278ec0823d327018e359bcb95a0d88c`; complete127 `b4a8820e2a15f816e957ab75e9ebf45d119e0be86cf53b553dc240b15a419672`. Raw CRLF/LF files are not claimed byte-identical to normalized Git blobs. Before commit HEAD/origin/merge-base/live main matched the parent with0/0 divergence; source commit parent/tree/date/scope were verified afterward.
+- User-owned `docs/00-foundation.zip` remains615772 bytes/SHA-256 `43933f0b026d0361bf4772d5177750736b17cdb61c92808bfd59c39c266e65d9`. No App/code/Figma/Expo/source-lock, branch/worktree cleanup, main update or push was performed by this source publication.
+
+**Remaining Open Items**
+
+- Existing provider, professional/legal, security-mechanism, schema/clock, operating-role, exact Copy, decoder, implementation/native/accessibility and actual-file-write evidence remains open/unperformed where owned. Restored risk-tier/exception and Payee-capability questions are not closed by publication.
+- R6 is an immutable prior-source as-of adoption artifact, not repinned or rewritten to claim current DOC-06B/OQ/DOC-15 fidelity-patch equality. Its42-file forward-slash ordinal aggregate remains `557e18b5d7963bc05d36b7f8b813e97087cfeb7d52a70ce9ce5fa37d14e6c403`; ZIP `8da5bea23c6abc113bad0abdedc80c569226366344760b2ceed50b0295265356`, manifest `2ab3955fbdb2bf6a9d275dbd65ec63ce5f4239920fdb94a14e60234b1246c395`, README `63510190605f0184a589f53db439824bbac39c15fb8269f692172538f3dfd4c9`. No new artifact or runtime proof is asserted.
+- The required records-only follow-up remains a separate gate; no records commit identifier is invented here. Push remains unauthorized. Pre-existing decision-index omissions are not repaired by this unrelated records change.
