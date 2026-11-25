@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06
 title: User Journey, UX Flow & Service Blueprint
-version: 1.4.0
+version: 1.6.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-24
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -46,12 +46,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06` |
 | **Title** | User Journey, UX Flow & Service Blueprint |
-| **Version** | `1.4.0` |
+| **Version** | `1.6.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-24` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -180,6 +180,8 @@ The DOC-06 family covers Payer UX, Payee-as-recipient handoffs, Admin touchpoint
 | DOC-06D | UX requirement IDs, acceptance criteria, route/action/state/event/test mapping, and UX test-readiness tracking. | Business policy decisions or implementation tickets. | Working acceptance and test-readiness baseline; route-family coverage exists, while detailed executable test cases remain for DOC-20 and the AI execution layer. |
 
 Formal child documents use DOC-06A to DOC-06D. They inherit DOC-06 source-of-truth tier unless a child document explicitly states otherwise.
+
+The current account and privacy update follows this same ownership map: DOC-06A describes the complete Payer and authorised-staff service journeys; DOC-06B owns entry, page variants, permitted actions and actual-caller return; DOC-06D maps acceptance. DOC-15 supplies privacy/proof/access and correction meaning, DOC-22 supplies only permitted staff execution, and DOC-07/DOC-08 retain communication ownership. This index does not duplicate those flows or promote their implementation readiness.
 
 ### 3.1 Single-Owner Rule for Future Drafting
 
@@ -329,7 +331,9 @@ This parent summary preserves the DOC-06 family decisions. Detailed decisions al
 | --- | --- |
 | Material AUTH handling follows `Decision/Evaluation -> Outcome -> Resolution Strategy -> Message/CTA`, with notification, audit, security, testing, Support, and admin behavior retained by their specialist owners. Resolution is not a route or persistent status and does not change approved AUTH decisions. | Confirmed |
 | `ENTRANCE-ROOT` is the unauthenticated entry screen; the `AUTH-LOGIN` family and `AUTH-REGISTRATION` own Login and Create Account. Normal successful authentication enters `HOME-ROOT`; approved contextual deeplinks may resume their intended destination. | Working Baseline / Behavior Defined |
-| Full Phone/Email OTP and provider login, verified-phone/provider registration, mandatory matching Login PIN before Terms and confirmed creation, direct Done/Home identity callers and identity-only new-user prompt follow DOC-06B. Unique identifiers/no merging/non-reserving attempts remain; financial actions still require actual identity/Payment Passcode and all owner gates. | Confirmed |
+| Current Phone/Email OTP login, phone registration, mandatory matching Login PIN before Terms and confirmed creation, direct Done/Home identity callers and the identity-only new-user prompt follow DOC-06B. Google/Apple entry and account-link operations are deferred for current work and enablement; their future contracts are retained. Unique identifiers/no merging/non-reserving attempts and financial gates remain. | Confirmed current scope / provider work deferred |
+| Splash animation, customer Update Identity entry and the user-selectable routine Two-Step Verification option are not current requirements. Static Splash/Start, mandatory assurance, existing PIN, biometrics/trusted-device controls, historical identity facts and owner-permitted staff reset controls retain their owners. | Confirmed current scope |
+| Account original-operation recovery and privacy request/case/phone-local Copy journeys are defined by DOC-06A/DOC-06B with DOC-15/DOC-22 handoffs and DOC-06D acceptance; this parent owns only their index and responsibility map. | Confirmed owner handoffs / later execution evidence required |
 | Payer registration and login are MVP scope. | Confirmed |
 | Payee registration and login are not MVP scope; Payee remains an economic recipient. | Re-scoped Payer-only baseline |
 | Payer dashboard is MVP scope. | Confirmed |
@@ -372,7 +376,7 @@ This parent summary preserves the DOC-06 family decisions. Detailed decisions al
 | `BILLS-RECEIVE` is retired active Consumer Payee behavior; its stable ID remains only as non-active documentation lineage. | Retired active behavior |
 | `PAYMENT-CHECKOUT` identifies the `Defined baseline` checkout flow/screen group. DOC-06B owns its route-level adaptive Workspace UI/UX, entry, return, and handoff behavior; DOC-09 owns Payment Domain architecture, objects, invariants, and authoritative payment meaning. | Defined Baseline / Final Visual, Technical, and Validation Evidence Pending |
 | Bills activity route uses `BILLS-ACTIVITY` and `BILLS-ACTIVITY-DETAIL` only for payment, payout/transfer, failure, return, refund, and reversal activity linked to one Bill/Rent source context. Request, Evidence, ordinary edit and internal audit histories remain in their owning domains. | Working Baseline / Not Final |
-| Bill reminder preferences remain source-bound inline controls, not central/manual tasks or automatic payment. Existing Rent reminder consumers and retained Checkout communication stay separate; dedicated Instruction alerts are retired. The valid-D/missing-B exception changes preferences only, not source/C1/projection truth. | Working Baseline / Not Final |
+| Bill reminder preferences remain source-bound inline controls, not central/manual tasks or automatic payment. Existing Rent reminder consumers and retained Checkout communication stay separate; dedicated Instruction alerts are retired. The valid-D/missing-B exception changes preferences only, not source, payment-limit evaluation/reservation or projection truth. | Working Baseline / Not Final |
 | Bills evidence route treats Evidence as a bill/rent detail sub-flow, using `BILLS-EVIDENCE-DETAIL` and `BILLS-EVIDENCE-UPLOAD`; Evidence actions live inside bill/rent detail and extracted fields populate bill/rent details. DOC-12-owned Evidence status is one input to combined readiness, not readiness itself: it does not establish Payable Basis, Payment Obligation, destination/Payout readiness, risk clearance, Checkout eligibility or payer authorization. DOC-09, DOC-10 and DOC-14 own those separate dimensions, and the user-facing readiness presentation consumes their combined owner-controlled outcome. | Working Baseline / Not Final |
 | Evidence proves or supports an obligation but is not itself an obligation. A Request is not required for a Payer-created controlled Bill/Rent source, Payment or Payout; Bills use their accepted tiered Evidence treatment and Rent retains mandatory attached Evidence. | Confirmed |
 | Former Request lifecycle states remain append-only historical records only; no active Request state machine or dormant runtime is defined by Wave 2. | Retired active behavior |
@@ -426,6 +430,8 @@ The DOC-06 parent is acceptable when:
 ## 12. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 1.6.0 | 2026-11-24 | Qualified the reminder-only family summary without source or payment-limit effects; retained child-owner scope and all independent requirements. |
+| 1.5.0 | 2026-11-23 | Indexed the current account/privacy Payer and staff journeys, scoped cancellations and provider deferral through existing child/domain owners without duplicating flows, changing identities or claiming implementation readiness. |
 | 1.4.0 | 2026-11-16 | Corrected family summaries for Instruction retirement and retained exact-Checkout continuation/global counts without changing route identity or owner boundaries. |
 | 1.3.0 | 2026-11-16 | Aligned the current name and the bounded DOC-18 business-recording versus future representation handoff. |
 | 1.2.0 | 2026-11-12 | Canonical Writer: Aligned PP-MVP-20261112-R1 parent surfaces/journeys/decisions to defining OTP/identity, source Save/reminder, Home, records/Statistics, document, notification and grouped Me owners without expanding route completion or implementation authority. |

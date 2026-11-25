@@ -4,13 +4,13 @@
 Status: Current discussion reference
 Level: 0 - app navigation
 Owner: DOC-06B
-Last updated: 2026-11-17
+Last updated: 2026-11-24
 
-This map shows only primary app entry and direct global destinations. Entry edges abbreviate DOC-06B's in-root Start/public choice sheet or qualifying remembered-session PIN branch; they are not direct horizontal buttons or an interstitial. Detailed conditions, dismissal and safe returns belong to the authentication map. The canonical destination inventory is `docs/traceability/route-register.md`.
+This map shows only primary app entry and direct global destinations. Entry edges abbreviate DOC-06B's public Start/choice sheet or qualifying cold bootstrap-to-existing-PIN automatic branch without Start; live-process foreground return and existing lock rules stay with the owning family rather than a new root; they are not direct horizontal buttons or an interstitial. Detailed conditions, dismissal and safe returns belong to the authentication map. The canonical destination inventory is `docs/traceability/route-register.md`.
 
 ```mermaid
 flowchart TD
-  ENTRANCE["ENTRANCE-ROOT<br/>adopted Splash / Start"] -->|"Qualifying Start or public Log In choice"| LOGIN["AUTH-LOGIN"]
+  ENTRANCE["ENTRANCE-ROOT<br/>adopted Splash / Start"] -->|"Qualifying automatic cold entry or public Log In choice"| LOGIN["AUTH-LOGIN"]
   ENTRANCE -->|"Public Create Account choice"| REGISTER["AUTH-REGISTRATION"]
   LOGIN --> HOME["HOME-ROOT"]
   REGISTER --> HOME

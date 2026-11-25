@@ -1,7 +1,7 @@
 ---
 document_id: DOC-09
 title: Payment Domain Architecture
-version: 3.0.0
+version: 4.0.0
 status: Founder Working Baseline
 owner: Payments / Product
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Product Lead
   - Payments Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-24
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-09` |
 | **Title** | Payment Domain Architecture |
-| **Version** | `3.0.0` |
+| **Version** | `4.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Payments / Product |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Payments Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-24` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow |
 
@@ -184,7 +184,7 @@ Configurable product values must not be treated as permanent architectural const
 | `PDA-07` | DOC-09 is the canonical human-readable owner of Payment Domain architecture. |
 | `PDA-08` | Bill Payment admission consumes the approved C1/G1/G2 highest-tier rule without applying it to Rent. |
 | `PDA-09` | G1 counts the product-semantic user-initiated Bill payment progression once per Checkout/independent progression, not Funding Legs, Attempts or Payments; DOC-09 does not select its technical representation. |
-| `PDA-10` | G2 pre-checks confirmed monthly Bill usage plus proposed obligation-funded value and finalizes usage from actual confirmed obligation-funded value without rewriting immutable Payment facts. |
+| `PDA-10` | G2 pre-checks confirmed monthly Bill principal plus proposed principal not already counted in that usage and finalizes usage from actual confirmed obligation-funded value without rewriting immutable Payment facts. |
 | `PDA-11` | Tier 2/3 consumes the Founder-updated owner-approved official Bill Evidence framework, treats formal document examples as non-authoritative, excludes communication-originated material, and preserves separate Rent Evidence gates. |
 
 ---
@@ -486,7 +486,7 @@ For recurring Bill/Rent payment:
 - payer must not skip the immediately next eligible period and select a later period directly;
 - multi-period selection must follow the approved contiguous-period rule.
 
-Where the Category permits Bill prepayment, the selected contiguous-period aggregate is the proposed obligation-funded amount for C1/G2 evaluation. One independent user-initiated prepayment progression counts once under G1 despite multiple selected periods, cards or Funding Legs. Prepayment remains Category-controlled, does not create an Evidence-coverage classifier and does not bypass any gate. Rent remains outside Bill C1/G1/G2.
+Where the Category permits Bill prepayment, the selected contiguous-period principal aggregate is the C1 comparison amount at Pay; G2 adds only proposed principal not already counted in confirmed monthly usage. One independent user-initiated prepayment progression counts once under G1 despite multiple selected periods, cards or Funding Legs. Prepayment remains Category-controlled, does not create an Evidence-coverage classifier and does not bypass any gate. Rent remains outside Bill C1/G1/G2.
 
 Eligibility must be recalculated when Effective Coverage or Outstanding Amount changes.
 
@@ -612,7 +612,7 @@ This section consumes the approved DOC-05/DOC-12/DOC-14 product and control mean
 |---|---|
 | C1 | Consume the sole DOC-05 Section 7.2 Category policy table and current approved backend configuration. If enabled, compare selected obligation-funded principal, including an allowed selected-period prepayment aggregate, not fees, total card charge or individual Funding Legs. A configured value of 0 disables that Category's C1 check only. DOC-12 binds the Category and DOC-22 executes only approved configuration; remaining operating/technical detail does not reopen settled values or meaning. |
 | G1 | Consume the product-semantic count of independent user-initiated Bill payment progressions to the same receiving account/authoritative payout destination in the Hong Kong calendar month. One Checkout progression counts once despite Funding Legs, Payment Attempts, Payments, retries, recovery or continuation. A genuinely new independent progression counts again. |
-| G2 | Pre-check confirmed Bill usage for the verified Payer account in the Hong Kong calendar month plus the proposed obligation-funded amount. Final usage records actual successfully confirmed obligation-funded value; payer fees are excluded. |
+| G2 | At Pay, pre-check confirmed Bill principal for the verified Payer account in the Hong Kong calendar month plus proposed principal not already counted in that usage; strict exceedance triggers G2. Do not add already-confirmed principal again on continuation or Retry. Final usage records actual successfully confirmed obligation-funded value; payer fees are excluded. |
 
 G1 is not bound by DOC-09 to Payer authorization, Provider Submission, Payment confirmation, a status, an event or a schema. DOC-09 does not select a technical representation of the product invariant. The receiving account/authoritative payout destination is the G1 key and does not redefine economic-Payee identity or the transaction-specific Effective Payout Destination Snapshot.
 
@@ -662,7 +662,7 @@ An owner-recorded approval outcome does not itself navigate, Resume, authorize o
 
 Declaration is not payer authorization. Unchanged declared facts require no new Declaration, and C1/G1/G2 re-evaluation alone is not a Declaration trigger. DOC-05/DOC-07 own materiality and proportionate reconfirmation for user changes; DOC-09 consumes current declared facts and continues to require separate authorization for every applicable Provider Submission.
 
-Add a Bill compares source Bill Amount against enabled C1 only as Save admission and does not create G1/G2 usage or reservation. C1 configured as 0 does not create a zero cap. Pay a Bill re-evaluates current C1/G1/G2 against its selected principal/allowed prepayment aggregate, excluding fees and card-charge/per-leg amounts. Every other gate remains applicable. Save, no-Save and Archive do not authorize Payment or change Payment Domain facts.
+Add/Save retains applicable Declaration and independent source/Save requirements, but C1/G1/G2 are not admission evaluations and reserve no payment value or progression count. At Pay, current C1 uses selected principal/allowed prepayment aggregate, excluding fees and card-charge/per-leg amounts; G2 adds only proposed principal not already counted in confirmed monthly usage. Zero disables only C1 and every other gate remains applicable. Save, no-Save and Archive do not authorize Payment or change Payment Domain facts. Historical C1 Save rejections retain their then-effective basis; independent Save failure/unknown handling does not create an arbitrary alternative-Pay fallback.
 
 At Add Bill, the Payer's review and deliberate confirmation of declared material facts precede the separate Save-admission outcome. An owner-confirmed non-material edit uses ordinary Save; a material edit receives the owner-defined proportionate reconfirmation. Current C1/G1/G2 re-evaluation alone does not repeat Declaration. A no-Save outcome does not by itself reject the source or determine current Payment eligibility: any current Payment progression must resolve its own current Tier, Evidence, approval, destination, risk, security and authorization gates.
 
@@ -1351,12 +1351,12 @@ DOC-09 is satisfied when implementation and downstream specifications demonstrat
 74. Tier 3 permits a prepared but non-executable Checkout Workspace and prohibits executable authorization, Provider Submission and confirmed Payment before owner-approved admission approval.
 75. Rent remains outside Bill C1/G1/G2 and tiers; accepted attached Evidence remains a Rent Payment gate and cannot be replaced by Declaration.
 76. C1 consumes the sole DOC-05 policy table/current backend configuration without assigning policy authority to DOC-09 or DOC-22; 0 disables only C1, and selected principal/allowed prepayment aggregate excludes fees, total charge and per-leg comparisons.
-77. G2 pre-check uses confirmed monthly Bill usage plus the proposed obligation-funded amount and excludes payer fees.
+77. At Pay, G2 pre-check uses confirmed monthly Bill principal plus proposed principal not already counted in that usage, excludes payer fees and triggers only on strict exceedance. Already-confirmed principal is not added again on partial funding, continuation or Retry.
 78. G2 final usage records actual successfully confirmed obligation-funded value, including partial funding without rewriting Checkout Target.
 79. Confirmed Payment remains in original-month G2 usage after Refund/reversal; only confirmed duplicate/error correction restores capacity.
 80. Original Tier 3 classification is not retroactively downgraded after a lower final confirmed value.
 81. Limit re-evaluation alone does not trigger a Declaration; user changes follow owner-defined materiality and proportionate reconfirmation.
-82. Add a Bill applies C1 only and does not reserve G1/G2; Pay a Bill re-evaluates all current limits; prepayment uses its aggregate amount and one G1 progression.
+82. Add/Save retains Declaration and independent source/Save requirements without C1/G1/G2 admission evaluation, limit-based denial or payment-value/count reservation. Pay re-evaluates current limits; prepayment uses selected principal aggregate for C1, proposed principal not already counted for G2 and one G1 progression. Preserve independent Save failures, unknown recovery, historical basis and every other gate.
 83. Tier 2/3 Evidence and approval outcomes, Payout holds, Refunds, cases, adjustments and reconciliation do not rewrite immutable Payment or Payment Application facts.
 84. Tier 2/3 consumes the owner-approved official Bill Evidence framework, treats formal document examples as non-authoritative, excludes communication-originated material, and leaves Category operating lists as later enablement/acceptance inputs without weakening Rent.
 
@@ -1366,6 +1366,7 @@ DOC-09 is satisfied when implementation and downstream specifications demonstrat
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 4.0.0 | 2026-11-24 | Canonical Writer | Consumed no-limit Add/Save admission and Pay-only C1/G1/G2 with proposed principal not already counted in confirmed usage, preserving independent Save outcomes, historical basis and all financial/Tier boundaries. |
 | 3.0.0 | 2026-11-16 | Product Documentation Team | Retired deliberate pay-later Instruction and its dedicated caller while preserving common resolver, thirty-day continuation, immutable funding/history and current C1/approval consumption. |
 | 2.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 2.1.2 | 2026-09-01 | Product Documentation Team | Removed or qualified sixteen legacy technical-allocation statements while preserving Payment, replay, Payment Application, G1, Evidence/Rent, Payout, external-observation, risk, privacy, security and owner-boundary meaning; no technical recipient or implementation decision selected. |

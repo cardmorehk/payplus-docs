@@ -1,7 +1,7 @@
 ---
 document_id: DOC-15
 title: Privacy, Data Protection & Record Retention Specification
-version: 2.2.0
+version: 3.0.1
 status: Founder Working Baseline
 owner: Privacy / Compliance
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Privacy Lead
   - Compliance Lead
   - Security Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-25
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-15` |
 | **Title** | Privacy, Data Protection & Record Retention Specification |
-| **Version** | `2.2.0` |
+| **Version** | `3.0.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Privacy / Compliance |
 | **Reviewers** | Product Lead<br>Privacy Lead<br>Compliance Lead<br>Risk Lead<br>Security Lead<br>Engineering Lead<br>Data Lead<br>Operations Lead<br>Legal Lead |
 | **Approvers** | Project Owner<br>Privacy Lead<br>Compliance Lead<br>Security Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-25` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -108,6 +108,8 @@ Detailed specifications belong to:
 
 ## 3. Current Decision Baseline
 
+Current account applicability follows DOC-06B: Google/Apple entry and Link/Unlink work/enablement are deferred, not globally retired; provider-specific contracts and any retained data/history remain conditional future inputs. The routine user-selectable Two-Step option and customer Update Identity entry are cancelled. Mandatory assurance, owner-permitted staff reset/dual control, historical identity decisions and financial gates remain. These distinctions do not select provider presentation, erase records or authorise new customer capture.
+
 Privacy requirements apply to the Payer, authoritative Bill/Rent source, source-context economic-Payee facts, applicable Evidence, payment/Payout/adjustment records and owner-permitted operational access. An economic Payee need not be a User. The product has no active Request, Linking, To Receive, Receiving Info, Payee-user, participant-linking, reciprocal-reader, adapter, fallback, deep-link or production legacy runtime/data model.
 
 DOC-15 owns privacy classification, masking, approved-purpose access, visibility and the lawful-scope assessment for the Founder-approved indefinite-retention direction, including required exceptions, restricted data classes and prohibited sensitive-data boundaries. The reviewed DOC-18 Draft owns business-recording, history, lineage, audit-meaning and reporting-explainability obligations; it does not approve schemas, machine states/events or implementation. Source Archive is a non-erasing visibility projection. This document does not define Archive/Restore, prior-version, Evidence-version, replacement-source or reader presentation.
@@ -119,11 +121,11 @@ DOC-15 owns privacy classification, masking, approved-purpose access, visibility
 | Account creation and activation | A temporary registration attempt creates no account and reserves no identifier. Restricted creation follows verified phone, name/email with required email proof, mandatory matching Login PIN and explicit Terms/Privacy agreement. Identity and Payment Passcode may remain incomplete and still gate financial actions; new Done/Home callers open the shared identity child directly under DOC-06B without replacing other controlled activation callers. |
 | Identity verification | Individual identity verification may use a provider selected and approved by the applicable formal owners. CardMore may receive or store required identity attributes, provider references, verification outcomes, and approved evidence artifacts. |
 | KYC attributes | Name, ID number, sex, ID document data, and other provider-returned attributes may be used where connected to KYC, risk, compliance, payee verification, audit, support, or legal purpose. |
-| Login methods | Full Login uses Phone/Email OTP views and explicitly enabled Google/Apple identities. Remembered Login PIN is a separate eligible entry; optional password capabilities retain their account/security owners. Provider linking uses stable provider identifier, never email equality. |
+| Login methods | Current Full Login uses Phone/Email OTP. Google/Apple entry/Link/Unlink work and enablement are deferred with future stable-provider/no-email-merge contracts retained. Remembered PIN and optional password capabilities keep their separate contexts. |
 | Primary email | One verified primary email may belong to only one CardMore account. A provider-returned verified email may be selected; another entered email must be verified before use. |
 | Password | The adopted Full Login/registration sequence does not require a password. Existing optional Set/Change Password and recovery remain separately controlled under `ACCOUNT-SECURITY`/`AUTH-RECOVERY`; they do not become mandatory OTP-entry steps. |
 | Biometric unlock | User-enabled Fingerprint and Face ID may support device-local Fast Login. CardMore should not store biometric templates or plaintext passwords. |
-| New-device 2FA | Required on new device. Channel precedence and fallback remain subject to DOC-19 security and applicable owner confirmation. |
+| New-device 2FA | Required on a new or no-longer-trusted device. Phone/Email Full Login follows DOC-06B's fresh other-registered-contact rule after one account is locked; an ordinary-tab code cannot be reused for that step. Other-flow channel treatment and exact security mechanisms remain separately owned. |
 | Fast Login | Eligibility uses a rolling one-month period renewed by each successful login and may be revoked earlier by risk, device, credential, account, or security changes. A separate dormant-account threshold remains open. |
 | Payment confirmation | Payment passcode is required for proceeding with payment. Higher-risk activity may require additional step-up under DOC-14 and DOC-19. |
 | Password reset | Email deeplink is supported, with single-use, short-lived, auditable reset flow. |
@@ -157,7 +159,7 @@ CardMore data should be classified by source, sensitivity, and permitted purpose
 | --- | --- | --- |
 | Registration Attempt Data | Temporary attempt ID, proposed but unreserved identifiers, provider/OTP/referral/consent context, timestamps, inactivity expiry, completion/abandonment outcome, abuse-control and correlation references. | Registration continuity, duplicate prevention, abuse control, audit, and support without creating an account. |
 | Account Identity Data | Unique primary email, phone, nickname/display name, account ID, user type, registration date, restricted-account and account-activation state, verification status. | Account operation, notices, fraud prevention, support, analytics. |
-| Authentication and Security Data | Login-method type and state, stable external-provider subject/reference, provider-link status, distinct registration/remembered Login PIN and Payment Passcode protection contexts, password-set status and hash where applicable, payment passcode hash, purpose-bound OTP events, device ID, session logs, remembered masked-email reference, Fast Login eligibility, login history, failed attempts, new-device flags, biometric unlock status. | Authentication, account linking, step-up, security monitoring, incident investigation. |
+| Authentication and Security Data | Login-method type and state, stable external-provider subject/reference, provider-link status, distinct registration/remembered Login PIN and Payment Passcode protection contexts, password-set status and hash where applicable, payment passcode hash, purpose-bound OTP occurrences, independent ordinary-login tab proof/resend bases, one-account locking and separate new-device proof purpose, device ID, session logs, remembered masked-email reference, Fast Login eligibility, login history, failed attempts, new-device flags, biometric unlock status. These are business distinctions, not selected fields or a storage schema. | Authentication, account linking, step-up, security monitoring, incident investigation. |
 | KYC / KYB Data | Provider reference, ID type, ID number, name, sex where returned, date of birth where required, nationality where required, Business Registration document, owner ID, verification outcome. | Onboarding, compliance, payee approval, risk control, dispute and chargeback evidence. |
 | Evidence and Obligation Data | Bills, invoices, tenancy agreements, contracts, OCR text, extracted fields, corrected fields, final evidence snapshot, landlord/payee details, property address, due date, amount, reference number. | Payment validation, autofill, payer review, payee verification, duplicate detection, audit, analytics. |
 | Payment and Funding Data | Bill/Rent Payable Basis reference, Projection inputs/outputs where retained, Payment Obligation, Due Amount, Effective Coverage, Outstanding Amount, Checkout Workspace, Checkout Target, Obligation Allocation, payable-capacity reservation, Funding Allocation Version, Funding Leg, Payment Attempt, Provider Submission, Provider Confirmation reference, Payment, Payment Application, Effective Payout Destination Snapshot, authorization record, payment token reference, masked card summary, permitted masked cardholder name, card nickname, card brand, expiry, issuer/BIN metadata where available, default-card marker, saved split-card profile name, profile ratios, starred/frequent marker, profile action-required state, step-up result, provider reference. Deliberate pay-later Instruction/deferred-funding-date production is retired; any actual prior records, if present, retain existing privacy/retention treatment without an absence claim, deletion, migration or reader authorization. | Payment processing, risk, reconciliation, chargeback defense, product analytics under approved-purpose controls. |
@@ -184,19 +186,23 @@ CardMore should support the following account and authentication model:
 | Registration attempt | Before account creation, use a temporary attempt record rather than a partial account. Proposed email, phone, provider identity, and other identifiers remain unreserved; app exit permits an immediate new attempt. An attempt may remain usable for up to 30 minutes of inactivity for security and continuation handling; after that window it is expired/inactive for continuation and a new attempt may be required. The attempt record follows the accepted indefinite-retention direction subject to lawful scope, required exceptions, restricted data classes and prohibited sensitive-data boundaries; it is not deleted, purged, erased, anonymised or disposed by this document. Final creation atomically rechecks uniqueness and required gates. |
 | Restricted account creation | Require verified supported phone, required name/email and one unique verified primary email, mandatory six-digit Login PIN with matching repeat, explicit Terms/Privacy acceptance and a usable login method before confirmed creation. Phone/Google/Apple registrations join the same phone/data flow. An unchanged provider-confirmed verified email needs no repeated OTP; changed, missing or unconfirmed email does. No password or gender requirement is inserted. Final creation rechecks uniqueness and valid current verification; an unknown result reconciles the same attempt. |
 | Account activation | Phone is already verified at registration. Identity and six-digit Payment Passcode remain required for financially restricted actions; shared activation orchestration retains every actual missing requirement and domain gate. Created-account Done and the new-user Home identity-only prompt invoke shared identity directly with their actual caller return. Missing Payment Passcode alone does not revive the old onboarding checklist prompt. |
-| Login methods | Full Phone/Email OTP and explicitly enabled Google/Apple methods use the shared account; remembered Login PIN and optional password controls remain separate purposes. Matching email addresses never create, merge or link an account/provider automatically. |
+| Login methods | Current Phone/Email OTP uses the shared account; remembered PIN/password purposes stay separate. Deferred future Google/Apple contracts never create/merge/link by matching email and do not imply current enablement. |
 | Primary email uniqueness | A verified primary email may belong to only one CardMore account. An attempted social registration using an existing verified primary email must stop account creation and direct the authenticated user to log in to the existing account before linking the provider. |
 | Phone and identity uniqueness | One verified phone and one verified individual identity may each belong to only one active individual account. Phone verification and uniqueness apply before creation; a later identity/other conflict blocks the affected activation/action and routes to permitted Login, Recovery or controlled Support without automatic merging. |
 | Password | Password is not required by the adopted OTP Full Login or phone/provider registration. Retained authenticated Set/Change Password and password recovery apply only where that capability exists. Login PIN, Payment Passcode and optional password are distinct protected purposes; exact storage, hashing and security mechanisms remain with DOC-19 and separately authorized technical work. |
 | Provider linking | Linking or unlinking Google/Apple requires an authenticated session, fresh approved reauthentication, successful provider authentication, explicit confirmation, audit, and security notification. A provider identity may link to only one CardMore account, and the final usable login method cannot be removed. |
 | Fast Login and device-local biometric | Each successful login renews a one-month Fast Login period. User-enabled Fingerprint or Face ID may activate the approved device credential; biometric templates remain on device or approved platform service. CardMore stores no plaintext password and masks the remembered email. |
-| New-device 2FA | New-device login requires step-up. Channel precedence and fallback remain subject to DOC-19 security and applicable owner confirmation. |
-| Dormant-login reauthentication | Login after a configured long inactivity period should require reauthentication, such as password plus SMS OTP, email OTP, or other approved factor. |
+| New-device 2FA | Phone/Email Full Login locks one account on the first ordinary accepted proof, then requires a newly requested separate code for that account's other registered contact before new-device login completes. A previously issued other ordinary-tab code is not that proof. Other assurance gates and exact mechanisms remain with their owners. |
+| Dormant-login reauthentication | System-configured inactivity evaluation follows DOC-06B's current valid-session and known/new-device handling. Fresh Full Login on the same known trusted device uses its ordinary OTP; new/untrusted context uses the approved fresh other-contact step, with independent mandatory risk/owner gates preserved. No numeric default or routine user option is selected. |
 | Payment passcode | Payment passcode is required before proceeding with payment authorization. |
 | Password reset | Email deeplink must be single-use, short-lived, and logged. User should receive security notification after reset. |
 | Core account changes | Changes to an existing email, phone, password, payment passcode, immutable identifier or KYC/KYB record require payment passcode or approved reauthentication before route-specific owner controls. First-time identity verification during `ACCOUNT-ACTIVATION` does not require a pre-existing payment passcode. Payment-profile changes retain their separately approved optional-passcode rule. |
 
-OTP proofs remain confined to the current purpose, recipient, attempt and data revision; stale callbacks cannot verify changed data or another tab. Unknown send/create/update reconciles the same operation rather than automatic duplicate send. DOC-06B owns the route sequence; DOC-19 owns security enforcement and exact mechanisms remain Open.
+OTP proofs remain confined to the current purpose, recipient, attempt, data revision and verification step. In ordinary Phone/Email Full Login, each tab has its own recipient/input/code/resend basis; merely switching the visible tab does not invalidate either code or reset its time. Recipient edits and authorized resend affect only the applicable tab under DOC-06B. A code cannot verify another recipient revision or the fresh new-device step. Unknown send/verify/create/update or cancellation reconciles the same operation rather than creating an automatic duplicate effect. DOC-06B owns the route sequence; DOC-19 owns security enforcement and exact mechanisms remain Open.
+
+Preserve enough permitted, non-secret business history to explain the attempt and proof purposes, applicable recipient revision, issued/resend-time basis, replacement or refusal, first-account lock and other ordinary-code invalidation, separate mandatory new-device proof, and final success, cancellation or unknown result. The first ordinary proof does not record final new-device login success before required assurance completes; late or concurrent replies must not change the locked account or fabricate another result. An explicit exit cancels unfinished login only and does not erase or undo a completed login fact.
+
+These obligations consume DOC-18's existing business-recording, historical-basis and explainability contract, not a new field, table, event or storage design. Retain only owner-permitted references and masked context for the approved purpose; never include plaintext OTPs, PINs, passwords or unnecessary full contact values in ordinary logs, analytics, Admin/support exports or documentation. Code invalidation or expiry is distinct from retention of the permitted record, and indefinite record retention does not require indefinite retention of ephemeral secrets. Resend duration remains system configuration, not permission for an Admin to edit it; an implementation default is not a fixed product number or permission to reset issued bases or abuse counters.
 
 DOC-15 defines data handling and privacy boundaries. DOC-19 owns mechanism-neutral security invariants, enforcement requirements, prohibited exposure, and verification handoffs for authentication, protected values, device/session assurance, and access enforcement. Exact mechanisms remain open technical decisions and provider contracts remain with DOC-17.
 
@@ -219,7 +225,7 @@ Material changes should be grouped by sensitivity and handled with proportionate
 
 Material changes require business audit meaning and user-facing security notifications where appropriate. DOC-18 owns the historical action-basis and explainability obligation; detailed machine status/event representation remains separately gated; applicable security enforcement belongs in DOC-19, notification policy in DOC-08, and specifically owner-permitted Admin execution in DOC-22.
 
-The user-facing Two-Step Verification toggle controls optional routine step-up only. It must not disable mandatory new-device, risk-triggered, contact-change, account-closure, or provider-required authentication. Payment Passcode settings may include a user-controlled preference requiring passcode confirmation for card or payment-profile changes; the default remains ordinary confirmation unless another mandatory rule applies.
+There is no current user-selectable routine Two-Step Verification option. Mandatory new-device, risk, contact-change, closure and other owner-required assurance remains; a retained setting cannot recreate the option or waive a gate. Payment Passcode settings retain their separate permitted card/profile confirmation preference and existing default; cancelling routine Two-Step choice does not cancel other lawful user preferences.
 
 ### 6.2 `ME-ROOT` Account Display and Reveal
 
@@ -243,6 +249,8 @@ DOC-06B `ME-ROOT` is the Payer-only account-control route. DOC-15 supplies priva
 - Archive is a Payer visibility projection that must not erase or rewrite authoritative source, Evidence, Payment, destination, Payout, reconciliation or audit history. `ARCHIVED-ROOT`/`ARCHIVED-BILLS-LIST` presentation belongs to DOC-06B/DOC-06C. `ARCHIVED-DOCS-LIST` is provisional and unreachable through active UI; it has no DOC-15-defined content or interaction. If a later owner authorizes presentation, DOC-15 supplies approved-purpose access and retention requirements only.
 
 DOC-19 defines the mechanism-neutral passcode, session, device, reauthentication, and reveal security-control contract; exact mechanisms remain open with Security/Engineering and provider detail with DOC-17. DOC-18 owns the business-recording and explainability handoff; final event and data structures remain separately gated.
+
+For relevant registration, contact, login-password, Payment Passcode and privacy operations, continuation must preserve the original recovery reference where restart recovery is required, current account/session/purpose and then-effective proof/data basis. Query the original result before replay or replacing an unknown operation; a new write Retry needs backend confirmation that the original cannot still apply or an owner-safe continuation. Superseded or late results cannot overwrite newer facts. Contact edits withdraw incompatible ordinary proof and restoring old values does not revive it; a future unchanged provider-confirmed email exception is not universally revoked. These are business continuity/protection requirements, not API, persistence or field design.
 
 ---
 
@@ -432,15 +440,19 @@ Requirements:
 
 - verify requester identity before disclosing sensitive data;
 - distinguish user-visible history from full internal audit records;
-- distinguish direct editing of permitted account fields from a formal correction request; a verified identity record is not directly editable and only an admin-required `Update Required` decision may reopen provider capture, while other governed corrections use `Correct My Data`;
+- distinguish direct editing of permitted account fields from a formal correction request. Customer Update Identity capture is cancelled and a verified user cannot voluntarily re-verify. Historical `Update Required` and owner-permitted staff reset/dual-control decisions remain protected but do not create a current customer capture entry; other governed corrections use `Correct My Data`;
 - present privacy-request status as `Submitted`, `In Progress`, `Action Required`, `Completed`, or `Unable to Complete`; underlying case and provider states remain internal;
-- provide completed exports through protected, time-limited in-app access and do not send ordinary email attachments containing the export;
+- for a current eligible completed export, select a LOCAL phone folder, complete both fresh phone and email verification proofs for that export purpose, and only then obtain/download and save the file through protected, time-limited authenticated access. No in-App file viewer is required; ordinary email attachments remain prohibited;
 - preserve audit history where correction affects payment, evidence, KYC/KYB, risk, payout, refund, dispute, chargeback, or compliance records;
 - avoid disclosing another user's or payee's private data through access responses;
 - distinguish privacy/access/correction requests from account closure and explain that neither changes the accepted indefinite-retention direction, subject to lawful scope, required exceptions, restricted data classes and prohibited sensitive-data boundaries, or erases the underlying record;
 - route complex or sensitive requests to privacy, compliance, legal, support, or risk review.
 
 DOC-21 may consume permitted operational evidence for support and incident handling but creates no access, presentation or retrieval authority. DOC-22 may execute only a specifically owner-permitted workflow. Detailed mechanics remain open and do not grant either document generic access.
+
+Within the approved privacy-request purpose, authorised staff may assign/transfer and review the exact request, ask for lawful supplementary information and record its correction/result and processing basis. The customer supplies/resubmits against the same current request and permitted prompt, not a replacement request. Validate current actor, purpose, authority and request context; stale or foreign supplements cannot apply. Preserve original/corrected references, permitted history and partial/unable-to-complete qualifications. Completion does not itself change Identity, Evidence, Payment or other owner truth. DOC-22 defines only the bounded execution; no new staff grade, generic query permission, queue or machine-state enum is supplied here.
+
+Local Copy stays bound to the original request, current export, account, session and caller. A temporarily unavailable network permits safe Check Network/Retry/Cancel handling without cancelling the persistent request or duplicating confirmation/release. Save success requires an actual permitted write, not initiation, an HTTP response or an unknown result. An existing lock may require the original Login PIN during interruption; it is not a new PIN gate for every native picker background. Same-session continuation revalidates; expired, foreign or replacement-session context cannot reuse the old picker/proof/download authority. No file format, platform path, expiry value or copy quota is selected. The export proof rule does not change ordinary login, contact-change or Payment Passcode proof purposes, and their codes cannot be silently reused for it.
 
 ---
 
@@ -542,7 +554,7 @@ Detailed ISO/ISMS policies belong in the DOC-99 policy library. DOC-19 defines P
 | OQ-15-006 | What user consent, preference, and opt-out rules apply to promotion, referral, partner offer, WhatsApp, SMS, and email communication? | Product / Legal / Privacy | Medium | Open |
 | OQ-15-007 | Which sensitive evidence fields are displayable, masked, or restricted by role and category? | Product / Privacy / Security | High | Open |
 | OQ-15-008 | What data-subject access, correction, privacy-request and legal-hold workflow applies without changing the accepted indefinite-retention direction, subject to lawful scope and required exceptions, or erasing the underlying record? | Privacy / Operations / Legal | Medium | Open |
-| OQ-15-009 | What inactivity period triggers dormant-login reauthentication, and which factor should be required? | Security / Product / Risk | Medium | Open |
+| OQ-15-009 | Which implementation settings and mechanisms realise the system-configured long-inactivity evaluation and DOC-06B's valid-session/known-device/new-device handling? Ownership/effect is settled; no fixed numeric default or Admin edit right is selected. Preserve the applied basis and original session facts. | Security / Engineering / Product / Risk | Medium | Partially decided; exact settings/mechanisms remain open |
 | OQ-15-010 | What exact PCI DSS scope, SAQ/ROC path, QSA/acquirer expectations, and responsibility matrix apply before production launch? | Security / Payments / Compliance | High | Open |
 | OQ-15-011 | What ISO/IEC 27001 control evidence should DOC-15 privacy and data handling controls produce for the ISMS? | Security / Compliance / Privacy | Medium | Open |
 | OQ-15-012 | What consent, preference, approved-purpose access and analytics rules apply to account-level shortcut preferences, placement exposure, carousel impressions and personalized offer targeting? Functional shortcut management does not itself require marketing consent; record retention follows the accepted indefinite-retention direction subject to lawful scope and required exceptions. | Product / Privacy / Growth | Medium | Partially open |
@@ -560,6 +572,9 @@ DOC-15 is acceptable when it clearly defines:
 - CardMore's lawful data utility principle;
 - data classification for account, authentication, KYC/KYB, evidence, payment, payout, risk, support, promotion, communication, analytics, and derived data;
 - registration, login, new-device 2FA, dormant-login reauthentication, biometric unlock, payment passcode, password reset, and material-change handling baseline;
+- independent ordinary Phone/Email proof and resend bases, view-only tab switching, one-account locking, fresh other-registered-contact new-device proof and truthful cancellation/unknown-result history without secret exposure, duplicate results or contact merging;
+- current provider deferral and cancelled customer Update Identity/routine Two-Step entry do not erase historical facts, weaken mandatory assurance or enable voluntary re-verification;
+- privacy customer/staff supplement, resubmission and correction-result work preserves the same authorised request and business history; local Copy uses current export-purpose phone/email assurance, truthful file feedback and same-scope caller/PIN/offline return without new schema, role, numeric or native-platform policy;
 - identity and KYC/KYB data boundaries;
 - evidence and obligation data handling;
 - payer, payee, admin, system, vendor, and partner visibility rules;
@@ -591,6 +606,9 @@ It should not become:
 ## 20. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.0.1 | 2026-11-25 | Canonical Writer | Made the accepted local-Copy sequence explicit: folder selection, both fresh export-purpose proofs before protected file download, then save; preserved request, scope, interruption, PIN/caller and actual-write safeguards. |
+| 3.0.0 | 2026-11-23 | Privacy / Compliance | Recorded current account cancellations/provider deferral, original-operation and configuration-basis protection, bounded privacy case work and authenticated phone-local Copy with fresh export proof and scoped interruption/return, preserving history, staff reset controls and separately owned mechanisms. |
+| 2.3.0 | 2026-11-20 | Privacy / Compliance | Aligned independent Full Login proof/resend and one-account/fresh new-device purposes with approved route behavior, preserving privacy-safe business history, secret minimization, existing other-flow controls and open technical representation without a fixed timer or Admin right. |
 | 2.2.0 | 2026-11-16 | Product Documentation Team | Removed active Instruction/deferred-date production from current funding-data enumeration without asserting prior records absent or authorizing deletion, migration or a reader. |
 | 2.1.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 2.0.0 | 2026-11-12 | Canonical Writer | Drafted PP-MVP-20261112-R1 OTP/phone-first registration and distinct PIN purposes, bounded email-change and seven-field public-proof privacy alignment; preserved lawful retention, access, recovery and technical-owner gates. |

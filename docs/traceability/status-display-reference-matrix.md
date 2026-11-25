@@ -2,7 +2,7 @@
 
 Status: Working alignment reference  
 Owner: Product / Founder  
-Last updated: 2026-11-16
+Last updated: 2026-11-23
 Classification: Internal
 
 This matrix aligns CardMore system/domain statuses with user-facing labels across activity, receipts, checkout, bills, notifications, statements, and future admin views.
@@ -108,7 +108,7 @@ External-provider results and CardMore policy outcomes must map into these five 
 | Identity Verification | Submitted; authoritative provider result or CardMore policy decision pending | `Processing` | DOC-06B / DOC-15 | Account Information, Identity Verification, Home banner, notification where applicable | Show `View Status`; do not permit duplicate submission. |
 | Identity Verification | Authoritative provider result and CardMore policy checks passed | `Verified` | DOC-06B / DOC-15 | Account Information, Identity Verification, dismissible completion banner | No verification action; user cannot voluntarily re-verify. |
 | Identity Verification | Provider verification or CardMore policy check failed, including duplicate identity | `Failed` | DOC-06B / DOC-15 | Account Information, Identity Verification, Action Required banner, notification where applicable | Show `Verify Again` and `Get Help`, subject to retry controls and safe reason disclosure. |
-| Identity Verification | Authorized admin review requires updated information | `Update Required` | DOC-06B / DOC-15 / DOC-22 | Account Information, Identity Verification, Action Required banner, notification where applicable | Show `Update Verification`; admin cannot directly set `Verified`. |
+| Identity Verification | Authorized admin review requires updated information | `Update Required` | DOC-06B / DOC-15 / DOC-22 | Permitted historical account/decision presentation; current customer update entry is cancelled | Retain `Update Required` and owner-permitted staff reset/dual control; no current `Update Verification`/customer capture action and no direct Verified assignment. |
 
 Provider-specific states, internal review states, suspension, retry restrictions, duplicate checks, and admin workflow states are not additional user-facing labels. They must map to the five labels above according to the owning domain meaning. `Verified` to `Not Verified` requires dual admin approval for MVP.
 
@@ -119,7 +119,7 @@ Provider-specific states, internal review states, suspension, retry restrictions
 | Privacy Request | Request recorded | `Submitted` | DOC-15 / DOC-22 | Privacy & Data, notification | Acknowledges receipt; it does not promise the requested outcome. |
 | Privacy Request | Operational processing | `In Progress` | DOC-15 / DOC-22 | Privacy & Data | Internal queue and assignee detail remain hidden. |
 | Privacy Request | User information or action needed | `Action Required` | DOC-15 / DOC-22 | Privacy & Data, notification | Show only the permitted action and safe explanation. |
-| Privacy Request | Request completed under the approved process | `Completed` | DOC-15 / DOC-22 | Privacy & Data, notification | A completed export uses protected, time-limited in-app access. |
+| Privacy Request | Request completed under the approved process | `Completed` | DOC-15 / DOC-22 | Privacy & Data, notification | Current eligible export uses protected, time-limited authenticated access, fresh phone/email export proof and local phone-folder save under DOC-15/DOC-06B; no App viewer required. Case completion is not evidence that a file was saved. |
 | Privacy Request | Request cannot be completed as requested | `Unable to Complete` | DOC-15 / DOC-22 | Privacy & Data, notification | Explain the permitted reason category without exposing restricted internal detail. |
 
 ---

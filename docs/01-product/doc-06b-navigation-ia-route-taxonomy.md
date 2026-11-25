@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 4.0.0
+version: 6.0.1
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-17
+last_updated: 2026-11-25
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `4.0.0` |
+| **Version** | `6.0.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-17` |
+| **Last Updated** | `2026-11-25` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -114,7 +114,7 @@ When drafting global non-Bills routes, DOC-06B should define the human-readable 
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Entrance and authentication | Defined baseline | `ENTRANCE-ROOT` uses the adopted Splash and Start branches: public Login/Create choices or direct eligible remembered-session PIN verification. The Login family, Registration, Recovery and Account Activation handoffs remain defined. The separately retained `ENTRANCE-PROMOTION-DETAIL` contract has no adopted current Splash entry and is not a Splash implementation requirement. Exact DOC-07 Copy/CTA, responsive/accessibility evidence, technical implementation and security mechanics remain open with their owners; this does not change the retained detail route's Defined baseline status. |
+| Entrance and authentication | Defined baseline | `ENTRANCE-ROOT` retains public Start/Login/Create choices; a qualifying cold process restart automatically opens existing Login PIN after bootstrap/authority evaluation, without Start. A still-running process with the same eligible session returns to its original context after revalidation when backgrounded under three minutes; at three minutes or more existing lock/PIN rules apply. The Login family, Registration, Recovery and Account Activation handoffs remain defined. The separately retained `ENTRANCE-PROMOTION-DETAIL` contract has no adopted current Splash entry and is not a Splash implementation requirement. Exact DOC-07 Copy/CTA, responsive/accessibility evidence, technical implementation and security mechanics remain open with their owners; this does not change the retained detail route's Defined baseline status. |
 | Bottom navigation | Working baseline | `HOME-ROOT`, Bills, `PAYPLUS-ACTION-SHEET`, Offers, and Me baseline exists; final visual design remains open. |
 | Home dashboard | Partially defined | `HOME-ROOT` and section order exist; final card and visual details remain open. |
 | CardMore action sheet | Defined baseline | `PAYPLUS-ACTION-SHEET`, its four retained Payer-only actions, destination handoffs, availability behavior, and motion principles are defined; Request Payment is retired and exact visual specification remains open. |
@@ -201,20 +201,22 @@ When this document or another route owner defines, renames, replaces, or materia
 
 ### 5.0 Entrance and Authentication Route Family
 
-`ENTRANCE-ROOT` is the only public unauthenticated app root. Its adopted Splash presents Start, which opens the public Login/Create choices or proceeds directly to existing eligible remembered-session PIN verification under Section 5.0.1. The visually matching eligible-session specimen is not proof of authentication and does not create another root. Start and the temporary choice sheet are actions/presentation within this entry, not new routes. `ENTRANCE-CAROUSEL` remains a component identity and `ENTRANCE-PROMOTION-DETAIL` remains a separately retained public-detail identity; neither is an adopted current Splash entry.
+Current account applicability: Splash is static, with no animation/playback requirement. Customer Update Identity entry and the user-selectable routine Two-Step Verification option are cancelled. Google/Apple login, provider registration entry and account Link/Unlink work and enablement are deferred; their conditional future contracts below remain preserved, not globally retired. This does not select a hidden-versus-disabled provider presentation. Historical identity decisions, owner-permitted staff reset/dual control and mandatory authentication, risk, payment, Evidence and privacy gates remain effective. A retained definition or status cannot itself reactivate a cancelled/deferred customer action.
+
+`ENTRANCE-ROOT` is the only public unauthenticated app root. Its adopted Splash retains Start for public Login/Create choices. A qualifying cold process restart uses Splash only for bootstrap/loading and current authority evaluation, then automatically opens the existing eligible Login PIN under Section 5.0.1; it requires no Start tap or chooser. The visually matching eligible-session specimen is not proof of authentication and does not create another root. Start and the temporary choice sheet are actions/presentation within this entry, not new routes. `ENTRANCE-CAROUSEL` remains a component identity and `ENTRANCE-PROMOTION-DETAIL` remains a separately retained public-detail identity; neither is an adopted current Splash entry.
 
 | Destination | Type | Purpose | Definition Status |
 | --- | --- | --- | --- |
-| `ENTRANCE-ROOT` | Unauthenticated root screen | Present the adopted Splash and context-qualified Start action: public Login/Create sheet or direct existing eligible remembered-session PIN verification. | Defined baseline; responsive/accessibility, technical and validation evidence pending |
+| `ENTRANCE-ROOT` | Unauthenticated root screen | Present public Splash/Start choices; on a qualifying cold restart, bootstrap and revalidate then automatically open existing Login PIN without Start or a chooser. | Defined baseline; responsive/accessibility, technical and validation evidence pending |
 | `ENTRANCE-PROMOTION-DETAIL` | Public child screen | Retain the independent approved public Promotion/Feature detail contract, inline Terms and zero or one owner-approved action; no current Splash caller or replacement entry is selected. | Defined baseline retained; not a current Splash/handoff build requirement; exact Copy and downstream evidence pending |
 | `AUTH-LOGIN` | Route family / entry resolver | Resolve an existing-user login into Fast or Full Login according to the current device and account context. | Resolver rules defined |
 | `AUTH-LOGIN-FAST` | Child login screen | Reauthenticate a remembered eligible account through its distinct Login PIN or previously enabled device biometrics; Full OTP Login remains separate. | Screen behavior defined; technical mechanics open |
-| `AUTH-LOGIN-FULL` | Child login screen | Offer Phone/Email destination-specific OTP views and Google/Apple login where Fast Login is unavailable or another account is selected; these OTP views do not require a password. | Screen behavior defined; technical mechanics open |
+| `AUTH-LOGIN-FULL` | Child login screen | Current Phone/Email OTP entry when Fast Login is unavailable or another account is selected; no password-first OTP requirement. Google/Apple work/enablement is deferred with future contracts retained. | Screen behavior defined; technical mechanics open |
 | `AUTH-RECOVERY` | Reusable child flow | Recover an existing CardMore login password or resolve account-access recovery through an approved controlled flow. | Product behavior and resolution baseline defined; detailed security, support, message, and notification mappings open |
-| `AUTH-REGISTRATION` | Child registration flow | Complete Phone, Google or Apple registration through the shared verified-phone/data flow, mandatory matching Login PIN and explicit Terms/Privacy acceptance before confirmed restricted-account creation. | Screen and account-creation baseline defined |
+| `AUTH-REGISTRATION` | Child registration flow | Current Phone registration retains verified phone/data, matching Login PIN and Terms/Privacy before restricted creation; provider-entry contracts remain deferred, not retired. | Screen and account-creation baseline defined |
 | `ACCOUNT-ACTIVATION` | Reusable orchestration flow | Coordinate the remaining phone, identity, and payment-passcode requirements for full registration. | Route, banner, and child handoffs defined |
 | `PHONE-VERIFICATION` | Reusable `ACCOUNT-PROFILE` child flow | Verify or replace the account phone number through the approved method; Account Activation may invoke initial verification contextually. | Defined behavior baseline; exact security mechanisms remain open under `OQ-19-001` with Security/Engineering and any provider contract with DOC-17 |
-| `IDENTITY-VERIFICATION` | Reusable `ACCOUNT-PROFILE` child flow | Complete first-time verification, resume processing, retry a failed attempt, or respond to an identity/security-owner-required update executed through a permitted Admin workflow; Account Activation may invoke it contextually. | Defined behavior baseline; provider mapping remains TBC |
+| `IDENTITY-VERIFICATION` | Reusable `ACCOUNT-PROFILE` child flow | Current first-time/resume/processing/permitted failed retry and status from the actual caller. Customer update capture is cancelled; owner-permitted staff reset and historical decisions remain separate. | Defined behavior baseline; provider mapping remains TBC |
 | `PAYMENT-PASSCODE-SETTINGS` | Reusable `ACCOUNT-SECURITY` child flow | Set, change, or reset the six-digit payment passcode and manage the permitted card/profile confirmation preference; Account Activation may invoke Set contextually. | Defined behavior baseline; DOC-19 security controls are defined while exact mechanisms remain open under `OQ-19-001` |
 | `HOME-ROOT` | Logged-in root screen | Provide the task-first dashboard after successful login or restricted-account creation. | Dashboard baseline defined; final UI pending |
 
@@ -248,7 +250,7 @@ The current AUTH-family resolution baseline is:
 | `AUTH-REGISTRATION` | Attempt validity, phone/email/provider proof, mandatory matching Login PIN, uniqueness, consent and confirmed creation result. | Continue, restart, redirect to Login/Recovery, try another method, cancel, or stop account creation. |
 | `ACCOUNT-ACTIVATION` | Missing phone, identity, and passcode requirements and each child result. | Invoke a missing child, wait for processing, permit retry/help, remain restricted, or complete and return after revalidation. |
 | `PHONE-VERIFICATION` | Phone input, possession verification, replacement controls, expiry, restriction, and interruption. | Continue, resend, restart, wait, use Support, or stop where controls prohibit continuation. |
-| `IDENTITY-VERIFICATION` | Current five-state identity status, provider processing, retry eligibility, and identity/security-owner-required update executed through a permitted Admin workflow. | Start/continue, wait and view status, retry/get help, perform an approved update, or remain blocked. |
+| `IDENTITY-VERIFICATION` | Current first-time/resume/processing/failed-retry eligibility and retained historical decisions; staff reset conditions remain owner-controlled. | Start/continue the permitted current verification, wait/view status, retry/get help or remain blocked; no cancelled customer update-capture action. |
 | `PAYMENT-PASSCODE-SETTINGS` | Set/Change/Reset mode, matching entry, reauthentication, registered-phone access, restriction, and save result. | Continue, correct, retry, use controlled recovery, wait for reconciliation, cancel, or return safely. |
 
 These mappings refine handling only. They do not change existing login, account-creation, activation, verification, passcode, security, or return decisions.
@@ -257,7 +259,7 @@ These mappings refine handling only. They do not change existing login, account-
 
 `ENTRANCE-ROOT` uses the Founder-adopted fullbleed CardMore Splash, with a white Start (`開始` in the adopted reference) action and retained language, public Support and Terms controls. The former header / image Carousel / dots / horizontal Log In and Create Account composition is superseded for this current entry. Splash does not present an advertisement Carousel or a public-promotion-detail entry.
 
-The adopted R8.4 artwork plays once for three seconds and holds its final pose. Start remains usable throughout playback: the artwork duration is not a navigation delay, login gate or session policy. Opening or closing the public choice sheet preserves the same Splash host rather than requiring playback to restart. Reduced-motion/fallback treatment must retain a usable matching settled presentation and accessible entry controls; exact platform rendering and accessibility evidence remain with their implementation and validation owners. This does not claim native iOS/Android playback or operating-system behavior.
+The current Splash uses the adopted static presentation with immediately usable public Start. On a qualifying cold process restart it is only bootstrap/loading and authority evaluation before automatic existing Login PIN, not a required Start stop. R8.4 animation, three-second playback, renderer/timeline and animation-only delay are not current requirements. Opening or closing public choices preserves the same host. Existing legitimate bootstrap, session and authority evaluation still applies; cancelling animation does not bypass it. Responsive and accessible controls/fallback remain required, without claiming native operating-system or playback evidence.
 
 Language selection remains a sheet or modal, not a route. Support and Terms must permit anonymous-safe access. Public presentation must not disclose account, linked-provider or restriction existence. A remembered email or device alone does not establish a valid authenticated session.
 
@@ -266,12 +268,14 @@ Language selection remains a sheet or modal, not a route. Support and Terms must
 | Current context / action | Destination and return | Protected boundary |
 | --- | --- | --- |
 | Signed out, expired, revoked, logged out, or remembered email without a valid eligible signed-in session: Start | Open the existing bottom-up Login / Create Account choice sheet. Log In invokes the existing `AUTH-LOGIN` family and its applicable Full Login; Create Account opens `AUTH-REGISTRATION`. Close or backdrop dismissal returns to the same public Splash. | No account, session authority, identifier reservation, profile, Inbox, referral attribution, entitlement or payment effect follows from Splash, Start or opening/dismissing the sheet. |
-| Valid remembered signed-in session, configured Login PIN and an owner-required lock/verification context: Start | Through the existing authentication evaluation, open `AUTH-LOGIN-FAST` PIN verification directly, without the public choice sheet or an interstitial. | Current session, account, device, risk and verification controls still apply; a visually identical Splash is not authentication. The Login PIN remains separate from App Lock and Payment Passcode. |
+| Cold process restart with a still-valid signed-in session, current eligible account/device and configured Login PIN | Use Splash only for bootstrap/loading and current authority checks, then automatically open existing `AUTH-LOGIN-FAST` Login PIN, with no Start tap, public chooser or new screen. Process death/restart even within three minutes is this cold branch. | Current session, account, device, risk and independently mandatory assurance still apply; a visually identical Splash is not authentication. No missing PIN is fabricated, no expired/revoked context is renewed, and Login PIN remains separate from App Lock and Payment Passcode. |
+| Process remains alive, same eligible account/session, background duration under three minutes | Revalidate safety and current authority, then return directly to the permitted original context without a routine PIN challenge solely for this background interval. | Existing independent mandatory assurance or an already-locked state is not waived. Remasking, secret clearing and sensitive-operation guards remain effective; return does not replay a write or authorize Payment, proof or download. |
+| Process remains alive, same eligible account/session, background duration three minutes or more | Apply the existing lock/PIN rules and current authority evaluation before any permitted continuation. | This boundary does not extend session/one-month Fast Login eligibility, replace separate dormancy or risk rules, or select a clock, storage or timer mechanism. |
 | A previously eligible session is no longer valid or permitted | Use the public/ineligible entry and existing Full Login or approved recovery handling, according to the current authentication evaluation. | Do not restore a revoked/expired session, expose protected content or treat remembered information as proof. |
 
-This conditional Start behavior does not require PIN on every app launch and does not replace existing secure approved-session resume or mandatory reauthentication. Existing Login/Registration Back and cancel behavior retains its actual caller. A locked/PIN Back action remains in a safe locked/public context and never unlocks by navigation. Another Account confirmation retains its existing revocation/clearing before Full Login; cancellation retains the safe Entrance return and is not itself logout or authentication. Logout returns to public Splash, clears protected continuation/history as already required, and Back cannot restore protected access. Successful authentication and protected deeplink return remain subject to Section 5.0.6; no payment automatically submits.
+These cold/warm conditions do not require Full Login on every launch and do not replace independently mandatory reauthentication. A remembered account/device alone, missing configured PIN, expired/revoked/logged-out session or foreign account/device context cannot use the qualifying continuation branches; use the existing currently permitted authentication handling. Existing Login/Registration Back and cancel behavior retains its actual caller. A locked/PIN Back action remains in a safe locked/public context and never unlocks by navigation. Another Account confirmation retains its existing revocation/clearing before Full Login; cancellation retains the safe Entrance return and is not itself logout or authentication. Logout returns to public Splash, clears protected continuation/history as already required, and Back cannot restore protected access. Successful authentication and protected deeplink return remain subject to Section 5.0.6; no payment automatically submits.
 
-The adopted references are the existing public root `891:1663`, public choice sheet `7117:29258`, visually matching eligible-session specimen `8861:26876`, and direct PIN specimen `8831:26743`; Login `891:1735` and Registration `891:1757` retain their current route owners. These are Figma evidence locators, not new destination IDs. The October 27 adoption and November 6 session/R8.4 records in PPUI establish the accepted presentation and branches; the existing adopted Design version and handoff-copy pin already contain them. The current source-faithfulness correction restores that omitted meaning without changing the global source hierarchy, repinning the whole Design or treating synthetic verification as production assurance.
+The retained reference locators are public root `891:1663`, choices `7117:29258`, eligible-session specimen `8861:26876`, direct PIN `8831:26743`, Login `891:1735` and Registration `891:1757`. They are not new destination IDs or approval of adjacent features. Earlier adoption/session/R8.4 evidence remains provenance; its animated implementation obligation is superseded by the current static-Splash decision. No Figma repin, live-file change or production assurance is inferred here.
 
 ##### Retained Public-Promotion Contract — Not a Current Splash Caller
 
@@ -326,13 +330,36 @@ DOC-13 or the applicable Promotion/Offer owner retains Promotion and Offer valid
 
 #### 5.0.2 Login Route Family
 
-Start and the public sheet's Log In action use the existing `AUTH-LOGIN` evaluation under Section 5.0.1: the qualifying remembered signed-in/required-verification context proceeds directly to `AUTH-LOGIN-FAST` PIN without the chooser, while public/ineligible Log In uses `AUTH-LOGIN-FULL`. Existing secure approved-session resume and other approved authentication callers remain unchanged. Existing one-month Fast Login eligibility renews on successful login and may be revoked earlier by risk, device, credential, account or security changes; the adopted Splash/PIN presentation does not select a new session lifetime, security mechanism or blanket App Lock requirement.
+Automatic qualifying cold restart and the public sheet's Log In action use the existing `AUTH-LOGIN` evaluation under Section 5.0.1: cold restart opens existing `AUTH-LOGIN-FAST` Login PIN after bootstrap/authority checks without Start or a chooser, while public/ineligible Log In uses `AUTH-LOGIN-FULL`. A still-running process's under-three-minute safe return and at/over-three-minute existing lock treatment follow that same owner contract; neither creates a new route or authentication authority. Other approved authentication callers remain unchanged. Existing one-month Fast Login eligibility renews on successful login and may be revoked earlier by risk, device, credential, account or security changes; the cold/warm distinction does not select a new session lifetime, factor or security mechanism.
 
 Eligible remembered-account login uses its separate six-digit Login PIN and previously enabled device biometric behavior. It is not Full Login OTP, Payment Passcode, App Lock or payment authorization. Remembered account information remains masked and no plaintext password is remembered. Only user-enabled operating-system biometric behavior may run; cancellation, failure or unavailability permits the eligible remembered PIN or Full Login/recovery path rather than pretending authentication succeeded. Login PIN/PIN-group presentation retains six slots.
 
 `Log In With Another Account` retains its confirmation, current-device session/refresh-token revocation and clearing of remembered/fast-login/protected context before Full Login; it does not unlink server-side methods. Cancel returns safely to Entrance without a login or payment effect.
 
-Signed-out Full Login offers Phone and Email tabs plus Google and Apple. Each tab has its identifier, Get Code, destination-specific OTP, Login and Cancel; neither OTP view requires an account password. Both tabs are internal views of `AUTH-LOGIN-FULL`, not new routes. Full Login/registration OTP uses one full-width input accepting six digits; this is an adopted input shape, not a cooldown/rate-limit, secret-storage or recovery-mechanism decision.
+Current signed-out Full Login uses Phone and Email tabs. Each has its identifier, Get Code, destination-specific OTP, Login and Cancel without an account-password requirement. Google/Apple entry remains deferred under Section 5.0, not a current enabled action. Both OTP tabs are internal views of `AUTH-LOGIN-FULL`, not new routes. The full-width six-digit OTP input remains distinct from PIN slots; it selects no cooldown, storage or recovery mechanism.
+
+Associate a tab's Get Code/send or recipient-specific error with its corresponding Phone/Email contact field; associate code-input or Verify/code-verification errors with that tab's OTP field. Preserve independent tab state, valid proof and original resend times, and keep disclosure neutral. Service-wide availability and unknown-operation feedback may remain page-level where appropriate; do not force every error into a field, mislabel an unknown result as an incorrect code, or invent a new message ID or retry permission.
+
+Within one ordinary Phone/Email Full Login attempt, the two tabs retain independent recipients, code inputs, issued codes and resend times:
+
+| Action or condition | Required behavior |
+| --- | --- |
+| Switch Phone/Email tab | Change the visible view only. Preserve each tab's own input, recipient, issued-code validity and original resend time. Switching does not send a code, invalidate either code or restart a countdown. |
+| Resend when permitted | Replace only that tab's issued code; its superseded code can no longer verify. The other ordinary tab is unaffected. An early resend rejection invalidates neither code. |
+| Edit a tab's recipient | Invalidate only that tab's issued code and incompatible recipient-revision proof, retaining its original resend time. The other tab and its code remain unaffected. A recipient edit is not a way to bypass resend or abuse limits. |
+| Verify during resend countdown | A valid, unexpired, unsuperseded code for the current purpose, attempt, recipient, data revision and verification step may still verify. The countdown limits sending again, not use of that valid code. |
+| First accepted ordinary proof | The backend locks the attempt to that one account and voids the other ordinary-tab code. Concurrent legitimate verifications select only one account; a late reply cannot switch it. This does not create an account, link a contact or merge accounts. It is not final login/session success while mandatory assurance remains incomplete. |
+| Exit or explicitly change account | Cancel unfinished login work without inventing a login result or undoing a completed login. Existing confirmed Another Account/session-revocation handling remains separately applicable. Unknown operations reconcile their original identity before another effect; no automatic duplicate send or reset of abuse counters is permitted. |
+
+Code use is bound to its issuing purpose, attempt, recipient, data revision and verification step. One authoritative final login result is permitted only after all required assurance succeeds; ordinary-tab races cannot create multiple accounts, sessions or login results. Resend duration is a system-configured operating parameter, not an Admin-edit right or fixed product number. An implementation default does not become a product invariant, and changing configuration cannot extend an already-issued code's applicable basis or reset wider abuse controls.
+
+On the same known trusted device, signed-out or expired-session Full Login uses one ordinary OTP from the selected channel, subject to applicable mandatory risk and other owner conditions. A still-valid eligible session retains its original Login PIN path instead of forced Full Login. Do not require a second routine OTP merely because both contacts exist or because the cancelled optional Two-Step control once had a setting. Current backend assessment, not remembered information or presentation, determines authority and device trust.
+
+Long-inactivity handling is a system-configured condition, not a user-selectable routine Two-Step option or Admin edit right. Where it requires fresh Full Login, apply the same current known-device versus new/untrusted-device assurance rules. No numeric inactivity default is fixed here. Preserve the then-applied configuration/evaluation basis and original session history; changing configuration does not rewrite issued facts or waive independent mandatory gates.
+
+A new or no-longer-trusted device requires mandatory additional verification. After the first ordinary proof locks the account, the user must request a fresh, separate code for that account's other registered Phone/Email contact method, issued for the new-device verification purpose and current step. A code sent earlier through the other ordinary login tab cannot satisfy this check, even if its recipient matches. Ordinary proof alone must not complete this login or grant its session.
+
+Explain the reason plainly without exposing protected security detail, and point the user after login to the existing Trusted Devices management in `ACCOUNT-SECURITY`. Login does not automatically unlink or remove an older device and does not require the user to remove one. The other-registered-contact rule is specific to this Phone/Email Full Login check; it does not classify the two codes as different technical factor classes or establish assurance certification. Other applicable channel rules, trust mechanisms and device/session lifetimes remain separately owned. Eligible existing valid-session entry retains the original Login PIN behavior rather than forcing Full Login or a fresh OTP. Registration, contact replacement, recovery, Payment Passcode and financial-action gates retain their separate purposes and sequences.
 
 Provider identities use stable provider-specific identifiers. Matching email never creates, merges, transfers or links accounts. A linked provider proceeds only through current login/step-up gates; an unlinked identity offers the permitted Create Account/Try Another Method path. Anonymous results preserve account-enumeration protection. Existing optional password and controlled `AUTH-RECOVERY` capabilities remain separately governed, not reinserted as a mandatory OTP-login step.
 
@@ -394,7 +421,7 @@ DOC-08 decides reset-link delivery and post-recovery security-notification treat
 
 #### 5.0.4 Registration Attempt and Account Creation
 
-`AUTH-REGISTRATION` starts through Phone, Google or Apple. A provider entry establishes its current stable-identifier context and then joins the same phone-verification/data sequence:
+Current `AUTH-REGISTRATION` starts through Phone. Deferred Google/Apple registration contracts are retained for future separately enabled use: a provider entry establishes its stable-identifier context and joins the same phone/data sequence. The unchanged provider-confirmed-email exception below applies only in that eligible future branch, not as a reason to reuse withdrawn ordinary email proof:
 
 1. verify a supported phone;
 2. capture required name/email and optional invitation code/context;
@@ -421,6 +448,8 @@ Referral deeplink or QR context remains prefilled and non-editable. Manual refer
 
 Confirmed creation shows Account Created. Start Verification directly opens the existing shared `IDENTITY-VERIFICATION` child with Done as caller, and Back returns to Done. Later opens one confirmation reminding that identity verification is required before payment; confirmation enters the new user's Home, while dismissal/Escape returns to Done. Unknown creation reconciles the same attempt; it is not known failure and cannot create a second account by retry.
 
+Editing a proved registration contact withdraws the relevant and dependent incompatible ordinary proof. Returning to its old value does not revive that proof. Keep errors local to the affected field/action where safe, preserve other valid non-secret input, and retain neutral uniqueness/conflict disclosure. This does not universally override a future unchanged provider-confirmed email proof. Where final creation was sent and its result is uncertain, reopening checks the original attempt/result before another create; preserve the recovery reference before that effect where restart recovery requires it. An unsubmitted draft retains the existing immediate-new-attempt rule without reserving identifiers.
+
 #### 5.0.5 `ACCOUNT-ACTIVATION`
 
 Financially protected actions still check every actual missing requirement, including identity and Payment Passcode, together with current Evidence, destination, risk, privacy, authorization and payment gates. Phone is already verified during new registration. Identity presentation alone is not financial readiness.
@@ -440,7 +469,9 @@ DOC-15 owns account/privacy handling, DOC-19 mechanism-neutral enforcement, DOC-
 
 #### 5.0.6 Return, Failure, and Ownership Rules
 
-OTP proofs are confined to their current purpose, recipient, attempt and data revision. Changing an identifier, provider or tab/context invalidates reliance on prior proof; stale callbacks cannot verify changed data. Unknown send/create/update first reconciles that operation without an automatic duplicate send. Back/cancel is not proof of failure or cancellation.
+OTP proofs are confined to their current purpose, recipient, attempt, data revision and verification step. A changed recipient, proof purpose, provider or other context invalidates incompatible proof under the owning flow; stale callbacks cannot verify changed data. Merely switching the ordinary Phone/Email Full Login view does not change those bindings or invalidate either tab's code; recipient edits, resend, first-account lock and the fresh new-device code follow Section 5.0.2. Unknown send/verify/create/update or cancellation reconciles the original operation without an automatic duplicate effect. Back alone is navigation, not proof of failure or cancellation; explicit unfinished-login exit does not undo an already completed login.
+
+Same-session cold/warm continuation follows Section 5.0.1 and the current permitted actual-caller/protected-return rules; it is not a new Full Login or an instruction to replay an effect. Preserve eligible original request/export/account/session/caller context through an existing lock/PIN interruption, but revalidate it and reject stale, expired, foreign or replacement context. Remasking and clearing backgrounded secret input still occur even when the permitted warm return needs no routine PIN.
 
 Normal successful login opens `HOME-ROOT`. An approved protected deeplink resumes its intended destination only after authentication and current access revalidation; invalid, expired, consumed, or unauthorized destinations fall back to the safest owning root or Home without exposing protected content. Logout returns to `ENTRANCE-ROOT` and clears protected route history.
 
@@ -714,7 +745,7 @@ The DOC-06 family must next define what users see, what buttons exist, what each
 
 | Area | Purpose of Future DOC-06 Family Detail | Current Status |
 | --- | --- | --- |
-| Entrance and Authentication Routes | Maintain the adopted `ENTRANCE-ROOT` Splash, public Start choices and conditional direct remembered-session PIN, plus existing Login, Registration, Recovery, activation, verification and Payment Passcode owners. Preserve the independent public-promotion/detail contract without a current Splash caller or replacement entry. Finalize only applicable Copy, provider mapping, implementation and validation evidence. | Defined baseline / retained detail definition does not mandate current Splash implementation / downstream evidence pending |
+| Entrance and Authentication Routes | Maintain public Splash/Start choices, qualifying cold restart's automatic existing PIN and the under-three-minute live-process return versus existing at/over-three-minute lock rules, plus existing Login, Registration, Recovery, activation, verification and Payment Passcode owners. Preserve the independent public-promotion/detail contract without a current Splash caller or replacement entry. Finalize only applicable Copy, provider mapping, implementation and validation evidence. | Defined baseline / retained detail definition does not mandate current Splash implementation / downstream evidence pending |
 | Bottom Navigation Route Map | Define how `HOME-ROOT`, Bills, `PAYPLUS-ACTION-SHEET`, Offers, and Me relate to top-level routes and deep links. | Working baseline; final visual design open |
 | CardMore Action Sheet Detail | Maintain the confirmed four-action Payer-only behavior after `Request Payment` retirement, destinations, availability, completion, return, and configuration boundaries; finalize only the remaining exact visual specification. | Defined behavior / final visual design open |
 | Bills Tab IA | Define bill, fee, rent, tenancy, evidence, reminder, payment history, and setup sections under the Bills route. | Working baseline / not finalized |
@@ -1613,8 +1644,8 @@ The following register defines the new or newly confirmed Me destinations. Estab
 | `ME-ROOT` | Bottom navigation | Root route | Permanent Payer account, records, settings, preferences, and support entry. | DOC-06B | Route shell defined; visual design pending |
 | `ACCOUNT-PROFILE` | `ME-ROOT` Account & Login / Account Information | Child route | View permitted account/profile information, identity-verification status, controlled contact changes, and account closure. | DOC-06B | Route behavior defined; final visual design pending |
 | `PHONE-VERIFICATION` | `ACCOUNT-PROFILE` | Reusable controlled flow | Verify or replace the account's primary phone number; Account Activation may invoke initial verification contextually. | DOC-06B | Defined behavior baseline; technical security constants pending |
-| `IDENTITY-VERIFICATION` | `ACCOUNT-PROFILE` | Reusable controlled flow | Complete first-time verification, resume processing, retry after failure, or respond to an identity/security-owner-required update executed through a permitted Admin workflow; Account Activation may invoke the same flow contextually. | DOC-06B | Defined behavior baseline; provider mapping pending |
-| `ACCOUNT-SECURITY` | `ME-ROOT` Account & Login / Login & Security | Child route | Manage enabled login methods, password setup/change, payment-passcode entry, permitted two-step verification, biometric unlock, trusted devices, and recovery/support entry. | DOC-06B | Route behavior defined; final visual design pending |
+| `IDENTITY-VERIFICATION` | `ACCOUNT-PROFILE` | Reusable controlled flow | Current first-time/resume/processing/permitted failed retry and status; actual caller retained. Customer update capture is cancelled without erasing historical decisions or staff reset controls. | DOC-06B | Defined behavior baseline; provider mapping pending |
+| `ACCOUNT-SECURITY` | `ME-ROOT` Account & Login / Login & Security | Child route | Current password, Payment Passcode, biometric, trusted-device and Recovery/Support contexts. Provider work/enablement deferred; routine user Two-Step option cancelled; mandatory assurance remains. | DOC-06B | Route behavior defined; final visual design pending |
 | `PAYMENT-PASSCODE-SETTINGS` | `ACCOUNT-SECURITY` Payment Passcode | Reusable child flow | Set, change, or reset the payment passcode and manage the optional passcode-confirmation preference for card/payment-profile changes; Account Activation may invoke Set contextually. | DOC-06B | Defined behavior baseline; technical security controls pending |
 | `PRIVACY-DATA-CONTROLS` | `ME-ROOT` Settings & Support / Privacy & Data | Child route | Manage approved privacy choices, access/export, correction, privacy requests, and request history without changing indefinite record retention. | DOC-06B | Route behavior defined; legal/provider detail pending |
 | `RECEIVING-INFO` and child identifiers | Non-active documentation lineage | Retired stable identifiers only | Preserve prior actor-role meaning in append-only documentation history; no Consumer Payee profile library, runtime reader, add/edit flow or Request-context entry is defined. | DOC-06B | Retired active behavior |
@@ -1633,9 +1664,9 @@ Domain rules and content remain with the reference owners named in Sections 5.17
 | Bottom navigation | Tap `Me` | `ME-ROOT` | Normal bottom-navigation behavior. |
 | Account & Login | Tap Account Information | `ACCOUNT-PROFILE` | Return to the valid Account & Login group, query and prior Me position; refresh only the permitted child/account facts. |
 | `ACCOUNT-PROFILE` | Tap phone-verification action | `PHONE-VERIFICATION` | Back or Cancel restores Account Information; completion returns with refreshed phone-verification status. |
-| `ACCOUNT-PROFILE` | Tap the applicable identity action: Verify/Continue, View Status, Verify Again, Get Help, or Update Verification | `IDENTITY-VERIFICATION` or controlled Support where applicable | Back or Cancel restores Account Information; completion or provider result returns with refreshed verification status. |
+| `ACCOUNT-PROFILE` | Tap a current permitted Verify/Continue, View Status, failed-retry or Get Help action; no cancelled Update Verification entry | Existing verification or separately permitted controlled Support | Back/Cancel restores the actual Account Information caller; refresh only current permitted facts without rewriting history. |
 | Account & Login | Tap `Login & Security` | `ACCOUNT-SECURITY` | Return to the same Me position. |
-| `ACCOUNT-SECURITY` | Set or change password, or link or unlink Google/Apple | Complete the route-local credential/provider flow | Success returns with login-method state refreshed; Cancel preserves the prior configuration. |
+| `ACCOUNT-SECURITY` | Current Set/Change Password; Google/Apple Link/Unlink work remains deferred | Existing route-local credential flow; future provider contracts do not enable current actions | Confirmed result returns with refreshed method facts; Cancel preserves prior configuration and unknown result checks its original operation. |
 | `ACCOUNT-SECURITY` | Tap `Payment Passcode` | `PAYMENT-PASSCODE-SETTINGS` | Return with the security summary and preference refreshed. |
 | `ACCOUNT-SECURITY` | Change phone or email used by a security factor | `ACCOUNT-PROFILE` | Complete the controlled contact-change flow, then return to Login & Security. |
 | Settings & Support | Tap `Privacy & Data` | `PRIVACY-DATA-CONTROLS` | Return to the same Me position. |
@@ -1672,6 +1703,8 @@ Dashboard shortcuts and `ME-ROOT` may both link to an established route. The sho
 - Offline or stale-session mode may show approved cached masked information but must block reveal, export, profile/security changes, recovery changes, privacy-request submission, and account closure.
 - A dependent-service failure affects only the relevant section, preserves the last valid state, and provides Retry or clear unavailable behavior.
 - Material reveal, change, recovery, device, preference, privacy-request, export, and closure outcomes require audit events without sensitive values in ordinary analytics.
+
+For contact starts/updates, login-password changes, Payment Passcode changes and privacy confirmations that require restart recovery, preserve the original operation/recovery reference before the relevant effect. Reopening or unknown result checks that exact operation under current account/session/purpose authority. Do not replay a write or discard its reference merely because its page closed. Offer a new write Retry only when the responsible backend establishes that the original cannot still apply or supplies an owner-safe continuation. A late or superseded reply cannot overwrite newer confirmed facts; field-local failure and unknown result remain distinct. This selects no API, identifier schema, storage product or protocol.
 
 ##### 5.17.4.2 `ACCOUNT-PROFILE` - Account Information
 
@@ -1710,7 +1743,7 @@ For phone replacement, the old phone remains authoritative until the full sequen
 
 ###### `IDENTITY-VERIFICATION`
 
-The flow supports first-time verification, resuming incomplete provider capture, provider processing, retry after `Failed`, an identity/security-owner-required `Update Required` response executed through a permitted Admin workflow, and read-only status confirmation when `Verified`.
+The current flow supports first-time verification, incomplete-capture resumption, processing, permitted retry after `Failed` and read-only `Verified` status. Customer Update Identity/update-capture entry is cancelled. Historical `Update Required` decisions and owner-permitted staff reset conditions remain records/control truth, not a current customer action or voluntary re-verification capability.
 
 | Screen | Required elements | Behavior |
 | --- | --- | --- |
@@ -1726,13 +1759,13 @@ The flow supports first-time verification, resuming incomplete provider capture,
 | `Processing` | Submission was acquired and the authoritative provider result or CardMore policy decision is pending. | `View Status`; no duplicate submission. |
 | `Verified` | Authoritative provider result and CardMore policy checks passed. | No verification action. |
 | `Failed` | Provider verification or a CardMore policy check failed, including duplicate identity. | `Verify Again` and `Get Help`, subject to retry controls. |
-| `Update Required` | An applicable identity/security-owner outcome, executed through a permitted Admin review workflow, requires updated information. | `Update Verification`. |
+| `Update Required` | Retained historical or owner-controlled decision meaning; it does not enable the cancelled customer update feature. | No current `Update Verification`/update-capture action; only separately owner-permitted handling may be shown. |
 
 First-time verification from Account Activation or the direct new Done/Home callers requires an authenticated restricted account but no pre-existing Payment Passcode. Each shared identity return restores its actual invoking caller under §5.0.5. Returning from the provider does not prove success: an authoritative callback or retrieval plus CardMore policy checks sets the final state. A duplicate identity fails CardMore policy even if it is not a provider failure; safe copy may state that the identity is registered with another CardMore account without exposing account details.
 
-Once `Verified`, a user cannot voluntarily correct or repeat identity verification. Where the applicable identity/security owner permits it, an authorized administrator may execute a transition to `Not Verified` or `Update Required` through DOC-22 controls but cannot directly set `Verified`; `Verified` to `Not Verified` requires the existing dual-approval control for MVP. An owner-required update may require payment passcode or approved reauthentication before new provider capture.
+Once `Verified`, a user cannot voluntarily correct or repeat identity verification. Existing owner-permitted administrator transitions to `Not Verified` or historical `Update Required` through DOC-22 remain constrained and cannot directly set `Verified`; `Verified` to `Not Verified` retains its dual-approval control. These facts do not reactivate customer update capture. Any future reintroduction of that cancelled capability requires separate owner/Founder authority and applicable assurance, not inference from a retained status.
 
-While processing, Home may show the owner-approved status with View Status; Failed/Update Required preserves its permitted action. The new-registration completion prompt remains identity-specific, opens the shared child directly and disappears on confirmed identity completion. A missing Payment Passcode alone does not revive the old generic onboarding checklist. Other status messages do not redefine financial eligibility. Dismissal changes presentation only, not the underlying state or activation gate. Exact provider-result-to-CardMore mapping remains TBC until provider selection and belongs to DOC-17 integration, DOC-18 status/data representation and DOC-19 security ownership; DOC-22 executes only any permitted Admin handling. Account Information never shows legal name, ID reference, identity attributes, identity documents, provider payloads, or internal risk reasons.
+While processing, Home may show the owner-approved status with View Status; `Failed` retains only its permitted retry/help. Historical `Update Required` creates no current customer update button or pending item solely from that label. A confirmed account/phone/identity/passcode result refreshes only its source-owned pending item; no unrelated gate is cleared. The identity-only new-user prompt disappears on confirmed identity completion and missing Payment Passcode alone does not restore a generic checklist. Dismissal changes presentation only; financial eligibility, historical decisions, provider mapping, representation, security and permitted Admin handling retain their owners. Account Information exposes no identity attributes/documents, raw provider payload or internal risk reason.
 
 Account closure remains a controlled Account Information flow, not a Privacy & Data action and not record destruction. It must:
 
@@ -1749,14 +1782,13 @@ Detailed account-closure screen layout remains open. Before final closure, the u
 
 The user-facing title is `Login & Security`. The MVP screen order is:
 
-1. Login Methods, containing CardMore Password, Google, and Apple;
+1. Login Methods for current password Set/Change; Google/Apple Link/Unlink work and enablement are deferred;
 2. Payment Passcode;
-3. Two-Step Verification toggle;
-4. Biometric Unlock toggle;
-5. Trusted Devices;
-6. Recovery and Security Support.
+3. Biometric Unlock toggle;
+4. Trusted Devices;
+5. Recovery and Security Support.
 
-Login Methods follows these rules:
+Login Methods follows these rules. Provider-specific Link/Unlink rules below retain future contracts only and do not require current provider controls, enablement or a selected hide/disable presentation:
 
 - CardMore Password shows `Set Password` when the account has no local password and `Change Password` after one is set;
 - Google and Apple each show `Link` or `Unlink` according to the current account linkage;
@@ -1774,7 +1806,7 @@ Tapping Payment Passcode opens `PAYMENT-PASSCODE-SETTINGS`. Account Activation o
 | --- | --- |
 | Set | Introduction; enter a six-digit passcode; enter the same passcode again; enable Confirm only when both entries are complete and match; show success and return. |
 | Change | Verify the current passcode or complete approved fresh reauthentication; enter the new six-digit passcode twice; confirm; show success and return. |
-| Reset | Select Forgot Passcode; complete fresh login reauthentication through password, linked Google, or linked Apple; verify an OTP sent to the registered verified Hong Kong phone; enter the new six-digit passcode twice; confirm; invalidate sensitive pending authorization state; notify available verified channels; return. |
+| Reset | Select Forgot Passcode; complete the existing approved fresh password reauthentication and registered verified Hong Kong phone OTP, then enter/repeat the new passcode and await confirmation; invalidate sensitive pending authorization state and notify available channels on success. Linked Google/Apple alternatives remain deferred, not a reason to weaken current Reset assurance. |
 
 One Payment Passcode owner serves Account, Security, Payment, activation/contact and Checkout; Verify, Set, Change and Reset are purposes/modes, not separate credentials. Settings verification does not pay. Change uses new/repeat and waits for the update outcome; known failure Retry returns to input instead of auto-resubmitting. Login PIN, password and App Lock remain distinct.
 
@@ -1784,7 +1816,7 @@ Email OTP alone is insufficient to reset a payment-authorizing passcode. If the 
 
 The card/payment-profile passcode preference defaults to ordinary confirmation. Enabling it may use ordinary confirmation; disabling it requires the current passcode or approved reauthentication. Setting a passcode does not authorize payment. DOC-09 still requires a fresh payment passcode before payment authorization. Successful Change and Reset generate mandatory security notifications under DOC-08. Weak-code rules, retries, lockout, hashing, storage, recovery factors, and session-revocation mechanisms remain open under `OQ-19-001` with Security/Engineering and applicable provider contracts under DOC-17.
 
-The Two-Step Verification toggle controls only permitted optional routine protection. It must not disable mandatory new-device 2FA, risk-triggered step-up, contact-change verification, account-closure verification, or provider-required authentication. SMS remains the MVP primary factor and email the fallback.
+The user-selectable routine Two-Step Verification option is cancelled; it is not a current on/off control. Mandatory new-device, risk, contact-change, closure and other applicable owner-required assurance remains. Historical settings do not recreate the control or waive a mandatory gate. Applicable channel contracts retain their contexts, including Section 5.0.2's fresh other-registered-contact new-device code and ordinary known-device one-OTP login. Biometric/trusted-device/recovery controls remain separate, and old-device removal is not a login prerequisite.
 
 Biometric Unlock applies to the current device only, must be enabled by the user, and does not replace payment passcode or mandatory step-up. Where Fast Login is eligible, the operating-system biometric prompt may be presented automatically under Section 5.0.2. Each Trusted Devices entry provides `Remove`: removing another device revokes its trust and associated session; removing the current device requires confirmation and logs the user out. No separate Active Sessions list is required for MVP.
 
@@ -1804,9 +1836,22 @@ The user-facing title is `Privacy & Data`. The MVP screen order is:
 
 Only genuine optional choices may use toggles. Launch-capable categories are direct marketing, personalization, and approved partner-data use, subject to final legal/privacy wording and enablement. Required account, service, payment, security, risk, fraud, compliance, tax, audit, dispute, and retention processing is explained but is not disableable.
 
-Notification-channel selection remains in `NOTIFICATION-SETTINGS`; Privacy & Data owns the underlying consent or approved-purpose choice. Directly editable profile fields hand off to `ACCOUNT-PROFILE`. Correction of KYC, verified, historical, payment, payout, or Evidence data creates a governed correction request and preserves the original audit record. A verified identity may reopen `IDENTITY-VERIFICATION` only after an applicable identity/security-owner outcome permits an authorized Admin to execute `Update Required` or `Not Verified`; the user cannot initiate voluntary re-verification.
+Notification-channel selection remains in `NOTIFICATION-SETTINGS`; Privacy & Data owns the underlying consent or approved-purpose choice. Directly editable profile fields hand off to `ACCOUNT-PROFILE`. Correction of KYC, verified, historical, payment, payout or Evidence data uses the governed correction request and preserves original audit history. It does not reopen the cancelled customer Update Identity capture. Historical identity outcomes and separately owner-permitted staff reset/dual control remain; no voluntary re-verification or direct Verified assignment follows from case completion.
 
-Privacy-request history is a route-local section, not another route. User-facing request labels are `Submitted`, `In Progress`, `Action Required`, `Completed`, and `Unable to Complete`; internal states and service timelines remain TBC. Completed exports use authenticated, time-limited in-app download after reauthentication and must not be attached to ordinary email. Privacy requests and account closure remain separate processes, and neither destroys an underlying CardMore record.
+Privacy-request history and detail are route-local presentations, not new routes. Labels remain `Submitted`, `In Progress`, `Action Required`, `Completed` and `Unable to Complete`; assignment, supplement and resubmission contexts do not select new machine enums. Detail shows permitted request scope, current state, safe current prompt/result and export availability. Internal queue/assignee/private-note detail remains withheld unless its owner permits it. Customer supplement/resubmission uses the same original request and current prompt/authority; wrong, stale or superseded context cannot create another request or apply an old answer. DOC-15 owns meaning and DOC-22 bounded staff execution.
+
+###### Completed-request Copy and original-caller return
+
+For a current eligible completed export, Copy is a child action of the original request detail, not a new request or route:
+
+1. Revalidate request/export availability, current account/session, purpose and caller. Choose a LOCAL folder to save the copy to the phone; an in-App file viewer is not required.
+2. Complete fresh phone and email verification for this export purpose. Ordinary-login or another operation's code cannot substitute for current export assurance.
+3. Obtain the permitted file through protected, time-limited authenticated access and save it to the selected destination. Only observed write completion permits save success; initiation, a backend response, failure or an unknown write is not success.
+4. Return to the same original request/detail with refreshed permitted facts. No file format, native path, expiry number or once-ever-copy quota is selected here; no ordinary email attachment is allowed.
+
+At a network-required step, temporary offline handling offers Check Network with the permitted Retry or Cancel. Retry reconciles/resumes the safe original action after current revalidation; Cancel, visible Back and system Back return to the original request and do not cancel that persistent request or fabricate a saved file. Failed/unknown confirmation or release checks its original result before a duplicate effect.
+
+If an existing session lock requires PIN during picker/app interruption, suspend and resume the same eligible request/export/account/session/caller invocation; do not start proof or download merely on unlock. This is not an always-new-PIN requirement for native picker backgrounding. Expired, foreign or replacement-session context cannot reuse an old picker result, proof or download authority. A fresh permitted entry may revisit the original request after normal validation, not reconstruct an old child or create a duplicate request. Final visual/Copy and native evidence remain with their owners.
 
 #### 5.17.5 Payments, Historical Receiving Info, and Archived Records
 
@@ -2482,7 +2527,7 @@ No numerical accessibility, performance, or usability threshold is established h
 
 | Route / Area | Status | Next Required Work |
 | --- | --- | --- |
-| Entrance and Authentication | Defined baseline / responsive, technical and validation evidence pending | `ENTRANCE-ROOT` has the adopted Splash/Start public-choice and eligible remembered-session PIN branches. Existing Login, Recovery, Registration, Account Activation, verification/passcode and protected-return controls remain. The separately retained public-promotion/detail contract has no current Splash caller and is not a current handoff build requirement; its Defined baseline status is not globally retired. Exact DOC-07 mapping, provider/security implementation and DOC-20 evidence remain pending. |
+| Entrance and Authentication | Defined baseline / responsive, technical and validation evidence pending | `ENTRANCE-ROOT` retains public Splash/Start choices and qualifying cold restart's automatic existing PIN without Start; live-process background under three minutes returns safely to original context, while at/over three minutes uses existing lock rules. Existing Login, Recovery, Registration, Account Activation, verification/passcode and protected-return controls remain. The separately retained public-promotion/detail contract has no current Splash caller and is not a current handoff build requirement; its Defined baseline status is not globally retired. Exact DOC-07 mapping, provider/security implementation and DOC-20 evidence remain pending. |
 | Home Dashboard | `HOME-ROOT` Assigned / Partially Defined | Bounded Greeting, Important Notice, Hot Offer, Upcoming Bills / Rent, Recent Activity, resilience, accessibility, and presentation-governance behavior is defined. Confirm final visual design and later DOC-20 evidence. |
 | Bills | Partially Defined in DOC-06C | Continue detailed Bills route work in DOC-06C. |
 | Payment Checkout | `PAYMENT-CHECKOUT` Defined baseline | Preserve the decision-complete human-readable Workspace, resolver, funding, authorization, execution, recovery, and accessibility boundaries in Section 5.20 while exact Copy, IDs, Locale Variants, Presentation Mappings, final Bill/Rent source-owner detail, technical mappings, prototype and accessibility/user-validation evidence, implementation/UAT, acceptance, monitoring, support, and operational evidence remain pending. |
@@ -2520,6 +2565,11 @@ No numerical accessibility, performance, or usability threshold is established h
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.0.1 | 2026-11-25 | Clarified mandatory new-device verification without the cancelled routine Two-Step setting premise; preserved existing proof, assurance and cold/warm/caller controls. |
+| 6.0.0 | 2026-11-24 | Defined qualifying cold bootstrap-to-existing-PIN automatic entry without Start and live-process under-three-minute safe return versus existing at/over-three-minute lock rules, preserving public entry, current authority, lifetimes, remasking, secret clearing and protected-operation guards. |
+| 5.0.0 | 2026-11-23 | Applied current static-Splash/customer-update/routine-Two-Step cancellations and provider deferral; bounded registration and original-operation recovery; defined request-centred privacy case/phone-local Copy variants and caller/PIN/offline returns while preserving mandatory controls, staff reset conditions, historical facts and future contracts. |
+| 4.2.0 | 2026-11-20 | Recorded independent Phone/Email Full Login codes and resend times, view-only tab changes, bounded resend/recipient-edit behavior, one-account proof locking and fresh other-registered-contact new-device verification, preserving valid-session PIN and other proof purposes without numeric timer or technical-factor claims. |
+| 4.1.0 | 2026-11-20 | Clarified ordinary trusted-device Phone/Email one-OTP login versus required additional assurance, mandatory new/no-longer-trusted-device verification, safe explanation and the existing Trusted Devices pointer without selecting factors, requiring old-device removal or changing registration and route identities. |
 | 4.0.0 | 2026-11-17 | Restored the Founder-adopted Splash, public Start sheet and conditional direct remembered-session PIN omitted from the prior intake; superseded current Carousel/auth-row bindings while retaining independent promotion/detail identity, source/history and authentication/security boundaries without a new caller or mechanism. |
 | 3.0.0 | 2026-11-16 | Narrowed existing Instructions routes and embedded diagrams to retained Checkout continuation; retired setup/date/target/source-add/Pay Now callers, preserved shared support and explicitly excluded PI-specific SVG examples from current reference meaning without redrawing it. |
 | 2.1.0 | 2026-11-16 | Aligned the current name and the bounded DOC-18 business-recording versus future representation handoff. |

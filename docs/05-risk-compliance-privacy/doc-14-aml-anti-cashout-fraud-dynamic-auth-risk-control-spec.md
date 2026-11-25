@@ -1,7 +1,7 @@
 ---
 document_id: DOC-14
 title: AML, Anti-Cashout, Fraud & Dynamic Auth Risk Control Specification
-version: 2.0.0
+version: 3.0.0
 status: Founder Working Baseline
 owner: Risk / Compliance
 reviewers:
@@ -17,7 +17,7 @@ approvers:
   - Project Owner
   - Compliance Lead
   - Risk Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-24
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-14` |
 | **Title** | AML, Anti-Cashout, Fraud & Dynamic Auth Risk Control Specification |
-| **Version** | `2.0.0` |
+| **Version** | `3.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Risk / Compliance |
 | **Reviewers** | Product Lead<br>Compliance Lead<br>Risk Lead<br>Payments Lead<br>Operations Lead<br>Engineering Lead<br>Data Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Compliance Lead<br>Risk Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-24` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -219,7 +219,7 @@ This section defines risk/control inputs and anti-abuse outcomes for the approve
 
 C1 is the approved Category single-Payment threshold. DOC-05 Section 7.2 owns the sole policy/value table under designated product/risk authority; DOC-12 binds the Category, DOC-09 consumes it, and DOC-22 only executes approved configuration. DOC-14 owns risk meaning and does not duplicate the values table.
 
-DOC-14 owns applicable risk rationale, high-value signals and proportionate outcomes without exclusive product authority. Initial values, backend configurability and zero-disable meaning are settled in DOC-05: 0 disables only that Category's C1, not a zero cap or an exemption from G1/G2, Evidence, AML, identity, destination or authorization gates. Save compares source Bill Amount; Pay compares selected principal/allowed prepayment aggregate, excluding fees, total card charge and per-leg amounts. Remaining adjustment bounds, precision/FX, technical representation and operating change mechanics stay owner-gated, not selected here.
+DOC-14 owns applicable risk rationale, high-value signals and proportionate outcomes without exclusive product authority. Initial values, backend configurability and zero-disable meaning are settled in DOC-05: 0 disables only that Category's C1, not a zero cap or an exemption from G1/G2, Evidence, AML, identity, destination or authorization gates. Add/Save retains Declaration and independent source/Save requirements without C1/G1/G2 admission evaluation or payment-value/count reservation. At Pay, C1 compares selected principal/allowed prepayment aggregate, excluding fees, total card charge and per-leg amounts; G2 adds only proposed principal not already counted in confirmed monthly usage. Remaining adjustment bounds, precision/FX, technical representation and operating change mechanics stay owner-gated, not selected here.
 
 ### 7A.2 G1 receiving-destination frequency
 
@@ -236,7 +236,7 @@ When the current progression would exceed five, G1 elevates the Bill to Tier 2; 
 
 G2 is HKD1,000,000 of Bill Payment value per verified Payer account per Hong Kong calendar month.
 
-- Pre-check confirmed monthly Bill usage plus the proposed obligation-funded amount.
+- At Pay, pre-check confirmed monthly Bill principal plus proposed principal not already counted in that usage. Strict exceedance triggers G2; partial funding, continuation or Retry must not add already-confirmed principal again.
 - Final usage is actual successfully confirmed obligation-funded value; payer fees are excluded.
 - Failed, declined, cancelled-before-confirmation and proven duplicate attempts do not permanently consume capacity.
 - Confirmed Payments remain in their original month after Refund or reversal.
@@ -571,6 +571,7 @@ It should not become:
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.0.0 | 2026-11-24 | Canonical Writer | Aligned Pay-only C1/G1/G2 consumption and non-double-counted proposed G2 principal without Add/Save limit admission or reservation; preserved all independent risk, Tier, Evidence and Rent controls. |
 | 2.0.0 | 2026-11-16 | Product Documentation Team | Corrected C1 consumption, retired Instruction-specific risk context and clarified normal Payout versus specified exception, per-transaction human approval and distinct-person funds controls without granting Ops/Admin policy authority. |
 | 1.1.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | `1.0.2` | `2026-09-01` | Product Documentation Team | Clarified DOC-14 owner handoffs by removing or qualifying obsolete technical-representation allocations; risk-control meaning remains unchanged and technical representation remains deferred. |

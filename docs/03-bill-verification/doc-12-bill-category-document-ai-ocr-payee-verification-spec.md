@@ -1,7 +1,7 @@
 ---
 document_id: DOC-12
 title: Bill Category, Document AI/OCR & Payee Verification Specification
-version: 2.0.0
+version: 3.0.0
 status: Founder Working Baseline
 owner: Product / Risk
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Product Lead
   - Risk Lead
   - Compliance Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-24
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-12` |
 | **Title** | Bill Category, Document AI/OCR & Payee Verification Specification |
-| **Version** | `2.0.0` |
+| **Version** | `3.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Risk |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Data Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Operations Lead<br>Payments Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Risk Lead<br>Compliance Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-24` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -211,7 +211,7 @@ Rent always requires attached Evidence, and the required Evidence acceptance rem
 
 C1 is the approved Category single-Payment threshold. DOC-05 Section 7.2 is the sole policy/value table under designated product/risk authority. DOC-12 binds the applicable Category configuration, DOC-09 consumes it, and DOC-22 only executes approved configuration. The initial values, backend configurability and 0-disable meaning are settled there; DOC-12 does not duplicate the table.
 
-This settled layering defines the DOC-12 binding framework. Zero disables only the Category's C1 check, not G1/G2 or any Evidence, identity, risk, destination or authorization gate. Save uses source Bill Amount; Pay uses selected principal/allowed prepayment aggregate rather than fees, total card charge or individual Funding Legs. Remaining permitted adjustments, technical representation and operating change detail remain owner inputs blocking only the affected configuration, enablement or acceptance.
+This settled layering defines the DOC-12 binding framework. Zero disables only the Category's C1 check, not G1/G2 or any Evidence, identity, risk, destination or authorization gate. Add/Save retains Declaration and independent source/Save requirements without C1/G1/G2 admission evaluation or payment-value/count reservation. At Pay, C1 uses selected principal/allowed prepayment aggregate rather than fees, total card charge or individual Funding Legs; G2 adds only proposed principal not already counted in confirmed monthly usage. Remaining permitted adjustments, technical representation and operating change detail remain owner inputs blocking only the affected configuration, enablement or acceptance.
 
 Unsupported or prohibited categories must follow DOC-01, DOC-03, DOC-04, DOC-05, and DOC-14.
 
@@ -662,6 +662,7 @@ It should not become:
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.0.0 | 2026-11-24 | Canonical Writer | Aligned C1 Category binding to Pay-only limit evaluation without Add/Save admission or reservation; retained the sole source table, Evidence/Rent controls and non-double-counted G2 handoff. |
 | 2.0.0 | 2026-11-16 | Product Documentation Team | Consumed sole DOC-05 C1 policy and distinguished a DOC-10 Evidence-hold exception from acceptance; preserved Rent and Tier 3 accepted-Evidence/human-approval before-Payment requirements. |
 | 1.1.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | `1.0.1` | `2026-08-31` | Product Documentation Team | Reconciled DOC-12 technical-allocation references with the Founder decision: removed direct allocations, retained domain-policy and bounded business-recording handoffs, and deferred exact technical representation under separate authority. |

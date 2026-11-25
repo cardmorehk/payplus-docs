@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 2.0.0
+version: 4.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-24
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `2.0.0` |
+| **Version** | `4.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-24` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -112,7 +112,7 @@ This document does not define:
 - database schema;
 - API contracts;
 - runtime registry or version-key implementation;
-- final Admin roles, permissions, publication workflow, activation mechanism, or rollback implementation.
+- exact Admin roles, permissions, approval screens, technical publication or activation mechanisms, or rollback implementation; the bounded eligible-Copy publication requirements in Section 17.1 do not select those details.
 
 Those details belong in downstream or adjacent documents.
 
@@ -139,6 +139,7 @@ Exact Message IDs, final Copy, CTA labels, localization and presentation remain 
 | Notifications | Eligibility, recipient, channel, template, delivery and preferences are DOC-08-owned. DOC-07 may supply owner-approved content only. |
 | Retention | Indefinite retention remains the accepted product/governance direction, subject to DOC-15 and Legal/Privacy confirmation of lawful scope, required exceptions, restricted data classes and prohibited sensitive-data boundaries. No user-facing Copy, finite replacement duration or implementation mechanism is defined here. |
 | Communication architecture | Governed material communication uses central authoritative contracts, bounded Domain Slices, layered composition, reference-only integration, and layer-level governance. Centrality is logical and does not require one matrix, file, physical registry, database, runtime service, enterprise registry, or new persistent object. |
+| Eligible App-copy publication | Section 17.1 permits versioned publication of eligible already owner-approved Copy and meaning-preserving Locale Variants for compatible installed-App capabilities. It is not arbitrary Semantic, Disclosure, CTA-intent, workflow, permission or policy editing, and grants no new Admin role or permission. |
 | Checkout authorization | Every applicable Provider Submission requires current payer authorization. Earlier review, authorization, profile or card selection, Resume, notification content, or provider return does not authorize a later Provider Submission. |
 | Retired Instruction notification caller | Dedicated deliberate pay-later Instruction notifications and their resolver CTA are retired. Existing general Notification Detail/current-state, authenticated-Payer, permission, target and action-availability checks remain DOC-08-owned; no replacement alert or caller is introduced. |
 
@@ -390,7 +391,7 @@ DOC-07 may describe current Checkout, retained continuation, payer authorization
 
 DOC-07 may communicate owner-approved source capture, Declaration, tier-dependent attached Evidence, verification, Checkout, Payer authorization, Payment Result, optional post-Payment Save, Activity/Receipt and source Archive meaning. Tier 1 content must not imply mandatory attached Evidence; Tier 2/3 content must distinguish Evidence presence from acceptance; Rent content must preserve mandatory attached Evidence and acceptance-before-Payment. DOC-07 must not create Category-specific rules, a Payee action, recipient library, link, delivery, acceptance, reminder or reciprocal communication. Exact expression remains deferred to the applicable DOC-07 slice and source-owner input.
 
-Within these source-approved flows, ordinary Bill/Rent review/save communicates Save rather than Continue Payment. Only confirmed creation of a saved source adds the exact-source `立即付款` result action beside View/Home; edit success does not gain it. Immediate-pay has no forced prior Save and the C1 no-Save/current-payment fallback remains conditional. Every Pay action still revalidates current source, Declaration, Evidence/tier, destination, ownership, risk and fresh authorization; the CTA is not a readiness claim.
+Within these source-approved flows, ordinary Bill/Rent review/save communicates Save rather than Continue Payment. Only confirmed creation of a saved source adds the exact-source `立即付款` result action beside View/Home; edit success does not gain it. Immediate-pay has no forced prior Save. Add/Save has no C1/G1/G2 admission evaluation or reservation; the former C1-specific no-Save/current-payment fallback no longer applies. Independent Save failure, cancellation and unknown results retain truthful source-owned handling and do not create a generic alternative-Pay fallback. Every Pay action still revalidates current source, Declaration, Evidence/tier, destination, ownership, risk and fresh authorization; the CTA is not a readiness claim.
 
 Optional post-Payment Save uses DOC-05 §10.1: confirmed successful Save is authoritative, known decline and unknown remain distinct, Retry first reconciles the original effect, and Skip/exit must not say cancelled, failed, unsaved or history-only merely because the user left. A permitted confirmed-result receipt/public-proof artifact may precede optional Save only under independently supplied current access/identity/eligibility and returns to Result; no general history/list or Save-from-Activity right is communicated. This is not the notification-preference expired-operation contract.
 
@@ -473,7 +474,7 @@ CardMore must distinguish the retained user-facing concepts:
 
 Bill/rent reminder cycles, custom reminder dates, reminder toggles, and reminder deactivation must be described as reminder tools only. They must not imply automatic recurring payment, stored authorization, card authorization, gateway submission, payout readiness, or payment completion.
 
-Bill wording distinguishes required B/D and upfront unselected seven intervals, current deadline versus original-D+I, selected-period custom date, Three/Once/no backfill and explicit forward-purpose from automatic payment. Off disables modes/hides pending dates without forbidding date selection; On restores choices. Whole-period paid, partial and pending meanings consume their authoritative owners, not UI sums. The existing valid-D/missing-B path is reminder preferences only, not source Edit/Save, C1 renewal or a new projection. Rent wording keeps its separate policy.
+Bill wording distinguishes required B/D and upfront unselected seven intervals, current deadline versus original-D+I, selected-period custom date, Three/Once/no backfill and explicit forward-purpose from automatic payment. Off disables modes/hides pending dates without forbidding date selection; On restores choices. Whole-period paid, partial and pending meanings consume their authoritative owners, not UI sums. The existing valid-D/missing-B path is reminder preferences only, not source Edit/Save, payment-limit evaluation/reservation or a new projection. Rent wording keeps its separate policy.
 
 If a reminder is linked to a recurring bill/rent frequency, the user-facing wording should distinguish recurring reminder scheduling from recurring payment authorization. Reminder route behavior belongs in DOC-06. Notification channel and template wording belongs in DOC-08.
 
@@ -489,7 +490,7 @@ Incomplete Checkout wording must explain:
 
 ---
 
-For C1-related Save/Pay explanation, consume DOC-05 Section 7.2 without duplicating its values table: source Bill Amount at Save differs from selected principal/allowed prepayment aggregate at Pay; fees, total card charge and individual Funding Legs are not that comparison. Zero disables only Category C1 and does not imply other checks are waived. Exact wording remains owner-governed.
+For Add/Save and Pay explanation, consume DOC-05 Sections 7.2/7.7 without duplicating the values table: Add/Save retains Declaration and independent source/Save requirements but has no C1/G1/G2 admission evaluation or payment-value/count reservation. At Pay, C1 uses selected principal/allowed prepayment aggregate, excluding fees, total card charge and individual Funding Legs; G2 adds only proposed principal not already counted in confirmed monthly usage. Zero disables only Category C1, not other gates. Preserve then-effective historical rejections and genuine independent Save failures/unknown results without a generic Pay fallback. Exact wording remains owner-governed.
 
 Payout wording must separate normal readiness/release, actual Evidence acceptance, any separately authorized DOC-10 Evidence-hold exception, other holds, submission, bank outcome and arrival. An exception must never say Evidence accepted or money received; normal eligible Payout does not imply a generic manual/dual approval step. AI preliminary assessment is not Tier 3 per-transaction human approval. CS/fee-responsibility records do not promise a fee charge, Refund, bank result or automatic internal completion deadline; actual external deadlines retain their owner meaning. No new message ID, fee policy or execution result is invented here.
 
@@ -580,9 +581,14 @@ Where evidence, tenancy, KYC/KYB, payment profile, payout, or risk data is store
 
 ### 15.1 Account, Security, and Privacy Route Content
 
-DOC-06B owns screen behavior. User-facing content must:
+DOC-06B owns screen behavior.
 
-- express Phone/Email OTP Full Login and provider entry without a password requirement, retain eligible remembered Login PIN separately, and keep nickname/display name distinct from login identifiers;
+Current applicability is source-owned: Google/Apple entry/Link/Unlink contracts are deferred for current work and enablement, not deleted; customer Update Identity and routine user-selectable Two-Step entry are cancelled. Conditional provider/recovery contracts below do not create current enabled actions or choose hide/disable presentation. Static Splash requires usable entry, not animated playback or a timer. Historical identity facts and mandatory assurance/staff reset conditions retain their owners.
+
+User-facing content must:
+
+- express current Phone/Email OTP Full Login without a password requirement and retain eligible existing Login PIN separately. Do not communicate Start/chooser as necessary for qualifying automatic cold entry or routine PIN solely for an owner-permitted under-three-minute live-process return; preserve independent assurance and public Start. Keep nickname/display name distinct from login identifiers; deferred provider entry must not be communicated as currently enabled;
+- reflect DOC-06B Section 5.0.2: ordinary trusted-device Phone/Email login uses one selected-channel OTP unless current additional assurance applies; the ordinary tabs retain independent code/input/recipient/resend context and switching the view alone invalidates neither code. New/no-longer-trusted-device login requires a freshly requested separate code for the locked account's other registered contact, not a code earlier issued on the other ordinary tab. Give a safe explanation and post-login existing Trusted Devices pointer without automatic unlinking or compulsory removal; final Copy and unselected security mechanisms remain with their existing owners;
 - explain unique verified identifiers, stable provider identity and explicitly enabled methods without email-based merging; registration verifies phone and required email before mandatory matching Login PIN, Terms/Privacy and confirmed creation;
 - retain optional Set/Change Password and recovery wording only for their applicable capability, not password-first OTP login/registration; distinguish registration Login PIN, remembered PIN and the shared Payment Passcode;
 - explain that matching email addresses do not automatically link, merge, or transfer accounts and that provider linking or unlinking requires an authenticated Account Security action;
@@ -590,7 +596,7 @@ DOC-06B owns screen behavior. User-facing content must:
 - keep phone replacement's separate factors; email change communicates double NEW email, payment passcode/approved reauthentication, NEW-email OTP then confirmed profile update, with no old-email/registered-phone step or premature update success;
 - present only `Not Verified`, `Processing`, `Verified`, `Failed`, or `Update Required` identity-verification labels with the context-aware actions defined in DOC-06B and the status-display matrix;
 - distinguish incomplete capture from submitted provider processing, show no voluntary re-verification action after `Verified`, and prevent wording that encourages duplicate submission;
-- explain that Two-Step Verification and Biometric Unlock toggles do not disable mandatory new-device, risk, contact-change, closure, or provider-required authentication;
+- explain that the cancelled routine Two-Step option does not cancel mandatory new-device, risk, contact-change, closure or other owner-required assurance; the separate Biometric Unlock control does not replace those gates;
 - explain account-closure blockers, cancellation before finalization, login termination after completion, and the accepted indefinite-retention direction without implying deletion, while preserving DOC-15 and Legal/Privacy lawful-scope, required-exception and restricted-data qualifications;
 - distinguish directly editable account fields, governed privacy/access/correction requests, and account closure without implying destruction of an underlying CardMore record;
 - distinguish optional direct-marketing, personalization, and approved partner-data-use choices from required service, payment, security, risk, compliance, tax, audit, dispute, and retention processing;
@@ -634,13 +640,15 @@ The Slice must cover, at minimum:
 
 - registration attempt interruption, expiry, identifier conflict, and atomic account-creation failure;
 - provider-login unavailable, unlinked, conflict, cancellation, and authentication failure;
-- Phone/Email Full Login OTP invalid/unknown/stale-recipient/tab outcomes, mandatory PIN/repeat mismatch and unconfirmed creation, remembered PIN entry and distinct optional password-recovery outcomes;
+- Phone/Email Full Login independent ordinary-tab code/input/recipient/resend context, view-only tab switching, authorized resend versus early refusal, recipient-revision invalidation, wrong/superseded/expired proof and unknown results; one-account ordinary-proof locking versus final login after required assurance; fresh other-registered-contact new-device proof and existing Trusted Devices pointer; mandatory PIN/repeat mismatch and unconfirmed creation, remembered PIN entry and distinct optional password-recovery outcomes;
 - direct Done/Home identity callers, Later confirmation/dismissal, identity-only prompt disappearance and retained financial-action gates;
 - phone format, occupied-number, OTP delivery, resend, expiry, incorrect-code, attempt-limit, and replacement failure;
-- identity capture interruption, processing, provider failure, CardMore-policy failure including duplicate identity, and admin-required update;
+- identity capture interruption, processing, provider failure and CardMore-policy failure including duplicate identity; retained historical `Update Required` must not imply a current customer update-capture action;
 - payment-passcode Set mismatch/failure, Change authentication/failure, Reset reauthentication/phone-OTP/recovery failure, and unknown save result;
 - email-change double-entry mismatch, purpose-bound new-email OTP and cancelled/failed/unknown profile-update outcomes without changing phone/passcode-reset assurance;
 - protected-return invalid, expired, consumed, unauthorized, or unavailable outcomes.
+
+Full Login expression must distinguish resend eligibility from verification eligibility: a countdown must not imply that a valid original code cannot verify, that switching tabs sent/replaced a code, or that an early resend refusal invalidated it. A recipient edit affects only that tab's code/revision while retaining its original resend time. Ordinary proof success may lock an account without completing mandatory new-device assurance; do not display final login success or imply an authenticated session prematurely. Explain the fresh other-registered-contact check only within the permitted, disclosure-safe locked-account context, without identifying another account or presenting the two codes as certified different factor classes. Explicit unfinished-login exit, already completed login and unknown-operation reconciliation must remain distinct. Existing valid-session Login PIN entry must not be described as needing fresh Full Login or OTP merely because these tab rules changed. DOC-06B and DOC-15 retain behavior and privacy ownership; this paragraph selects no final Copy, identifier, timer number, new notification or recovery capability.
 
 Exact Outcome Type IDs, Message IDs, Action IDs, approved Copy, Locale Variants, CTA labels/hierarchy, Presentation Mappings, notification mappings, and technical mappings remain open. They must not be invented during implementation. Route or domain documents must not create competing message identifiers or copy.
 
@@ -678,6 +686,18 @@ The following inventory preserves the approved DOC-06B product behavior without 
 Multiple internal Outcomes may map to the same public-neutral message. The exact copy, masking, CTA hierarchy, Outcome/Message/Action IDs, and notification mappings require the [`DOC-07 Design Specification Specialist Guide`](../documentation-system/payplus-doc-07-design-specification-specialist-guide.md) and applicable security, privacy, notification, data, testing, Support, and admin reviews.
 
 ---
+
+### 15.3 Account and privacy operation communication
+
+| Context | Required meaning and prohibited implication |
+| --- | --- |
+| Full Login, registration and contact field error | Identify the safely correctable field/action and preserve other valid non-secret input/proof. In Full Login, associate Get Code/send or recipient-specific errors with the corresponding contact field and input/Verify/code errors with that tab's OTP field; preserve independent tabs and resend times. Neutral service-wide or unknown-operation feedback may remain page-level, not forced into a field or mislabelled bad code. Do not expose another account, revive withdrawn proof or claim an unknown operation failed. |
+| Original account/privacy operation | Distinguish pending, unknown, confirmed, superseded and authoritatively non-applicable results. Checking the original result is not a new submission; Retry may write only when the owner currently permits it. Closing a page does not undo a completed operation. |
+| Privacy supplement/result | Communicate the current permitted prompt and same-request resubmission or safe result. Assignment/internal notes remain private unless their owner permits disclosure. Partial is not full completion; a recorded correction does not itself change identity or financial truth or promise erasure/legal deadlines. |
+| Privacy FILE Copy | Explain local-folder choice, fresh phone/email export-purpose verification, protected access and actual save result. This is not App Copy/Locale publication, ordinary-login proof, an in-App viewer requirement or a new privacy request. Initiated download, response success, cancelled/failed or unknown write must not say the file was saved. |
+| Offline, Back and PIN interruption | Use the current owner-permitted network-check/Retry/Cancel meaning and actual original-request return. Cancel does not cancel the persistent request. Existing lock/PIN handling may resume the same eligible account/session/caller child but cannot silently submit proof/download or reuse foreign, expired or replacement-session context. Do not imply every picker background requires a new PIN. |
+
+DOC-06A/DOC-06B and DOC-15/DOC-22 own these journeys, actions and controls; DOC-18 supplies existing business history/explainability, not new technical fields. Exact Copy, Locale, Message/Outcome IDs, final visual mapping and native/runtime evidence remain owned and open. No provider, numeric timer, file format/path or new notification identity is selected here.
 
 ## 16. Notification and Communication Content Boundary
 
@@ -736,7 +756,7 @@ The Authority Gradient permits greater expression flexibility in later layers bu
 
 - **Propose** means generating or suggesting an expression or mapping.
 - **Approve** means confirming that it preserves the authoritative contracts and applicable review requirements.
-- **Activate** means making an already-approved variant effective through a separately authorized future mechanism.
+- **Activate** means making an already-approved variant effective through an authorized operation; Section 17.1 bounds the adopted eligible-App-copy publication capability while exact technical mechanisms and operational actors remain open.
 
 AI may propose bounded expression but must not redefine intent, approve its own output, or activate content.
 
@@ -751,7 +771,7 @@ AI may propose bounded expression but must not redefine intent, approve its own 
 | Locale Variant | DOC-07 within its accepted scope, with applicable locale/privacy review; notification-channel expression remains subject to TA-21 | Meaning-preserving localized expression | Controlled | Variable; high for material content | Qualified human or AI may propose. |
 | Presentation Mapping | DOC-07 mapping; surface owner defines the surface | Placement of approved expression | Higher | Medium to high | Design, Content, or AI may propose. |
 
-This matrix defines logical responsibility boundaries only. Formal documentation ownership, review, approval, and release remain governed by DOC-00 and the canonical CardMore Documentation Development Workflow. No operational activation authority is granted by DOC-07. Final operational actors, mechanisms, permissions, publication controls, and enforcement remain `TBD` under DOC-22 and applicable technical owners.
+This matrix defines logical responsibility boundaries. Formal documentation ownership, review, approval, and release remain governed by DOC-00 and the canonical CardMore Documentation Development Workflow. Section 17.1 supplies the bounded accepted publication requirements for eligible already owner-approved App Copy/Locale, not a new operational role or permission. Exact operational actors, approval screens, mechanisms, permissions and technical enforcement remain `TBD` under DOC-22 and applicable owners; the existence of a publication capability does not authorize an otherwise unpermitted editor or content change.
 
 | Layer | Propose | Approve | Activate | Approval class | Audit unit | Rollback unit |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -760,13 +780,29 @@ This matrix defines logical responsibility boundaries only. Formal documentation
 | Composition Rule | Content/Design or bounded AI | DOC-07 owner and affected reviewers | Effective only through DOC-00 and the canonical Workflow. | Governance/content rule | Rule provision | Prior approved rule |
 | Disclosure Contract | DOC-07 and applicable specialist inputs | Applicable owners/reviewers and Founder where material | Effective only through DOC-00 and the canonical Workflow. | Financial/legal/privacy/risk-sensitive | Disclosure provision | Prior approved disclosure |
 | CTA Contract | DOC-07, Content, or Design | DOC-07 plus capability/route/domain owner | Effective only through DOC-00 and the canonical Workflow; current action still requires source-owner revalidation. | Protected-action mapping | CTA provision | Prior approved mapping |
-| Copy | Human or AI | DOC-07 owner and risk-proportionate reviewers | No operational activation authority granted; future mechanism and role TBD. | Copy/content approval | Copy variant | Prior approved variant |
-| Locale Variant | Qualified human or AI | DOC-07 and applicable locale/risk reviewers | No operational activation authority granted; future mechanism and role TBD. | Localization/content approval | Locale variant | Prior approved Locale Variant |
+| Copy | Human or AI | DOC-07 owner and risk-proportionate reviewers | Eligible already owner-approved expression may be published under Section 17.1 through specifically authorized DOC-22 execution; exact role, permission and mechanism remain TBD. | Copy/content approval | Copy variant | Permitted prior expression published as a new version |
+| Locale Variant | Qualified human or AI | DOC-07 and applicable locale/risk reviewers | Eligible already owner-approved expression may be published under Section 17.1 through specifically authorized DOC-22 execution; exact role, permission and mechanism remain TBD. | Localization/content approval | Locale variant | Permitted prior Locale expression published as a new version |
 | Presentation Mapping | Route/Design/Content owner or AI | Surface owner plus DOC-07 where meaning may change | No operational activation authority granted; future mechanism and role TBD. | UX/content approval | Mapping provision | Prior approved mapping |
 
 Service-fee rates and allocation, promotion/entitlement calculations, the confirmed six-card maximum, narrower card restrictions, eligibility, and policy rules are source facts, not editable communication semantics. Communication changes may express only current owner-supplied values and constraints.
 
-Final Admin roles, permissions, technical enforcement, publication workflow, approval screens, activation mechanism, technical representation, and implemented rollback remain `TBD` under the applicable owner, Security, Operations and separately authorized Engineering/Data work. DOC-22 may execute only a specifically owner-permitted operation; DOC-18 supplies business-recording inputs only. This section grants no Admin or implementation authority.
+The publication requirements in Section 17.1 are accepted; exact Admin roles, permissions, technical enforcement, publication/approval screens and procedures, activation mechanism, technical representation, and implemented rollback remain `TBD` under the applicable owner, Security, Operations and separately authorized Engineering/Data work. DOC-22 may execute only a specifically owner-permitted operation; DOC-18 supplies business-recording inputs only. This section grants no new Admin permission or implementation authority.
+
+### 17.1 Eligible versioned App-copy publication
+
+Versioned backend-managed App-copy publication is bounded to eligible keys and languages whose Copy or meaning-preserving Locale Variant is already approved by its existing owner and permitted for this publication use. Eligibility is not a universal grant over all App text. Ordinary navigation, helper, marketing or presentation-only text retains its existing owner under Section 2.1; notification-channel expression remains subject to the separate DOC-08/TA-21 boundary. An unresolved or `TBD` expression is not made approved by publication.
+
+| Concern | Required communication contract |
+| --- | --- |
+| Meaning and edit boundary | Publish approved expression only. Do not remotely change Semantic, mandatory Disclosure, CTA intent/destination/availability, composition logic, source-owned Outcomes or Resolution Strategies, workflow, permission, policy, identity approval or financial effects. Any meaning change returns to its owner through the canonical Workflow. |
+| Compatibility and variables | Published immutable versions identify their applicable supported content/locale and App-compatibility basis without selecting runtime keys or schema. Variables and supported formats preserve approved required/prohibited meaning and disclosure. An installed App can receive only content for screens, variants and capabilities it already supports; new pages, actions or native capabilities require a compatible App release. |
+| Single expression source | Publication is the single editable source for the same eligible key and effective scope. App readers, snapshots and caches are not additional editors. A read-only initial bundle must come from that same publication source; no independently editable local override may compete with it. |
+| Read, refresh and unavailable handling | State compatible-version selection, refresh/cache and effective-version behavior. Last compatible published content or the same-source initial bundle may support offline reading only where the governing contract permits it. Unknown, malformed, missing or incompatible data uses the supported contract's safe handling without inventing a plausible expression, Outcome, permission or next action. |
+| Current material content | If the action requires current material content and no lawful compatible version is available, do not silently continue using stale text or omit required disclosure. Use the existing owner-permitted unavailable/return treatment; content availability cannot authorize a protected action. |
+| Publication and rollback | DOC-22 executes only the specifically authorized operation, with applicable permission checks, validation, publication, readback, actual App-consumer effect and audit evidence. Rollback publishes permitted prior expression as a new version rather than overwriting history; it cannot reactivate revoked authority or content no longer lawful or approved. Exact roles, permissions, procedures and mechanisms remain separately owned. |
+| Historical basis | Preserve the then-effective versions or snapshots for terms, consent notices, confirmed quotes, issued notifications, evidence and user authorization/acceptance under Section 18 and DOC-18's existing business-recording contract. Current Copy does not rewrite prior meaning or acceptance. |
+
+The [DOC-16 architecture contract](../06-engineering/doc-16-technical-architecture-spec.md#46-eligible-versioned-app-copy-architecture) separates the App reader, publication responsibility and authoritative backend operations. Backend business logic still returns stable typed Outcomes and governed context rather than hard-coded user-facing Copy; a presentation publication service does not replace that truth. Current source-owner action, assurance and disclosure checks continue to apply. DOC-20 owns later compatibility, offline, negative-path, actual-consumer and rollback evidence; this contract is not evidence that publication or any App behavior is implemented.
 
 ---
 
@@ -788,7 +824,7 @@ Authoritative Source Contract
     -> user-facing authorization or acceptance evidence
 ```
 
-The traceability requirement is logical and applies even where final Copy, Locale, Presentation, runtime, or acceptance evidence remains pending. DOC-18 supplies the reviewed business-recording and explainability contract. Physical schema, runtime/database representation, storage mechanics, technical version keys and audit-event implementation require separate future Engineering/Data authority; operational rollback remains an owner-permitted DOC-22 handoff.
+The traceability requirement is logical and applies even where final Copy, Locale, Presentation, runtime, or acceptance evidence remains pending. Eligible publication and new-version rollback under Section 17.1 must preserve the expression/basis actually used rather than replace historical acceptance with the latest text. DOC-18 supplies the reviewed business-recording and explainability contract. Physical schema, runtime/database representation, storage mechanics, technical version keys and audit-event implementation require separate future Engineering/Data authority; operational rollback remains an owner-permitted DOC-22 handoff.
 
 Required audit evidence includes:
 
@@ -854,7 +890,7 @@ This document does not interpret those sources as final legal advice.
 | Final Presentation Mappings, responsive treatment, focus, announcement, and visual prominence. | DOC-06B Owner / Design / Content / Accessibility | TBD pending prototype evidence |
 | Exact fee and allocation authority where not established by current sources. | Product / Commercial / Payments | Open |
 | Narrower partner-, risk-, or category-specific card restrictions and their configuration mechanism. | Payments / Risk / Product / Operations | Open |
-| Final Admin roles, permissions, approval/activation workflow, publication controls, and operational rollback. | DOC-22 Owner / Operations / Security / Compliance | Open |
+| Exact Admin roles, permissions, approval/publication procedures and screens, activation mechanisms, technical enforcement and implemented rollback for the bounded eligible-Copy capability in Section 17.1. | DOC-22 Owner / Operations / Security / Compliance | Open detail; eligible publication, one-source compatibility and new-version rollback requirements are settled, not generic editing authority |
 | Physical Registry/Reference representation, schema, runtime keys, version linkage, storage, audit events, and implemented rollback. | Future separately authorized Engineering / Data work using DOC-18's reviewed business contract; applicable owner plus DOC-22 for specifically permitted rollback execution | Open; DOC-18 does not currently approve the mechanism |
 | Detailed acceptance, UAT, accessibility, localization, implementation, and release evidence. | DOC-20 Owner / QA / Product / Design | Open |
 | Exact later impacts, if any, to the DOC-07 Specialist Guide and Outcome/Message/Notification Framework after change-impact and duplicate-definition analysis. | Documentation Lead / Product / Founder | Open; separate authorization required |
@@ -882,6 +918,7 @@ DOC-07 is acceptable when:
 - privacy and data collection notice touchpoints are identified;
 - governed material communication, ordinary-copy exclusions, and the central-contract / Domain-Slice / composition / reference / governance architecture are defined;
 - Semantic, Outcome/Resolution, Composition, Disclosure, CTA, Copy, Locale, Presentation, Reference, Registry, and Authority Gradient boundaries are defined without executable business logic;
+- eligible already owner-approved App Copy/Locale publication preserves immutable compatible versions, one expression source, supported variables/installed capabilities, truthful offline/malformed/incompatible handling, current-material-content safe failure, actual-consumer evidence and new-version rollback without arbitrary Semantic/Disclosure/CTA, workflow, permission or policy editing;
 - the Authentication Bounded Domain Slice mechanism, layered coverage, ownership, and open exact-copy/ID boundary are defined;
 - DOC-08 ownership and existing general `NOTIFICATION-DETAIL`-first/current-action checks remain explicit without dedicated Instruction notifications or their resolver CTA;
 - the confirmed six-card MVP maximum remains `Answered: 6` while narrower restrictions and configuration remain open;
@@ -889,16 +926,22 @@ DOC-07 is acceptable when:
 - logical traceability from source authority through user-facing authorization or acceptance evidence is defined, with physical implementation deferred;
 - content audit evidence is defined;
 - OTP/mandatory Login PIN/remembered PIN/Payment Passcode purposes, direct identity callers and bounded email-change sequence reflect DOC-06B/DOC-15 without inventing factors or final Copy;
+- ordinary trusted-device one-OTP, independent tab/resend/recipient context, view-only switching, one-account proof locking and fresh other-registered-contact new-device assurance reflect DOC-06B without premature session success, new factor-class claims or a fixed timer; retain valid-session PIN, existing Trusted Devices pointer and mandatory controls without automatic old-device unlinking/removal;
 - Save unknown/Retry/Skip, permitted result artifacts, public/private eligibility, actual-file feedback, reminder-only legacy exception, Statistics scope and reward qualification/use distinctions preserve their owners;
 - Inbox reading and immediate preference late-operation effects remain distinct from source Save, consent, device permission and retention;
 - ordinary CTA groups scroll with content while genuine overlays retain their own placement, and shared returns preserve the actual caller without side effects;
 - open questions remain owned and visible without being represented as accepted Copy, service availability or runtime evidence.
+- current cancellations/provider deferral and original-operation/privacy-case/local-file Copy expression follow their owners without reviving cancelled actions, weakening mandatory assurance, fabricating file success or changing prior App Copy publication contracts.
 
 ---
 
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.0.0 | 2026-11-24 | Aligned source-owned Add/Save versus Pay explanation and superseded the C1 no-Save fallback; retained truthful independent failures/unknowns and qualified automatic cold PIN versus safe warm return without new copy IDs. |
+| 3.0.0 | 2026-11-23 | Aligned current account cancellations/provider deferral and bounded registration, original-operation, privacy case/local-file Copy meanings and safe returns, preserving disclosure and future contracts without new Copy IDs, mechanisms or runtime claims. |
+| 2.2.0 | 2026-11-20 | Aligned Full Login communication and acceptance to independent ordinary-tab codes, resend-only countdowns, one-account proof locking and freshly requested other-registered-contact new-device proof, preserving disclosure, PIN, unknown-result and other-flow boundaries without final Copy or timer claims. |
+| 2.1.0 | 2026-11-20 | Bounded eligible already owner-approved App Copy/Locale publication, compatibility/offline/current-material-content handling, one source and versioned rollback; qualified prior publication TBDs and aligned confirmed login explanations without new semantic editing, Admin permissions, factors or final Copy. |
 | 2.0.0 | 2026-11-16 | Retired Instruction-specific disclosure/CTA requirements and preserved current Checkout, C1, Evidence exception, approval and record-only communication distinctions without selecting exact Copy. |
 | 1.3.0 | 2026-11-16 | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 1.2.0 | 2026-11-12 | Canonical Writer: Aligned bounded PP-MVP-20261112-R1 account, source/reminder, financial/document, notification, Home and reward expressions/acceptance to source owners while retaining open exact Copy/Locale/IDs/legal review and implementation handoffs. |

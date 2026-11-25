@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06C
 title: Bills, Rent & Tenancy UX Module
-version: 3.0.0
+version: 4.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-24
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06C` |
 | **Title** | Bills, Rent & Tenancy UX Module |
-| **Version** | `3.0.0` |
+| **Version** | `4.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-24` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -118,7 +118,7 @@ DOC-06C does not own detailed checkout/payment processing, evidence verification
 | BILLS-RECEIVE retired ID | Retired active MVP | Stable ID remains non-active documentation lineage only; no Consumer Payee route, runtime reader or Request/Remind Payer behavior. |
 | Bill/rent cards and details | Working baseline | Field set defined; final density, masking, and visual hierarchy remain open. |
 | Activity sub-route | Working baseline | Payment activity and limited milestones defined; global Activity and Receipts & Statements routes remain separate under DOC-06B. |
-| Add Bill / Rent flow | Working baseline | Add Bill C1-only Save admission, optional Bill Evidence assistance, separate mandatory-Evidence Rent, Declaration and Pay-time Tier handoff are defined; exact Copy and visual composition remain open. |
+| Add Bill / Rent flow | Working baseline | Add Bill Declaration and independent source/Save requirements without C1/G1/G2 admission or reservation, optional Bill Evidence assistance, separate mandatory-Evidence Rent and Pay-time Tier handoff are defined; exact Copy and visual composition remain open. |
 | Evidence sub-route | Working baseline | Evidence detail/upload behavior and status mapping defined; DOC-18 supplies the reviewed business-recording handoff, while exact technical representation remains separately gated. |
 | Archived Bills & Rent | Working baseline / Payer-only re-scope | Saved-source visibility projection and non-erasure are current; exact Restore, evidence-version and prior-version behavior remains deferred. |
 | Bill inline / retained Rent reminder consumers | Working baseline | Bill B/D/I and original-day/period-isolated inline policy is defined in §5.12; existing Rent list/detail/defaults remain separate. Delivery and authoritative period inputs remain owner dependencies. |
@@ -191,7 +191,7 @@ Initial route ownership:
 | Tap `Bills` bottom nav | App bottom navigation | Opens `BILLS-ROOT` with the Payer `BILLS-PAY` view. |
 | Tap `To Pay` | `BILLS-ROOT` | Retained only as a compatible label/reference for `BILLS-PAY`; no mixed-role tab pair is active. |
 | Tap `Pay a Bill` / `Pay Rent` | `PAYPLUS-ACTION-SHEET` | `Pay a Bill` opens a temporary controlled Bill selection/input scope and evaluates current C1/G1/G2 before the DOC-09 Checkout handoff. `Pay Rent` opens the separate Rent/tenancy scope and retains mandatory accepted Evidence before Payment. A permitted selection continues to the applicable Checkout or owner-approved resolution; no new route is created. |
-| Tap `Add Bill / Rent` | `BILLS-ROOT` or CardMore action sheet | Opens `BILLS-ADD`. Add a Bill applies C1 only before Save; Add Rent follows the separate mandatory-Evidence journey. G1/G2 do not apply or reserve capacity in Add. No active Request-origin return is created. |
+| Tap `Add Bill / Rent` | `BILLS-ROOT` or CardMore action sheet | Opens `BILLS-ADD`. Add a Bill applies Declaration and independent source/Save requirements without C1/G1/G2 admission evaluation or payment-value/count reservation; Add Rent follows the separate mandatory-Evidence journey. No active Request-origin return is created. |
 | Tap `Pay` on a payer-side card/detail | `BILLS-PAY`, `BILLS-CARD-BILL`, `BILLS-CARD-RENT`, `BILLS-DETAIL-BILL`, or `BILLS-DETAIL-RENT` | Opens payment/checkout flow governed by DOC-09. DOC-06C owns the entry point and route handoff only. |
 | Tap `Details` | Bill/rent card | Opens the relevant detail screen. |
 | Tap `Set Reminder` / `Edit Reminder` | Bill/rent card or detail page | Bill opens/focuses its own detail inline settings; Rent retains its separately permitted `BILLS-REMINDER-DETAIL` caller. |
@@ -495,22 +495,16 @@ Add a Bill:
 2. Choose the Category-scoped Directory or Provide Payee myself; neither bypasses Category, risk, Payee or destination controls.
 3. In the individual/company entry, select an initially unselected reminder interval: Single, every 1, 2, 3, 4, 6 or 12 calendar months, before upload/manual continuation. Later capture displays that choice without asking again. Capture Bill Date B, payment deadline D and the other Bill source facts, with the owner-required Declaration concerning Category, purpose, amount and Payee/receiving details. Declaration is not Save intent or Payment authorization.
 4. Category-scoped acquisition retains compatible draft on same-category Back; category changes clear incompatible merchant, recipient, attachment and label draft. Directory error is not upload success, and fictional merchants do not establish launch inventory. At initial Bill capture, attached Evidence is optional and may be supplied through `BILLS-EVIDENCE-UPLOAD` for AI/OCR-assisted prefill. Manual source-fact input remains available for Tier 1.
-5. The Payer reviews declared material facts and deliberately confirms them before separate Save admission. Compare source Bill Amount against enabled Category C1 from the sole DOC-05 Section 7.2 table/current configuration. Exceeding enabled C1 blocks Save; 0 disables only C1, not a zero cap. G1/G2 do not apply or reserve capacity; other independently applicable source/Evidence/identity/risk checks and separate Payment authorization requirements are not waived.
+5. The Payer reviews declared material facts and deliberately confirms them before separate Save admission. C1/G1/G2 are not evaluated as Add/Save admission, do not deny Save and reserve no payment value or progression count; they are Pay-time evaluations. Other independently applicable source/Evidence/identity/risk checks and separate Payment authorization requirements are not waived.
 6. Consume the owner-governed source-preservation outcome and establish one authoritative Bill ID where permitted. Deliberate Save gives that ID the Saved/current projection without Payment.
 7. Ordinary Bill/Rent review/save presents Save, not Continue Payment. Confirmed creation of a saved source offers `立即付款` bound to that exact current same-account source, alongside View/Home; editing success does not gain the new-source Pay CTA. Instruction-origin source-add/draft/date/target return and auto-selection are retired. Cancel or unknown Save still does not take any confirmed-success path.
-8. Save does not establish Evidence acceptance, readiness, approval, Payment authorization or future Tier. Immediate-pay acquisition has no forced prior Save. The C1 no-Save/current-payment fallback below is a separate owner-conditional exception, not an ordinary pre-save payment CTA.
+8. Save does not establish Evidence acceptance, readiness, approval, Payment authorization or future Tier. Immediate-pay acquisition has no forced prior Save. The former C1-specific no-Save/current-payment fallback no longer applies.
 
-| Add / current Payment condition | Required Payer task meaning | Current action boundary |
-| --- | --- | --- |
-| Save is permitted | The Bill may be saved for later use. | The separate Save path may be offered; it does not authorize Payment. |
-| Save is not permitted, but a current Payment evaluation can continue | The Bill cannot be saved for later use; the Payer must complete the applicable current Payment requirements before any Payment progression. | Continue only to the owner-governed current Payment requirement, not directly to authorization or submission. |
-| Save is not permitted and current Payment requirements are not yet met | The current Bill needs the applicable information or Evidence before Payment can progress. | Expose only the source-owned information or Evidence action where the Payer currently has one. |
-
-This table is a source-context presentation contract. It does not classify a Bill as rejected, create a permanent user-facing no-Save status, or decide whether the current Payment evaluation passes.
+Independent Save validation failure, cancellation and unknown results retain their source-owned treatment. They do not create a generic alternative-Pay fallback, prove a confirmed Save or decide Payment eligibility. A separately permitted Pay entry still requires its own current evaluation. Preserve historical C1 Save rejections and their then-effective policy basis without presenting them as the current Add/Save rule or inventing a persistent no-Save status.
 
 Pay a Bill:
 
-1. Use current Category, purpose, amount, economic-Payee and receiving details; re-evaluate C1/G1/G2 and retain every trigger reason. Enabled C1 compares selected obligation-funded principal/allowed prepayment aggregate, not fees, total card charge or individual Funding Legs. C1 configured as 0 disables only that check; G1/G2 and other gates remain.
+1. Use current Category, purpose, amount, economic-Payee and receiving details; re-evaluate C1/G1/G2 and retain every trigger reason. Enabled C1 compares selected obligation-funded principal/allowed prepayment aggregate, not fees, total card charge or individual Funding Legs. G2 adds only proposed principal not already counted in confirmed monthly usage. C1 configured as 0 disables only that check; G1/G2 and other gates remain.
 2. No trigger uses Tier 1: Declaration is required, attached Evidence is not, and other owner gates remain.
 3. Enabled C1 or G1 without G2 uses Tier 2: require qualifying official Bill Evidence presence before Payment. Acceptance remains the normal Payout gate; only DOC-10 may authorize a distinct specified Evidence-hold exception without changing Evidence truth or any other gate.
 4. G2 uses Tier 3: require accepted qualifying official Bill Evidence and per-transaction authorized human approval before any executable Payment action.
@@ -533,7 +527,7 @@ Rent:
 - require attached Evidence and the required Evidence acceptance before Payment; and
 - do not let a Rent-specific Declaration replace, waive, reduce or defer Evidence.
 
-Where a Bill Category permits prepayment, present only the owner-approved period choices and evaluate the selected-period aggregate against C1/G2. One independent user-initiated prepayment progression counts once under G1 despite multiple periods, cards or Funding Legs. Prepayment does not create an Evidence-coverage classifier or bypass any gate.
+Where a Bill Category permits prepayment, present only the owner-approved period choices. At Pay, C1 uses the selected-period principal aggregate and G2 adds only proposed principal not already counted in confirmed monthly usage. One independent user-initiated prepayment progression counts once under G1 despite multiple periods, cards or Funding Legs. Prepayment does not create an Evidence-coverage classifier or bypass any gate.
 
 Illustrative capture areas (not a technical persistence threshold or exact minimum-field rule):
 
@@ -706,8 +700,8 @@ Bill reminders are settings of the same authoritative Bill, not central/manual t
 | Whole-period paid | Only the applicable authoritative whole-period paid confirmation ends the current reminder. A single Payment/Funding Leg or completed partial Checkout is insufficient. DOC-09 supplies the qualifying truth, not a local UI sum. |
 | Partial or pending | Known unpaid remainder retains its applicable reminder. Pending avoids duplicate-payment prompting for processing value without declaring paid or hiding other known unpaid value. |
 | Inline On/Off | Detail and applicable single-result, split-leg and all-complete results use the same source-bound settings. Off disables Three/Once and hides pending dates but permits date selection; On restores choices. Return/reopen does not create another settings copy. |
-| Valid-D/missing-B existing Bill | An existing same-account Bill with valid known D but absent B may save reminder preferences alone, without fabricated B, source Edit, C1 refresh, new Save, projection/due-fact or financial-snapshot change. This does not cover new, missing, foreign or invalid-D sources. |
-| Real source edit | New capture and actual material Bill-data edits still require B/D/I and applicable fresh owner admission/reconfirmation. Preference success is not source admission or a repair of the separate material Edit/C1 implementation gap. |
+| Valid-D/missing-B existing Bill | An existing same-account Bill with valid known D but absent B may save reminder preferences alone, without fabricated B, source Edit, payment-limit evaluation/reservation, new source Save, projection/due-fact or financial-snapshot change. This does not cover new, missing, foreign or invalid-D sources. |
+| Real source edit | New capture and actual material Bill-data edits still require B/D/I and applicable independent owner admission/reconfirmation. Preference success is not source admission or a substitute for those material-source requirements; C1/G1/G2 remain Pay-time checks, not Save admission. |
 | Archived Bill | Source Archive makes the Bill's linked reminders inactive while preserving historical settings and source/financial facts. Archive is not whole-period paid confirmation and defines no Restore behavior. |
 | Source and records | Settings never create another Bill, obligation, Payment, financial status or authorization. Predictions do not populate Home/calendar as confirmed obligations. Archive/retention remains lawful, source-bound and non-destructive. |
 
@@ -896,7 +890,7 @@ Legal, Compliance, PSP/acquirer, card-network, Finance, Privacy, Security and Op
 
 DOC-06C defines the following user-journey boundaries:
 
-1. Add a Bill compares source Bill Amount against enabled C1 only; zero disables C1, not a zero cap. Save does not apply or reserve G1/G2 and leaves other gates intact.
+1. Add/Save retains Declaration and independent source/Save requirements but never evaluates C1/G1/G2 as admission or reserves payment value/count, including below/equal/above C1, zero-disabled C1 and would-be G1/G2 excess. Preserve genuine independent failures, cancellation/unknown recovery and then-effective historical C1 rejections without a new arbitrary Pay fallback.
 2. Pay a Bill re-evaluates current C1/G1/G2 and consumes only the highest Tier while retaining all trigger reasons.
 3. Tier 1 supports manual Bill facts and optional Evidence assistance without making attached Evidence mandatory.
 4. Tier 2 blocks Payment until qualifying official Bill Evidence is present, permits Payment while acceptance remains pending where other gates pass, and communicates that Payout remains held.
@@ -906,9 +900,9 @@ DOC-06C defines the following user-journey boundaries:
 8. Saved/current Bills may remain visible while Under Review, Action Required or Ready; those conditions do not create or remove the projection.
 9. Archive moves a Saved/current source to Saved/Archived presentation, excludes it from `BILLS-PAY`, and does not erase source or history.
 10. Confirmed Save/known declined/unknown Save remain distinct under DOC-05 §10.1: Retry reconciles, Skip does not fabricate history-only, and only an independently permitted confirmed-result artifact has the narrow pre-Save exception.
-11. Category prepayment uses the aggregate C1/G2 amount and one G1 progression without creating Evidence-coverage classification.
+11. At Pay, Category prepayment uses its selected principal aggregate for C1, only proposed principal not already counted in confirmed monthly usage for G2, and one G1 progression, without creating Evidence-coverage classification.
 12. Rent remains outside Bill C1/G1/G2 and tiers, requires attached Evidence accepted before Payment, and cannot use Declaration to bypass that gate.
-13. Bill reminder coverage includes upfront unselected seven intervals/B/D, original-day calendar anchoring, selected-period C, explicit old-Bill forward/Single-once, no backfill/auto-skip, authoritative whole-period/partial/pending handling, shared inline Off/On/reopen and the exact valid-D/missing-B preference-only exception without source/C1/projection effects.
+13. Bill reminder coverage includes upfront unselected seven intervals/B/D, original-day calendar anchoring, selected-period C, explicit old-Bill forward/Single-once, no backfill/auto-skip, authoritative whole-period/partial/pending handling, shared inline Off/On/reopen and the exact valid-D/missing-B preference-only exception without source/payment-limit/projection effects.
 14. Confirmed new-source Save exposes exact-source Immediate Pay; ordinary review uses Save and edit success does not gain Pay. Immediate Checkout has no forced prior Save. Instruction-origin source-add/auto-selection and draft/date/target return are retired; cancel/unknown Save remains distinct from confirmed success.
 15. Settled DOC-05 C1 values/zero-disable meaning remain distinct from open operating detail, official Evidence lists, Tier 3 operating controls, Declaration presentation and professional confirmations; each remaining dependency retains its actual affected-path blocking level and cannot be invented through DOC-22.
 
@@ -916,6 +910,7 @@ DOC-06C defines the following user-journey boundaries:
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.0.0 | 2026-11-24 | Removed C1 Save admission and the C1-specific Pay fallback; preserved the pre-existing G1/G2 Add/Save exclusion and no-reservation boundary, Declaration, independent Save outcomes and history, Pay-only limits with non-double-counted G2, Tier/Rent gates and unchanged reminder policy. |
 | 3.0.0 | 2026-11-16 | Corrected enabled C1 Save/Pay consumption, retired Instruction-source-add returns and preserved source Save, reminder, Rent and Evidence/Payout truth boundaries. |
 | 2.1.0 | 2026-11-16 | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 2.0.0 | 2026-11-13 | Canonical Writer: Drafted PP-MVP-20261112-R1 controlled capture/new-source Pay, unknown-Save exception and source-bound Bill B/D/I reminder policy with shared inline editor and narrow legacy preferences exception; retained separate Rent and admission controls. Corrected confirmed Instruction-source Save versus immediate Checkout and restored Bill Archive reminder inactivation through the consolidated Specialist batch. |

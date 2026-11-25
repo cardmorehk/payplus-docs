@@ -1,7 +1,7 @@
 ---
 document_id: DOC-08
 title: Notification, Receipt & Communication Rules
-version: 4.0.0
+version: 4.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-23
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-08` |
 | **Title** | Notification, Receipt & Communication Rules |
-| **Version** | `4.0.0` |
+| **Version** | `4.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-23` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -380,14 +380,16 @@ Payment apps usually keep payment completion, failed payment, security, receipt,
 | `NOTIF-KYC-002` | KYC/KYB submission received | App, email optional | Important service |
 | `NOTIF-KYC-003` | KYC/KYB approved | App, email optional | Important service |
 | `NOTIF-KYC-004` | KYC/KYB requires action | App, push optional, email optional | Important service |
-| `NOTIF-KYC-005` | Identity/KYC/KYB status is `Failed` or `Update Required` | App, email | Mandatory service |
+| `NOTIF-KYC-005` | Current owner-permitted `Failed` communication; prior `Update Required` mapping/records remain historical and do not create a cancelled customer update action | App, email | Mandatory service |
 | `NOTIF-PRIV-001` | Privacy request submitted | App, email optional | Important service |
 | `NOTIF-PRIV-002` | Privacy request requires action | App, push optional, email | Important service |
 | `NOTIF-PRIV-003` | Privacy request completed or unable to complete | App, email | Important service |
 
-KYC/KYB notifications that require user action should open `IDENTITY-VERIFICATION`; approved or informational status messages may open `ACCOUNT-PROFILE`. Identity notifications and banners must use only `Not Verified`, `Processing`, `Verified`, `Failed`, or `Update Required` and the actions in the status-display matrix. `Processing` may produce a dismissible Home banner with View Status; `Verified` may produce a dismissible completion banner; `Failed` and `Update Required` require an Action Required treatment. Dismissal changes presentation only. Internal provider or operational states must map to one approved label and must not expose raw provider or risk reasons. Privacy-request messages open `PRIVACY-DATA-CONTROLS`. Account-closure messages open `ACCOUNT-PROFILE`, except the final completion message where login has been disabled and the notification must use an approved external channel or pre-logon destination. Contact-change messages under `NOTIF-ACCT-006` must notify the old and new channels where available without exposing OTP or recovery detail.
+Current KYC/KYB actions may open `IDENTITY-VERIFICATION` only when DOC-06B permits them; informational status may open `ACCOUNT-PROFILE`. The five retained labels remain `Not Verified`, `Processing`, `Verified`, `Failed` and historical `Update Required`, without rewriting decisions. Processing/View Status, Verified/completion and Failed/retry-help consume current owner meaning. The cancelled customer Update Identity feature has no `Update Verification` CTA or new pending item solely from a retained `Update Required` label. Historical notification/action-at-send records do not reactivate it; current Detail/action checks and the status-display matrix apply. Dismissal changes no domain fact. Internal reasons stay protected. Privacy messages open the existing `PRIVACY-DATA-CONTROLS` context with only its current permitted prompt/result/Copy action; export availability is not a saved-file result or permission for an ordinary email attachment. Account-closure messages open `ACCOUNT-PROFILE`, except the final completion message where login has been disabled and the notification must use an approved external channel or pre-logon destination. Contact-change messages under `NOTIF-ACCT-006` must notify the old and new channels where available without exposing OTP or recovery detail.
 
 First password setup, password change, payment-passcode Change/Reset, and Google/Apple login-method link or unlink use `NOTIF-ACCT-006`; they do not require separate notification IDs. Successful payment-passcode Change and Reset must notify available verified channels. A temporary registration attempt is not an account and creates no Inbox record. Pre-account prompts, OTPs, provider errors, and other in-flow authentication outcomes use the mandatory DOC-07 outcome/message mechanism rather than notification IDs. `NOTIF-ACCT-001` applies only after restricted-account creation and should open `ACCOUNT-ACTIVATION` where action remains. `NOTIF-ACCT-002` applies after phone, identity, and payment-passcode requirements complete.
+
+Google/Apple Link/Unlink notification contracts above remain conditional future contracts while that work/enablement is deferred. Cancelling the routine user-selectable Two-Step option does not cancel mandatory account/new-device/risk security communication. Current owner-confirmed completion refreshes only its own pending account requirement; neither a notice nor a historical label clears another gate. No notification ID, default channel, retry or delivery mechanism is added here.
 
 `AUTH-RECOVERY` capability decisions, link-validation results, retry paths, and unavailable-method handling are in-flow Outcomes and Resolution Strategies, not notification events. The password-reset email is a controlled authentication delivery and does not prove reset success. A completed password reset must use the mandatory account-security communication family, currently `NOTIF-ACCT-006`, without creating a separate ID unless later operational review requires one. Exact Message IDs, CTA mappings, and notification-template treatment remain governed by the DOC-07 authentication slice and DOC-08; DOC-18 owns only business recording and explainability, while technical representation remains separately authorized; provider delivery contracts with DOC-17, and security-control constraints with DOC-19. Exact implementation mechanisms remain open.
 
@@ -768,6 +770,7 @@ DOC-08 is acceptable when:
 ## 21. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.1.0 | 2026-11-23 | Qualified cancelled customer identity-update routing and deferred provider notice subcases while preserving existing IDs/history, current mandatory communications, pending-source separation and protected privacy Copy handoffs. |
 | 4.0.0 | 2026-11-16 | Retired dedicated Instruction notification IDs and entry contracts without ID reuse; retained Payout PINS-006, existing retired IDs, ordinary reminders and current Detail/action controls. |
 | 3.1.0 | 2026-11-16 | Aligned the current name and the bounded DOC-18 business-recording versus future representation handoff. |
 | 3.0.0 | 2026-11-13 | Canonical Writer: Drafted PP-MVP-20261112-R1 private/public document content, source-bound Bill reminder inputs, successful-content read and immediate preference-effect contracts, preserving delivery/security/financial enablement dependencies. Corrected the inherited Archived-Inbox-filter summary through the consolidated Specialist batch without changing retained records. |

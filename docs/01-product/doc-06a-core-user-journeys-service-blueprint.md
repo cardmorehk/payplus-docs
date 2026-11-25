@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06A
 title: Core User Journeys & Service Blueprint
-version: 2.1.0
+version: 4.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-17
+last_updated: 2026-11-24
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06A` |
 | **Title** | Core User Journeys & Service Blueprint |
-| **Version** | `2.1.0` |
+| **Version** | `4.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-17` |
+| **Last Updated** | `2026-11-24` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -184,7 +184,7 @@ The MVP must support the following essential journeys:
 
 ### Progressive Account Creation and Financial Activation
 
-DOC-06B Sections 5.0.1–2 own the adopted `ENTRANCE-ROOT` Splash. Public/ineligible Start opens the existing Login/Create sheet; its choices enter the existing `AUTH-LOGIN` / `AUTH-REGISTRATION` family. Only a valid remembered signed-in session with configured Login PIN and owner-required verification context uses Start directly to `AUTH-LOGIN-FAST` PIN without the chooser. Start works during the artwork; dismissal returns to the same Splash without authentication or another business effect. Ordinary secure approved-session handling remains unchanged. Full Login uses Phone/Email destination-specific OTP views and Google/Apple; remembered Login PIN/previously enabled biometrics remain separate from Full Login, App Lock and Payment Passcode. The independent public-promotion/detail contract supplies no current Splash caller or build dependency.
+DOC-06B Sections 5.0.1–2 own the current static `ENTRANCE-ROOT` Splash and immediately usable Start; animation/playback timing is not required. Public/ineligible Start opens the existing Login/Create sheet into the `AUTH-LOGIN` / `AUTH-REGISTRATION` family. On a cold process restart, a still-valid signed-in session with current eligible account/device and configured Login PIN uses Splash only for bootstrap/loading/authority checks, then automatically opens existing `AUTH-LOGIN-FAST` Login PIN without Start or a chooser. With the process still alive and the same eligible session, background under three minutes returns directly to the permitted original context after safety revalidation without a routine PIN solely for that interval; at three minutes or more existing lock/PIN rules apply. Process death within three minutes remains cold. Independent mandatory assurance, existing locked state, remasking and secret clearing remain; signed-out or expired-session entry on the same known trusted device uses ordinary Phone/Email OTP, while a new or no-longer-trusted device requires the separate fresh other-contact proof. Google/Apple entry and linking/unlinking are deferred for current work and enablement, with future provider contracts retained. No new hide/disable presentation or session lifetime is selected. Dismissal changes no authority; the separate public-promotion/detail contract still supplies no current Splash caller.
 
 New Phone/provider registration joins verified phone → required name/email/optional invitation → required current email proof where needed → mandatory matching Login PIN → explicit Terms/Privacy → confirmed restricted-account creation. Provider-confirmed unchanged verified email needs no new OTP; missing/changed/unconfirmed email does. No password or gender requirement is inserted. Uniqueness, stable provider identifiers, no email-based merging, non-reserving attempts and confirmed-creation-only attribution remain. Stale purpose/recipient/attempt/data proofs cannot verify a new context; unknown send/create reconciles the same operation without automatic duplicate effects.
 
@@ -192,7 +192,7 @@ Account Created Done opens shared identity directly and returns to Done. Later u
 
 DOC-06B defines detailed route behavior; DOC-15 privacy/account handling and DOC-19 enforcement remain authoritative. Existing one-month Fast Login eligibility, authenticated `ACCOUNT-SECURITY` password controls and optional `AUTH-RECOVERY` capabilities are not silently replaced by an OTP input specimen.
 
-Authentication Outcomes, permitted Resolutions, user-facing communication, notification and audit meaning remain distinct. Shared account/contact/passcode support returns preserve context, never authenticate or submit automatically. Email change follows double NEW email → payment passcode/approved current reauthentication → NEW-email OTP → confirmed update; phone replacement and Payment Passcode Reset retain separate assurance. First-time identity requires no existing passcode; Verified remains non-navigable unless an owner-required update permits action.
+Authentication Outcomes, permitted Resolutions, user-facing communication, notification and audit meaning remain distinct. Shared account/contact/passcode support returns preserve context, never authenticate or submit automatically. Email change follows double NEW email → payment passcode/approved current reauthentication → NEW-email OTP → confirmed update; phone replacement and Payment Passcode Reset retain separate assurance. First-time identity requires no existing passcode. Customer Update Identity entry is cancelled: historical `Update Required` and owner-permitted staff reset/dual-control facts do not create a current customer update-capture action or voluntary re-verification.
 
 ### Common Account Journey
 
@@ -239,6 +239,33 @@ The Payer journey may begin when:
 - the payer returns to view status or history.
 
 ---
+
+#### Account operations and original-result recovery
+
+| Actor and intent | Frontstage and return | Backstage/control handoff |
+| --- | --- | --- |
+| Prospective Payer edits a verified registration contact | Show the relevant field/proof requirement without discarding other valid non-secret input. Restoring an old value does not revive withdrawn proof. Reopening after uncertain creation checks the original attempt before another creation. | DOC-06B/DOC-15 retain purpose/revision and dependency rules, non-reserving attempts and one confirmed creation. Future unchanged provider-confirmed email proof remains an exception only in its applicable deferred provider branch. |
+| Existing Payer enters or resumes access | Retain the valid-session PIN versus known-device ordinary OTP versus new-device fresh other-contact distinction. A field error or tab switch cannot silently select another account. | Current backend authority, mandatory risk/inactivity/device gates and the existing independent-tab rules apply; no routine user-selectable Two-Step option is offered. |
+| Restricted Payer verifies a missing first phone | Use the existing first-phone flow and return to its actual caller without demanding a Payment Passcode not yet created. | This is distinct from pre-account registration and replacement of a verified phone; current format, uniqueness and possession requirements still apply. |
+| Payer changes contact, login password or Payment Passcode | Preserve the original operation/recovery reference where restart recovery requires it. Pending/unknown results remain unconfirmed; query that exact result before another write. Show an owner-permitted Retry only after the backend establishes that the original cannot still apply or supplies a safe continuation. | Late or superseded results cannot overwrite newer facts. Existing contact/passcode assurance, actor/account/session checks, history and notification owners remain authoritative; no new API or storage mechanism is selected. |
+| Payer cannot use a required registered channel | Offer the existing capability-aware controlled Support route, preserving the permitted case/operation reference and safe actual-caller return. | Authorised staff may handle only the owner-permitted case for its approved purpose. Support cannot bypass proof, assign a secret, directly set Verified or create a normal session without the required authority. |
+| Account/session changes or an old reply arrives | Do not restore old protected content or execute a stale effect. Re-enter only through the current permitted caller after revalidation. | Navigation preserves intent, not security authority; the applicable backend and feature guards enforce current scope. |
+
+#### Privacy request, staff case work and local Copy journey
+
+This is one request-centred service journey, not a new route, request type, staff permission model or machine-state taxonomy. DOC-15 owns privacy purpose/access/correction meaning; DOC-22 owns only permitted staff execution; DOC-06B owns the pages, child invocation and return.
+
+| Actor and step | Frontstage/result | Backstage and preserved boundary |
+| --- | --- | --- |
+| Payer requests permitted data or correction | Confirm the applicable scope, then show the original request and its current permitted state. Unknown submission checks that same operation. | Preserve request identity, owner purpose, notice/basis and history; no duplicate request is created by reopening or Retry. |
+| Authorised staff takes or transfers the exact request | Staff work identifies the responsible owner, reason and next step. | Assignment/review is purpose- and authority-checked under DOC-22; it grants no generic record access or new staff grade. |
+| Staff requests lawful supplementary information | Payer sees the current safe prompt and only the permitted action. | Preserve the question, purpose and current request basis without exposing internal notes or another person's data. |
+| Payer supplies and resubmits information | Continue the same request when the current owner permits it; reject stale prompt, wrong account or superseded context safely. | Supplement and resubmission history remain explainable; no new request or invented persistent status is needed. |
+| Staff records the correction/result | Payer sees the permitted completed, partial or unable-to-complete result, not an invented outcome. | Preserve original/corrected references and processing basis; case completion does not itself change Identity, Payment, Evidence or other owner truth. |
+| Payer chooses Copy for a current eligible completed export | Choose a local folder for saving to the phone; no in-App file viewer is required. | This is a child action of that original request, bound to its current export, account, session and caller. |
+| Payer completes export assurance | Complete fresh phone and email verification for this export purpose. If an existing session lock interrupts, the original PIN path resumes the same eligible child context. | Picker backgrounding does not create a new universal PIN gate. No proof/download effect starts merely by unlocking; revalidate the current request and authority. |
+| App obtains and saves the permitted file | Report save success only after actual permitted write completion. A failed/unknown result keeps truthful recovery of the original action. | Protected, time-limited authenticated access remains required; no file format, native path, expiry number or once-ever copy quota is selected. |
+| Network is temporarily unavailable, or user returns/cancels | Check Network offers the permitted Retry or Cancel. Visible/system Back and Cancel return to the same original request; they do not cancel the request or fabricate save success. | Retry resumes the safe interrupted step after revalidation. Foreign, expired or replacement-session context cannot reuse a picker result, proof or download authority. |
 
 #### Payee Recipient Boundary
 
@@ -340,7 +367,7 @@ MVP evidence may include:
 | --- | --- |
 | Evidence boundary | Evidence supports a controlled Bill Category or separate Rent journey. Evidence truth, acceptance and matching remain with DOC-12; Evidence alone never creates eligibility outside the approved product boundary. |
 | Evidence linked | Evidence links to the Bill/Rent source and downstream Payment Domain lineage; Checkout executes only through DOC-09 Payment Obligation controls. |
-| OCR/autofill | Where enabled, extracted fields remain proposals for deliberate review. Bill B/D and upfront unselected interval are required under DOC-06C; failed read is not empty/success. The existing valid-D/missing-B reminder-only exception is not new capture, material source Edit, Evidence acceptance or C1 renewal. |
+| OCR/autofill | Where enabled, extracted fields remain proposals for deliberate review. Bill B/D and upfront unselected interval are required under DOC-06C; failed read is not empty/success. The existing valid-D/missing-B reminder-only exception is not new capture, material source Edit, Evidence acceptance or payment-limit evaluation/reservation. |
 | User correction | Users must be able to correct autofilled fields before submission. |
 | Extractable vs displayable | Sensitive extracted fields may be stored under controls without being shown broadly in UI. |
 | Duplicate warning | Duplicate or reused Evidence may produce a DOC-12/DOC-14-owner-approved Payer warning or bounded Admin-review handoff, subject to DOC-15 privacy controls. |
@@ -667,6 +694,8 @@ Core journey open questions should remain here when they affect Payer journeys, 
 ## 7. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.0.0 | 2026-11-24 | Aligned automatic qualifying cold PIN and under-three-minute live-process return versus existing lock rules; preserved authority, caller and secret-cleanup guards and narrowed reminder-only limit wording. |
+| 3.0.0 | 2026-11-23 | Consolidated current account entry/cancellations and provider deferral, original-operation recovery, and complete Payer/staff privacy case/local-Copy journeys through existing domain, permission, history and acceptance owners without implementation or native-delivery claims. |
 | 2.1.0 | 2026-11-17 | Aligned only the entry journey to reviewed DOC-06B Splash/Start public choices and conditional direct remembered-session PIN; preserved existing authentication, registration, return and financial controls without a current Splash promotion dependency. |
 | 2.0.0 | 2026-11-16 | Retired deliberate deferred setup/action journeys and narrowed current Checkout return, revalidation and authorization coverage while retaining open detailed owner evidence. |
 | 1.3.0 | 2026-11-16 | Aligned current product branding and applicable current document-title references without changing product or control meaning. |

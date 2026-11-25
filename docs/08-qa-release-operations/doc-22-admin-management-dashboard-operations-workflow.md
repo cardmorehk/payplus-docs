@@ -1,7 +1,7 @@
 ---
 document_id: DOC-22
 title: Admin Management Dashboard & Operations Workflow
-version: 2.0.0
+version: 2.2.0
 status: Founder Working Baseline
 owner: Operations / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Operations Lead
   - Compliance Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-23
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-22` |
 | **Title** | Admin Management Dashboard & Operations Workflow |
-| **Version** | `2.0.0` |
+| **Version** | `2.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Product |
 | **Reviewers** | Product Lead<br>Operations Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Security Lead<br>Engineering Lead<br>Data Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Operations Lead<br>Compliance Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-23` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -143,6 +143,18 @@ Within specifically owner-permitted case handling, record who acted, when, why, 
 
 For C1 configuration, DOC-05 Section 7.2 owns the sole Category value/policy table under designated product/risk authority. DOC-22 executes only authorized backend configuration; 0 disables only that Category's C1. Preserve actor/time, old/new values, version and then-effective evaluation basis without rewriting old evaluations. This does not choose an Admin grade, UI, schema, range/precision/FX rule or change mechanism, nor delegate policy authority to Ops/Admin.
 
+### 17.1 Execution boundary for an owner-authorized setting
+
+Apply DOC-16 Section 4.5 to a setting only within the capability and effective scope its source owner has already authorized. Configuration location, a database row or a variable value does not create Admin edit permission. A system operating parameter defaults to controlled configuration unless an explicit requirement permits Admin editing; fixed gates, ranges, rules and permissions remain binding.
+
+- Use one editable source per setting and effective scope: controlled configuration or the authoritative backend operation used by the authorized Admin capability. Frontend displays, published snapshots and caches are readers, not second editors.
+- For editing-source migration, compare the candidate read-only first and disable the former editing path before enabling its replacement. The real consumer must use one effective source; parallel editable fallbacks must not remain active.
+- Where Admin editing is expressly required, later execution must demonstrate applicable validation and permission checks, publication, readback, actual consumer effect, audit and owner-permitted rollback. A form, Save response, stored row or version string alone does not establish completion.
+- State actual application/effective-time and reload/restart behavior under the technical owner's contract; do not promise universal hot reload. Preserve the basis and history of already-issued OTPs, proofs, sessions and confirmed financial facts. A value change alone cannot extend an issued capability, defeat revocation or rewrite history.
+- Rollback publishes a permitted prior value as a new version instead of overwriting history, and remains subject to current owner policy and authority.
+
+This is execution of an existing owner-permitted capability, not a new role, permission, generic configuration catalogue, override, queue or approval gate. DOC-18 retains historical-basis/explainability meaning; DOC-15 and DOC-19 retain approved-purpose access and security enforcement. Exact settings, code paths, APIs, schema, technical locks, timers and operating procedures remain with their existing owners and implementation guidance.
+
 ## 18. Campaign, Promotion, Coupon, Voucher, Reward, and Referral Operations
 
 DOC-13 owns promotion, offer, referral, qualification, entitlement and Reward truth. DOC-22 may execute an expressly owner-permitted operational workflow and record approved evidence only; it does not define campaign, eligibility, placement, entitlement, Reward, approval or presentation policy.
@@ -192,6 +204,16 @@ DOC-13 owns Reward truth and any lifecycle outcome. DOC-22 may execute only an e
 
 DOC-08 owns notification identity, eligibility, recipients, channels, templates, preferences and delivery. DOC-06B owns routes; domain owners own status; DOC-15 owns approved-purpose retention/access; DOC-18 owns business-recording and explainability obligations, while technical representation remains separately gated. DOC-22 may execute an expressly owner-permitted workflow and record operational evidence without defining an event, category, route, status, channel, template, schedule, provider, retention or notification mechanism.
 
+### 18.10 Eligible App-copy publication execution
+
+DOC-07 Section 17.1 owns the bounded publication contract for eligible already owner-approved Copy and meaning-preserving Locale Variants; DOC-16 Section 4.6 owns the reader/publication/backend architecture boundary. DOC-22 executes only that specifically authorized publication capability using applicable existing authority. This is not a universal CMS or permission to edit every App string, Semantic, Disclosure, CTA intent, workflow, permission, policy, identity approval or financial fact. Unapproved or `TBD` expression cannot be published as approved content; notification-channel expression retains DOC-08 and the open TA-21 boundary.
+
+The permitted execution must validate publication eligibility, approved expression, supported variables/languages and App compatibility; enforce applicable permissions; publish an immutable version; and evidence readback and the actual compatible App-consumer effect. The App reader, offline cache, published snapshot and same-source read-only initial bundle are not additional editors. Unsupported or malformed content and current material content unavailable for a protected action retain DOC-07's safe handling rather than a guessed expression or silent continuation.
+
+An owner-permitted rollback republishes permitted prior expression as a new version without overwriting history, prior terms/consent, confirmed quotes, issued notifications, evidence or authorization/acceptance bases. It must not restore content no longer lawful/approved or revive expired/revoked authority. Existing domain truth and current action/assurance checks remain authoritative; publication is not a business operation result.
+
+Exact operational actors, roles, permissions, approval screens/procedures, activation and rollback mechanisms, API/schema, technical representation and implementation remain open under their existing owners. DOC-18 supplies business-recording and explainability obligations, not a new technical representation; DOC-20 requires later publication, negative-permission, compatible/old-App, offline/malformed, consumer-effect and versioned-rollback evidence. This section does not claim that publication, staff execution or App behavior is implemented or ready.
+
 ## 19. Audit Logging Requirements
 
 ## 20. Notifications and Escalations
@@ -208,21 +230,31 @@ DOC-16 owns architecture and trust-boundary requirements, DOC-15 owns approved-p
 
 DOC-15 owns data classification, approved-purpose access, masking, visibility and retention requirements; DOC-18 owns business-recording, history and explainability obligations, not technical representation. DOC-22 may execute only a specifically owner-permitted workflow, presentation or retrieval using approved facts and must not establish fields, visibility, queue, reveal, export, audit, evidence, deletion or permission requirements.
 
+For the DOC-15-owned privacy-request purpose and DOC-06A service journey, authorised staff may assign/transfer and review the exact request, request lawful supplementary information and record the permitted correction/result with its processing basis. Customer supplement/resubmission continues that same request and current permitted prompt. Enforce current actor, purpose, authority, masking and request context at each operation; stale, competing or foreign work cannot silently apply. Assignment does not grant generic history access, a new staff grade or a new queue/permission model. Preserve original/corrected references and permitted actor/time/reason/owner/follow-up history under DOC-18 without selecting fields, machine enums or audit storage.
+
+Staff handling does not directly set Identity Verified, reopen the cancelled customer Update Identity feature, alter financial/Evidence truth or erase prior decisions. Existing separately owner-permitted identity reset and required dual control remain; a historical `Update Required` record is not a customer capture action. Unavailable registered-channel Support may handle only its expressly permitted case and assurance, not bypass proof or read/choose a user's secret. Unknown staff/account/privacy operations retain their original reference and require authoritative reconciliation before a new effect.
+
+Preparing or completing a privacy case is distinct from the customer's local Copy child. Current export availability, export-purpose phone/email verification, protected authenticated access and same-account/session/request/caller checks remain DOC-15/DOC-06B requirements. Staff cannot waive them or infer a saved file from a release/response. Local Copy cancellation/Back/network recovery does not cancel the persistent request. Detailed acceptance is in DOC-06D/DOC-20; native/platform and operating evidence is still required, not claimed by this execution contract.
+
 ## 25. Monitoring and Incident Response Linkage
 
 DOC-21 owns monitoring, incident, support, escalation and closure evidence. DOC-22 may perform only an expressly owner-permitted operational action and record its approved result. It must preserve the local authoritative fact, must not treat a handoff or projection as domain truth, and must route retry, recovery, reconciliation or security concerns to the applicable DOC-16/DOC-17/DOC-18/DOC-19 and domain owners.
 
 ## 26. MVP Acceptance Criteria
 
-Detailed acceptance and UAT evidence belong to DOC-20. This document supplies only the owner-permitted execution boundary: an Admin workflow may execute an approved owner outcome, but cannot create source truth, acceptance criteria, route, presentation, publication, notification, data, permission, audit or security requirements.
+Detailed acceptance and UAT evidence belong to DOC-20. This document supplies only the owner-permitted execution boundary, including Sections 17.1 and 18.10: an Admin workflow may execute an approved owner outcome or bounded publication requirement, but cannot independently create source truth, acceptance criteria, route, presentation, publication policy, notification, data, permission, audit or security requirements. Later evidence must show real readback/consumer effects and owner-permitted new-version rollback, not just a stored row or successful Save.
 
 ## 27. Open Questions
 
 Exact Admin workflow, queue, permission, approval, history presentation/retrieval, technical, monitoring and implementation detail remains open with the applicable formal owners. These open matters do not authorize DOC-22 to establish generic access or mechanics, or product, security, privacy, route, notification, source, payment, Payout, risk or representation policy.
 
+The bounded privacy-request execution meaning above is accepted; remaining exact roles, procedures, UI, technical representation and operating evidence are not new unresolved product votes or permission grants.
+
 ## 28. Revision History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 2.2.0 | 2026-11-23 | Added only owner-permitted privacy request assignment/supplement/result execution and account/support/Copy handoffs, preserving purpose, current authority, original-operation history, staff reset controls and open mechanisms without new roles, permissions or truth overrides. |
+| 2.1.0 | 2026-11-20 | Added execution-only handoffs for a single editable configuration source and eligible owner-approved App Copy/Locale publication, real-consumer/readback evidence and new-version rollback while preserving open roles/permissions, owner policy and historical bases. |
 | 2.0.0 | 2026-11-16 | Bounded authorized C1, specified Payout exception, distinct-person approval, CS/fee-record and manual-bank-evidence execution while retiring Instruction operations and preserving owner policy/access boundaries. |
 | 1.1.0 | 2026-11-16 | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 1.0.3 | 2026-08-27 | Limited history presentation/retrieval to specifically owner-permitted execution, with no generic Admin access or mechanics, and aligned DOC-18's business-only recording boundary. |

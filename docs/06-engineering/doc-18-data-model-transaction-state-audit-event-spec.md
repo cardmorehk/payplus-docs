@@ -1,7 +1,7 @@
 ---
 document_id: DOC-18
 title: Data Model, Transaction State, Audit Event & Reporting Specification
-version: 3.0.0
+version: 3.1.0
 status: Draft
 owner: Engineering / Data
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Engineering Lead
   - Data Lead
-last_updated: 2026-11-16
+last_updated: 2026-11-24
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-18` |
 | **Title** | Data Model, Transaction State, Audit Event & Reporting Specification |
-| **Version** | `3.0.0` |
+| **Version** | `3.1.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Data |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Data Lead<br>Privacy Lead<br>Security Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Data Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-11-24` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-23 Engineering Core<br>DOC-24 Payment Confirmation & Financial-Effect Integrity Engineering Spec<br>DOC-25 Settlement, Payout & Reconciliation Integrity Engineering Spec |
 
@@ -223,7 +223,7 @@ This table is the positive coverage record for the complete settled Bill/Rent fa
 | Bill Payee bank account number | Direct Founder correction authority; DOC-05; DOC-06C; DOC-10; DOC-12; DOC-15 | CardMore must remember and explain Payee bank account number as a material Bill fact and its provenance, subject to DOC-15 privacy/access/masking/retention treatment and DOC-10 effective destination, Payout, and reconciliation authority. |
 | Bill remark | Direct Founder correction authority; DOC-05/06C owner boundary | CardMore must remember and explain a supplied remark and its provenance while treating it as normally non-material unless an applicable owner rule expressly makes it material for a defined purpose. |
 | Bill materiality | Direct Founder correction authority; DOC-05; DOC-06C; DOC-07; DOC-09; DOC-10; DOC-12 | CardMore must remember and explain that Category, Bill date, declared purpose, economic Payee, Bill amount, Payee bank name, bank code, and bank account number are material facts, while a remark is normally non-material, together with the owner treatment applied to any change. |
-| C1/G1/G2 trigger reason and highest-tier evaluation | DOC-05; DOC-06C; DOC-09; DOC-10; DOC-12; DOC-14 | CardMore must remember and explain each trigger reason, highest-tier result, facts, owner authority and then-effective evaluation basis. C1 consumes the sole DOC-05 table/current configuration, including enabled versus 0-disabled meaning, source Bill Amount at Save and selected principal/allowed prepayment aggregate at Pay; no duplicated value table or technical treatment is defined here. |
+| C1/G1/G2 trigger reason and highest-tier evaluation | DOC-05; DOC-06C; DOC-09; DOC-10; DOC-12; DOC-14 | CardMore must remember and explain each trigger reason, highest-tier result, facts, owner authority and then-effective evaluation basis. Current Pay consumes the sole DOC-05 C1 table/configuration, enabled versus 0-disabled meaning and selected principal/allowed prepayment aggregate; G2 adds only proposed principal not already counted in confirmed monthly usage. Current Add/Save has no C1/G1/G2 admission evaluation or payment-value/count reservation. Preserve genuine historical Save evaluations/rejections and their then-effective rule/configuration basis, rather than erasing them or presenting them as current policy. No duplicated value table, field, event or technical treatment is defined here. |
 | C1 configuration history | DOC-05; DOC-14; DOC-22 execution only | Preserve actor, time, old/new values, configuration version and the then-effective basis used by each evaluation. Later changes do not rewrite prior evaluations, Tier outcomes or financial history; exact configuration schema and mechanism remain separately authorized. |
 | Bill Tier 1/2/3 recording | DOC-05; DOC-06C; DOC-09; DOC-10; DOC-12; DOC-14 | CardMore must remember and explain the owner-defined Tier 1, Tier 2, or Tier 3 treatment, applicable Declaration, Evidence-presence, Evidence-acceptance, approval, Payment, and Payout relationships, and the then-effective basis without turning Tier into generic readiness. |
 | Bill Evidence presence, acceptance, and financial consequence separation | DOC-05; DOC-06C; DOC-09; DOC-10; DOC-12; DOC-14 | CardMore must remember and explain Evidence presence separately from processing and owner acceptance, and each separately from Payment admission, payer authorization, confirmed Payment, Payout hold or release, reconciliation, and other owner consequences. |
@@ -689,6 +689,7 @@ No open dependency authorizes DOC-18 to infer missing owner truth or technical d
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.1.0 | 2026-11-24 | Canonical Writer | Synchronized current Pay-only limit and non-double-counted G2 recording inputs while preserving historical C1 Save rejections and then-effective basis; no representation, schema, event or storage choice. |
 | 3.0.0 | 2026-11-16 | Product Documentation Team | Recorded accepted C1 configuration history, retired Instruction producer, separate Evidence exception/approval and CS/fee/manual-bank-evidence meaning without selecting technical representation or rewriting history. |
 | 2.1.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 2.0.1 | 2026-08-30 | Product Documentation Team | Aligned the reviewed Engineering Core and two bounded Engineering Specifications as DOC-18 consuming-document handoffs without changing business-recording truth or authorizing representation, implementation, acceptance, enablement, or launch. |
