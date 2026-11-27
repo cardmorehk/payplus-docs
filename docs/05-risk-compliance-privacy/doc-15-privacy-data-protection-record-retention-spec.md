@@ -1,7 +1,7 @@
 ---
 document_id: DOC-15
 title: Privacy, Data Protection & Record Retention Specification
-version: 3.0.1
+version: 4.0.0
 status: Founder Working Baseline
 owner: Privacy / Compliance
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Privacy Lead
   - Compliance Lead
   - Security Lead
-last_updated: 2026-11-25
+last_updated: 2026-11-27
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-15` |
 | **Title** | Privacy, Data Protection & Record Retention Specification |
-| **Version** | `3.0.1` |
+| **Version** | `4.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Privacy / Compliance |
 | **Reviewers** | Product Lead<br>Privacy Lead<br>Compliance Lead<br>Risk Lead<br>Security Lead<br>Engineering Lead<br>Data Lead<br>Operations Lead<br>Legal Lead |
 | **Approvers** | Project Owner<br>Privacy Lead<br>Compliance Lead<br>Security Lead |
-| **Last Updated** | `2026-11-25` |
+| **Last Updated** | `2026-11-27` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -450,7 +450,7 @@ Requirements:
 
 DOC-21 may consume permitted operational evidence for support and incident handling but creates no access, presentation or retrieval authority. DOC-22 may execute only a specifically owner-permitted workflow. Detailed mechanics remain open and do not grant either document generic access.
 
-Within the approved privacy-request purpose, authorised staff may assign/transfer and review the exact request, ask for lawful supplementary information and record its correction/result and processing basis. The customer supplies/resubmits against the same current request and permitted prompt, not a replacement request. Validate current actor, purpose, authority and request context; stale or foreign supplements cannot apply. Preserve original/corrected references, permitted history and partial/unable-to-complete qualifications. Completion does not itself change Identity, Evidence, Payment or other owner truth. DOC-22 defines only the bounded execution; no new staff grade, generic query permission, queue or machine-state enum is supplied here.
+Privacy-request assignment and transfer are retired. Staff holding active read permission for an approved privacy-request purpose share the request list for that purpose, with applicable request-kind and field restrictions. The same current purpose, request-kind and field restrictions apply when reading the exact request. Staff holding the corresponding action permissions may review the exact request, ask for lawful supplementary information and record its correction/result and processing basis. Retain existing assignment history under its original access and retention obligations. The customer supplies/resubmits against the same current request and permitted prompt, not a replacement request. Validate current actor, purpose, authority and request context; stale or foreign supplements cannot apply. Preserve original/corrected references, permitted history and partial/unable-to-complete qualifications. Completion does not itself change Identity, Evidence, Payment or other owner truth. DOC-22 defines only the bounded execution; no new staff grade, generic query permission, queue or machine-state enum is supplied here.
 
 Local Copy stays bound to the original request, current export, account, session and caller. A temporarily unavailable network permits safe Check Network/Retry/Cancel handling without cancelling the persistent request or duplicating confirmation/release. Save success requires an actual permitted write, not initiation, an HTTP response or an unknown result. An existing lock may require the original Login PIN during interruption; it is not a new PIN gate for every native picker background. Same-session continuation revalidates; expired, foreign or replacement-session context cannot reuse the old picker/proof/download authority. No file format, platform path, expiry value or copy quota is selected. The export proof rule does not change ordinary login, contact-change or Payment Passcode proof purposes, and their codes cannot be silently reused for it.
 
@@ -606,6 +606,7 @@ It should not become:
 ## 20. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 4.0.0 | 2026-11-27 | Canonical Writer | Retire active privacy assignment/transfer in replacement and adopt staff shared lists within an authorized read purpose. |
 | 3.0.1 | 2026-11-25 | Canonical Writer | Made the accepted local-Copy sequence explicit: folder selection, both fresh export-purpose proofs before protected file download, then save; preserved request, scope, interruption, PIN/caller and actual-write safeguards. |
 | 3.0.0 | 2026-11-23 | Privacy / Compliance | Recorded current account cancellations/provider deferral, original-operation and configuration-basis protection, bounded privacy case work and authenticated phone-local Copy with fresh export proof and scoped interruption/return, preserving history, staff reset controls and separately owned mechanisms. |
 | 2.3.0 | 2026-11-20 | Privacy / Compliance | Aligned independent Full Login proof/resend and one-account/fresh new-device purposes with approved route behavior, preserving privacy-safe business history, secret minimization, existing other-flow controls and open technical representation without a fixed timer or Admin right. |

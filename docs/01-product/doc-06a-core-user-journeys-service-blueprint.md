@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06A
 title: Core User Journeys & Service Blueprint
-version: 4.0.0
+version: 5.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-24
+last_updated: 2026-11-27
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06A` |
 | **Title** | Core User Journeys & Service Blueprint |
-| **Version** | `4.0.0` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-11-27` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -258,7 +258,7 @@ This is one request-centred service journey, not a new route, request type, staf
 | Actor and step | Frontstage/result | Backstage and preserved boundary |
 | --- | --- | --- |
 | Payer requests permitted data or correction | Confirm the applicable scope, then show the original request and its current permitted state. Unknown submission checks that same operation. | Preserve request identity, owner purpose, notice/basis and history; no duplicate request is created by reopening or Retry. |
-| Authorised staff takes or transfers the exact request | Staff work identifies the responsible owner, reason and next step. | Assignment/review is purpose- and authority-checked under DOC-22; it grants no generic record access or new staff grade. |
+| Authorised staff opens the exact request from the shared list for the permitted purpose | Staff work records the processing actor, reason and next step. | The shared list checks current purpose-bound read permission; review and other actions use their own DOC-22 permission. Preserve historical assignment records under the applicable access rules. |
 | Staff requests lawful supplementary information | Payer sees the current safe prompt and only the permitted action. | Preserve the question, purpose and current request basis without exposing internal notes or another person's data. |
 | Payer supplies and resubmits information | Continue the same request when the current owner permits it; reject stale prompt, wrong account or superseded context safely. | Supplement and resubmission history remain explainable; no new request or invented persistent status is needed. |
 | Staff records the correction/result | Payer sees the permitted completed, partial or unable-to-complete result, not an invented outcome. | Preserve original/corrected references and processing basis; case completion does not itself change Identity, Payment, Evidence or other owner truth. |
@@ -694,6 +694,7 @@ Core journey open questions should remain here when they affect Payer journeys, 
 ## 7. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.0.0 | 2026-11-27 | Record the privacy shared-purpose staff list and original-request workflow in the accepted replacement. |
 | 4.0.0 | 2026-11-24 | Aligned automatic qualifying cold PIN and under-three-minute live-process return versus existing lock rules; preserved authority, caller and secret-cleanup guards and narrowed reminder-only limit wording. |
 | 3.0.0 | 2026-11-23 | Consolidated current account entry/cancellations and provider deferral, original-operation recovery, and complete Payer/staff privacy case/local-Copy journeys through existing domain, permission, history and acceptance owners without implementation or native-delivery claims. |
 | 2.1.0 | 2026-11-17 | Aligned only the entry journey to reviewed DOC-06B Splash/Start public choices and conditional direct remembered-session PIN; preserved existing authentication, registration, return and financial controls without a current Splash promotion dependency. |

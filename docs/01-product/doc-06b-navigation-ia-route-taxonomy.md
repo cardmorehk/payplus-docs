@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 6.0.1
+version: 6.0.2
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-25
+last_updated: 2026-11-27
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `6.0.1` |
+| **Version** | `6.0.2` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-25` |
+| **Last Updated** | `2026-11-27` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -1838,7 +1838,7 @@ Only genuine optional choices may use toggles. Launch-capable categories are dir
 
 Notification-channel selection remains in `NOTIFICATION-SETTINGS`; Privacy & Data owns the underlying consent or approved-purpose choice. Directly editable profile fields hand off to `ACCOUNT-PROFILE`. Correction of KYC, verified, historical, payment, payout or Evidence data uses the governed correction request and preserves original audit history. It does not reopen the cancelled customer Update Identity capture. Historical identity outcomes and separately owner-permitted staff reset/dual control remain; no voluntary re-verification or direct Verified assignment follows from case completion.
 
-Privacy-request history and detail are route-local presentations, not new routes. Labels remain `Submitted`, `In Progress`, `Action Required`, `Completed` and `Unable to Complete`; assignment, supplement and resubmission contexts do not select new machine enums. Detail shows permitted request scope, current state, safe current prompt/result and export availability. Internal queue/assignee/private-note detail remains withheld unless its owner permits it. Customer supplement/resubmission uses the same original request and current prompt/authority; wrong, stale or superseded context cannot create another request or apply an old answer. DOC-15 owns meaning and DOC-22 bounded staff execution.
+Privacy-request history and detail are route-local presentations, not new routes. Labels remain `Submitted`, `In Progress`, `Action Required`, `Completed` and `Unable to Complete`; supplement and resubmission contexts do not select new machine enums. Detail shows permitted request scope, current state, safe current prompt/result and export availability. The internal staff list, processing details, prior assignment history and private staff notes remain withheld unless their owner permits disclosure. Customer supplement/resubmission uses the same original request and current prompt/authority; wrong, stale or superseded context cannot create another request or apply an old answer. DOC-15 owns meaning and DOC-22 bounded staff execution.
 
 ###### Completed-request Copy and original-caller return
 
@@ -2565,6 +2565,7 @@ No numerical accessibility, performance, or usability threshold is established h
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.0.2 | 2026-11-27 | Clarify protected internal staff list, processing and prior assignment for the same privacy routes. |
 | 6.0.1 | 2026-11-25 | Clarified mandatory new-device verification without the cancelled routine Two-Step setting premise; preserved existing proof, assurance and cold/warm/caller controls. |
 | 6.0.0 | 2026-11-24 | Defined qualifying cold bootstrap-to-existing-PIN automatic entry without Start and live-process under-three-minute safe return versus existing at/over-three-minute lock rules, preserving public entry, current authority, lifetimes, remasking, secret clearing and protected-operation guards. |
 | 5.0.0 | 2026-11-23 | Applied current static-Splash/customer-update/routine-Two-Step cancellations and provider deferral; bounded registration and original-operation recovery; defined request-centred privacy case/phone-local Copy variants and caller/PIN/offline returns while preserving mandatory controls, staff reset conditions, historical facts and future contracts. |

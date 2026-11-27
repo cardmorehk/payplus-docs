@@ -1,7 +1,7 @@
 ---
 document_id: DOC-22
 title: Admin Management Dashboard & Operations Workflow
-version: 2.2.0
+version: 3.0.0
 status: Founder Working Baseline
 owner: Operations / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Operations Lead
   - Compliance Lead
-last_updated: 2026-11-23
+last_updated: 2026-11-27
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-22` |
 | **Title** | Admin Management Dashboard & Operations Workflow |
-| **Version** | `2.2.0` |
+| **Version** | `3.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Product |
 | **Reviewers** | Product Lead<br>Operations Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Security Lead<br>Engineering Lead<br>Data Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Operations Lead<br>Compliance Lead |
-| **Last Updated** | `2026-11-23` |
+| **Last Updated** | `2026-11-27` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -230,7 +230,7 @@ DOC-16 owns architecture and trust-boundary requirements, DOC-15 owns approved-p
 
 DOC-15 owns data classification, approved-purpose access, masking, visibility and retention requirements; DOC-18 owns business-recording, history and explainability obligations, not technical representation. DOC-22 may execute only a specifically owner-permitted workflow, presentation or retrieval using approved facts and must not establish fields, visibility, queue, reveal, export, audit, evidence, deletion or permission requirements.
 
-For the DOC-15-owned privacy-request purpose and DOC-06A service journey, authorised staff may assign/transfer and review the exact request, request lawful supplementary information and record the permitted correction/result with its processing basis. Customer supplement/resubmission continues that same request and current permitted prompt. Enforce current actor, purpose, authority, masking and request context at each operation; stale, competing or foreign work cannot silently apply. Assignment does not grant generic history access, a new staff grade or a new queue/permission model. Preserve original/corrected references and permitted actor/time/reason/owner/follow-up history under DOC-18 without selecting fields, machine enums or audit storage.
+For the DOC-15-owned privacy-request purpose and DOC-06A service journey, retire privacy-request assignment and transfer. Staff with current purpose-bound read permission use the shared list for that purpose and may open the exact request within their permitted request-kind and field scope. Require the corresponding action permission for review, a lawful supplement prompt, or recording a permitted correction/result and basis. Retain prior assignments as historical records under their existing access and retention rules. Customer supplement/resubmission continues that same request and current permitted prompt. Enforce current actor, purpose, authority, masking and request context at each operation; stale, competing or foreign work cannot silently apply. Protect the history under its existing access purpose and preserve actor, time and reason. Preserve original/corrected references and permitted actor/time/reason/owner/follow-up history under DOC-18 without selecting fields, machine enums or audit storage.
 
 Staff handling does not directly set Identity Verified, reopen the cancelled customer Update Identity feature, alter financial/Evidence truth or erase prior decisions. Existing separately owner-permitted identity reset and required dual control remain; a historical `Update Required` record is not a customer capture action. Unavailable registered-channel Support may handle only its expressly permitted case and assurance, not bypass proof or read/choose a user's secret. Unknown staff/account/privacy operations retain their original reference and require authoritative reconciliation before a new effect.
 
@@ -253,6 +253,7 @@ The bounded privacy-request execution meaning above is accepted; remaining exact
 ## 28. Revision History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 3.0.0 | 2026-11-27 | Replace active privacy assignment/transfer with same-purpose shared list and current per-action enforcement. |
 | 2.2.0 | 2026-11-23 | Added only owner-permitted privacy request assignment/supplement/result execution and account/support/Copy handoffs, preserving purpose, current authority, original-operation history, staff reset controls and open mechanisms without new roles, permissions or truth overrides. |
 | 2.1.0 | 2026-11-20 | Added execution-only handoffs for a single editable configuration source and eligible owner-approved App Copy/Locale publication, real-consumer/readback evidence and new-version rollback while preserving open roles/permissions, owner policy and historical bases. |
 | 2.0.0 | 2026-11-16 | Bounded authorized C1, specified Payout exception, distinct-person approval, CS/fee-record and manual-bank-evidence execution while retiring Instruction operations and preserving owner policy/access boundaries. |

@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06D
 title: UX Requirements, Acceptance Criteria & Test Matrix
-version: 4.0.0
+version: 5.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-24
+last_updated: 2026-11-27
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -32,12 +32,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06D` |
 | **Title** | UX Requirements, Acceptance Criteria & Test Matrix |
-| **Version** | `4.0.0` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>QA Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-11-27` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -354,7 +354,7 @@ These source-owned cases extend requirement-level coverage, not evidence that a 
 | Registration revision and original attempt | Edit verified ordinary phone/email, restore prior values and deliver old replies: incompatible proof stays withdrawn; valid non-secret fields/errors remain local and neutral. Reopening uncertain final creation reads the original attempt and creates at most one account. Preserve the future applicable unchanged-provider-email exception. |
 | Original account-operation result | Independently interrupt contact start/update, login-password, Payment Passcode and privacy confirmation. Persist required recovery reference before effect, query the exact result and permit a new write only after backend-safe disposition. Late/superseded results cannot overwrite newer facts/account/session. |
 | First missing phone and unavailable channel | First verification for an already-created restricted account needs no nonexistent passcode; replacement/Reset keep stronger separate proof. Controlled Support uses only the permitted reference/purpose/authority with no enumeration or bypass. |
-| Privacy Payer/staff case work | Assignment/transfer, review, lawful prompt, same-request customer supplement/resubmission and corrected-result/basis history work under current authority. Test stale prompt, competing/foreign context, partial/unable result and no direct Identity/financial truth change. Every branch requires actual client/backend evidence, not a generic success demo. |
+| Privacy Payer/staff case work | Verify that two distinct staff with the same active purpose-bound read scope see the same case set. Independently exercise list and detail denial for a wrong purpose or missing current read permission, applicable field limits and masking, and rejection of actions by read-only staff or staff missing the corresponding action permission. Verify review, lawful prompt, same-request customer supplement/resubmission, corrected-result/basis history and retention of prior assignments without new assignment or transfer. Test stale prompt, competing/foreign context, partial/unable result and no direct Identity/financial truth change. Every branch requires actual client/backend evidence, not a generic success demo. |
 | Phone-local Copy | For current eligible original request/export, choose LOCAL folder, complete fresh phone/email export proof, obtain protected file, save and return to the same request. Only actual write completion says saved; no App viewer, guessed format/path/expiry or new request is required. |
 | Offline, Back and existing PIN | At each affected network step, permitted Retry/Cancel and visible/system Back preserve original request/caller and truthful result. Existing lock/PIN may resume the same eligible child with no effect during unlock; it is not an always-new-PIN picker rule. |
 | Scope and unknown negatives | Expired/foreign/replacement-session context, stale picker/proof/reply and unknown release/write cannot copy or replay an unsafe effect. Reconcile original work; cancellation of the child is not cancellation of the request. Preserve current gates and privacy-safe history. |
@@ -405,6 +405,7 @@ The separate November 24 cold/warm policy comes from the explicit Founder instru
 ## 10. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.0.0 | 2026-11-27 | Require purpose-specific shared list and independent permission-denial evidence for privacy work. |
 | 4.0.0 | 2026-11-24 | Mapped Pay-only limits/no Add-Save reservation and non-double-counted G2, plus independent cold/warm/three-minute/invalid-context acceptance with existing authority, cleanup and no-effect safeguards; no test execution claimed. |
 | 3.0.0 | 2026-11-23 | Mapped current cancellations/provider subcase deferral and complete account/privacy recovery, staff case work and phone-local Copy acceptance, preserving compound current cases, historical IDs/statuses and future evidence distinctions without runtime claims. |
 | 2.1.0 | 2026-11-20 | Mapped independent ordinary Full Login tabs, resend/recipient/countdown boundaries, one-account concurrency and fresh other-registered-contact new-device proof to human-level acceptance, preserving PIN/other-flow purposes and unperformed runtime/provider evidence. |

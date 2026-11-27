@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 4.0.0
+version: 4.0.1
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-24
+last_updated: 2026-11-27
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `4.0.0` |
+| **Version** | `4.0.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-11-27` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -693,7 +693,7 @@ Multiple internal Outcomes may map to the same public-neutral message. The exact
 | --- | --- |
 | Full Login, registration and contact field error | Identify the safely correctable field/action and preserve other valid non-secret input/proof. In Full Login, associate Get Code/send or recipient-specific errors with the corresponding contact field and input/Verify/code errors with that tab's OTP field; preserve independent tabs and resend times. Neutral service-wide or unknown-operation feedback may remain page-level, not forced into a field or mislabelled bad code. Do not expose another account, revive withdrawn proof or claim an unknown operation failed. |
 | Original account/privacy operation | Distinguish pending, unknown, confirmed, superseded and authoritatively non-applicable results. Checking the original result is not a new submission; Retry may write only when the owner currently permits it. Closing a page does not undo a completed operation. |
-| Privacy supplement/result | Communicate the current permitted prompt and same-request resubmission or safe result. Assignment/internal notes remain private unless their owner permits disclosure. Partial is not full completion; a recorded correction does not itself change identity or financial truth or promise erasure/legal deadlines. |
+| Privacy supplement/result | Communicate the current permitted prompt and same-request resubmission or safe result. Historical assignment records and internal notes remain private unless their owner permits disclosure. Partial is not full completion; a recorded correction does not itself change identity or financial truth or promise erasure/legal deadlines. |
 | Privacy FILE Copy | Explain local-folder choice, fresh phone/email export-purpose verification, protected access and actual save result. This is not App Copy/Locale publication, ordinary-login proof, an in-App viewer requirement or a new privacy request. Initiated download, response success, cancelled/failed or unknown write must not say the file was saved. |
 | Offline, Back and PIN interruption | Use the current owner-permitted network-check/Retry/Cancel meaning and actual original-request return. Cancel does not cancel the persistent request. Existing lock/PIN handling may resume the same eligible account/session/caller child but cannot silently submit proof/download or reuse foreign, expired or replacement-session context. Do not imply every picker background requires a new PIN. |
 
@@ -938,6 +938,7 @@ DOC-07 is acceptable when:
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.0.1 | 2026-11-27 | Clarify privacy historical-assignment and internal-note disclosure protection. |
 | 4.0.0 | 2026-11-24 | Aligned source-owned Add/Save versus Pay explanation and superseded the C1 no-Save fallback; retained truthful independent failures/unknowns and qualified automatic cold PIN versus safe warm return without new copy IDs. |
 | 3.0.0 | 2026-11-23 | Aligned current account cancellations/provider deferral and bounded registration, original-operation, privacy case/local-file Copy meanings and safe returns, preserving disclosure and future contracts without new Copy IDs, mechanisms or runtime claims. |
 | 2.2.0 | 2026-11-20 | Aligned Full Login communication and acceptance to independent ordinary-tab codes, resend-only countdowns, one-account proof locking and freshly requested other-registered-contact new-device proof, preserving disclosure, PIN, unknown-result and other-flow boundaries without final Copy or timer claims. |

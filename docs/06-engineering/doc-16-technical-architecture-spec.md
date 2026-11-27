@@ -1,7 +1,7 @@
 ---
 document_id: DOC-16
 title: Technical Architecture Specification
-version: 0.4.0
+version: 0.5.0
 status: Draft
 owner: Engineering / Architecture
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Engineering Lead
   - Security Lead
   - Compliance Lead
-last_updated: 2026-11-20
+last_updated: 2026-11-28
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-16` |
 | **Title** | Technical Architecture Specification |
-| **Version** | `0.4.0` |
+| **Version** | `0.5.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Architecture |
 | **Reviewers** | Engineering Lead<br>Architecture Lead<br>Payments Lead<br>Security Lead<br>Privacy Lead<br>Data Lead<br>Operations Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Security Lead<br>Compliance Lead |
-| **Last Updated** | `2026-11-20` |
+| **Last Updated** | `2026-11-28` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -117,6 +117,8 @@ Technical recommendations must distinguish accepted requirements, assumptions, r
 ### 2.5 Bounded accepted architecture additions
 
 The Founder-authorized 2026-11-20 update adopts the stack in Section 11 and the UI-first responsibility, Flow coordination, single-session-authority, single-editable-configuration-source and eligible versioned App-copy contracts in Section 4. These additions preserve the existing modular core, trust boundaries, domain owners and protected controls. They do not authorize a new route, domain state, permission, authentication factor, external provider, exact API or schema, implementation, deployment, or readiness claim.
+
+The separately Founder-authorized R7 closeout, reaffirmed on 2026-11-28, also records the bounded Admin and Backend role-guide and operational-evidence handoff in Section 4.7. It requires durable normal/error logging independently of the business database and safe recovery of the original error report basis during database unavailability. These are architecture responsibilities and evidence obligations, not selection of the log carrier, format, schema, deployment, provider or implementation, or permission for generic staff access.
 
 The implementation repository maintains its actual folder tree, entry points, API contracts, concrete settings, generation inputs, technical locks and timers, patterns and tests. DOC-16 defines the responsibility and integrity contracts, not a second canonical code tree or framework API.
 
@@ -248,6 +250,18 @@ An installed App receives only content/data formats, screens and variants it alr
 
 Terms, consent notices, confirmed quotes, issued notifications and evidence retain their then-effective versions or snapshots under DOC-18's existing business-recording contract. If an action requires current material content and no lawful compatible version is available, it must not continue with a plausible stale substitute. DOC-07 owns communicated meaning, DOC-08 retains notification policy, DOC-15/DOC-19 constrain disclosure and access, and technical representation remains separately gated.
 
+### 4.7 Admin and Backend implementation handoff
+
+The CardMore R7 implementation handoff expresses these architecture responsibilities in four role guides. The common guide gives source, change and verification rules. The App guide describes the UI-first structure and Flow Engine. The Admin guide applies the same single-owner and recovery principles to named staff work, using Astryx for presentation and a single staff-session owner. The Backend guide defines public, App, and staff API boundaries, the responsible Rust operations, private database writes, and cross-layer acceptance. The implementation repository locks the handoff and maintains the actual folder map, standards, examples and tests.
+
+| Responsibility | Architecture requirement |
+| --- | --- |
+| Staff work and authorization | Navigation connects a permitted location to its page. One named work owner coordinates steps, original results, Back and recovery. A staff operation rechecks the current actor, purpose, capability, object and allowed fields on the Server. DOC-22 governs the work and DOC-15 and DOC-19 govern protected reading and action. |
+| Backend and data | API adapters translate the request and response. The responsible Rust operation applies the domain rules and coordinates its own persistence. PostgreSQL enforces the invariants and retains the original history and receipts. Existing App interfaces and results remain compatible as responsibilities move. |
+| Operational evidence | A durable Server Log covers normal activity and errors independently of the business database. Each classified error has a human-readable report reference linked to the original safe log record. The report can be recovered with its original reference, capture time and known actor if the database is unavailable. DOC-15 governs protected content, approved purpose, access, masking and retention; DOC-19 enforces already permitted access. DOC-21 governs operational handling of already permitted evidence and grants no access, presentation or retrieval authority. |
+
+The handoff retains unresolved technical choices with the responsible owners. Deployment topology, the durable log carrier and format, full database representation and exact provider mechanisms still require technical evidence and their applicable decisions. The local integration of the R7 handoff does not establish runtime or launch acceptance.
+
 ## 5. Canonical payment-data boundary
 
 ### 5.1 Canonical expression
@@ -353,6 +367,7 @@ Material effects and errors must be explicit and safely diagnosable at the relev
 | Provider-controlled card-data boundary | Provider responsibility, integration, prohibited-value tests, security review, PCI assessment inputs | DOC-17, DOC-19, DOC-20, Compliance |
 | Local authoritative transaction | Owner transaction tests, duplicate/late/failure scenarios, immutable fact and historical-basis evidence | DOC-09, DOC-18 business contract, DOC-20, DOC-21 |
 | Durable handoff | Retry, idempotency, correlation, failure, recovery, monitoring, reconciliation, and business-explainability evidence | DOC-17, DOC-18 business contract, DOC-20, DOC-21; technical representation remains separately gated |
+| Section 4.7 Admin/Backend and operational-evidence handoff | Role-guide responsibility and App-contract compatibility checks; normal and classified-error log coverage independent of the business database; database-unavailable capture and report recovery preserving the original reference, capture time and known actor; safe content and current purpose/access/masking checks without a log/report substituting for business history or authoritative truth | DOC-16 architecture; DOC-18 business-recording meaning; DOC-15 content/access/retention; DOC-19 enforcement; DOC-20 future acceptance; DOC-21 already-permitted operational handling; DOC-22 only owner-permitted staff execution |
 | Least privilege and segregation of duties | Access matrix, authorization tests, privileged-action audit evidence | DOC-19, DOC-20, DOC-21, DOC-22 |
 | Expiry and indefinite retention separation | Classification and access/masking controls; expiry tests; monitoring, incident, support, and operational evidence that expiry preserves the record/audit fact | DOC-15 owns privacy/access/retention; DOC-18 owns business history/explainability; DOC-19 enforcement only; DOC-20 acceptance evidence; DOC-21 consumes permitted operational evidence only |
 
@@ -484,6 +499,7 @@ These items are owner-backed deferred detail, not permission to invent answers i
 | Flow coordination and single session authority | Sections 4.3 and 4.4 | DOC-06B route/caller rules, DOC-15/DOC-19 controls and DOC-20 evidence | `ARC16-AC-011` |
 | One editable configuration source and effective basis | Section 4.5 | DOC-18 historical basis, DOC-22 permitted execution and DOC-20 evidence | `ARC16-AC-012` |
 | Eligible versioned App copy | Section 4.6 | DOC-07 Section 17, DOC-22 permitted execution and DOC-20 evidence | `ARC16-AC-013` |
+| Bounded R7 Admin/Backend role guides and DB-independent operational evidence | Sections 2.5 and 4.7 | Sections 8 and 12; DOC-15/DOC-18/DOC-19/DOC-20/DOC-21/DOC-22 retain their distinct owner handoffs | `ARC16-AC-006`, `ARC16-AC-007`, `ARC16-AC-008`, `ARC16-AC-009`, `ARC16-AC-010`, `ARC16-AC-011` |
 
 | ID | Acceptance criterion |
 | --- | --- |
@@ -492,7 +508,7 @@ These items are owner-backed deferred detail, not permission to invent answers i
 | `ARC16-AC-003` | The canonical provider-controlled card-data capture and tokenization boundary is consistent, distinguishes provider token/reference values and approved masked metadata, and prohibits raw PAN or card-verification values in CardMore systems by default. |
 | `ARC16-AC-004` | Each authoritative owner is assigned local atomicity and invariant responsibility, with no assumed cross-domain, provider, service, or external single transaction. |
 | `ARC16-AC-005` | Cross-boundary handoffs are durable, retryable, idempotent, correlated, auditable, recoverable, and reconcilable, and never replace or silently rewrite authoritative truth. |
-| `ARC16-AC-006` | Normal, duplicate, timeout, late-confirmation, failure, recovery, reconciliation, stale-projection, administrative, operational-expiry, and indefinite-retention paths are addressed; applicable migration, evolution, backfill and compatibility preserve owner-required record, history, query, permitted Admin capabilities and financial effects. |
+| `ARC16-AC-006` | Normal, duplicate, timeout, late-confirmation, failure, recovery, reconciliation, stale-projection, administrative, operational-expiry, and indefinite-retention paths are addressed; applicable migration, evolution, backfill and compatibility preserve owner-required record, history, query, permitted Admin capabilities and financial effects. Section 4.7 evidence independently verifies normal and classified-error log coverage outside business-database availability, database-unavailable capture and recovery of the same report with its original reference, capture time and known actor, and owner-controlled safe content, current access and operational use. Logs and reports do not replace authoritative facts or business history; no carrier, schema or operating-effectiveness claim is inferred. |
 | `ARC16-AC-007` | Owner contracts, protected scope, technical delegation, Founder escalation triggers, assumptions, open questions, later routing and versioned code-repository Coding Standard, Pattern Library and Agent Rules responsibilities are explicit without creating a new canonical product document. |
 | `ARC16-AC-008` | Security & Compliance by Design covers least privilege, segregation of duties, minimization, ISO/IEC 27001 and PCI DSS consideration, shared responsibility, and no certification/compliance claims from design alone. |
 | `ARC16-AC-009` | Apart from the explicitly adopted stack and PostgreSQL direction, DOC-16 invents no provider mechanics, API contracts, schemas, event names, persistence mechanisms, security constants, routes, statuses, permissions, or implementation completion. |
@@ -505,7 +521,7 @@ These items are owner-backed deferred detail, not permission to invent answers i
 
 This Draft hands off through the canonical Documentation Development Workflow using the applicable current Founder authorization and required independent review evidence. Stage 9 must independently confirm or refute substantive completeness against the accepted decisions, current task-context Draft Control Record and authoritative owner documents. Historical review or authorization does not automatically cover a later revision.
 
-Drafting introduces no new Founder decision beyond the accepted additions in Section 2.5. Provider selection and mechanics, PCI assessment, data/event representation, security mechanisms, infrastructure, numerical availability/recovery targets, and operational evidence remain delegated or open with the owners in Section 14. Documentation does not authorize implementation or establish actual App, backend, Admin, native-platform or operational results.
+Drafting implements only the accepted additions in Section 2.5, including the separately authorized bounded R7 handoff in Section 4.7; it introduces no further Founder decision. Provider selection and mechanics, PCI assessment, data/event representation, security mechanisms, infrastructure, numerical availability/recovery targets, and actual operational evidence remain delegated or open with the owners in Section 14. Documentation does not authorize implementation or establish actual App, backend, Admin, native-platform or operational results.
 
 `DOC16-FD-05` remains original Stage 8 Draft authorization provenance only. It did not authorize Stage 9 Review, Stage 10 or later work, DOC-17 through DOC-19 edits, records, Git action, implementation, or production use; current task authority is separate as stated in Section 2.2.
 
@@ -516,6 +532,7 @@ DOC-16 consumes the accepted Bills Tier 1/2/3, C1/G1/G2 and highest-tier precede
 ## Version History
 | Version | Date | Owner | Change |
 | --- | --- | --- | --- |
+| 0.5.0 | 2026-11-28 | Engineering / Architecture | Recorded the new Section 4.7 R7 role-guide, Admin, Backend and operational-evidence handoff, accepted-input provenance and explicit owner/acceptance coverage; applied the DOC-00 Minor-version rule while preserving Draft status and deferred technical choices. |
 | 0.4.0 | 2026-11-20 | Engineering / Architecture | Recorded the bounded adopted stack, UI-first responsibility/Flow/session contracts, single editable configuration source and eligible versioned App-copy architecture, with owner handoffs, acceptance and remaining implementation/evidence boundaries. |
 | 0.3.0 | 2026-11-16 | Product Documentation Team | Added bounded module contracts, shared engineering guidance, diagnostic and evolution principles; aligned the current name and DOC-01 title reference. |
 | 0.2.2 | 2026-08-27 | Engineering / Architecture | Distinguished DOC-18's reviewed business-recording and explainability handoff from separately authorized future technical representation without selecting schemas, events, persistence, or implementation. |

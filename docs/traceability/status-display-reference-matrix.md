@@ -2,7 +2,7 @@
 
 Status: Working alignment reference  
 Owner: Product / Founder  
-Last updated: 2026-11-23
+Last updated: 2026-11-27
 Classification: Internal
 
 This matrix aligns CardMore system/domain statuses with user-facing labels across activity, receipts, checkout, bills, notifications, statements, and future admin views.
@@ -117,7 +117,7 @@ Provider-specific states, internal review states, suspension, retry restrictions
 | Domain | Stage / Status Type | User-Facing Label | Owning Docs | Appears In | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Privacy Request | Request recorded | `Submitted` | DOC-15 / DOC-22 | Privacy & Data, notification | Acknowledges receipt; it does not promise the requested outcome. |
-| Privacy Request | Operational processing | `In Progress` | DOC-15 / DOC-22 | Privacy & Data | Internal queue and assignee detail remain hidden. |
+| Privacy Request | Operational processing | `In Progress` | DOC-15 / DOC-22 | Privacy & Data | Internal staff work and historical assignment details remain hidden unless their owner permits disclosure. |
 | Privacy Request | User information or action needed | `Action Required` | DOC-15 / DOC-22 | Privacy & Data, notification | Show only the permitted action and safe explanation. |
 | Privacy Request | Request completed under the approved process | `Completed` | DOC-15 / DOC-22 | Privacy & Data, notification | Current eligible export uses protected, time-limited authenticated access, fresh phone/email export proof and local phone-folder save under DOC-15/DOC-06B; no App viewer required. Case completion is not evidence that a file was saved. |
 | Privacy Request | Request cannot be completed as requested | `Unable to Complete` | DOC-15 / DOC-22 | Privacy & Data, notification | Explain the permitted reason category without exposing restricted internal detail. |
