@@ -93,6 +93,8 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-070` | `2026-11-25` | Phone-Local Privacy Copy And Protected Continuation | Accepted | `DOC-15` / `DOC-06B` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
 | `DEC-2026-071` | `2026-11-25` | Bill Add/Save And Pay-Time Limit Evaluation | Accepted | `DOC-05` / `DOC-06C` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
 | `DEC-2026-072` | `2026-11-25` | Cold Restart And Warm Foreground Return | Accepted | `DOC-06B` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
+| `DEC-2026-073` | `2026-11-28` | Privacy Shared-Purpose Staff Access And Assignment Retirement | Accepted | `DOC-15` / `DOC-22` | `a23cec62fc2196d4ea9212e2366d8888be81913c` |
+| `DEC-2026-074` | `2026-11-28` | Bounded R7 Admin/Backend And Operational Evidence Handoffs | Accepted | `DOC-16` | `a23cec62fc2196d4ea9212e2366d8888be81913c` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3246,6 +3248,8 @@ DOC-15 owns purpose/access/correction, DOC-22 executes only the permitted workfl
 
 Extends current privacy service handling. It does not erase prior records, change retention direction, bypass access or revive cancelled customer identity capture.
 
+**Dated partial supersession - 2026-11-28:** [DEC-2026-073](#dec-2026-073---privacy-shared-purpose-staff-access-and-assignment-retirement), implemented by substantive commit `a23cec62fc2196d4ea9212e2366d8888be81913c`, supersedes ONLY the active privacy-request assignment/transfer portion above. The replacement is same-purpose/current-read-scope shared reading with independent action permissions. The original Decision and approval/history remain unchanged; same-request supplement/resubmission/correction/result, historical basis, access/retention, partial/unable-result and no-Identity/Evidence/financial-shortcut meanings remain. Original replacement decision: 2026-11-27; reaffirmation and publication authorization: 2026-11-28. This note does not change DEC-2026-054 or its existing partial-supersession note.
+
 **Remaining Open Items**
 
 Professional/legal detail, permitted operational mechanics and implementation/decoder/branch evidence remain qualified.
@@ -3354,3 +3358,79 @@ Changes only DEC-2026-058's qualifying-session Start-trigger aspect for cold re-
 **Remaining Open Items**
 
 Exact lifecycle implementation and native/accessibility/security/operating evidence remain separately owned.
+
+### `DEC-2026-073` - Privacy Shared-Purpose Staff Access And Assignment Retirement
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-28` (Hong Kong record/source-commit date; original privacy decision `2026-11-27`, reaffirmed `2026-11-28`) |
+| Status | Accepted |
+| Primary owner | [DOC-15](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md), Section 13; [DOC-22](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md), Section 24, for permitted execution only |
+| Affected documents | DOC-15; DOC-22; DOC-06A/DOC-06B/DOC-06D; DOC-07; DOC-20; status-display reference matrix |
+| Substantive commit | `a23cec62fc2196d4ea9212e2366d8888be81913c` |
+| Founder approval | Original no-assignment/shared-purpose decision in Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, messages `01a21b7d-1b42-7a11-b75b-db146bffb47e` and `01a21b80-a071-7b93-b589-b1c411bda919`, on 2026-11-27; reaffirmed by exact nine-file closeout in Root turn `01a21e06-5fa4-7000-8650-cbcea3e52d8d`, human `01a21e06-6009-7770-9801-4642dd389ea7`, on 2026-11-28. Publication approved 2026-11-28 in Root turn `01a21e32-a06c-7673-9001-02f654b272f1`, human `01a21e32-a0d1-7f22-aa34-c54a37e0ba9c`. |
+
+**Decision**
+
+Retire active PrivacyRequest assignment and transfer. Staff with current read permission for the same approved privacy purpose/read scope share its case list and may read the exact request within the same applicable request-kind/field restrictions and masking. Read access does not grant review, supplement-prompt, correction/result or other action authority; each action requires its own current permission and context checks.
+
+Preserve the same original request/prompt and permitted supplement/resubmission/correction/result, stale/foreign/competing denial, prior assignment and action-basis history under its existing access/retention obligations, and safe local-Copy/caller recovery. Case completion does not directly change Identity, Evidence or financial truth.
+
+**Rationale**
+
+Implement the Founder's explicit replacement decision while retaining purpose-bound access, independent action control, original-request continuity and explainable history. This closeout does not invent another staff model or reopen that decision.
+
+**Alternatives Considered**
+
+The prior active assignment/transfer treatment in DEC-2026-069 is not retained for new privacy work. Its original record is preserved as historical evidence. No new staff grade, exact permission identifier, generic query/reveal grant, queue, route or machine-state taxonomy is selected.
+
+**Consequences And Handoffs**
+
+DOC-15 owns privacy purpose/access/masking/retention; DOC-22 executes only permitted staff work. DOC-06A/B retain journeys and actual callers, DOC-07 protects historical-assignment/internal-note disclosure, DOC-06D/DOC-20 require equal-read-scope and independent list/detail/action-denial evidence, and SDM retains the five existing public privacy labels. DOC-18 business history and DOC-19 current enforcement remain authoritative within their boundaries.
+
+**Supersedes / Superseded By**
+
+Partially supersedes DEC-2026-069 ONLY for active assignment/transfer. Its same-request supplement/resubmission/correction/result, historical-basis, access/retention, partial/unable-result and no-truth-shortcut meanings remain. This does not supersede DEC-2026-070 or change local-Copy proof/return rules, DEC-2026-054 or any unrelated decision.
+
+**Remaining Open Items**
+
+Exact authorized roles/procedures, representation/security mechanisms, lawful-scope/professional assessment and actual implementation/branch/native/operating evidence remain separately owned. Original R6/R7 and Figma are not modified or repinned by this publication.
+
+### `DEC-2026-074` - Bounded R7 Admin/Backend And Operational Evidence Handoffs
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-11-28` (Hong Kong record/source-commit and bounded canonical closeout date; supporting R7 handoff dated `2026-11-27`) |
+| Status | Accepted |
+| Primary owner | [DOC-16](../06-engineering/doc-16-technical-architecture-spec.md), Sections 2.5/4.7/8/12/15/16 |
+| Affected documents | DOC-16; existing DOC-15/DOC-18/DOC-19/DOC-20/DOC-21/DOC-22 owner contracts are consumed, not rewritten by this architecture amendment |
+| Substantive commit | `a23cec62fc2196d4ea9212e2366d8888be81913c` |
+| Founder approval | Exact nine-file canonical closeout/reaffirmation on 2026-11-28 in Root turn `01a21e06-5fa4-7000-8650-cbcea3e52d8d`, human `01a21e06-6009-7770-9801-4642dd389ea7`, consumes the bounded R7 role-guide/supporting inputs. Publication approved 2026-11-28 in Root turn `01a21e32-a06c-7673-9001-02f654b272f1`, human `01a21e32-a0d1-7f22-aa34-c54a37e0ba9c`. Supporting-package date is not a blanket approval of unselected implementation choices. |
+
+**Decision**
+
+Record the bounded R7 common/App/Admin/Backend role-guide handoff in DOC-16: single staff-session/work coordination, Server revalidation of current actor/purpose/capability/object/allowed fields, API translation separate from responsible Rust domain operations and private database effects, and preserved App contract compatibility.
+
+Require durable normal/error Server Log independently of business-database availability, with each classified error's human-readable report reference tied to its original safe log record and recovery preserving original reference, capture time and known actor. DOC-15 governs content/purpose/access/masking/retention, DOC-18 business-recording meaning, DOC-19 enforcement, DOC-20 future acceptance, DOC-21 consume-only operational handling and DOC-22 permitted execution.
+
+Sections 8/15 and existing `ARC16-AC-006` explicitly map normal/error coverage, outage capture/recovery, preserved original basis and safe current access without log/report substitution for business history or authoritative truth. New Section 4.7 uses Minor `0.5.0` / `2026-11-28`; DOC-16 remains Draft, not Approved.
+
+**Rationale**
+
+Make the accepted responsibility and evidence obligations self-contained and traceable in their architecture owner while preserving domain/privacy/security/operations ownership. Source provenance and substantive acceptance mapping were completed through bounded fidelity corrections, not inferred from the earlier mechanical R7 integration receipt.
+
+**Alternatives Considered**
+
+No new architecture option is selected in this records step. The handoff is not a second canonical code tree or authority for exact APIs, schema, log carrier/format, deployment, provider or security mechanism. A historical/candidate handoff receipt is not substituted for the fresh canonical reviews.
+
+**Consequences And Handoffs**
+
+Existing DOC-16 modular/local-atomic/durable-handoff principles and DOC-18/19/21 owner boundaries remain. DOC-20 Sections 2–4 consumes the now-specific DOC-16 evidence obligation without a new acceptance ID or re-edit. Three fresh Specialists, consolidated correction/closures, independent WDR and fresh Stage 9 Primary passed for this bounded amendment; integrated validation is source/structure evidence, not executed operating acceptance.
+
+**Supersedes / Superseded By**
+
+Extends the bounded architecture handoffs associated with DEC-2026-059/060 and existing formal owners. It does not supersede their accepted stack/Flow/session choices, earlier architecture decisions or independently owned product rules. The new Minor row corrects only an uncommitted `0.4.1` draft row; no committed history is erased.
+
+**Remaining Open Items**
+
+Exact log carrier/format/deployment, schema/representation, provider/security mechanisms, roles/procedures, professional assessment and runtime/native/provider/DB/operating evidence remain with current owners. R6/R7/source locks stay as-of; old R7 DOC-16 `0.4.1` is not repinned or claimed current `0.5.0` equality. This publication changes no App/Figma/handoff and establishes no certification, readiness or launch acceptance.

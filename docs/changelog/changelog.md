@@ -2387,3 +2387,49 @@ Exactly 37 paths were delivered: the 23 reviewed formal documents (DOC-01, DOC-0
 - Existing provider, professional/legal, security-mechanism, schema/clock, operating-role, exact Copy, decoder, implementation/native/accessibility and actual-file-write evidence remains open/unperformed where owned. Restored risk-tier/exception and Payee-capability questions are not closed by publication.
 - R6 is an immutable prior-source as-of adoption artifact, not repinned or rewritten to claim current DOC-06B/OQ/DOC-15 fidelity-patch equality. Its42-file forward-slash ordinal aggregate remains `557e18b5d7963bc05d36b7f8b813e97087cfeb7d52a70ce9ce5fa37d14e6c403`; ZIP `8da5bea23c6abc113bad0abdedc80c569226366344760b2ceed50b0295265356`, manifest `2ab3955fbdb2bf6a9d275dbd65ec63ce5f4239920fdb94a14e60234b1246c395`, README `63510190605f0184a589f53db439824bbac39c15fb8269f692172538f3dfd4c9`. No new artifact or runtime proof is asserted.
 - The required records-only follow-up remains a separate gate; no records commit identifier is invented here. Push remains unauthorized. Pre-existing decision-index omissions are not repaired by this unrelated records change.
+
+### `2026-11-28` - Privacy Shared-Purpose Staff Access And R7 Architecture Handoffs
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `a23cec62fc2196d4ea9212e2366d8888be81913c` |
+| Primary owner | [DOC-15](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md), Section 13, for privacy policy; [DOC-16](../06-engineering/doc-16-technical-architecture-spec.md), Sections 2.5/4.7/8/12/15/16, for bounded architecture and evidence; DOC-22 executes only owner-permitted staff work |
+| Decision record | [DEC-2026-073](../decision-log/decisionlog.md#dec-2026-073---privacy-shared-purpose-staff-access-and-assignment-retirement), [DEC-2026-074](../decision-log/decisionlog.md#dec-2026-074---bounded-r7-adminbackend-and-operational-evidence-handoffs) |
+| Founder approval | Privacy replacement decision on 2026-11-27, reaffirmed in the exact nine-file closeout on 2026-11-28; publication approval on 2026-11-28 in Root chat `019fc168-240e-7111-a014-87dd83e4a7ce`, turn `01a21e32-a06c-7673-9001-02f654b272f1`, human message `01a21e32-a0d1-7f22-aa34-c54a37e0ba9c`, authorizing this substantive commit, required records-only follow-up and safe non-force publication while preserving the existing two commits |
+
+**Date basis:** 2026-11-28 is the Hong Kong source-commit/record/publication-approval date. The original privacy decision is 2026-11-27 and was reaffirmed on 2026-11-28. The R7 supporting handoff is dated 2026-11-27; the bounded canonical closeout/review and publication authorization are current 2026-11-28 actions, not a backdated blanket approval of every supporting technical choice.
+
+**Files Changed**
+
+| Actual committed file | Version / alignment date |
+| --- | --- |
+| [docs/01-product/doc-06a-core-user-journeys-service-blueprint.md](../01-product/doc-06a-core-user-journeys-service-blueprint.md) | `5.0.0` / `2026-11-27` |
+| [docs/01-product/doc-06b-navigation-ia-route-taxonomy.md](../01-product/doc-06b-navigation-ia-route-taxonomy.md) | `6.0.2` / `2026-11-27` |
+| [docs/01-product/doc-06d-ux-requirements-acceptance-test-matrix.md](../01-product/doc-06d-ux-requirements-acceptance-test-matrix.md) | `5.0.0` / `2026-11-27` |
+| [docs/01-product/doc-07-content-disclosure-user-authorization-spec.md](../01-product/doc-07-content-disclosure-user-authorization-spec.md) | `4.0.1` / `2026-11-27` |
+| [docs/05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md) | `4.0.0` / `2026-11-27` |
+| [docs/06-engineering/doc-16-technical-architecture-spec.md](../06-engineering/doc-16-technical-architecture-spec.md) | `0.5.0` / `2026-11-28` |
+| [docs/08-qa-release-operations/doc-20-testing-uat-golive-checklist.md](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) | `2.0.0` / `2026-11-27` |
+| [docs/08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) | `3.0.0` / `2026-11-27` |
+| [docs/traceability/status-display-reference-matrix.md](../traceability/status-display-reference-matrix.md) | Working alignment reference / `2026-11-27` |
+
+**Material Changes**
+
+- Retired active PrivacyRequest assignment/transfer. Staff with the same current approved-purpose read scope share the case list and permitted exact detail, retaining request-kind/field restrictions, masking and separate action permissions.
+- Preserved original-request supplement/resubmission/correction/result, stale/foreign/competing-context denial, prior assignment/history/access/retention, safe Copy/caller/PIN/offline continuation and no Identity/Evidence/financial truth shortcut. Only DEC-2026-069's assignment/transfer portion is superseded; its original body and other accepted meanings remain historical evidence.
+- Recorded bounded R7 role-guide, single staff-session/work coordination, Server authority, responsible Rust/private-SQL and App-contract compatibility handoffs. Durable normal/error Server Log and safe original-reference/time/known-actor report recovery remain independent of business-database availability.
+- Made the DOC-15 privacy/access/retention, DOC-18 business-recording, DOC-19 enforcement, DOC-20 future acceptance, DOC-21 consume-only operations and DOC-22 permitted-execution split explicit. DOC-16 Sections 8/15 and existing `ARC16-AC-006` contain substantive evidence coverage; no new acceptance identifier or DOC-20 re-edit was required.
+- Corrected only DOC-16's new uncommitted metadata/history row to Minor `0.5.0` / `2026-11-28`; all committed history and formal statuses/authority fields remain intact. The other eight existing draft postimages were preserved exactly during closeout, not recreated.
+
+**Checks Performed**
+
+- Completed three distinct fresh read-only Specialist reviews, one frozen consolidated correction batch and all affected closures; independent WDR actual-final-byte inspection returned no findings; fresh independent Stage 9 Primary returned `REVIEW_EXECUTED - GATE_PASS`. Stage 11 needed no additional edit; the single fifteen-check integrated validation passed.
+- Verified the actual nine-file staged/committed scope, parent `70f245e1d1d7799eaac13daf2d420f4f581ee1e5`, tree `8e27af95d1641ab7f6819b5a1fcb08a959888c83`, all 127 clean-filtered index blobs against the reviewed candidate and complete staged diff against the reviewed diff. The source diff is +67/-43; whitespace checks passed.
+- Verified eight formal YAML/Control mirrors (80 fields), preserved authority fields/history/IDs, source-specific owner/acceptance handoffs, three relative file links and strict UTF-8/no BOM/CRLF. Final nine raw aggregate remains `d4a7b47797fe8cb6db8c716cd71068c9a6bb44ce4802b569a0048b77b273f60d`; raw bytes stayed unchanged through the substantive commit.
+- Preserved all 118 then-protected tracked files, the pre-existing untracked foundation ZIP, other branches and retained worktree. Original R6 42-file, selected R7 49-artifact and supporting six-file ledgers are unchanged. No handoff/Figma/App/Expo/code/schema/configuration/runtime write was performed.
+
+**Remaining Open Items**
+
+- Exact roles/procedures, log carrier/format/deployment, schema/representation, provider/security mechanisms, lawful-scope/professional assessment and actual implementation/native/provider/DB/operating evidence remain with their existing owners. Documentation review is not runtime, certification or production acceptance.
+- R6/R7 remain immutable as-of handoffs; old R7 DOC-16 `0.4.1` pins are not repinned or claimed equal to current `0.5.0`. Handoff/Figma regeneration remains outside this publication scope.
+- The required immediate records-only follow-up and authorized non-force publication are subsequent execution steps, not outcomes proved by this source-commit record. No future commit identifier or remote-success claim is invented here.
