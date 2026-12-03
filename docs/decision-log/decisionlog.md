@@ -95,6 +95,8 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-072` | `2026-11-25` | Cold Restart And Warm Foreground Return | Accepted | `DOC-06B` | `88567b013a4e645c692a37d610ac416dd545c8f9` |
 | `DEC-2026-073` | `2026-11-28` | Privacy Shared-Purpose Staff Access And Assignment Retirement | Accepted | `DOC-15` / `DOC-22` | `a23cec62fc2196d4ea9212e2366d8888be81913c` |
 | `DEC-2026-074` | `2026-11-28` | Bounded R7 Admin/Backend And Operational Evidence Handoffs | Accepted | `DOC-16` | `a23cec62fc2196d4ea9212e2366d8888be81913c` |
+| `DEC-2026-075` | `2026-12-03` | Coupon And Voucher Lifecycle And Actual-Charge Refunds | Accepted | `DOC-13` / `DOC-11` by concern | `83321a21c31a186fa4169824b15ad6968ebc40d0` |
+| `DEC-2026-076` | `2026-12-03` | CardMore Own Actual Discount And Same-Leg Confirmation | Accepted | `DOC-02` / `DOC-13` / `DOC-09` by concern | `83321a21c31a186fa4169824b15ad6968ebc40d0` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3434,3 +3436,87 @@ Extends the bounded architecture handoffs associated with DEC-2026-059/060 and e
 **Remaining Open Items**
 
 Exact log carrier/format/deployment, schema/representation, provider/security mechanisms, roles/procedures, professional assessment and runtime/native/provider/DB/operating evidence remain with current owners. R6/R7/source locks stay as-of; old R7 DOC-16 `0.4.1` is not repinned or claimed current `0.5.0` equality. This publication changes no App/Figma/handoff and establishes no certification, readiness or launch acceptance.
+
+### `DEC-2026-075` - Coupon And Voucher Lifecycle And Actual-Charge Refunds
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-03` (actual Hong Kong source-commit and record date; original decision dates are not backdated) |
+| Status | Accepted |
+| Primary owner | [DOC-13](../04-growth-ecosystem/doc-13-promotion-engine-coupon-voucher-referral-membership-spec.md), Sections 4.5–4.7/5.5/6/8.7–8.8/10–11; [DOC-11](../02-payment-domain/doc-11-refund-cancellation-chargeback.md), Section 11.1, for refund meaning |
+| Affected documents | DOC-06A/DOC-06B/DOC-06D/DOC-07/DOC-08/DOC-09/DOC-11/DOC-13/DOC-15/DOC-18/DOC-19/DOC-20/DOC-22; six growth/financial glossary, traceability, open-question, display and diagram projections |
+| Substantive commit | `83321a21c31a186fa4169824b15ad6968ebc40d0` |
+| Founder approval | Founder-authorized G-C10/GR-29 product-decision handoff for canonical and Handoff conversion, plus the current explicit continuation/publication instruction. Accepted source: CardMore G-C10／GR-29 Coupon、Voucher 與折扣碼交接, complete Sections 1–13, SHA-256 `029eb33673310a8d9912b91e32a419b72b03dfbe4a57cb49d55cac55644fa067`. Current 2026-12-03 execution/record date is not asserted as the original date of every source decision. |
+
+**Decision**
+
+Retain three distinct routes: merchant-original codes issued for external use; CardMore-issued Checkout coupons; and merchant-distributed CardMore direct codes entered in Checkout without Entitlement/coupon issuance. Exact published Offer terms remain the authority, separate from reusable named draft settings, Message Templates, real code stock and batch provenance. A finite or count 0/unlimited code-use limit does not override period, eligibility, stock or other capacity.
+
+Successful claim/formal issue consumes issuance quota once, including Referral; earning preserves qualification/terms but reserves no issuance place. Actual issue/usage expiry is determined under the preserved usage rule at formal issue. Route 1 deliberate confirmed activation consumes one opening opportunity and fixes the original deadline: earlier of first successful activation time plus configured display duration and original coupon expiry. Retry/reopen/concurrency returns that same activation/deadline; activation or display end is not evidenced merchant redemption.
+
+The single selected coupon OR direct code belongs to one designated Leg and its minimum/cap, separately from the automatic per-Leg Card Offer. Actual discount is capped by the eligible fee or payment amount and is not a monetary remainder. Under G-C10, refund selected confirmed card Payments at their whole actual charge, with no within-card partial refund or generic spread across other cards. Restore the original coupon only for its effectively refunded card, or one original finite direct-code use once, preserving original expiry. External opening/use is not restored; unknown/replay resolves the original effect once.
+
+**Rationale**
+
+Make the accepted supply, earning, issuance, activation, actual-use and correction decisions self-contained at their owners and traceable to exact terms/original operations. Display, generation, handover, quote and notification cannot manufacture issue/use, Payment or bank results.
+
+**Alternatives Considered**
+
+Former entitlement-time issuance reservation, a new external display window on reopen, assumed merchant redemption from reveal/return, unused face value as transferable money, and G-C10 within-card partial/pro-rata defaults conflict with these accepted decisions. Unrelated partner/Miles, general refund, chargeback and earning-payment clawback policy is not replaced.
+
+**Consequences And Handoffs**
+
+DOC-09/DOC-11 own financial confirmation/correction; DOC-18 owns queryable business lineage rather than schema; DOC-15/DOC-19 protect usable credentials and current approved-purpose operations; DOC-07/DOC-08 retain owned copy/template/recipient/delivery facts; DOC-22 performs permitted configuration/import/handover/history only. DOC-20 Section 4.1 maps all 28 GC10 source cases; existing 493 Handoff criteria retain IDs/homes/order/applicability, with source-qualified portions recorded separately from test results. Section7 technical table/field candidates remain candidates.
+
+Revision 8 is an EXTERNAL derivative, not a tracked file in this source commit: ZIP SHA-256 `0f1ba9a43612e7452a363bacf397e7d49ad9a4c72be8749427cfe0049d95caf6`,337188 bytes,39 entries. Fixed Figma/Make and M0–M8 order remain; active R7 source-lock is not activated or rewritten.
+
+**Supersedes / Superseded By**
+
+Replaces only the conflicting active DOC-13 entitlement-time coupon issuance quota reservation and undifferentiated opening treatment, and DOC-11 generic partial/pro-rata/TBC treatment within this settled G-C10 exception. Historical clauses/decisions remain as then-effective evidence. Existing Card Offer combination and Referral attribution/qualification decisions retain their unaffected meaning. DEC-2026-076 separately records the later settled CardMore-own actual-cost/confirmation responsibility.
+
+G27's external three-text-site correction aligns EXISTING DEC-2026-073 purpose-shared-list/current read/action policy; it is not a new assignment, role, privacy policy or decision. Previous assignments remain history; graph/Copy/proof/PIN/offline/return rules remain unchanged. DEC-2026-069/073 historical records are not rewritten.
+
+**Remaining Open Items**
+
+Actual partner/merchant methods, provider/security/representation mechanisms, lawful/professional treatment, accounting/tax and native/runtime/operating evidence remain with current owners. No such evidence, certification, actual bank availability or launch readiness is passed by this documentation publication.
+
+### `DEC-2026-076` - CardMore Own Actual Discount And Same-Leg Confirmation
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-03` (actual Hong Kong source-commit and record date) |
+| Status | Accepted |
+| Primary owner | [DOC-02](../00-foundation/doc-02-business-model-unit-economics.md), Section 11, for commercial cost; [DOC-13](../04-growth-ecosystem/doc-13-promotion-engine-coupon-voucher-referral-membership-spec.md), Section 6.1, for benefit meaning; [DOC-09](../02-payment-domain/doc-09-payment-domain-architecture.md), Sections 14.2/15/17.3/19.1/24, for confirmation/Applications |
+| Affected documents | DOC-02/DOC-06A/DOC-06B/DOC-06D/DOC-07/DOC-09/DOC-10/DOC-11/DOC-13/DOC-18/DOC-20/DOC-22/DOC-24 and the same six shared references; DOC-08/DOC-15/DOC-19 remain unchanged reviewed ancestors of this follow-on |
+| Substantive commit | `83321a21c31a186fa4169824b15ad6968ebc40d0` |
+| Founder approval | Explicit current Founder decision: 「CardMore提供的折扣券，扣減的額由CardMore承擔」; canonical/Handoff alignment and commit/push/merge authorized after review/validation PASS. This records the settled responsibility, not another proposal or AI-selected funding/accounting model. |
+
+**Decision**
+
+CardMore bears the ACTUAL applied discount of its own accepted coupon/discount, not unused face value. Accepted published Offer source/sponsor/terms identify an own benefit; technical code generation or merchant distribution alone does not transfer merchant-original or unrelated partner-funded liabilities.
+
+Keep original obligation principal, fee, actual company-borne discount and actual card charge separate. With original principal HK$200 / fee HK$12, a face-value HK$50 fee-only benefit costs CardMore HK$12 and charges the card HK$200; a payment-amount HK$50 benefit costs HK$50 and charges HK$162. Each genuine accepted card result plus valid then-effective own support confirms the SAME original Leg's ONE Payment with principal HK$200 and applicable principal-only Applications. Case 2 principal HK$200 is not its card charge; neither provider confirmation proves Settlement or available bank funds.
+
+For an own HK$250 benefit against eligible HK$200 principal + HK$12 fee, actual discount/company cost HK$212 leaves card charge HK$0; unused HK$38 is neither balance nor extra cost. Eligible verified benefit plus explicit current original final confirmation supplies DOC-09's internal same-Leg one-Payment/original-principal basis without fictional Provider Submission/Confirmation/attempt or a second subsidy Leg/Payment. The first effective own-zero confirmation commits the existing Target/Obligation Allocations/authorized destination snapshot. Quote/zero alone, unknown positive result or unverified benefit is not confirmation; replay/late/unknown recovery returns the original effect once and cannot edit committed funding.
+
+**Rationale**
+
+Close the genuine own-cost responsibility ambiguity while preserving obligation principal, one-Payment cardinality, real provider evidence, immutable scope and explainable original/effective history. Fees/non-obligation benefit cannot become extra principal Applications; genuine Payments must not be suppressed.
+
+**Alternatives Considered**
+
+The former own-cost-bearer R01/OQ-13-018/OQ-XDOC-023 uncertainty is not retained under a new label. Reduced card charge does not reduce original principal; unused face value is not cash; a separate company Leg/Payment, fake provider or bank result, unprovided partner liability, or selected schema/rail/ledger/accounting-tax model is not authorized.
+
+**Consequences And Handoffs**
+
+[DOC-10](../02-payment-domain/doc-10-payout-reconciliation.md), Sections 3–5/9.2, still requires actual source-qualified company available funds, applicable real card Settlement and every Payout gate. Ordinary actual card-funded payments retain conditional same-day Payout expectation after upstream settlement subject to readiness/bank/calendar/hold/reserve/exception/date controls; no company-funded timing promise/SLA or fictional PSP settlement is introduced.
+
+DOC-11 Section 11.1 refunds only actual card charge and corrects original company support/benefit once with the approved effective obligation-attributed adjustment. Preserve immutable original Payment/Applications; never cash-refund subsidy or unused face value. DOC-18 Section 4.9 separately traces principal/fee/card charge/company support, authority/terms/result and correction. DOC-24 Sections 2–4 consumes DOC-09's accepted recognition rule without defining a new recognition mechanism. DOC-20 GC10-18–21/25/27 maps positive/zero, scope lock, original-result recovery and support/refund negative evidence.
+
+**Supersedes / Superseded By**
+
+Closes the own-benefit commercial responsibility and supported-principal/recognition ambiguity in DOC-13 Section 6.1/OQ-13-018 and OQ-XDOC-023. Qualifies provider-only references/first-submission-only commitment where eligible own-zero confirmation applies; preserves the existing one-successful-Leg→one-Payment invariant and immutable actual facts. C1/G1/G2, Rent, Declaration, Evidence, payer authorization and other sponsor terms remain unchanged.
+
+**Remaining Open Items**
+
+Eligible own benefit/authority/budget, actual provider result/company available funds/Settlement/bank Payout, exact security/provider/representation/accounting-tax and merchant/native/runtime/professional evidence remain required owned controls, not an unresolved question about who bears an own coupon. No App/Figma/source-lock implementation or activation follows from this source publication.

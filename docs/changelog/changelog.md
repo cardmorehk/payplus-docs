@@ -2433,3 +2433,66 @@ Exactly 37 paths were delivered: the 23 reviewed formal documents (DOC-01, DOC-0
 - Exact roles/procedures, log carrier/format/deployment, schema/representation, provider/security mechanisms, lawful-scope/professional assessment and actual implementation/native/provider/DB/operating evidence remain with their existing owners. Documentation review is not runtime, certification or production acceptance.
 - R6/R7 remain immutable as-of handoffs; old R7 DOC-16 `0.4.1` pins are not repinned or claimed equal to current `0.5.0`. Handoff/Figma regeneration remains outside this publication scope.
 - The required immediate records-only follow-up and authorized non-force publication are subsequent execution steps, not outcomes proved by this source-commit record. No future commit identifier or remote-success claim is invented here.
+
+### `2026-12-03` - Coupon/Voucher Lifecycle And CardMore Actual Discount Support
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `83321a21c31a186fa4169824b15ad6968ebc40d0` |
+| Primary owner | DOC-13 for promotion; DOC-02 for actual commercial cost; DOC-09 for same-Leg confirmation/Applications; DOC-10 for actual funds/Payout; DOC-11 for refund meaning |
+| Decision record | [DEC-2026-075](../decision-log/decisionlog.md#dec-2026-075---coupon-and-voucher-lifecycle-and-actual-charge-refunds), [DEC-2026-076](../decision-log/decisionlog.md#dec-2026-076---cardmore-own-actual-discount-and-same-leg-confirmation); G27 aligns existing [DEC-2026-073](../decision-log/decisionlog.md#dec-2026-073---privacy-shared-purpose-staff-access-and-assignment-retirement) only |
+| Founder approval | Accepted G-C10/GR-29 handoff for canonical/Handoff conversion; subsequent explicit CardMore-own actual-discount responsibility and G27 alignment; conditional commit/push/merge after review/validation PASS. 2026-12-03 is the actual Hong Kong source-commit/record date, not a backdated approval date for every original source decision. |
+
+**Files Changed**
+
+These are exactly the 22 files in the actual substantive commit; external Handoff/SVG artifacts are separately identified below, not claimed tracked.
+
+| Actual committed file | Version / status |
+| --- | --- |
+| [docs/00-foundation/doc-02-business-model-unit-economics.md](../00-foundation/doc-02-business-model-unit-economics.md) | `1.3.0` / Founder Working Baseline |
+| [docs/01-product/doc-06a-core-user-journeys-service-blueprint.md](../01-product/doc-06a-core-user-journeys-service-blueprint.md) | `5.1.0` / Founder Working Baseline |
+| [docs/01-product/doc-06b-navigation-ia-route-taxonomy.md](../01-product/doc-06b-navigation-ia-route-taxonomy.md) | `7.0.0` / Founder Working Baseline |
+| [docs/01-product/doc-06d-ux-requirements-acceptance-test-matrix.md](../01-product/doc-06d-ux-requirements-acceptance-test-matrix.md) | `6.0.0` / Founder Working Baseline |
+| [docs/01-product/doc-07-content-disclosure-user-authorization-spec.md](../01-product/doc-07-content-disclosure-user-authorization-spec.md) | `5.0.0` / Founder Working Baseline |
+| [docs/01-product/doc-08-notification-receipt-communication-spec.md](../01-product/doc-08-notification-receipt-communication-spec.md) | `4.2.0` / Founder Working Baseline |
+| [docs/02-payment-domain/doc-09-payment-domain-architecture.md](../02-payment-domain/doc-09-payment-domain-architecture.md) | `4.1.0` / Founder Working Baseline |
+| [docs/02-payment-domain/doc-10-payout-reconciliation.md](../02-payment-domain/doc-10-payout-reconciliation.md) | `2.1.0` / Founder Working Baseline |
+| [docs/02-payment-domain/doc-11-refund-cancellation-chargeback.md](../02-payment-domain/doc-11-refund-cancellation-chargeback.md) | `3.0.0` / Founder Working Baseline |
+| [docs/04-growth-ecosystem/doc-13-promotion-engine-coupon-voucher-referral-membership-spec.md](../04-growth-ecosystem/doc-13-promotion-engine-coupon-voucher-referral-membership-spec.md) | `3.0.0` / Founder Working Baseline |
+| [docs/05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md) | `4.1.0` / Founder Working Baseline |
+| [docs/06-engineering/doc-18-data-model-transaction-state-audit-event-spec.md](../06-engineering/doc-18-data-model-transaction-state-audit-event-spec.md) | `3.2.0` / Draft |
+| [docs/06-engineering/doc-24-payment-confirmation-financial-effect-integrity-engineering-spec.md](../06-engineering/doc-24-payment-confirmation-financial-effect-integrity-engineering-spec.md) | `0.2.0` / Draft |
+| [docs/07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md) | `0.3.0` / Draft |
+| [docs/08-qa-release-operations/doc-20-testing-uat-golive-checklist.md](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) | `2.1.0` / Founder Working Baseline |
+| [docs/08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) | `3.1.0` / Founder Working Baseline |
+| [docs/diagrams/payplus-promotion-engine-structure.md](../diagrams/payplus-promotion-engine-structure.md) | Shared alignment reference |
+| [docs/diagrams/routes/payplus-offers-rewards-referral-route-map.md](../diagrams/routes/payplus-offers-rewards-referral-route-map.md) | Shared alignment reference |
+| [docs/glossary/glossary.md](../glossary/glossary.md) | Shared alignment reference |
+| [docs/traceability/open-questions-register.md](../traceability/open-questions-register.md) | Shared alignment reference |
+| [docs/traceability/requirements-traceability-matrix.md](../traceability/requirements-traceability-matrix.md) | Shared alignment reference |
+| [docs/traceability/status-display-reference-matrix.md](../traceability/status-display-reference-matrix.md) | Shared alignment reference |
+
+**Material Changes**
+
+- Recorded three Coupon/Voucher routes, exact published terms versus named settings/Message Templates, real imported/generated stock, distinct counts/capacities and original-operation recovery. Successful formal claim/issue consumes issuance quota including Referral; earning retains terms but reserves no issuance place. Actual issue/usage expiry remains traceable.
+- Route 1 confirmed activation consumes one opening opportunity and fixes the original earlier-of(first successful activation + configured duration, original coupon expiry) deadline. Original retry/reopen cannot create another window or infer merchant redemption. Protect usable original codes/QR in current permitted contexts.
+- One coupon OR direct code occupies the designated-Leg self-selected slot, separate from automatic Card Offers. Fee-only/payment-amount actual discount/minimum/cap and G-C10 selected whole-card actual-charge refund/restoration supersede conflicting scoped partial/pro-rata/TBC examples; preserve other partner/Miles/chargeback/earning-clawback/general policy.
+- Adopted 「CardMore提供的折扣券，扣減的額由CardMore承擔」: actual own benefit, not unused face value; published source/sponsor/terms, not code-generation origin, define liability. Fee-only company HK$12 / card HK$200 versus payment-amount company HK$50 / card HK$162 each confirms SAME Leg/ONE Payment with principal HK$200 from valid benefit and genuine provider facts. Eligible original own-zero confirmation locks existing Target/Allocations/snapshot and confirms that same Leg/one Payment without fictional provider work.
+- Separated principal/fee/actual card charge/company support from principal-only Applications, actual company funds/applicable card Settlement/bank Payout and approved effective refund/support correction. No second subsidy Payment, unused balance, fake bank funds or schema/rail/accounting-tax choice. Ordinary conditional card-funded same-day-after-upstream-settlement expectation remains; no new company SLA.
+- Closed own-cost R01/OQ-13-018/OQ-XDOC-023; other execution/provider/security/accounting-tax/professional evidence remains owned, not a renamed who-pays question. DOC-18 records meaning/history; DOC-24 consumes DOC-09 confirmation; formal statuses/roles/history remain intact.
+- Aligned six shared references. External G27's three stale assignment-text sites now match existing DEC-2026-073 purpose-shared list/current read+action scope and actual handler/time/reason. Past assignments remain history; graph/Copy/proof/PIN/offline/return rules remain exact. No new privacy policy, permission or role and no historical DEC-2026-069/073 rewrite.
+
+**Checks Performed**
+
+- Completed retained Specialist whole/bounded reviews and affected closures, independent WDR final-byte inspection, NEW independent Primary and its single bounded CF-P9-01 Verification; final six-reference / R8 targeted three-lens reviews returned frozen NO_FINDINGS.
+- One integrated fifteen-check batch initially reported 13 PASS and two invalid checker failures. Preserved that report; corrected only literal “without” recognition and the valid “Revision History” heading in the instrument, then re-evaluated ONLY 9/10 on identical sealed source/package bytes. Final 15 valid checks PASS, without source/AC/SVG changes or another whole-MVP review.
+- Verified actual source commit's sole parent `4afdf224489987794053fe370d7c6f5bc309cab5`, tree `6f9849d89268244577ac7ee678900000b1311c8d`, exactly 22 files/+470/−140 and all reviewed 100644 clean-filtered blob OIDs. Source-set digest `94f6a9fc76be74f927dd853e188575d94b0a3eb29cfb314cab1192bebbbdca62` matches the independent verifier; cached/full reviewed diff SHA `9717fe5538b55eee908f54ffb3bcc631e326578a1a01fe86569ef83580069450`, whitespace0. Raw working files remain distinct from normalized Git blobs.
+- Checked 16 formal YAML/Control mirrors, metadata/authority/history, local links, current source/clause/AC maps, original-operation and financial negative cases, protected 121 Stage11 bytes/outside 105 complement, source/R7/priorR8/source-lock and pre-existing user ZIP. Only user ZIP remains untracked; it was never staged.
+- Preserved 493 legacy AC IDs/homes/order/applicability (482 exact / 11 source-qualified; 484 current / 2 provider-only deferred / 7 historical) plus 28 separate GC10 anchors:521 definitions, not 521 runtime passes. Actual 39 ZIP streams match unpacked; fixed UI URLs, actual role/slice MCM and M0–M8 order remain.
+- Rendered and actually viewed G27; all three reviewers inspected its PNG. Exactly three text lines 16/17/30 differ, paths/entire Copy band exact; G16/G17 retain prior reviewed bytes/visual proofs. No App/Figma/code/source-lock write, new provider/API/schema/rail/accounting mechanism or operating/professional assurance was performed.
+
+**External Handoff And Remaining Owned Evidence**
+
+- Revision 8 is outside this canonical commit: `CardMore-Rewrite-Handoff-2026-12-03-r8.zip`,337188 bytes,SHA-256 `0f1ba9a43612e7452a363bacf397e7d49ad9a4c72be8749427cfe0049d95caf6`,39 entries (10 changed/29 exact versus R7;7 changed/32 exact versus prior R8). Later actual-publication binding cites real substantive/records SHAs without changing reviewed functional/AC/SVG bytes. Active Coding Manager source-lock remains R7/unactivated.
+- Own actual-discount responsibility is settled and G27 visual debt is actually resolved. Valid benefit/authority/budget, actual provider/company available funds/Settlement/bank Payout, exact security/provider/representation/accounting-tax and merchant/native/runtime/professional evidence remain required controls, not completed tests or another cost-bearer Open.
+- This is the mandatory immediate records-only follow-up preparation for the real source commit. Its own future commit SHA and remote publication success are not invented. Preserve branches/history/held worktree and user-owned `docs/00-foundation.zip` (SHA-256 `43933f0b026d0361bf4772d5177750736b17cdb61c92808bfd59c39c266e65d9`); only normal separately verified authorized publication follows.
