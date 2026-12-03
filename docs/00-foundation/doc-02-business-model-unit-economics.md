@@ -1,7 +1,7 @@
 ---
 document_id: DOC-02
 title: Business Model & Unit Economics
-version: 1.2.0
+version: 1.3.0
 status: Founder Working Baseline
 owner: Commercial / Finance Owner
 reviewers:
@@ -15,7 +15,7 @@ approvers:
   - Project Owner
   - Finance Lead
   - Commercial Lead
-last_updated: 2026-11-16
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -37,12 +37,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-02` |
 | **Title** | Business Model & Unit Economics |
-| **Version** | `1.2.0` |
+| **Version** | `1.3.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Commercial / Finance Owner |
 | **Reviewers** | Product Lead<br>Finance Lead<br>Commercial Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Finance Lead<br>Commercial Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification |
 
@@ -89,7 +89,7 @@ Commercial assessment must include:
 - scoped type-label review and permitted individual-notification cost where applicable;
 - category-level contribution margin and approved fee recovery.
 
-The current candidate fee baseline remains an online-payment service fee calculated as a percentage of transaction amount. Exact rates, allocation, subsidies, promotions, refunds and reversals remain unresolved.
+The current candidate fee baseline remains an online-payment service fee calculated as a percentage of transaction amount. CardMore bearing the actual amount of its own accepted coupon/discount is settled in Section 11, not an unresolved subsidy/promotion cost-bearer question. Other exact pricing, allocation, sponsored-benefit, refund/reversal and accounting/tax/execution treatment remains with its existing owners and controls.
 
 DOC-22 may execute approved pricing configuration. Admin configurability does not make or replace a pricing, contract, legal, tax or commercial-approval decision.
 
@@ -223,7 +223,7 @@ Final commercial allocation and reporting definitions remain subject to DOC-02 a
 | Term | Definition |
 |---|---|
 | GTV | Total submitted or processed Bill/Rent payment value under an approved definition. |
-| Funded Amount | Value charged to Payer funding sources. |
+| Funded Amount | In a commercial measure explicitly labelled payer-funded/charged value, actual value charged to Payer sources; do not confuse it with DOC-09 obligation-funded principal, which may also be supported by a valid CardMore-borne benefit. Keep the measure's basis explicit. |
 | Bill/Rent Amount | Amount supported by the applicable source and obligation context. |
 | Payout Amount | Value sent to the intended economic Payee or approved payout destination. |
 | Gross Revenue | Approved Payer, institutional, partner or campaign revenue. |
@@ -279,6 +279,10 @@ Each promotion requires an approved funding source, budget, eligibility, qualifi
 Directory provenance must not by itself determine promotion eligibility. Institutional subsidy is possible only if separately approved and must not convert publication into transaction eligibility.
 
 Detailed promotion logic belongs to DOC-13.
+
+For CardMore's own coupon/discount benefit, **「CardMore提供的折扣券，扣減的額由CardMore承擔」**. The cost bearer is settled: CardMore bears actual applied discount, not face value left unused or a new customer balance/receivable. Published Offer source/sponsor and accepted terms distinguish this own benefit from merchant originals and unrelated partner-funded offers; generating/distributing a code alone does not assign all merchant/partner liability to CardMore.
+
+Retain original obligation principal, fee, actual discount, actual payer charge and company-borne component separately. Principal HK$200 + fee HK$12 − actual own discount HK$50 gives card charge HK$162 while original principal remains HK$200; discount may include fee/non-obligation value, which is not extra principal. Fee-only discount is capped at the fee. A HK$250 coupon using HK$212 costs the actual HK$212 benefit, not unused HK$38. DOC-09 owns same-Leg/one-Payment and Applications; DOC-10 checks actual source-qualified funds before Payout. This settles commercial responsibility without selecting journal/ledger allocation, accounting recognition, tax, funding rail or a bank receipt. Approved budgets, current eligibility and other source controls remain.
 
 ---
 
@@ -363,6 +367,7 @@ Commercial reporting requires, where applicable:
 - Bill/Rent amount, funded amount and Payout amount;
 - service fee and approved Payer/institutional/partner fee components;
 - discounts, promotion funding, tax, processing and Payout cost;
+- actual CardMore-borne coupon/discount amount and its original Offer/quote/Leg/result/correction, distinct from card charge, original principal and actual funds evidence; no duplicate subsidy Payment or unused-face-value balance;
 - enrolment/KYB, Category association, publication and Directory maintenance cost;
 - Evidence, Payee/destination, type-label and risk review cost;
 - permitted individual-notification cost;
@@ -508,7 +513,7 @@ This document establishes no accounting or tax policy.
 
 | Question ID | Question | Owner | Priority | Status |
 |---|---|---|---|---|
-| `OQ-DOC02-001` | What pricing, fee allocation, subsidy, promotion, refund and reversal treatment applies? | Commercial / Product | Critical | Open |
+| `OQ-DOC02-001` | CardMore bearing the actual amount of its own coupon/discount is settled in Section 11. What remaining pricing, fee/accounting allocation, other sponsored promotion, refund/reversal and tax treatment applies? Do not reopen this own-benefit cost bearer or confuse actual funds evidence with that responsibility. | Commercial / Product | Critical | Partially decided; remaining owner/professional treatment Open |
 | `OQ-DOC02-002` | What minimum contribution margin applies by transaction/Category? | Finance / Commercial | Critical | Open |
 | `OQ-DOC02-003` | What PSP/acquirer assumptions apply before contracts? | Payments / Commercial | Critical | Open |
 | `OQ-DOC02-004` | What payout pricing assumptions apply? | Payments / Commercial | High | Open |
@@ -563,6 +568,7 @@ This document remains a commercial framework, not a pricing sheet, accounting po
 ## 27. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 1.3.0 | 2026-12-03 | Canonical Writer | Recorded Founder-set actual CardMore-own coupon/discount cost responsibility and separate payer charge/company support/principal history, preserving other sponsors and existing funds/accounting/tax controls without a schema or rail choice. |
 | 1.2.0 | 2026-11-16 | Product Documentation Team | Retired Instruction-specific commercial constraints/reporting and narrowed mixed partial-funding economics dependencies without selecting fees or accounting policy. |
 | 1.1.0 | 2026-11-16 | Product Documentation Team | Aligned the current name and the bounded DOC-18 business-recording versus future representation handoff. |
 | 1.0.0 | 2026-08-19 | Stage 11 Alignment: synchronized accepted Bills-tier, Rent, owner-handoff, projection, retention and non-invention meaning without adding implementation detail. | Stage 11 alignment evidence |

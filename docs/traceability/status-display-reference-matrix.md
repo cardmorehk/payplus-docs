@@ -2,7 +2,7 @@
 
 Status: Working alignment reference  
 Owner: Product / Founder  
-Last updated: 2026-11-27
+Last updated: 2026-12-03
 Classification: Internal
 
 This matrix aligns CardMore system/domain statuses with user-facing labels across activity, receipts, checkout, bills, notifications, statements, and future admin views.
@@ -66,7 +66,7 @@ Message delivery outcomes such as queued, sent, delivered, failed, or retried be
 
 | Domain | Stage / Status Type | System / Domain Status | Owning Doc | Payer-Facing Label | Payee-Facing Label | Appears In | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Payment Lifecycle | Confirmed payment | Accepted Provider Confirmation produced an immutable `Payment` | DOC-09 | `Paid` | `Processing` | Activity, checkout result, bill/rent detail | This describes one confirmed Payment, not overall Checkout completion, whole-period paid confirmation or public-proof eligibility. Payee-facing treatment, where separately permitted by its owner, is not an active Consumer-Payee app surface. |
+| Payment Lifecycle | Confirmed payment | DOC-09-recognised provider confirmation or eligible explicit original CardMore-supported zero confirmation produced the Leg's one immutable `Payment` | DOC-09 | `Paid` | `Processing` | Activity, checkout result, bill/rent detail | Provider reference applies only to actual provider work; the own-zero basis is not a fictional provider or bank result. This describes one confirmed Payment, not overall Checkout completion, whole-period paid confirmation or public-proof eligibility. Payee-facing treatment, where separately permitted by its owner, is not an active Consumer-Payee app surface. |
 | Payment Lifecycle | Payout completion | `Payout Completed` | DOC-10 | `Transferred` | `Received` | Activity, private receipt, statement | Same transaction entry updates status by default; the separate public PNG follows only DOC-08 Section 12.2's seven permitted fields/authoritative arrival treatment and never adds a Payout-status claim without owner confirmation. |
 | Payment Lifecycle | Funding attempt unsuccessful | Payment Attempt or Funding Leg did not produce a confirmed Payment | DOC-09 / DOC-17 / DOC-18 | `Failed` | `Rejected` | Activity, checkout result | Role-specific display outcome; DOC-09 retains state meaning, DOC-18 preserves the business history, and exact machine representation remains separately gated. |
 | Payment Lifecycle | Payout failure | `Payout Failed` / `Payout Cancelled` | DOC-10 | `Failed` / `Returned` | `Rejected` | Activity, activity detail | Exact payer label depends on whether funds are returned or whether payment did not complete. |
@@ -87,7 +87,7 @@ Message delivery outcomes such as queued, sent, delivered, failed, or retried be
 | Reward Instrument Lifecycle | Recoverable issue | Issued instrument requires user correction or permitted setup | DOC-13 | `Action Required` | Rewards Active, reward detail | Show only the permitted resolution action and a safe explanation. |
 | Reward Instrument Lifecycle | Fulfilment pending | Redemption or partner/miles fulfilment submitted but not final | DOC-13 | `In Progress` | Rewards Active, reward detail | Internal `Processing` may exist but is not a separate persistent user-facing label. |
 | Reward Instrument Lifecycle | Held for review | Issued instrument is temporarily inactive under approved review | DOC-13 / DOC-14 / DOC-22 | `Under Review` | Rewards Active, reward detail | Do not expose internal risk reasons. Hold-versus-expiry treatment remains open. |
-| Reward Instrument Lifecycle | Authoritative consumption | Checkout, QR, code, partner, or other approved use confirmed | DOC-13 | `Used` | Rewards History, reward detail | Reveal, copy, or partner-link open alone does not establish this state. |
+| Reward Instrument Lifecycle | Authoritative consumption | Checkout, QR, code, partner, or other approved use confirmed | DOC-13 | `Used` | Rewards History, reward detail | Ordinary reveal/copy/partner-link open does not establish merchant use. Route-1 confirmed activation consumes its one opening opportunity, not merchant redemption; the separate merchant outcome needs authorized verifiable evidence. |
 | Reward Instrument Lifecycle | Value delivered | Miles or another non-use fulfilment confirmed delivered | DOC-13 | `Credited` | Rewards History, reward detail | Use when delivery, not consumption, is the terminal outcome. |
 | Reward Instrument Lifecycle | Usage period ended | Instrument expired before authoritative use/delivery | DOC-13 | `Expired` | Rewards History, reward detail | Exact hold-versus-expiry precedence remains open. |
 | Reward Instrument Lifecycle | Withdrawn or clawed back | Instrument voided, reversed, or clawed back under an approved rule | DOC-13 / DOC-11 | `Reversed` | Rewards History, reward detail | Show a safe explanation and preserve audit history. |
@@ -95,6 +95,14 @@ Message delivery outcomes such as queued, sent, delivered, failed, or retried be
 A partner or miles `failed` state is domain/internal, not an additional display label. Map it to `In Progress` while unresolved or automatically retrying, `Action Required` where the user can resolve it, or `Reversed` where the instrument is terminally withdrawn. Preserve the underlying failure and reason for operations and audit under DOC-18/DOC-22.
 
 Referral claim `Issued` means that an entitlement created one canonical reward instrument. It is not the issued instrument's ongoing status. A claimed referral item may remain in Referral Rewards `History` while the canonical instrument appears in My Rewards Active as `Available`, `Action Required`, `In Progress`, or `Under Review`, and later in My Rewards History as `Used`, `Credited`, `Expired`, or `Reversed`.
+
+### Coupon/Voucher activation, issue and actual-result facts
+
+DOC-13 Sections 4.5 to 4.7, 5.5, 6 and 8.7 govern the three routes. Earning/claimability does not reserve an issuance place; successful claim/formal issue consumes issuance quota once, including Referral. Preserve earned usage rules separately from actual coupon issue/expiry. Route-3 direct-code use creates no issued coupon or My Rewards instrument.
+
+For route-1 detail, the owner-confirmed facts `已啟用` (activated) and `顯示已結束` (display ended) supplement, not replace, the independently owned reward lifecycle. First confirmed activation fixes the original window bounded by coupon expiry; retries/reopen do not start another. Neither activation nor window end establishes merchant `Used`, original coupon expiry, financial completion or a new persistent machine state. Do not assign Active/History solely from these display facts or invent another status family. Current detail/actions consume DOC-06B Section 5.16.4 and DOC-07 Section 11.1 under DOC-15/DOC-19 protection; unapproved exact locale/IDs remain owned TBD.
+
+For Checkout, retain original principal, fee, actual applied discount/company support and actual card charge separately. DOC-02 Section 11 / DOC-13 Section 6.1 settle CardMore bearing its own actual discount, not unused face value; accepted Offer/sponsor/terms define that scope, not code origin. DOC-09 Section 17.3 recognises the same original Leg/ONE Payment for supported original principal from genuine positive-card evidence plus valid own benefit, or eligible explicit original own-zero confirmation without Provider Submission/Confirmation. Neither result proves actual available bank funds, Settlement or Payout; DOC-10 retains those separate source-qualified controls. A quote/zero value or unknown card result alone is not confirmation. Preserve Payment/Applications, locked zero-confirmation Target/snapshot and original-operation history; no second company Payment or fee/non-obligation principal. No label/status/notification is introduced. DOC-20 GC10-18–21/25/27 provides the positive/negative evidence mapping.
 
 ---
 
@@ -148,7 +156,7 @@ The following domains already have human-readable status requirements or explici
 
 Global spending Statistics is an internal Activity child view, not a Statement, financial status or second ledger. Its applied-scope/chart/Back behavior follows DOC-06B Section 5.14.3; paid/date/refund/fee/time/category/label production inputs remain Open with financial/data/privacy owners. Do not count parent and legs twice or treat pending/failed value as paid.
 
-Activity detail may show owner-defined lifecycle milestones, but user-facing labels must follow this matrix and the applicable domain owner. For example, the detail may preserve milestones such as payer authorization, accepted Provider Confirmation, confirmed Payment, Settlement readiness, Payout completion, refund, reversal, return, or failed attempt, but the status displayed to payer/payee must use the mapped user-facing label. DOC-18 preserves their business separation and history; it does not currently define a machine taxonomy.
+Activity detail may show owner-defined lifecycle milestones, but user-facing labels must follow this matrix and the applicable domain owner. For example, the detail may preserve milestones such as payer authorization, accepted Provider Confirmation or eligible original own-zero confirmation, confirmed Payment, Settlement readiness, Payout completion, refund, reversal, return, or failed attempt, but the status displayed to payer/payee must use the mapped user-facing label. DOC-18 preserves their business separation and history; it does not currently define a machine taxonomy.
 
 `BILLS-ACTIVITY` is limited to payment and related payout/transfer, failure, return, refund, and reversal events for one obligation. Request and evidence lifecycle events must not be inserted into that activity route merely because they relate to the same bill/rent/tenancy record.
 

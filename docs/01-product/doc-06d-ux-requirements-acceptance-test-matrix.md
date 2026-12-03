@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06D
 title: UX Requirements, Acceptance Criteria & Test Matrix
-version: 5.0.0
+version: 6.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-27
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -32,12 +32,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06D` |
 | **Title** | UX Requirements, Acceptance Criteria & Test Matrix |
-| **Version** | `5.0.0` |
+| **Version** | `6.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>QA Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-27` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -277,7 +277,7 @@ The DOC-06 user journey scope is satisfied when:
 - reward cards expose approved summary fields and open `REWARD-DETAIL` without revealing redemption credentials, internal references, internal risk reasons, referral-party information, or partner payloads;
 - `REWARD-DETAIL` shows the full benefit, eligibility, restrictions, usage method, expiry, and complete terms and conditions, and exposes only a meaningful contextual action;
 - checkout-applied rewards are selected in DOC-09 checkout after card/profile selection; viewing reward detail returns to the same checkout without selection, reservation, or consumption;
-- credential reveal, copy, or external-partner open does not mark a reward Used; authoritative outcomes, duplicate retries, unknown results, and terminal display follow DOC-13 and the status-display reference matrix;
+- ordinary credential access/copy or external-partner open does not prove merchant Used; the distinct route-1 confirmed activation consumes one opening opportunity without proving redemption. Original activation/deadline survives retry/reopen and display end does not create a new window or expiry policy; authoritative redemption, unknown results and lifecycle display follow DOC-13;
 - issued reward records preserve instrument type, earning source, participant role where applicable, program, campaign/offer/entitlement source, and fulfilment method without presenting My Rewards as a wallet or stored balance;
 - users can open complete Card, CardMore, and Partner offer collections through `OFFERS-CARD-LIST`, `OFFERS-PAYPLUS-LIST`, and `OFFERS-PARTNER-LIST` without treating category labels as routes;
 - one Offer ID may belong to multiple discovery collections, appears once within each child list, and is suppressed from unintended repeated display on `OFFERS-ROOT` while remaining available in every relevant child list;
@@ -301,6 +301,22 @@ The DOC-06 user journey scope is satisfied when:
 - direct checkout discounts do not appear as issued rewards unless DOC-13 creates a separate entitlement or instrument;
 - failed, rejected, cancelled, expired, and exception/support cases are handled clearly;
 - wallet, stored balance, cashout, self-cashout, and unsupported P2P journeys are blocked.
+
+### G-C10 Coupon/Voucher UX Acceptance
+
+The accepted source is the Founder-authorized `CardMore-G-C10-Coupon-Voucher-Handoff.md`, SHA-256 `029eb33673310a8d9912b91e32a419b72b03dfbe4a57cb49d55cac55644fa067`. DOC-13 owns its business rules, DOC-06A the service story and DOC-06B the existing destinations/caller return. The stable source cases `GC10-01` to `GC10-28` are mapped in DOC-20 Section 4.1; they are requirements, not executed tests. Existing unrelated UX acceptance remains applicable.
+
+| Source cases | Required observable UX and negative evidence | Primary rule / handoff |
+| --- | --- | --- |
+| GC10-01 to GC10-07 | Three Offer routes and same editor's blank/copy/named-setting inputs; clear source/publication history, current quantity and valid merchant stock/rejection preview; published terms do not mutate old coupons/codes. Message preview and original batch recovery are truthful. | DOC-13 Sections 4.5 to 4.7; DOC-22 Sections 18.5 to 18.7; DOC-08 Section 11.4 |
+| GC10-08 to GC10-09 | Earning and actual issue are distinct, including Referral. Claim rechecks capacity, shows full-capacity outcome without reissuing, and records each coupon's own actual issue/expiry separately from Campaign/claim dates. Concurrent last-place claims and unknown/retried claim return the original authoritative result. | DOC-13 Section 5.5 and Section 10; DOC-06B Section 5.16 |
+| GC10-10 to GC10-13 | Existing detail explains the selected original-code/QR method and one-opening consequence before confirmation. Cancel before activation preserves the opportunity. Successful activation/reopen shows the same deadline bounded by original expiry; ended display is not merchant Used. Wrong-account/stale contexts reveal no credential or replacement window. | DOC-13 Section 8.7; DOC-06B Section 5.16.4; DOC-15 Section 9.3; DOC-19 |
+| GC10-14 to GC10-18, GC10-22 | One issued coupon or direct code in a single self-selected Checkout slot, assigned to one Leg; automatic Card Offers remain independent. Show selected card's eligible minimum, fee-only versus payment-amount calculation, actual capped discount and charge. For CardMore's own benefit, actual discount is borne by CardMore and traced apart from original principal/fee/card charge. Valid support plus the genuine positive-card result or verified own-zero confirmation yields the same Leg's one Payment/original supported principal, never a second subsidy Payment or fee/unused-face-value coverage. Actual Settlement/funds/Payout evidence stays separate. Route 3 creates no My Rewards coupon. Changed inputs require current quote review. | DOC-13 Section 6.1; DOC-09 Section 17.3; DOC-06B Section 5.20 |
+| GC10-19 to GC10-21 | Explicit own-zero confirmation with valid CardMore-supported benefit confirms the same Leg/one Payment and original principal once; no fake provider attempt. Commit Target/allocations/snapshot even without Submission. Unknown/late/duplicate original work causes no second support/Payment and cannot rewrite confirmed funding. Other Legs and actual cash/Settlement/Payout remain distinct. | DOC-09 Section 15/17.3; DOC-13 Sections 6.1–6.3; DOC-10 source-qualified funds/readiness |
+| GC10-23 to GC10-25 | Selected card Payments are not refunded or fully refunded at actual charge; no within-card partial refund in G-C10. Show verified same-coupon/finite-code restoration once at original expiry, no restoration for another card or route-1 activation, and no fictional bank refund for HK$0. | DOC-11 Section 11.1; DOC-13 Section 11 |
+| GC10-26 to GC10-28 | Staff/Finance queries preserve separate handover, issue, activation, evidenced redemption and actual discount/correction facts. No user-rate denominator without a complete deduplicated roster. Permission/purpose checks protect publication/import/reveal/export/correction; UI never manufactures source results. | DOC-13 Sections 2 and 8; DOC-18 Section 4.9; DOC-15/19/22 |
+
+Every material view/action preserves its actual Offers, Rewards, Referral or Checkout caller and the same original operation; cold invalid/foreign context uses the existing safe owner destination. App, Admin and backend observations, actual record queries, merchant-format samples and native/platform limitations remain distinct evidence. No new screen, technical state, candidate schema or provider capability is approved by this acceptance mapping.
 
 ## 8. Wave 5 Acceptance and Test-Mapping Convergence
 
@@ -385,7 +401,7 @@ The separate November 24 cold/warm policy comes from the explicit Founder instru
 | K13 / M64 | DOC-06B §5.19.1–4 / DOC-08 §7.2: separate signals, successful-content Read, detail-first/current action and no Archive UI. | Card tap/failed load not Read, successful permitted necessary content Read; cold/warm/expired action, badge/domain independence and retained records. |
 | K14 / M65–66 | DOC-08 §15 / DOC-06B §5.19.5 / DOC-15 §10: immediate independent preferences and consent separation. | Success/failure/prior value/unknown/late expired or superseded result, locked groups/no page Save, delivery≠device permission≠Privacy choice and contextual Back; exact effect mechanism Open. |
 | K15 / M67 | DOC-06B §§5.16.2–3: Offers discovery/shared child handoffs and adopted presentation. | My Rewards/search/Referral/full-width featured/child label-search order, list/detail return and zero/one/multiple carousel; placement creates no entitlement/ranking/pricing. |
-| K16 / M68–70 | DOC-06B §5.16.4 with DOC-13/15: source/status/category independent, broad history source, qualification versus issued use. | Restricted/Soon condition filters, no Rewards featured/campaign-filter requirement, retained seven-day default R02, Browse unassigned versus named Use, expiry/date/current state/unknown-use/reveal-copy no-consumption. |
+| K16 / M68–70 | DOC-06B §5.16.4 with DOC-13/15: source/status/category independent, broad history source, qualification versus issued use. | Restricted/Soon condition filters, no Rewards featured/campaign-filter requirement, retained seven-day default R02, Browse unassigned versus named Use, expiry/date/current state/unknown-use; ordinary access/copy is not merchant use, while the later G-C10 confirmed activation consumes only its one opening opportunity and preserves the original display window. |
 | K17 / M71 | DOC-06B §5.16.5 and DOC-13 attribution/DOC-15 masking: root/progress/shared rewards/scroll utilities. | Sharing creates no attribution; R01 manual correction/clear before creation versus locked incoming context/immutable completed attribution; masked progress only, same claim identity and cold current reward/root return. |
 | K18 / M72 | DOC-06B §5.17.2–3/.7: current grouped My Account, standalone Notifications and retained Archive. | Navbar-free/single-open/search/query/group/child Back, no duplicated owners; Design Archive entry retained despite R06 Make omission. |
 | K19 / M73/M75 | DOC-06B §5.17.4.2 / DOC-15 §6.1: double-new-email/passcode/new-email OTP/confirmed update. | Mismatch/stale/failed/cancelled/unknown preserve value; no old-email/SMS factor inserted; phone change and passcode Reset remain distinct; safe notices/uniqueness/recovery. |
@@ -405,6 +421,7 @@ The separate November 24 cold/warm policy comes from the explicit Founder instru
 ## 10. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.0.0 | 2026-12-03 | Mapped all 28 accepted G-C10 source cases to owned UX and later evidence, superseded blanket reveal/no-effect coverage with one-activation versus merchant-use separation, and preserved existing caller, quota/date, financial and candidate-representation boundaries. |
 | 5.0.0 | 2026-11-27 | Require purpose-specific shared list and independent permission-denial evidence for privacy work. |
 | 4.0.0 | 2026-11-24 | Mapped Pay-only limits/no Add-Save reservation and non-double-counted G2, plus independent cold/warm/three-minute/invalid-context acceptance with existing authority, cleanup and no-effect safeguards; no test execution claimed. |
 | 3.0.0 | 2026-11-23 | Mapped current cancellations/provider subcase deferral and complete account/privacy recovery, staff case work and phone-local Copy acceptance, preserving compound current cases, historical IDs/statuses and future evidence distinctions without runtime claims. |

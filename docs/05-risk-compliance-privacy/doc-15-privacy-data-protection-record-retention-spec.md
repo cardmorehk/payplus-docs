@@ -1,7 +1,7 @@
 ---
 document_id: DOC-15
 title: Privacy, Data Protection & Record Retention Specification
-version: 4.0.0
+version: 4.1.0
 status: Founder Working Baseline
 owner: Privacy / Compliance
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Privacy Lead
   - Compliance Lead
   - Security Lead
-last_updated: 2026-11-27
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-15` |
 | **Title** | Privacy, Data Protection & Record Retention Specification |
-| **Version** | `4.0.0` |
+| **Version** | `4.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Privacy / Compliance |
 | **Reviewers** | Product Lead<br>Privacy Lead<br>Compliance Lead<br>Risk Lead<br>Security Lead<br>Engineering Lead<br>Data Lead<br>Operations Lead<br>Legal Lead |
 | **Approvers** | Project Owner<br>Privacy Lead<br>Compliance Lead<br>Security Lead |
-| **Last Updated** | `2026-11-27` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -347,6 +347,12 @@ Issued reward metadata may be displayed according to DOC-06B, but usable credent
 
 DOC-13 owns authoritative reward use and fulfilment. DOC-18 owns the business-recording, history, lineage and explainability obligations for credential reference, permitted access/reveal occurrence, and partner handoff. Final technical structures and events remain separately gated. DOC-19 owns technical protection and DOC-22 may execute only expressly owner-permitted controlled operational access workflows.
 
+For DOC-13 Sections 4.5 to 4.7 and 8.7, merchant-supplied originals are protected fulfilment credentials: preserve the actual merchant-required value/format for authorized import, allocation and display rather than replacing it with a generated code. CardMore-generated route-3 codes require equally purpose-bound handling. An issuance/batch/reference number is not automatically a redeemable credential. Ordinary lists, reward cards, notifications, analytics and Finance reports use safe references/masking, not usable raw codes or QR payloads. A specifically approved merchant handover, protected credential reveal or credential export is a separate controlled operation, not ordinary report export or unrestricted staff access.
+
+Before such an operation, revalidate current actor, approved purpose, applicable Offer/batch/coupon, account ownership or expressly permitted merchant/staff scope, original operation, method, expiry and availability. A user's route-1 detail exposes only that issued coupon's selected original-code/QR method after the DOC-13 deliberate activation and current checks. Retry/reopen may read only the original permitted display window; stale, expired, foreign-account/session or unavailable context cannot obtain a credential or start a replacement window. App preview concealment is used where supported; no universal screenshot/copy-prevention or merchant-side expiry/revocation capability is claimed.
+
+Keep import/handover/allocation/activation/access/export and correction history attributable through permitted references, actor, purpose, time and verified result under DOC-18, without copying usable credentials into audit, support or general reporting. Export permission for one purpose does not authorize another recipient, unrestricted user-level merchant reporting, additional personal fields or indefinite secret retention. Actual stock, partner formats, lawful purpose, minimization and current DOC-19 protection remain enablement inputs. `GC10-06`, `GC10-07`, `GC10-10` to `GC10-13`, `GC10-26` to `GC10-28` in DOC-20 provide the acceptance mapping; this contract selects no format, storage, mechanism or new staff role.
+
 ---
 
 ## 10. Consent, Notices, and Communication Privacy
@@ -606,6 +612,7 @@ It should not become:
 ## 20. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 4.1.0 | 2026-12-03 | Canonical Writer | Applied existing purpose/masking/reveal protections to original merchant-code stock, controlled handover/export and one-window external activation, preserving safe audit/report references and current account/authority checks without generic credential access or selected storage. |
 | 4.0.0 | 2026-11-27 | Canonical Writer | Retire active privacy assignment/transfer in replacement and adopt staff shared lists within an authorized read purpose. |
 | 3.0.1 | 2026-11-25 | Canonical Writer | Made the accepted local-Copy sequence explicit: folder selection, both fresh export-purpose proofs before protected file download, then save; preserved request, scope, interruption, PIN/caller and actual-write safeguards. |
 | 3.0.0 | 2026-11-23 | Privacy / Compliance | Recorded current account cancellations/provider deferral, original-operation and configuration-basis protection, bounded privacy case work and authenticated phone-local Copy with fresh export proof and scoped interruption/return, preserving history, staff reset controls and separately owned mechanisms. |

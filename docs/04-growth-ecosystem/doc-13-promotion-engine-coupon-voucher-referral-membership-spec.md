@@ -1,7 +1,7 @@
 ---
 document_id: DOC-13
 title: Promotion Engine, Coupon, Voucher, Referral & Membership Specification
-version: 2.1.0
+version: 3.0.0
 status: Founder Working Baseline
 owner: Growth / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Commercial Lead
   - Finance Lead
-last_updated: 2026-11-17
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -52,12 +52,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-13` |
 | **Title** | Promotion Engine, Coupon, Voucher, Referral & Membership Specification |
-| **Version** | `2.1.0` |
+| **Version** | `3.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Growth / Product |
 | **Reviewers** | Product Lead<br>Commercial Lead<br>Finance Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Engineering Lead<br>Data Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Commercial Lead<br>Finance Lead |
-| **Last Updated** | `2026-11-17` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -123,6 +123,7 @@ DOC-13 does not own:
 | Dashboard placement | Hot Offer is a DOC-06B HOME-ROOT carousel placement. DOC-13 owns canonical Offer content and truth, including campaign, Offer, eligibility, entitlement, budget, and reversal logic; DOC-22 owns Admin Home-presentation and publication-quality controls. |
 | Retained public-promotion placement | The independent `ENTRANCE-CAROUSEL` / `ENTRANCE-PROMOTION-DETAIL` contract is not globally retired, but has no adopted current Splash caller and is not a current Splash/handoff build requirement. Only approved public, non-personalized Promotion or Feature content is permitted within that retained contract; Announcement and pre-authentication personalized eligibility/user-specific claims remain excluded. DOC-13 or the applicable Promotion/Offer owner retains source truth, each formal Feature owner retains Feature truth, DOC-06B owns presentation/callers, and DOC-22 executes only expressly owner-permitted configuration. No replacement entry or relocation is selected. |
 | Promotion intelligence | Promotion analytics, offer ranking, campaign measurement, and partner reporting must follow DOC-15 data-use tiers and the applicable DOC-18 business-recording, explainability, lineage, reporting-obligation, and owner-handoff boundary. |
+| Coupon, voucher and direct-code decisions | Sections 4.5 to 4.7, 5.5, 6.1 to 6.3, 8.7 to 8.8, 10 and 11 implement the Founder-authorized G-C10/GR-29 handoff. The three routes, issue-time issuance quota, one external activation, selected-Leg benefit and specified refund rules replace contrary earlier active wording. Other reward types and their gates remain. |
 
 ---
 
@@ -273,6 +274,34 @@ Application path defines how the benefit is delivered.
 
 Card-linked fee waivers usually use Direct Checkout Application. Referral rewards and spending rewards usually use Instrument Issuance. Asia Miles rewards usually use Miles / Points Fulfilment.
 
+### 4.5 Three Coupon, Voucher and Discount-Code Routes
+
+Each Coupon/Voucher Offer must select exactly one of these routes before publication. A Campaign may contain Offers for different routes. These are business delivery routes, not App destinations or a replacement for the other application paths above.
+
+| Route | Source and delivery | User operation and authoritative result |
+| --- | --- | --- |
+| 1. Merchant-supplied code, CardMore-issued external coupon | Validate and import the merchant's actual original codes, allocate an available code and formally issue a coupon to an eligible account. | The owner may confirm one activation using the Offer's selected original-code or QR method. Activation/display expiry is recorded separately; merchant redemption requires authorized, verifiable merchant evidence. |
+| 2. CardMore-generated and issued coupon for CardMore Checkout | Prepare CardMore codes and issue a coupon under the published Offer, using an earned entitlement where applicable. | The owner claims/receives the coupon, then selects it in Checkout. Actual benefit application requires the configured verified Payment or Section 6.3 zero-charge result. Earned qualification and entitlement remain traceable. |
+| 3. CardMore-generated code distributed by a merchant for direct Checkout use | Generate an actual batch, preserve which codes were handed to the specified merchant, and apply the published code rules. | The payer enters a Promotion Code / Discount Code in Checkout. This route skips entitlement and coupon issuance; retain the original code, operation, applicable Leg and actual discount. It does not create a My Rewards instrument. |
+
+A coupon belongs to its issued account. A code is a credential for its permitted purpose; a coupon or batch reference is a retrieval reference, not automatically a usable credential. The Offer determines the route; the configured usage method determines how that coupon is used. Existing Miles, membership and other owner-approved reward paths are not converted into these three routes.
+
+### 4.6 Published Terms, Reusable Settings and Batches
+
+One Campaign may contain multiple Offers. Related publications of the same Offer may be grouped for lookup, but every published set of terms must be independently identifiable. Entitlements, coupons, code batches, quotes and actual benefits must resolve to the exact then-applicable publication, including relevant Campaign terms. Changing a threshold or period creates a new published setting; changing the benefit calculation or delivery route creates another Offer. This is a business-history requirement, not an identifier, field or schema selection.
+
+The same Offer editor supports blank creation, copying settings from an earlier batch, and loading named saved settings. Copy/load creates a draft with source, reusable terms and selected message-template references; it does not copy actual old codes, users' coupons, payment results or issuance details into new results. Named settings have a distinct reusable name; the published Offer owns the customer title and effective terms. Preview the actual Offer data with an approved template and retain the selected exact template/version at publication.
+
+Reissue first requires preview and current checks. If terms remain valid and only quantity is added, create a new batch under that publication. Changed terms or expiry require a new draft/publication before batching; an expired Campaign requires an authorized Campaign arrangement. Preserve the source-batch relationship and recheck applicable cumulative quota and budget. Copying is not renewal, approval or a capacity reset.
+
+### 4.7 Code Stock, Counts and Periods
+
+Merchant codes are actual inventory: validate each original code, preserve merchant-specific format/value, reject duplicates or invalid entries with reasons, and retain import, handover and allocation history. A submission of 100 with 98 valid independent codes supplies at most 98 allocatable codes. Protect original credentials under DOC-15/DOC-19; authorized retrieval does not put them in ordinary lists or notifications.
+
+Code-use count is configurable: 0 means unlimited code uses, not unlimited stock, validity, eligibility, Campaign capacity or budget. CardMore-generated input normalization may follow an established input rule; merchant originals retain their required value/format. Independent codes must be unique within their usable scope and traceable. A code's use-count rule is not a monetary remaining balance or an extension of an issued coupon's atomic use.
+
+Campaign participation period and claim deadline are separate from the Offer's post-issue usage duration. Formal claim/issuance preserves actual issuance time and actual expiry under the then-applicable terms. For example, two earned Offers may each issue a coupon with three months' use from its own successful claim date; an earned duration is not an already-running instrument expiry. Route 3 follows its published direct-code expiry. Two hours is an illustrative external display duration, not a fixed platform value.
+
 ---
 
 ## 5. Rule Families
@@ -416,6 +445,10 @@ Options include:
 - once per card;
 - maximum N times in X months.
 
+For the three Coupon/Voucher routes, earning an entitlement does not consume issuance quota. Successful claim or formal issuance to the account consumes that issuance quota once, including Referral. Recheck available quota at claim; when none remains, return the full-capacity outcome ("已滿額") without issuing another coupon. Concurrent claims for the last place permit only one successful issuance. Retain earned qualification and terms even when current issuance capacity is exhausted; an entitlement is not a guaranteed reserved place.
+
+Route 3 consumes configured direct-code uses and applicable direct-use quota when the actual discount takes effect, not at generation, merchant handover or quotation. Keep each quota's scope, period, unit and approved basis distinguishable. Where an already-authorized operation/reservation applies, its conversion to issued/used occurs once. An unconfirmed submitted operation protects the same code/coupon under its applicable rules until reconciled. This does not select a replacement no/soft/hard reservation model or revive retired Instruction reservations.
+
 ### 5.6 Stacking / Priority Rules
 
 Stacking rules answer: **Can this benefit combine with another benefit?**
@@ -455,6 +488,8 @@ Recommended default:
 - the payer does not manually choose between competing payment-method-sensitive Card Offers;
 - the applied Card Offer does not consume the separate coupon/voucher selection slot; one eligible user-selected checkout coupon, voucher, or discount code may also apply unless additional same-family stacking is explicitly approved;
 - external vouchers do not reduce CardMore checkout amount unless configured as checkout-funded.
+
+For the three routes in Section 4.5, route 1 is external use, not a Checkout discount. Routes 2 and 3 compete for the same single self-selected Checkout slot; they cannot both occupy it. The selected coupon/code applies to one designated Funding Leg, while automatically selected Card Offers retain their separate per-Leg rules.
 
 For split-card payment, the one-best-Card-Offer rule applies independently to each funding leg. A card-sensitive benefit normally applies only to the amount funded by the eligible payment card unless the approved offer rules explicitly use the whole payment. Transaction-level caps, quotas, usage limits, and exclusions still apply across all legs.
 
@@ -550,6 +585,39 @@ Promotion quote must make the following business information distinguishable whe
 - funding source and cost bearer;
 - reservation and expiry meaning where applicable;
 - rejection reason if not eligible.
+
+### 6.1 Selected-Leg Coupon and Code Calculation
+
+The payer selects one issued route-2 coupon or enters one route-3 code after selecting cards/allocation. The Offer's minimum-spend setting is required; 0 means no minimum. Evaluate it against the designated card/Leg's eligible amount, not the whole Checkout. A HK$500 minimum is not met by a designated HK$200 Leg merely because Checkout principal is HK$1,000. Re-evaluate when the card, amount, split, terms or capacity materially changes, retain the old quote, and obtain applicable review/reconfirmation of the new final quote.
+
+Apply the eligible automatic Card Offer first, then calculate remaining service fee, then the selected coupon/code. Actual discount cannot exceed the selected Leg's eligible offset amount; unused face value is not change, transferable value or an amount for another Leg. One Checkout's self-selected benefit takes effect once.
+
+| Benefit type | Permitted offset and example |
+| --- | --- |
+| Fixed service-fee discount | Offset only the eligible remaining fee. With principal HK$200 and post-Card-Offer fee HK$12, a HK$50 fee coupon applies HK$12; payer charge remains HK$200. |
+| Payment-amount discount | Offset the current amount permitted by the Offer, which may include principal. With the same HK$212 pre-coupon charge, HK$50 applies HK$50 and leaves HK$162. HK$250 applies at most HK$212 and leaves HK$0; HK$38 is not change. |
+
+Retain actual used amount/currency, original quote, applicable Checkout/Leg or Payment result, original operation and effective time. For CardMore's own coupons/direct codes this actual-used-amount scope is required. Merchant cost sharing is handled separately by Commercial; this does not select an accounting split, funding rail, tax treatment or partner reimbursement commitment.
+
+For CardMore's own coupon/discount benefit, the Founder-set responsibility is: **「CardMore提供的折扣券，扣減的額由CardMore承擔」**. CardMore bears the actual applied discount, not unused face value. Identify this own benefit from the accepted Offer source/sponsor and published terms, not technical code-generation or distribution origin alone. Merchant-provided external benefits and unrelated partner-funded/card/direct-code campaigns retain their accepted terms; their costs are not silently reassigned.
+
+Original obligation principal, remaining fee, actual discount and actual payer charge remain separate. With principal HK$200, fee HK$12 and own payment-amount discount HK$50, the card charge is HK$162 and CardMore bears the HK$50 benefit; the original principal is not reduced to HK$162. For fee-only coupon HK$50 against fee HK$12, actual company-borne discount is HK$12 and charge HK$200. A HK$250 own payment-amount coupon against HK$212 uses HK$212, charge HK$0, with no extra HK$38 balance or cost. Fees/non-obligation value within the benefit are never added to principal coverage. These are business values, not an accounting allocation or bank-transfer model.
+
+DOC-09 consumes the valid, then-effective CardMore-borne benefit and actual payer-charge result as the same original Leg's confirmation basis, producing its one Payment and applicable original-principal Applications under existing conservation rules. There is no separate company Funding Leg or second subsidy Payment. Positive payer charge still requires genuine accepted provider evidence for that charge; the CardMore-covered HK$0 path uses the explicit original owner confirmation without fictitious Provider Submission/Confirmation. DOC-02 owns commercial cost meaning, DOC-18 its separate traceability, and DOC-10 actual source-qualified funds/readiness. Actual Settlement/available funds, bank execution, mechanisms and accounting/tax evidence remain necessary controls, not an unresolved question about who bears this own discount. The former R-01 commercial responsibility ambiguity is closed.
+
+### 6.2 Actual Effect, Unknown Results and Local Authority
+
+A quote is a calculation, not actual use. Payment confirms only its own authorized charge/result; Promotion verifies the applicable source result before recording its coupon/code use, actual discount and quota/count effect. A successful designated Leg with actual discount consumes once even when another Leg is unconfirmed. An unconfirmed designated Leg reconciles its original operation; another Leg's success does not consume its benefit.
+
+Repeated taps, retries, notifications and late/duplicate Gateway or merchant observations must resolve to the same original issuance, activation, use or correction result. The authoritative Promotion operation checks affected coupon/code and capacity before its local result; applicable usage and coupon/source results remain consistent under local atomic authority. Cross-owner handoffs preserve original evidence, safe retry and reconciliation under DOC-16. No physical transaction, lock, event or schema mechanism is selected here.
+
+### 6.3 Zero-Card-Charge Confirmation
+
+When a selected Leg's final payer charge is HK$0, the payer still explicitly confirms the final quote and Payment rechecks applicable conditions. Preserve a verified original Checkout/Leg zero-charge confirmation without pretending a card charge or Gateway submission occurred. Promotion may use that verified confirmation to apply the actual benefit once. Other positive or unconfirmed Legs retain their own original execution/results.
+
+When the whole Checkout charge is HK$0, preserve the same explicit final confirmation and original zero-charge result; do not create a Gateway submission for a part that was not submitted. Original principal, actual discount, payer charge and actual incoming/outgoing financial facts remain distinct. Unknown confirmation is recovered by querying the original operation, not issuing another coupon or increasing Gateway submissions.
+
+Zero price or an unchecked quote alone is not confirmation. Once DOC-09 accepts the explicit original confirmation with the valid CardMore-borne benefit covering the required amount and all current gates, that same Leg is successfully confirmed and produces/returns its one Payment for its original obligation-funded principal; applicable Applications follow the existing rules. This is not Provider Confirmation, card charge, bank receipt, Settlement or Payout completion. Lock the committed Target/allocations and preserve the same destination/quote/support basis under DOC-09 even though no Provider Submission exists. Retry/reopen/late delivery returns the same result without another Payment, coupon use or company-benefit effect. Existing Bill/Rent, risk, Evidence, authorization and G1/G2 meaning remain; actual cash readiness/execution stays with DOC-10, and exact mechanisms/accounting/tax with their existing owners.
 
 ---
 
@@ -697,7 +765,7 @@ Promotion quote is the pre-authorization calculation result.
 
 The former promotion-quote reservation for a deferred Payment Instruction is retired; no active Instruction reservation, expiry or release requirement follows from it.
 
-Benefit application is the actual confirmed use of a benefit after authorization, payment completion, or other configured trigger.
+Benefit application is the actual confirmed use of a benefit after its configured authoritative trigger, including the bounded verified zero-charge confirmation in Section 6.3. Quotation and payer action alone do not establish it.
 
 Current promotion quote and benefit-application meaning remain related to the applicable campaign, offer, Payer/source transaction context, Funding Leg, Payment, funding source, applied amount and reversal outcome. DOC-09 owns Payment, Funding Leg and Payment Application meaning; DOC-13 does not redefine that topology or restore a retired Instruction object.
 
@@ -732,7 +800,11 @@ Issued instruments use the status-display reference matrix. Non-terminal instrum
 
 MVP instruments are single-use by default and must not create a monetary partial-use balance. A future instrument may permit a fixed count of atomic uses only where the offer rules define the count, authoritative confirmation, remaining-use presentation, reversal, and reconciliation behavior. An instrument remains non-terminal until its permitted uses are exhausted.
 
-Viewing details, revealing or copying an approved credential, or opening a partner destination does not by itself confirm use. One authoritative redemption or fulfilment outcome must determine `Used`, `Credited`, `Action Required`, or another approved state. Duplicate taps, retries, external responses, and uncertain outcomes must not create duplicate use; an unknown result must block unsafe repeated use until reconciled.
+Viewing details, ordinary credential access/copy, or opening a partner destination does not by itself confirm merchant redemption. For route 1, the separate deliberate confirmed activation consumes the one opening opportunity under the rules below, not merchant redemption. One authoritative redemption or fulfilment outcome must determine `Used`, `Credited`, `Action Required`, or another approved lifecycle state. Duplicate taps, retries, external responses, and uncertain outcomes must not create duplicate activation or use; an unknown result must block unsafe repeated use until reconciled.
+
+For a route-1 external coupon, publication selects one method: original-code display or time-limited QR based on a merchant-readable original/authorized credential. Detail first shows terms, original expiry and method without activation. Before confirmation, explain that successful opening consumes its single opening opportunity and will not reopen after the display window even if the merchant has not redeemed it. First successful confirmation fixes activation time and display deadline at the earlier of activation plus configured display duration and original coupon expiry. Retry, concurrent taps, disconnection or App reopen returns that same activation and deadline; none starts a new window.
+
+CardMore may report the known facts "已啟用" (activated) or "顯示已結束" (display ended) independently of the reward lifecycle and merchant redemption. Display ending is not proof of merchant use or a new coupon-expiry policy. CardMore enforces its display window; merchant-side expiry validation requires actual supported verification capability. Authoritative merchant redemption needs authorized, verifiable evidence. Route-1 activation does not restore on CardMore Payment refund. Credential visibility still requires current ownership, authority, original operation and expiry checks under DOC-15/DOC-19; no universal screenshot prevention or partner revocation is promised.
 
 For checkout instruments, DOC-09 owns selection after payment-card/profile choice. DOC-13 revalidates eligibility, availability, stacking, limits, and status before authorization and records consumption only at the configured authoritative result. `REWARD-DETAIL` is primarily informational and does not create a second checkout path.
 
@@ -750,7 +822,7 @@ Referral information must preserve separate, related business meanings for:
 - qualification progress and outcome;
 - referrer and referee benefit entitlements;
 - beneficiary role for each entitlement;
-- reserved campaign quota/value and applicable campaign, offer, benefit, claim-deadline, usage-expiry, and terms snapshot;
+- applicable Campaign/Offer/benefit and earned-terms snapshot, claim deadline, post-issue usage rule, actual issued expiry when issued, and issuance-quota result under Section 5.5 (not an entitlement-time reserved place);
 - issued reward-instrument meaning;
 - idempotent entitlement-to-instrument issuance result;
 - hold, reversal, and clawback outcomes.
@@ -839,8 +911,8 @@ Referral qualification user-facing outcomes may be summarized as `In Progress`, 
 
 For each role-sensitive entitlement:
 
-- campaign quota/value must be reserved when the entitlement is created, not delayed until claim;
-- the applicable campaign, offer, benefit, claim deadline, reward usage expiry, and user-facing terms must be snapshotted so later campaign edits do not silently alter the earned entitlement;
+- earning records the entitlement, not an issuance-quota reservation; successful claim/formal issue rechecks and consumes issuance quota once under Section 5.5, including the full-capacity outcome when no place remains;
+- preserve the applicable Campaign, published Offer, benefit, claim deadline, usage-duration rule and user-facing earned terms so later edits do not silently alter them; actual coupon issue time and expiry are established at successful issue under that preserved rule;
 - campaign participation end, claim deadline, and issued-reward usage expiry are separate lifecycle dates;
 - campaign end stops new participation or attribution as configured but does not remove a valid earned entitlement;
 - claim must revalidate current ownership, claimability, applicable hold/finality gates, deadline, and prior issuance without rerunning ordinary historical qualification;
@@ -855,9 +927,19 @@ Membership conversion ratios and tier formulas remain to be confirmed.
 
 ## 11. Refund, Reversal, Chargeback, and Clawback
 
-Promotion treatment must be configurable and traceable.
+Promotion treatment must be traceable. The following G-C10 Coupon/Voucher rules are settled and supersede generic configurable/proportional treatment for this scope; they do not select chargeback, Miles, membership or earning-payment clawback policy.
 
-Rules should define whether to:
+| Case | Required promotion consequence |
+| --- | --- |
+| Refund one confirmed card Payment | Under DOC-11 each selected G-C10 card Payment is either not refunded or fully refunded at its actual charged amount; a multi-card Checkout may fully refund only selected card Payments. Preserve original Payment and quote. |
+| Fully refund the designated coupon-using card | After DOC-11/Payment verifies the effective refund, correct the original actual discount and restore the original route-2 coupon once with its original expiry. If already expired, preserve restoration history but present current expiry truth. |
+| Refund only another card | Correct that card's applicable facts; do not restore the coupon used by the unrefunded card. |
+| Fully refund the route-3 code-using charge | Correct the original actual discount and restore one finite code use once against the original operation, retaining original expiry. Count-0/unlimited codes retain correction history without inventing finite capacity or an issued coupon. |
+| Cancel/correct a HK$0 part | Use the approved original cancellation/correction result and actual benefit history. Record a bank refund only if one actually occurred. Zero charge is not bank money returned. |
+| Route-1 external coupon | Preserve activation, display and evidenced merchant use; CardMore Payment refunds do not restore its opening opportunity or external coupon use. |
+| Refund the earlier qualifying payment that earned a coupon | This is a separate earning relationship. Apply the published Offer and existing DOC-13/DOC-11 effective qualification/entitlement correction rules; do not confuse it with refund of the later coupon-using card. |
+
+Expiry controls new issuance/claim/direct use/display under the applicable original periods; it does not erase handover, issuance, use or correction history. Outside the settled scope above, remaining policy must define whether to:
 
 - release reserved rewards after failed checkout;
 - restore coupon after cancellation before payment;
@@ -869,6 +951,8 @@ Rules should define whether to:
 - adjust partner reimbursement after reversal.
 
 Operational handling belongs in DOC-11 and DOC-22.
+
+G-C10 acceptance is mapped through `GC10-01` to `GC10-28` in DOC-20 and affected UX coverage in DOC-06D. This baseline records accepted requirements, not runtime passes. The Founder-authorized source is `CardMore-G-C10-Coupon-Voucher-Handoff.md`, SHA-256 `029eb33673310a8d9912b91e32a419b72b03dfbe4a57cb49d55cac55644fa067`; its technical tables are candidates only and RentSmart v0.7 is reference only. Existing historical records retain their then-effective basis.
 
 ---
 
@@ -992,6 +1076,7 @@ Exact technical realisation remains deferred under separate authority. This docu
 | OQ-13-015 | What data may be used for offer ranking, placement personalization, campaign lift measurement, and partner-funded offer reporting? | Product / Growth / Privacy | Open |
 | OQ-13-016 | What aggregation, de-identification, report approval, and partner-contract controls are required before campaign performance data is shared externally? | Growth / Privacy / Legal | Open |
 | OQ-13-017 | When a reward is held, does expiry continue, pause, extend, or lead to reversal, and what user notice and admin authority apply? | Product / Growth / Risk / Operations | Open |
+| OQ-13-018 | Resolved for CardMore's own accepted coupon/discount: CardMore bears actual applied discount; valid company-supported benefit and actual payer-charge/own-zero confirmation support the same original Leg's one Payment under DOC-09. Trace company responsibility separately from principal, fee and card charge; no unused-face-value balance or second Payment. Other sponsored benefits retain their accepted terms. | DOC-13 / DOC-02 for benefit/cost; DOC-09 for confirmation; DOC-10 for funds/readiness | Decided by current Founder instruction; actual available-funds/Settlement/bank evidence and exact mechanisms/accounting-tax remain existing execution controls, not a who-pays Open |
 
 ---
 
@@ -1028,6 +1113,7 @@ This document should remain a compact promotion engine specification. It should 
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 3.0.0 | 2026-12-03 | Implemented the Founder-authorized three routes, formal-issue quota, original external opening, designated-Leg actual discounts and specified refunds; latest Founder instruction fixes CardMore-own actual-discount responsibility and same-Leg supported Payment basis while retaining actual funds/provider/bank and mechanism/accounting controls. |
 | 2.1.0 | 2026-11-17 | Qualified the independently retained public-promotion/detail and placement-control contract as having no adopted current Splash caller or coding-handoff obligation; preserved source truth, existing controls and histories without global retirement, relocation or a replacement entry. |
 | 2.0.0 | 2026-11-16 | Retired Instruction-specific quote reservation/expiry and related dependency while preserving current Checkout quote revalidation, benefit truth and fresh authorization. |
 | 1.3.0 | 2026-11-16 | Aligned current product branding and applicable current document-title references without changing product or control meaning. |

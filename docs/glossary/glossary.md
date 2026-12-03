@@ -5,7 +5,7 @@ Status: Working alignment reference
 
 Owner: Product / Documentation Owner
 
-Last updated: 2026-11-24
+Last updated: 2026-12-03
 Classification: Internal
 
 This glossary defines approved CardMore terminology. It does not replace the owning documents. When a definition changes, update the primary owner first and then this glossary.
@@ -45,7 +45,7 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Materialization | Demand-driven creation of a formal Payment Obligation from an eligible projected period or another approved business trigger. | DOC-09 |
 | Payment Obligation | The authoritative materialized payable aggregate that owns Due Amount, Effective Coverage, Outstanding Amount, payable capacity, and active reservations. | DOC-09 |
 | Checkout Workspace | The execution workspace for one payment intent scoped to exactly one Bill/Rent Payable Basis and its effective payee relationship. | DOC-09 |
-| Checkout Target | The total obligation-applicable amount selected for one Checkout Workspace. It becomes immutable when the first Provider Submission is initiated. | DOC-09 |
+| Checkout Target | The total obligation-applicable amount selected for one Checkout Workspace. It becomes immutable when the first Provider Submission is initiated or the first eligible original CardMore-supported zero confirmation becomes effective; the same existing Target/allocations and destination basis are committed. | DOC-09 |
 | Obligation Allocation | The Checkout-owned allocation of Checkout Target value across one or more Payment Obligations from the same Payable Basis. | DOC-09 |
 | Payable-Capacity Reservation | The Payment Obligation-owned reservation representing the unconfirmed portion of an associated Obligation Allocation. Funding Legs do not own duplicate reservations. | DOC-09 |
 | Funding Allocation Version | One payer-reviewed version of the Checkout's funding-method allocation. A permitted change after execution begins creates a new version and does not change the locked Checkout Target or Obligation Allocations. | DOC-09 |
@@ -58,7 +58,7 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Payment Profile | A payer-owned reusable split-card allocation profile. It stores card ratios, not wallet value, and supports up to 6 cards for MVP. | DOC-06B / DOC-09 |
 | Funding Leg | One separately authorized funding component within a Checkout Workspace. Each successfully confirmed Funding Leg produces exactly one Payment. | DOC-09 |
 | Payment Attempt | One execution attempt for a Funding Leg. A Funding Leg may have multiple attempts, but failed or unconfirmed attempts produce no Payment. | DOC-09 |
-| Provider Submission | The provider-neutral boundary at which a Payment Attempt is initiated toward a provider and the Checkout Target and Obligation Allocations become locked. | DOC-09 |
+| Provider Submission | The provider-neutral boundary at which a Payment Attempt is initiated toward a provider and the Checkout Target and Obligation Allocations become locked. Eligible own-zero confirmation separately locks them without a fictional provider submission. | DOC-09 |
 | Provider Confirmation Event | Provider evidence evaluated under CardMore confirmation policy. Acceptance confirms the Funding Leg and produces one Payment; provider-specific mechanics remain with DOC-17. | DOC-09 / DOC-17 |
 | Split-Card Payment | One obligation payment funded through sequential authorization of multiple card funding legs, subject to an MVP maximum of 6 cards. | DOC-09 |
 | Payment Quote | The current calculated payment amount, fee, promotion effect, and payable total requiring payer review before authorization. | DOC-09 / DOC-13 |
@@ -145,11 +145,19 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Term | Canonical Definition | Primary Owner |
 | --- | --- | --- |
 | Campaign | A governed commercial or program container that may contain multiple offers, qualification rules, budgets, dates, and audiences. | DOC-13 |
-| Offer | A defined benefit proposition under a campaign. One offer may appear in multiple discovery collections without becoming duplicate offers. | DOC-13 |
+| Offer | A defined benefit proposition under a Campaign. Exact published terms remain identifiable for historical entitlements/coupons/codes/quotes/results; named reusable draft settings are not that authority. One Offer may appear in multiple discovery collections without becoming duplicate Offers. | DOC-13 |
 | Offer Card | A UI component summarizing an offer. It is not a credit card, tokenized card, payment card, or route. | DOC-06B |
 | Card Offer | A payment-method-sensitive offer whose eligibility depends on the selected payment card or funding leg. | DOC-13 / DOC-09 |
-| Entitlement | A beneficiary-specific right to receive or claim an approved reward after qualification. | DOC-13 |
-| Reward Instrument | The issued coupon, voucher, partner benefit, miles item, code, or other supported reward created from an entitlement or approved issuance rule. It is not stored money. | DOC-13 |
+| Entitlement | Beneficiary-specific earned qualification and preserved terms for an approved reward. In the G-C10 routes, earning reserves no issuance place; formal claim/issue rechecks and consumes issuance quota. | DOC-13 |
+| Reward Instrument | The issued coupon, voucher, partner benefit, miles item, code, or other supported reward created from an entitlement or approved issuance rule. It is not stored money. Route-3 direct codes skip entitlement/issue and are not My Rewards instruments. | DOC-13 |
+| Named Offer Settings | Reusable named draft inputs selected in the same Offer editor; distinct from actual code stock, issued coupons, exact published Offer terms and a selected Message Template. No physical template table is implied. | DOC-13 |
+| Message Template | Approved event/channel/language expression with permitted variables. Offer selection preserves its exact approved template/version; selection is not approval of new content or delivery policy. | DOC-08 / DOC-07 |
+| Coupon / Voucher | A benefit formally issued to its account under the exact applicable Offer; its code or display method is not a transferable stored balance. | DOC-13 |
+| Direct Discount Code | Route-3 CardMore-generated credential handed to a merchant for distribution and entered directly in Checkout; actual use/discount follows its original operation without coupon issuance. | DOC-13 |
+| Code-use Count | Configured finite uses or 0/unlimited code uses, still constrained by current period, eligibility, stock and other capacity; not a monetary partial-use balance. | DOC-13 |
+| External Coupon Activation | Route-1 deliberate confirmed consumption of one opening opportunity under its original display deadline. Activation/display-end facts do not prove merchant redemption or create another expiry policy. | DOC-13 / DOC-06B |
+| Actual Benefit Application | Owner-confirmed actual promotion effect linked to exact published terms, quote and original operation/Leg/result. CardMore bears its own actual applied discount, not unused face value; valid own benefit plus genuine positive-card result or eligible explicit original own-zero confirmation supplies DOC-09's same-Leg one-Payment basis. It is not a Payment Application or bank-funds proof. | DOC-13 / DOC-02 / DOC-09 |
+| Principal-covering Benefit | A permitted payment-amount discount that offsets original principal without reducing that obligation principal. CardMore bears the actual amount of its own accepted benefit; original principal/fee/discount/actual card charge remain distinct. DOC-09 recognises one same-Leg Payment and principal-only Applications from the valid then-effective benefit and accepted positive-card or original own-zero result. Actual available funds/Settlement/Payout remain separately evidenced under DOC-10, not an unresolved own-benefit cost-bearer question; no rail/accounting or unprovided merchant liability is implied. | DOC-13 / DOC-02 / DOC-09 / DOC-10 |
 | My Rewards | `REWARDS-ROOT`, the route managing issued reward instruments through Active and History views. | DOC-06B |
 | Referral Program | CardMore's existing-user-to-new-user invitation program. Every eligible user may share a reusable user-linked code/link; campaign conditions govern qualification and reward. | DOC-13 / DOC-06B |
 | Referral Attribution | The immutable normal-user relationship created when a new user completes valid registration using a referral code/link. Sharing alone creates no known recipient or invitation status. | DOC-13 / DOC-18 |

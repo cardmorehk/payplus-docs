@@ -1,7 +1,7 @@
 ---
 document_id: DOC-19
 title: Security, Tokenization, Authentication & Admin Control Specification
-version: 0.2.0
+version: 0.3.0
 status: Draft
 owner: Security Architecture Owner
 reviewers:
@@ -10,7 +10,7 @@ reviewers:
   - Operations/Acceptance
 approvers:
   - Founder
-last_updated: 2026-11-16
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -39,12 +39,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | DOC-19 |
 | **Title** | Security, Tokenization, Authentication & Admin Control Specification |
-| **Version** | 0.2.0 |
+| **Version** | 0.3.0 |
 | **Status** | Draft |
 | **Owner** | Security Architecture Owner |
 | **Reviewers** | Security Architecture<br>Risk/Privacy<br>Operations/Acceptance |
 | **Approvers** | Founder |
-| **Last Updated** | 2026-11-16 |
+| **Last Updated** | 2026-12-03 |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Auth Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -183,6 +183,16 @@ Each card lists one or more applicable consequence classifications below. A clas
 | **Reasonable non-sensitive verification evidence** | Control-to-source mapping; impact/review records; non-sensitive design, test, and operational evidence distinguished from operating-effectiveness proof; explicit unresolved enablement gates. |
 | **Handoffs** | DOC-18: N/A unless later representation changes are accepted; this card creates no data model. DOC-20: acceptance evidence for an accepted scope. DOC-21: operational/incident evidence. DOC-15: privacy/vendor treatment where data is involved. DOC-17: provider/supplier contract. DOC-22: N/A unless an owner permits execution; it never certifies control operation. |
 
+### Coupon/Voucher Application of Existing Controls
+
+DOC-13 owns the three G-C10 routes, current coupon/code/stock/quota, one external activation and permitted original-operation effects; DOC-09 Section 17.3 owns zero-charge confirmation; DOC-11 owns refund/correction. DOC-15 Section 9.3 permits only purpose-bound import/handover/reveal/export with masking and current actor/account context. Apply `CTRL-19-003`, `CTRL-19-004` and `CTRL-19-006` to those owner-permitted actions; this creates no role, privilege, assurance factor or mechanism.
+
+Protect actual merchant originals and CardMore direct-code credentials without substituting generated merchant values. Before import, publication, allocation, merchant handover, protected reveal/export or correction, enforce current authority, purpose and applicable scope/availability. A user obtains only their issued coupon's selected method under the original permitted display window. Foreign account/session, expired/stale operation, consumed opening opportunity or unavailable target cannot obtain another credential or restart a window. Repeated/late/unknown requests reconcile the original result; security evidence or a callback cannot itself confirm redemption, discount, Payment or Payout.
+
+Usable codes/QR must not leak through ordinary cards, notifications, logs, telemetry, analytics, support or routine reports/exports. An expressly owner-permitted protected merchant handover/reveal/export is separate and purpose-limited under DOC-15, not a generic secret-export right. Preserve safe references and non-sensitive actor/purpose/time/result evidence under DOC-18 Section 4.9. Expiry/invalidation of display access is not erasure of lawful history and does not assert merchant-side revocation. HK$0 retains all applicable current owner gates; it requires no fictional Gateway submission and grants no financial/security bypass.
+
+`SEC19-AC-005` to `SEC19-AC-010` remain applicable; DOC-20 `GC10-06/07/10/11/12/13/21/27/28` maps bounded evidence. Exact storage, credential generation/normalization, token/QR format, locking, transport, session/reauthentication values and technical tests remain Open with existing owners. No implementation, operating-effectiveness, PCI or readiness assurance follows.
+
 ## 6. Operational expiry, retention, and non-erasure
 
 Expiry, revocation, closure, invalidation, or restart may make a session, credential, OTP, passcode, token, one-time value, or temporary capability unusable. It does not itself delete, purge, destroy, anonymise, de-identify, or erase a permitted record or audit fact.
@@ -235,6 +245,7 @@ These do not block documentation expression. They block the affected scope from 
 
 | Version | Date | Owner | Change Summary |
 | --- | --- | --- | --- |
+| 0.3.0 | 2026-12-03 | Canonical Writer | Applied existing protected-value, privileged-access and safe-telemetry controls to owner-permitted Coupon/Voucher handling and original one-window operations, preserving mechanism neutrality, non-financial authority and enablement gates. |
 | 0.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 0.1.2 | 2026-08-27 | Security Architecture Owner | Made the history-access handoff explicitly enforcement-only after owner and DOC-15 permission, with no access, presentation, retrieval, or technical-representation authority. |
 | 0.1.1 | 2026-08-21 | Security Architecture Owner | Refined the source-document boundary and corrected dependency-table structure without changing security-control meaning. |

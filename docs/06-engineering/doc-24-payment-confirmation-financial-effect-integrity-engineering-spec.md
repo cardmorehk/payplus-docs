@@ -1,7 +1,7 @@
 ---
 document_id: DOC-24
 title: Payment Confirmation & Financial-Effect Integrity Engineering Spec
-version: 0.1.0
+version: 0.2.0
 status: Draft
 owner: Engineering / Architecture
 reviewers:
@@ -16,7 +16,7 @@ reviewers:
 approvers:
   - Project Owner
   - Engineering Lead
-last_updated: 2026-08-29
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -36,12 +36,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-24` |
 | **Title** | Payment Confirmation & Financial-Effect Integrity Engineering Spec |
-| **Version** | `0.1.0` |
+| **Version** | `0.2.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Architecture |
 | **Reviewers** | Architecture Lead<br>Payments Lead<br>Integration Lead<br>Data Lead<br>Security Lead<br>Privacy Lead<br>QA/Acceptance Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Engineering Lead |
-| **Last Updated** | `2026-08-29` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-09 Payment Domain Architecture<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -71,7 +71,7 @@ DOC-24 owns only the bounded Engineering Specification expression of `RS-01`. It
 | Source | Permitted use in DOC-24 | Preserved owner boundary |
 | --- | --- | --- |
 | [DOC-05](../01-product/doc-05-master-prd-feature-requirement-index.md) | Product boundary for controlled Bill/Rent Payment and applicable upstream gates; §§1 “Purpose”, 7.1 “Terms and scope”, and 10.2 “Payment Rules”. | DOC-24 does not decide eligibility, Evidence, Declaration, limits, or enablement. |
-| [DOC-09](../02-payment-domain/doc-09-payment-domain-architecture.md) | Recognised confirmation, exactly one Payment per successfully confirmed Funding Leg, immutable Payment, duplicate/replay, late-confirmation, application, conservation, and payer-authorization meanings; `PDA-06` in §4 “Accepted Architecture Baseline”, §§17.2 “Accepted Provider Confirmation”, 18 “Late Provider Confirmation”, and 19 “Payment and Payment Application”. | These are consumed invariants, not DOC-24 policy. |
+| [DOC-09](../02-payment-domain/doc-09-payment-domain-architecture.md) | Recognised confirmation, exactly one Payment per successfully confirmed Funding Leg, immutable Payment, duplicate/replay, late-confirmation, application, conservation, and payer-authorization meanings; `PDA-06` in §4, §15 target/confirmation commitment, §§17.2–17.3 actual provider or CardMore-covered zero confirmation, 18 late provider confirmation, and 19 Payment/Application. | These are consumed invariants, not DOC-24 policy. |
 | [DOC-10](../02-payment-domain/doc-10-payout-reconciliation.md) | `SC-03` downstream Payout and reconciliation boundary only; §§2 “Scope and Ownership”, 5 “Payout Readiness”, and 16 “Idempotency and Duplicate Prevention”. | DOC-24 does not define Settlement, Payout readiness, release, duplicate-Payout, or reconciliation policy. |
 | [DOC-11](../02-payment-domain/doc-11-refund-cancellation-chargeback.md) | Conditional `SC-05` return, adjustment, and case-owner boundary only; §§1 “Purpose” and 14 “Payout Hold, Recovery, and Write-Off”. | DOC-24 does not create or select a return, refund, adjustment, or case outcome. |
 | [DOC-12](../03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md) | `SC-02` Rent and Evidence separation only; §§5.2.2 “Rent negative control” and 16.1 “DOC-06C Evidence Status and Payment Readiness Mapping”. | DOC-24 does not define Evidence, Evidence acceptance, Rent policy, or Payment admission. |
@@ -110,7 +110,7 @@ accepted source input
 
 | Grammar element | `RS-01` treatment | Required boundary |
 | --- | --- | --- |
-| Accepted source input | A bounded external observation and the current DOC-09 conditions needed for the Payment owner to evaluate it. | Observation receipt is not recognition, payer authorization, or Payment. |
+| Accepted source input | A bounded external observation where an actual provider action exists, or the DOC-09-owned valid CardMore-covered original zero confirmation/benefit basis, with current DOC-09 conditions for that SAME Leg's one Payment. | Internal CardMore confirmation is not an External Observation or fictitious provider event. An input/quote alone is not recognition, authorization or Payment; only DOC-09 supplies its recognition criteria. |
 | Validation | Establish the input's identity, provenance, permitted scope, applicability, current source-required validity, and relationship to the intended owner evaluation. | DOC-24 does not define confirmation-policy acceptance or provider mechanics. |
 | Local-owner processing | DOC-09's owner evaluates the input under its current rules and produces or returns only its owned Payment result. | No external, security, recording, operational, or Admin owner may create Payment truth. |
 | Durable preservation where applicable | Preserve the source-required recognised result, uncertainty, duplicate/replay relationship, late context, lineage, and decision basis for owner handoff and later evaluation. | No representation, storage, correlation, event, or retention mechanism is selected. |
@@ -118,6 +118,8 @@ accepted source input
 | Receiving-owner evaluation where applicable | DOC-10, DOC-11, DOC-20, DOC-21, or another named owner evaluates the handoff under its own rules. | DOC-24 does not predetermine the receiving owner's outcome. |
 
 ## 4. Confirmation-to-one-Payment and financial-effect integrity
+
+DOC-09 Section 17.3's current own-benefit rule is consumed without redesign: actual CardMore-borne support and the applicable genuine positive-charge result or verified owner zero confirmation concern the same original Leg, not another company Leg/Payment. Preserve the existing one-Payment, original principal/Application conservation and target/destination commitment under DOC-09 Section 15. Do not manufacture provider references for no-provider work, suppress genuine Payments, count fee/non-obligation benefit twice or infer actual company/bank funds readiness. DOC-10 retains actual source-qualified Settlement/available funds/Payout; DOC-02/13 cost responsibility is settled, while exact representation/mechanisms/accounting-tax remain outside DOC-24. This adds no recognition policy or technical source form.
 
 ### 4.1 Recognised confirmation boundary
 
@@ -220,4 +222,5 @@ A conflict that would change recognised-confirmation meaning, Payment cardinalit
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 0.2.0 | 2026-12-03 | Canonical Writer | Qualified accepted-source grammar for DOC-09-owned CardMore-covered zero confirmation and same-Leg one-Payment integrity without false external/provider observation, new recognition policy, representation or funds-readiness decision. |
 | 0.1.0 | 2026-08-29 | Engineering / Architecture | Initial Draft of the `RS-01` recognised-confirmation-to-one-Payment and financial-effect integrity Engineering Specification. |

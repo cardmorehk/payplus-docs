@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 6.0.2
+version: 7.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-27
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `6.0.2` |
+| **Version** | `7.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-27` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -866,7 +866,7 @@ Retained detail may show masked funding methods, split progress and current card
 
 Where an existing owner-permitted card/profile correction opens `PAYMENT-PROFILE-ROOT`, preserve the actual account, caller and existing Checkout context and return refreshed facts to that caller. Selection/Save never creates a deliberate Instruction or authorizes/submits Payment. Actual allocation, quote and funding execution remain DOC-09-owned; reusable ratios/card management remain in the existing Payment Profile family.
 
-After first Provider Submission, locked Target/Obligation Allocations and confirmed/submitted Funding Legs are not rewritten. Eligible unexecuted-funding changes preserve Funding Allocation Versions and require current revalidation and renewed authorization. Provider/card-data, privacy and security boundaries remain with DOC-16/17/15/19.
+After first Provider Submission or first effective CardMore-covered zero Leg confirmation under DOC-09, locked Target/Obligation Allocations and confirmed/submitted Funding Legs are not rewritten. Eligible unexecuted-funding changes preserve Funding Allocation Versions and require current revalidation and renewed authorization. Provider/card-data, privacy and security boundaries remain with DOC-16/17/15/19.
 
 #### 5.12.9 Data and Intelligence Signals
 
@@ -1476,7 +1476,7 @@ The primary action depends on the DOC-13 benefit-delivery method:
 | External partner benefit | Claim or eligibility confirmation precedes any approved QR, code, deeplink, or partner handoff. |
 | Referral campaign | `View Referral` opens `REFERRAL-ROOT`; Offers does not manage invitations or progress. |
 
-If redemption fails or the user is not eligible, no entitlement or reward instrument is created and the UI must show a clear, non-sensitive reason or next step. Closing an offer opened from an Offers route returns to the same search, filter, section, and list position. Closing an offer opened from Home, notification, or deeplink returns to the prior app context where available; otherwise it returns to `OFFERS-ROOT`.
+If redemption fails or the user is not eligible, no new entitlement or reward instrument is created and the UI must show a clear, non-sensitive reason or next step; retain any valid already-earned entitlement. For DOC-13 route 2, successful claim/formal issue consumes issuance quota, including Referral; earning alone does not reserve a place. Full capacity shows the owner-defined "已滿額" outcome without another issued coupon. Preserve the original operation across interruption and recover its authoritative result. Route 3 is direct code entry in existing Checkout, not a claim/issuance action in Offers or My Rewards. Closing an offer opened from an Offers route returns to the same search, filter, section, and list position. Closing an offer opened from Home, notification, or deeplink returns to the prior app context where available; otherwise it returns to `OFFERS-ROOT`.
 
 #### 5.16.4 `REWARDS-ROOT` and `REWARD-DETAIL`
 
@@ -1519,9 +1519,11 @@ Eligible but unassigned qualification offers Browse Rewards from currently activ
 
 Checkout coupons, vouchers, and discounts normally show `Available at checkout` and their conditions without a default direct-use action. Reward selection remains in the DOC-09 checkout after the payer selects a payment card or payment profile. If detail is opened from checkout, Close returns to the same checkout context without changing reward selection.
 
-External instruments may expose only their configured action, such as `Show QR`, `Reveal Code`, permitted `Copy Code`, or `Open Partner`. Miles instruments show fulfilment progress and masked destination-account information where permitted, without a use action. `Action Required` may expose the action needed to resolve the issue. Held or terminal instruments show a safe explanation and no decorative use button.
+For DOC-13 route-1 external coupons, detail offers only the published original-code or QR activation method. First show the terms, original expiry and warning that successful confirmation consumes the one opening opportunity, that the display window ends at its original deadline, and that no new window opens even if merchant redemption did not occur. Confirmation is an action in this existing detail, not a new destination. After success show the original activation/deadline and remaining display time. Retry, concurrent taps, interruption and App reopen load that same original result. Ended display explains the known "已啟用" / "顯示已結束" facts separately from merchant redemption; merchant evidence alone establishes that separate result. Original coupon expiry still applies. A cancelled confirmation before activation does not open/consume the opportunity; an unknown submitted activation must be reconciled before another attempt. Do not promise merchant-side expiry enforcement without capability evidence.
 
-Revealing or copying a credential, opening a partner destination, or viewing detail does not mark an instrument `Used`. Only an authoritative DOC-13 redemption or fulfilment result changes lifecycle status. On return from an external destination, CardMore refreshes the same detail without assuming success. Unknown outcomes must prevent unsafe duplicate use until reconciled.
+Other independently owner-approved external instruments retain only their configured `Show QR`, `Reveal Code`, permitted `Copy Code` or `Open Partner` action. Miles instruments show fulfilment progress and masked destination-account information where permitted, without a use action. `Action Required` may expose the action needed to resolve the issue. Held or terminal instruments show a safe explanation and no decorative use button.
+
+Viewing detail, copying an already-permitted credential or opening/returning from a partner destination does not establish merchant `Used`. Route-1 confirmed activation consumes its opening opportunity, not merchant redemption, and cannot be reset by Payment refund. Only an authoritative DOC-13 redemption or fulfilment result establishes the corresponding lifecycle result. Activation/display facts do not create machine states or invent an expiry policy. On external return refresh the same detail without assuming success; unknown outcomes prevent unsafe duplicate activation/use until reconciled. My Rewards contains actual route-1/2 issued coupons, not route-3 direct-code uses.
 
 Closing detail restores its origin: Rewards preserves view, search, filter, list order, and scroll; Referral restores its prior context; checkout restores checkout; notification or deeplink returns to prior app context where available, otherwise to `REWARDS-ROOT`. Cached non-sensitive metadata may be read-only with last-updated information, but checkout use, credential reveal, and partner handoff require current revalidation unless a later approved fulfilment method explicitly permits otherwise.
 
@@ -1572,11 +1574,11 @@ A `REFERRAL-REWARD-CARD` is a screen component, not a route. It is an entry poin
 
 ##### `REFERRAL-ENTITLEMENT-DETAIL`
 
-The detail screen displays campaign name and identifier where useful, reward name, full reward description, benefit amount, current user-facing state, claim deadline where unclaimed, reward usage expiry as a separate date, user-facing eligibility and usage conditions, and the applicable `Claim Reward` or `View Reward` action. Internal terms-version identifiers remain hidden unless disclosure is required. No referrer/referee information appears on this screen.
+The detail screen displays campaign name and identifier where useful, reward name, full reward description, benefit amount, current user-facing state, claim deadline where unclaimed, the preserved post-issue usage rule and actual expiry when issued, user-facing eligibility and usage conditions, and the applicable `Claim Reward` or `View Reward` action. Do not invent an actual issue-time expiry before issuance. Internal terms-version identifiers remain hidden unless disclosure is required. No referrer/referee information appears on this screen.
 
 ##### `REFERRAL-REWARD-CLAIM`
 
-The confirmation flow displays Close/Back, campaign name, reward name, full reward description, benefit amount, reward usage expiry, material usage conditions, `Claim Reward`, and Cancel. The claim deadline need not be repeated because entry is allowed only while the entitlement remains claimable.
+The confirmation flow displays Close/Back, campaign name, reward name, full reward description, benefit amount, preserved post-issue usage rule, material usage conditions, `Claim Reward`, and Cancel. The claim deadline need not be repeated because entry is allowed only while the entitlement remains claimable. Successful issue fixes and shows actual expiry under DOC-13; current issuance quota is checked at claim, not promised as reserved at earning. Full capacity keeps the earned history and shows the owner-defined outcome without a new coupon.
 
 Claim submission must prevent duplicate taps and present only transient progress, not a persistent user-facing `Processing` status. Success shows `Reward issued` with `View Reward`, which opens canonical `REWARD-DETAIL`, and `Done`, which returns to `REFERRAL-REWARDS-LIST` with `History` selected and the issued card visible. A repeated, concurrent or uncertain claim preserves the same entitlement/request identity and resolves to its existing result without another reward. Issued reward uses the shared current My Rewards detail and original caller; cold identified reward entry shows current valid state, while unidentified/invalid context returns to a reasonable Referral root instead of reconstructing a partial journey.
 
@@ -2393,7 +2395,7 @@ Do not treat a Payment Profile as authorization, preselect it silently, or inven
 | Payment Profile select/edit succeeds | Revalidate and return to the related split-funding context with refreshed ratios and card eligibility. |
 | Payment Profile select/edit is cancelled or fails | Return safely to the related split-funding context with the last valid current-Checkout allocation intent and an explicit recovery action. |
 
-Each applicable current-Checkout allocation change remains traceable through the authoritative Funding Allocation Version history or the owner-approved equivalent audit record. Before the first Provider Submission, editable allocation facts remain subject to owner-supplied validation and revalidation rules; editing does not itself authorize payment. After the first Provider Submission, the Checkout Target and applicable obligation allocations remain locked under DOC-09: submitted or confirmed Funding Legs are not rewritten; changes are limited to eligible unexecuted funding; prior versions remain auditable; and revised execution requires revalidation and renewed payer authorization.
+Each applicable current-Checkout allocation change remains traceable through the authoritative Funding Allocation Version history or the owner-approved equivalent audit record. Before either first Provider Submission or first effective CardMore-covered zero Leg confirmation, editable allocation facts retain current owner checks; editing authorizes nothing. Once either commitment occurs, Target and applicable obligation allocations remain locked under DOC-09: submitted or confirmed Funding Legs are not rewritten; changes are limited to eligible unexecuted funding; prior versions remain auditable; and revised execution requires revalidation and renewed payer authorization.
 
 #### 5.20.6 Holistic Review, Payer Charge, and Authorization
 
@@ -2413,11 +2415,15 @@ Confirmed, pending, estimated, and remaining values are not automatically additi
 
 #### 5.20.7 Financial Position and Funding Leg Progress
 
+For DOC-13 routes 2/3, the existing Checkout has one self-selected issued-coupon or direct-code slot assigned to one card/Leg; automatic Card Offers remain independent. Show that Leg's eligible minimum (0 means no minimum), applicable fee-only or payment-amount offset, capped actual proposed discount and final charge. A whole-Checkout HK$1,000 does not satisfy a HK$500 minimum for the designated HK$200 Leg. Material card/allocation/terms changes trigger current quote review rather than silently shifting the benefit to another card.
+
+For a CardMore-own coupon/discount, display the settled company responsibility for actual applied amount, original principal/fee, actual benefit and payer charge separately. DOC-09 Section 17.3 confirms the same original Leg from valid company-supported benefit and the genuine positive-card result or verified explicit own-zero confirmation, producing/returning its one Payment for original supported principal. Do not reduce the bill principal to card charge, create a second subsidy Payment, claim provider capture of company value or invent bank receipt. A zero number/quote alone remains insufficient. On effective zero confirmation, Target/allocations/quote/destination are committed even without Provider Submission; restore the same original result, never editable confirmed funding or another effect. Current actual funds/Settlement/Payout come only from DOC-10; do not label arrival from company responsibility. Existing refund/coupon corrections remain source-owned.
+
 The payer-facing financial position must keep these concepts distinct:
 
 | Concept | Required route-level meaning |
 | --- | --- |
-| Checkout Target | The obligation-funded amount pursued by the Checkout; it becomes immutable when the first Provider Submission is initiated and excludes payer charge. |
+| Checkout Target | The obligation-funded amount pursued by the Checkout; it becomes immutable on first Provider Submission or first effective CardMore-covered zero Leg confirmation under DOC-09 and excludes payer charge. |
 | Funding Leg obligation-funded amount | The portion of Checkout Target assigned to an authoritative Funding Leg; it is not the payer charge. |
 | Confirmed value | Obligation-funded value represented by immutable Payments from confirmed Funding Legs. |
 | Unconfirmed value | Submitted obligation-funded value awaiting authoritative evidence; it is not yet confirmed value and must not support a success claim. |
@@ -2565,6 +2571,7 @@ No numerical accessibility, performance, or usability threshold is established h
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 7.0.0 | 2026-12-03 | Replaced blanket external reveal/non-consumption presentation with the distinct one-activation/display and evidenced-redemption contract; aligned claim-time quota, issue-time expiry, direct-code and designated-Leg/zero-charge Checkout presentation without adding routes or financial truth. |
 | 6.0.2 | 2026-11-27 | Clarify protected internal staff list, processing and prior assignment for the same privacy routes. |
 | 6.0.1 | 2026-11-25 | Clarified mandatory new-device verification without the cancelled routine Two-Step setting premise; preserved existing proof, assurance and cold/warm/caller controls. |
 | 6.0.0 | 2026-11-24 | Defined qualifying cold bootstrap-to-existing-PIN automatic entry without Start and live-process under-three-minute safe return versus existing at/over-three-minute lock rules, preserving public entry, current authority, lifetimes, remasking, secret clearing and protected-operation guards. |

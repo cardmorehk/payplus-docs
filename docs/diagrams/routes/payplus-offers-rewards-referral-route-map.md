@@ -3,7 +3,7 @@
 
 Status: Current discussion reference
 Owner: DOC-06B / DOC-13
-Last updated: 2026-11-13
+Last updated: 2026-12-03
 
 ```mermaid
 flowchart TD
@@ -36,6 +36,8 @@ flowchart TD
   ATTRIBUTION -. "Progress later visible" .-> REFERRAL
 ```
 
-Offers remains discovery, Rewards manages issued instruments and Referral preserves qualification/entitlement/claim identities. Current root/child composition and header/filter/search/carousel behavior follow DOC-06B Section 5.16; source/category/status remain independent. Restricted/Soon are conditions, no Rewards featured module or mandatory detailed campaign filters are added, and the seven-day default remains owner-controlled. Browse unassigned qualification differs from named issued Use/usage expiry; view/reveal/copy/external return does not prove consumption.
+Offers remains discovery, Rewards manages issued instruments and Referral preserves qualification/entitlement/claim identities. Current root/child composition and header/filter/search/carousel behavior follow DOC-06B Section 5.16; source/category/status remain independent. Restricted/Soon are conditions, no Rewards featured module or mandatory detailed campaign filters are added, and the seven-day default remains owner-controlled. Browse unassigned qualification differs from named issued Use/usage expiry. Ordinary access/copy/external return does not prove merchant redemption; route-1's separate confirmed activation consumes one opening opportunity and restores only its original display window, never a new one or assumed merchant `Used`.
+
+The same existing detail hosts that confirmation; no new route/node/edge is introduced. Routes 1/2 show actually issued account coupons in My Rewards; route 3 enters one direct code in the existing Checkout and creates no entitlement/coupon. Formal claim/issue—not earning—consumes issuance quota, including Referral; show actual issued expiry under preserved usage rules. Checkout selection/Close and activation/unknown recovery preserve the actual originating caller and original operation under DOC-06B/DOC-13. This route projection supplies no pricing, confirmation, machine status or permission rule. DOC-02/DOC-13 settle CardMore's actual own-benefit cost; DOC-09 Section 17.3 owns valid same-Leg one-Payment recognition from actual positive-card or eligible original own-zero confirmation, committed Target/allocations and original-result recovery. DOC-10 separately owns actual funds/Settlement/Payout evidence; no fake provider/bank result or unprovided merchant liability follows from a route/quote/discount.
 
 Manual optional referral code may be corrected/cleared before confirmed creation; incoming deeplink/QR stays non-editable and completed attribution immutable. Sharing alone creates no recipient/attribution. Masked friend progress is its owned child presentation, not another stable destination. `HOME-ROOT` is reached through the owned post-create/return contract, not a direct unconfirmed registration edge. Current state and original caller/claim identity are preserved; partner/native/growth parity remains an implementation limit, not new policy.

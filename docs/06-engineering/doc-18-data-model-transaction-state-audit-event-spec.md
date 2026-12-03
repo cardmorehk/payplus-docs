@@ -1,7 +1,7 @@
 ---
 document_id: DOC-18
 title: Data Model, Transaction State, Audit Event & Reporting Specification
-version: 3.1.0
+version: 3.2.0
 status: Draft
 owner: Engineering / Data
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Engineering Lead
   - Data Lead
-last_updated: 2026-11-24
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-18` |
 | **Title** | Data Model, Transaction State, Audit Event & Reporting Specification |
-| **Version** | `3.1.0` |
+| **Version** | `3.2.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Data |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Data Lead<br>Privacy Lead<br>Security Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Data Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-23 Engineering Core<br>DOC-24 Payment Confirmation & Financial-Effect Integrity Engineering Spec<br>DOC-25 Settlement, Payout & Reconciliation Integrity Engineering Spec |
 
@@ -341,6 +341,25 @@ Under DOC-09's controlled late-confirmation rule, a valid confirmed Payment may 
 Owner-approved CS/fee handling must remain explainable without becoming execution evidence. Preserve who acted, when, why, the responsible owner and follow-up; selected fee applicability, amount/currency and CardMore/user responsibility remain business records only, not actual fee charges, Refunds or bank results. No automatic internal case/Refund-completion deadline follows. Actual partner/network/legal/chargeback deadlines and the separate risk-review SLA remain with their owners.
 
 MVP bank evidence need not arrive through an automatic feed. Preserve actual portal/file/upload evidence, individual item outcomes, unknown/missing/duplicate meaning and reconciliation history under DOC-10; manual handling does not manufacture success or failure or authorize blind resend. Normal release, an Evidence exception, designated two-person funds approval, submission, bank confirmation and recipient arrival remain separately attributable facts. These obligations select no schema, event, matching algorithm or operating mechanism and do not close `OQ-10-015`.
+
+### 4.9 Coupon, Voucher, Code and Actual-Benefit History
+
+DOC-13 Sections 4.5 to 4.7, 5.5, 6, 8.7 to 8.8, 10 and 11 supply the accepted G-C10/GR-29 meanings. DOC-09 Section 17.3 supplies the bounded zero-charge confirmation; DOC-11 Section 11.1 supplies effective refund/correction. Apply the Minimum Explainability Lens below. These are business questions and handoffs, not tables, fields, identifiers, cardinalities, event/status taxonomies, locks or persistence choices.
+
+| History / relationship | Minimum explainable business meaning and owner boundary |
+| --- | --- |
+| Campaign, Offer publications and reusable settings | Resolve each result to exact then-published Offer terms and material Campaign basis. Distinguish named saved settings, source-batch copied settings, selected approved message template and actual published terms. Later edits do not rewrite prior rights/quotes/results. DOC-13 owns meaning; DOC-22 executes permitted preparation/publication. |
+| Actual code stock and handover | Distinguish requested quantity, valid independent imported/generated originals, rejected/duplicate reasons, actual merchant recipient/handover, allocation and original operation. Preserve merchant-required originals through protected owner-permitted handling, not usable credentials in ordinary business/audit/report views. DOC-15/19 govern purpose/access/protection. |
+| Earned entitlement and formal issue | Preserve qualification/source/payment basis, beneficiary role, earned terms, claim deadline and post-issue usage rule. Earning does not consume issuance quota. Formal claim/issue preserves exact coupon, actual issue/expiry, original entitlement/code and quota effect once, including Referral; failed/full/unknown and concurrent last-place outcomes remain explainable. |
+| Code-use and other capacity | Preserve applicable scope, period, unit, approved limit and original operation effect. Finite/count-0 unlimited code uses, physical merchant stock, issuance quota, direct-use quota and budget are not interchangeable. Record actual use and correction, not a quote-created capacity guarantee. |
+| External activation and merchant redemption | Preserve first confirmed activation, selected method, original display deadline bounded by original coupon expiry, repeated/reopened access and display-end fact. None proves merchant redemption. Preserve authorized merchant observation/evaluation and its limitations where supplied. Retry/external return does not create a window or success. |
+| Quote and actual discount | Distinguish original/revised Promotion and final Payment quote basis, designated card/Leg, eligible minimum, automatic Card Offer, fee-only/payment-amount offset, capped actual amount/currency and effective time. Relate actual benefit to original operation and verified Payment or permitted zero-charge result. Quote is not use or Payment Application. |
+| CardMore-own support, zero-charge and partial/unknown results | Preserve original principal/fee, actual applied company-borne benefit, actual card charge and then-effective Offer/quote, original Leg/confirmation and its ONE Payment. Positive charge has only its real provider evidence; valid own-zero confirmation needs no fake provider. Same-Leg support is not another Payment or all fee/non-obligation value added to principal. Preserve actual original Target/allocations/destination commitment, duplicate/unknown recovery and linked support correction without rewriting Payment/Applications. Actual provider Settlement/company available funds/bank execution remain separate evidence; cost bearer is settled, no R-01 who-pays Open. |
+| Refund, restoration and expiry | Relate verified selected whole-card actual-charge refund/correction to original code/coupon, actual discount and operation. Preserve one restoration, original expiry, another-card non-restoration and external activation non-restoration. HK$0 correction is not bank refund. Earning-payment clawback and coupon-using Payment refund are different relationships. |
+| Notification delivery | Preserve eligible source result, recipient/purpose, exact selected approved template/version, actual permitted variables and delivery results. Delivery retry creates no issuance, quota, activation or discount effect. DOC-08 owns policy and delivery. |
+| Reporting and retrieval | Reconstruct import/generation, merchant handover, actual account issue, activation, evidenced merchant redemption, actual Checkout discount and corrections separately. User-usage rate needs a complete verifiable deduplicated issuance roster and owner-approved formula; otherwise show known recipients, event counts, amounts and missing-denominator limitation. Trace coupon to entitlement/code/publication/batch and discount to original Checkout/Leg/result/correction under current permitted access. |
+
+Promotion is authoritative only for its own rules, operations, quota/coupon/code and actual benefit; Payment confirms only its own quote/authorization/financial or permitted zero-charge result. Handoffs preserve original evidence, uncertainty, safe retry and reconciliation under DOC-16 without promoting external observation, App action or staff report to authority. Merchant sharing/reporting remains subject to DOC-15 and applicable commercial/legal approval. Source-handoff candidate table/field names remain separately authorized future design, not DOC-18 approval. `GC10-01` to `GC10-28` in DOC-20 and DOC-06D map later evidence, not implementation or readiness.
 
 ## 5. Relationships, business time, current effectiveness, material change, supersession, and non-rewrite
 
@@ -689,6 +708,7 @@ No open dependency authorizes DOC-18 to infer missing owner truth or technical d
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.2.0 | 2026-12-03 | Canonical Writer | Added business-only Coupon/Voucher publication/settings, code-stock/handover, issue-time quota/date, activation/redemption, actual-benefit, zero-charge and refund/reporting lineage, preserving source authority, protected values and separately gated technical representation. |
 | 3.1.0 | 2026-11-24 | Canonical Writer | Synchronized current Pay-only limit and non-double-counted G2 recording inputs while preserving historical C1 Save rejections and then-effective basis; no representation, schema, event or storage choice. |
 | 3.0.0 | 2026-11-16 | Product Documentation Team | Recorded accepted C1 configuration history, retired Instruction producer, separate Evidence exception/approval and CS/fee/manual-bank-evidence meaning without selecting technical representation or rewriting history. |
 | 2.1.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |

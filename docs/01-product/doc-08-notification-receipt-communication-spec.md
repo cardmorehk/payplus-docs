@@ -1,7 +1,7 @@
 ---
 document_id: DOC-08
 title: Notification, Receipt & Communication Rules
-version: 4.1.0
+version: 4.2.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-23
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-08` |
 | **Title** | Notification, Receipt & Communication Rules |
-| **Version** | `4.1.0` |
+| **Version** | `4.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-23` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -436,6 +436,12 @@ Evidence messages must avoid sensitive extracted data in SMS, WhatsApp, push, an
 
 Marketing campaign messages must be consent-based. Service messages that affect checkout, reward fulfilment, reversal, or account records may be mandatory where required. Notification event wording may describe a domain event, but the displayed instrument status must use the status-display reference matrix. Detailed promotion and lifecycle logic belongs in DOC-13.
 
+For DOC-13's G-C10 Coupon/Voucher routes, use the Offer's selected approved Message Template for the eligible existing event, channel and language. The authorized Offer setup may preview permitted variables with synthetic account/coupon data; publication and delivery must preserve the exact selected template/version or equivalent unambiguous approved-template reference, and the actual issued coupon amount/expiry and recipient facts used. Named reusable Offer settings and message templates are different inputs; neither changes published historical terms or authorizes arbitrary copy. DOC-07 Section 11.1 owns the semantic/disclosure/CTA mapping; DOC-22 executes the specifically permitted selection, preview and lookup workflow.
+
+`NOTIF-PROM-001` communicates actual formal issuance, not earning alone, batch generation, merchant handover or a failed/unknown claim. `NOTIF-PROM-003` communicates only verified actual Checkout benefit application, including a DOC-09 Section 17.3 verified zero-charge result where applicable, not quotation or a fictional Payment. A route-3 direct code does not create an issued coupon or My Rewards notification target. For `NOTIF-PROM-009`, route-1 activation/display-end facts must not be described as merchant redemption without authorized verifiable evidence. This addition selects no new activation trigger, channel, preference, deadline-reminder policy or Notification ID.
+
+Deliveries and redeliveries reference the original event/result: notification retry must not reissue a coupon, consume issuance quota/code use, reopen a display window or apply another discount. Unknown domain results remain unknown pending original-operation reconciliation; delivery success is not financial or redemption proof. Notifications, ordinary lists and exports contain no usable original code/QR; protected authenticated detail revalidates the original account/coupon and current availability. DOC-18 Section 4.9 supplies business history without schema. DOC-20 `GC10-05`, `GC10-08`, `GC10-13`, `GC10-19` to `GC10-21` and `GC10-27` provide the affected acceptance anchors.
+
 ### 11.5 Payment Events
 
 | ID | Event | Default Channels | Classification |
@@ -770,6 +776,7 @@ DOC-08 is acceptable when:
 ## 21. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.2.0 | 2026-12-03 | Added selected approved Offer-template preview/version and actual issuance/application facts for G-C10, preserving existing event/channel policy, protected credentials and original-operation delivery deduplication without invented redemption or financial confirmation. |
 | 4.1.0 | 2026-11-23 | Qualified cancelled customer identity-update routing and deferred provider notice subcases while preserving existing IDs/history, current mandatory communications, pending-source separation and protected privacy Copy handoffs. |
 | 4.0.0 | 2026-11-16 | Retired dedicated Instruction notification IDs and entry contracts without ID reuse; retained Payout PINS-006, existing retired IDs, ordinary reminders and current Detail/action controls. |
 | 3.1.0 | 2026-11-16 | Aligned the current name and the bounded DOC-18 business-recording versus future representation handoff. |

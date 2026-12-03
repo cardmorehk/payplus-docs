@@ -1,7 +1,7 @@
 ---
 document_id: DOC-20
 title: Testing, UAT & Go-Live Checklist
-version: 2.0.0
+version: 2.1.0
 status: Founder Working Baseline
 owner: QA / Product / Operations
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-27
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -41,12 +41,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-20` |
 | **Title** | Testing, UAT & Go-Live Checklist |
-| **Version** | `2.0.0` |
+| **Version** | `2.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | QA / Product / Operations |
 | **Reviewers** | Product Lead<br>QA Lead<br>Engineering Lead<br>Compliance Lead<br>Security Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-27` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation, Chargeback & Case<br>DOC-12 Bill Category, Document AI, OCR & Payee Verification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Risk Control<br>DOC-15 Privacy, Data Protection, Record & Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -112,6 +112,43 @@ Provide enough source and setup context, build and start steps, seed and reset i
 | Retired runtime | DOC-06A / DOC-06B / DOC-06C | Negative regression proves no active Request, Linking, Receive, Receiving Info, Consumer-Payee, Payee-user runtime, reader, adapter, fallback or deep link. | DOC-06D, DOC-21 |
 | Accessibility and content | DOC-06D / DOC-07 | Human-level accessibility, disclosure and outcome/message mapping evidence; exact Copy and implementation evidence remain with their owners. | DOC-06D, DOC-07 |
 
+### 4.1 G-C10 Coupon/Voucher Acceptance Mapping
+
+The Founder-authorized source is `CardMore-G-C10-Coupon-Voucher-Handoff.md`, SHA-256 `029eb33673310a8d9912b91e32a419b72b03dfbe4a57cb49d55cac55644fa067`, Sections 1 to 13. Retain its 28 distinct acceptance anchors below. These are accepted conditions and future evidence obligations, not test executions/passes, launch approval, partner capability or adopted candidate schema. DOC-13 owns rules, DOC-06D maps UX, and the named owners below retain authority. Synthetic accounts/codes/payments support tests; merchant format/real integration claims require authorized actual samples/evidence.
+
+| Source AC | Scenario and required evidence | Canonical owner / clause |
+| --- | --- | --- |
+| GC10-01 | One Campaign has three exclusive route Offers. Admin and backend agree: merchant-original code/QR external use; CardMore issued Checkout coupon; or merchant-distributed CardMore direct code. | DOC-13 4.5; DOC-22 18.5/18.7 |
+| GC10-02 | HK$5,000/HK$50 and HK$10,000/HK$100 Offers preserve separately earned bases. Two successful claim dates produce two coupons with their own actual issue/three-month expiry under then-effective terms. | DOC-13 4.6/4.7/10; DOC-06B 5.16 |
+| GC10-03 | Copy an exhausted/expired old batch to a draft. Show source, revised terms/period and approved current capacity; publish new terms before batching where needed. Old issued coupons still resolve to original terms. | DOC-13 4.6; DOC-22 18.5/18.7 |
+| GC10-04 | Save/load named settings into another draft with permitted selected templates. Later setting edits do not change published Offer history or already-issued results. | DOC-13 4.6; DOC-22 18.5 |
+| GC10-05 | Preview selected approved issuance template and actually issue. Query exact template/version, actual coupon amount/expiry, recipient and delivery outcome. Retry recovers the same issue; no duplicate quota/coupon effect. | DOC-08 11.4; DOC-13 4.6; DOC-22 18.5/18.9 |
+| GC10-06 | Import 100 merchant originals with 98 valid independent codes. Show valid/rejected/duplicate reasons and exact protected allocation history; the 99th allocation has no available original code. | DOC-13 4.7; DOC-15 9.3; DOC-22 18.7 |
+| GC10-07 | Retry unknown route-2/3 generation using the original operation. Recover the same batch/quantity/codes; route 3 queries actual merchant recipient, codes and handover time. | DOC-13 4.6/4.7/6.2; DOC-18 4.9; DOC-22 18.7 |
+| GC10-08 | General rewards and Referral earn without issuance-quota consumption, then concurrently claim the last place. One issue consumes once; another returns full capacity. Query both original results and earned terms; retry cannot duplicate. | DOC-13 5.5/8.8/10; DOC-06B 5.16.3/5.16.5 |
+| GC10-09 | Campaign participation/claim deadline differs from coupon usage expiry. Current claim follows its Campaign rule; actual coupon issue/expiry remains queryable and expiry controls only its permitted current actions. | DOC-13 4.7/10/11; DOC-06B 5.16 |
+| GC10-10 | Route-1 original-code and QR Offers each expose only the selected method. Authorized merchant samples prove format usability. Detail before confirmation does not activate; cancel before submission preserves the opening opportunity. | DOC-13 8.7; DOC-06B 5.16.4; DOC-15 9.3 |
+| GC10-11 | Confirm activation, lose connection and reopen/retry/concurrently tap. Query one original activation, first time and same deadline bounded by original coupon expiry. Opening chance consumed once; no merchant success without evidence. | DOC-13 8.7; DOC-06B 5.16.4; DOC-18 4.9 |
+| GC10-12 | After display deadline, retry/history retains original activation/end. No second window, inferred merchant redemption, deleted history or invented extension. | DOC-13 8.7; DOC-06B 5.16.4 |
+| GC10-13 | Another account/stale or expired context directly requests detail/QR/original code. Safe denial preserves original state; ordinary cards/notifications/reports reveal no usable credential. | DOC-15 9.3; DOC-19 Coupon/Voucher control application; DOC-06B 5.16.4 |
+| GC10-14 | Issued Checkout coupon combines with an eligible automatic Card Offer. Only one self-selected coupon/direct code occupies the Checkout slot and is assigned to one Leg; no second selected benefit. | DOC-13 5.6/6.1; DOC-09 17.3 |
+| GC10-15 | Merchant-distributed CardMore code enters Checkout directly. Trace actual code/use/discount to original result; My Rewards shows actual issued coupons only, with no fabricated direct-code coupon/entitlement. | DOC-13 4.5/6.1; DOC-06B 5.16.3/5.16.4 |
+| GC10-16 | Finite code reaches limit; count 0 remains unlimited only for code-use count. Independently test expiry, qualification, physical stock and other capacities. Retry/result replay consumes no additional use. | DOC-13 4.7/5.5/6.2 |
+| GC10-17 | Checkout principal HK$1,000 and HK$500 minimum fail for designated HK$200 card/Leg. A currently eligible changed designation may apply only after recalculation/review; UI/backend agree on selected-Leg basis. | DOC-13 6.1; DOC-06B 5.20.7 |
+| GC10-18 | Separately test original principal HK$200 plus fee HK$12: (1) own face-value HK$50 fee-only coupon actually applies HK$12/company cost HK$12, with genuine provider-confirmed card charge HK$200; (2) own payment-amount coupon HK$50 actually applies HK$50/company cost HK$50, with genuine provider-confirmed card charge HK$162. Each accepted card result plus valid own support confirms the same Leg/ONE Payment for original principal HK$200, with applicable Applications capped at that principal. In case (2), do not misrepresent Payment principal HK$200 as the actual card charge. Neither case's provider confirmation proves Settlement or available bank funds. No fabricated Settlement/bank funds, fee double count, second subsidy Payment or duplicate Payment. Actual company support/card charge/correction are independently traceable. | DOC-02 11; DOC-13 6.1; DOC-09 14.2/17.3; DOC-10 4–5; DOC-07 11.1 |
+| GC10-19 | Two Legs, one valid CardMore-own benefit covers its charge to HK$0. Explicit original current confirmation yields that Leg's ONE Payment/original supported principal and actual benefit once, no Provider Submission/Confirmation. Commit Target/allocations/destination; another Leg follows its own genuine/unknown result and cannot rewrite confirmed zero funding. Actual cash/Payout remains separate. | DOC-09 15/17.3; DOC-13 6.1–6.3; DOC-10 4–5; DOC-06B 5.20.7 |
+| GC10-20 | Own HK$250 coupon offsets original HK$200 principal/HK$12 fee: actual discount/company cost HK$212, charge HK$0, unused HK$38 is neither balance nor extra cost. Explicit verified original confirmation yields same Leg/one Payment for HK$200 and applicable principal-only Applications. Lose reply/reopen/replay: recover same result, no extra Gateway submission/support/Payment, no editable committed Target/snapshot. Payout requires real available funds and every other gate, not fictional PSP settlement or fee-inclusive HK$212 payout. | DOC-02 11; DOC-09 15/17.3; DOC-13 6.1–6.3; DOC-10 4–5 |
+| GC10-21 | First split card succeeds, second unknown; test each as own-benefit designated Leg and actual zero-covered confirmation separately. Unknown positive charge never confirms its Leg from benefit/quote alone. Same original identities preserve company support and genuine provider/zero Payment once; retries/late/replay create no second Payment/support or edits of committed funding. Other Legs remain independent. | DOC-13 6.2; DOC-09 15/17.3; DOC-18 4.9; DOC-20 existing split cases |
+| GC10-22 | Before confirmation change card, amount, split or terms/capacity. Invalidate/recalculate quote, show new amount/rules and require applicable renewed review/confirmation; old quote remains historical, not current authorization. | DOC-13 6/6.1; DOC-09 17.3; DOC-06B 5.20.7 |
+| GC10-23 | Two confirmed card Payments: fully refund designated coupon card, another card, and attempt a within-card partial refund as separate cases. Return only selected actual charge; restore original coupon once only for its refunded card, original expiry retained. Reject within-card partial in G-C10. | DOC-11 10/11.1/12; DOC-13 11 |
+| GC10-24 | Exhaust a finite direct code, fully refund its original charge and replay effective refund. Correct original actual discount and restore one finite use once without extending expiry. Retain original/effective history. | DOC-11 11.1; DOC-13 11; DOC-18 4.9 |
+| GC10-25 | Test approved own-zero cancellation/correction separately from external activation after Payment refund. Correct original company support/benefit once and preserve immutable Payment/Applications with the approved effective adjustment; no cash refund of subsidy/unused face value or bank refund without actual money return. Route1 opening/use is not restored. | DOC-11 11.1; DOC-13 11; DOC-09 17.3 |
+| GC10-26 | Merchant handover 100, known issued users 25 and evidenced uses 18; another batch lacks roster. Separate handover/issue/activation/evidenced redemption/discount. Rate only with complete deduplicated roster and approved formula; otherwise report known counts/amounts and denominator limitation. | DOC-13 5.5/8; DOC-18 4.9/9.2/9.4; DOC-15 9.3 |
+| GC10-27 | Trace actual CardMore-own discount liability/support separately from card charge, principal/fees and actual provider/company/bank funds evidence through original Offer/quote/operation/Leg/ONE Payment/Application/correction. Admin/Finance queries cannot manufacture bank availability, alter sponsor from code origin, double-count company benefit or create a second Payment. Coupon/batch/earned lineage and safe credential boundaries remain. | DOC-02 11/18; DOC-09 17.3; DOC-10 4–5; DOC-13 6/8; DOC-18 4.9; DOC-22 18.7 |
+| GC10-28 | Independently attempt unauthorized and authorized publication/import/reveal/result correction. Verify current action permission/purpose and actual scope; permitted operations retain actor/time/result, while denial neither exposes credentials nor changes business/financial truth. | DOC-15 9.3; DOC-19 controls 003/004/006; DOC-22 18.5 to 18.7 |
+
+Later evidence must identify actual App/Admin actions, authoritative backend responses and original-record queries; include normal, negative, cancellation, concurrency, expiry, stale/foreign, interruption, unknown, late and duplicate branches independently where applicable. Builds, mock data or HTTP success cannot substitute for real credential display/native behavior, merchant compatibility or financial confirmation. Record unimplemented/unverified branches honestly. Retain other accepted reward, referral, split, security and privacy cases; a new G-C10 qualifier is not deletion of non-G-C10 policy. CardMore bearing its own actual discount and the same-Leg supported-principal confirmation are settled current requirements, not an unanswered funding-owner test. Actual source-qualified funds/Settlement/bank execution, exact mechanisms and accounting-tax evidence remain controls with their existing owners. Do not fake that evidence, create duplicate subsidy Payments, suppress genuine Payments or count fee/non-obligation/unused-face-value as principal.
+
 ## 5. UAT readiness and completion
 
 UAT is ready when the applicable source requirements, acceptance criteria, owners, expected outcomes, known dependencies, evidence responsibilities, and permitted exceptions are identified. UAT completion requires recorded evidence for the in-scope positive, negative, exception, and regression families, disposition of failed or incomplete items by the owning authority, and an explicit handoff for evidence that remains deferred to a later owner or implementation stage.
@@ -140,6 +177,7 @@ These questions do not reopen settled product meaning and do not authorize imple
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 2.1.0 | 2026-12-03 | Mapped all28 G-C10 cases and latest fixed actual CardMore-own discount responsibility, same-Leg positive/zero Payment, committed-zero Target and actual source-qualified funds/refund trace; preserved other acceptance without runtime/readiness claims. |
 | 2.0.0 | 2026-11-27 | Update future evidence for authorized shared-purpose list, isolated denials and prior assignment history. |
 | 1.6.0 | 2026-11-24 | Added future evidence for no-limit Add/Save, Pay/G2 arithmetic and cold/warm/three-minute lifecycle boundaries while preserving independent failures, authority, masking/secret cleanup and unperformed native/runtime qualification. |
 | 1.5.0 | 2026-11-23 | Aligned current account applicability and future evidence for static entry, proof/original-operation recovery, privacy staff/customer case work and phone-local file Copy, retaining mandatory controls, historical facts, compound cases and explicit unverified implementation/native boundaries. |

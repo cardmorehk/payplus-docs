@@ -1,7 +1,7 @@
 ---
 document_id: DOC-11
 title: Refund, Cancellation & Chargeback
-version: 2.0.0
+version: 3.0.0
 status: Founder Working Baseline
 owner: Payments / Operations
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Payments Lead
   - Operations Lead
   - Finance Lead
-last_updated: 2026-11-16
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -48,12 +48,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-11` |
 | **Title** | Refund, Cancellation & Chargeback |
-| **Version** | `2.0.0` |
+| **Version** | `3.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Payments / Operations |
 | **Reviewers** | Product Lead<br>Payments Lead<br>Finance Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead<br>Customer Support Lead<br>Engineering Lead |
 | **Approvers** | Project Owner<br>Payments Lead<br>Operations Lead<br>Finance Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -113,13 +113,13 @@ Detailed specifications belong to:
 | --- | --- |
 | Launch market | Hong Kong. |
 | Product model | Payer-authorized controlled Bill Category and separate Rent payment platform for approved obligations. Bills follow their accepted tiered Evidence treatment; Rent retains mandatory attached Evidence. |
-| Detailed policy | Final refund, cancellation, dispute, chargeback, and reversal policy details remain to be confirmed. |
+| Detailed policy | Section 11.1 settles the G-C10 selected whole-card actual-charge refund and specified original coupon/finite-code restoration rules. Other refund windows, cancellation, dispute, chargeback, earning-payment clawback and reversal policy details remain to be confirmed under their applicable owners and gates. |
 | Operating approach | MVP should follow industry card-payment practice, subject to PSP/acquirer, legal, compliance, finance, and risk confirmation. |
 | Admin support | DOC-11 defines case and adjustment policy. DOC-22 may execute only owner-permitted workflow, configuration, queue, review, hold, recovery, and audit steps; it does not independently determine case, Payment, Payout, risk, privacy, or retention policy. |
 | Payout impact | Refund, dispute, chargeback, and reversal cases may block payout, reverse payout readiness, or trigger recovery. |
 | Multi-card impact | Refunds and reversals must support payment split across up to a configurable number of credit cards. |
 | Checkout impact | Incomplete Checkout continuation, Close and Expiry remain DOC-09-owned; DOC-11 applies when a confirmed Payment, return, refund, reversal, chargeback or dispute adjustment exists. The retired deliberate Instruction feature creates no active cancellation workflow. |
-| Fee model | Fee refundability, fee reversals, promotions, coupons, and discounts remain configurable and to be confirmed. |
+| Fee model | The settled G-C10 whole-card actual-charge refund and specified coupon/code restoration in Section 11.1 are not reduced or reopened by generic fee configurability. Other fee refundability/reversals, promotion treatment, Finance/accounting and provider matters remain configurable or to be confirmed only within their owner-approved scope. |
 
 Unconfirmed items should remain editable owner-assigned assumptions or gated requirements and block only their affected configuration, enablement, implementation or acceptance work.
 
@@ -239,7 +239,7 @@ For a partially funded DOC-09 Checkout Workspace, ending the remaining continuat
 
 ## 10. Refund Rules
 
-Refunds may be full or partial where supported by PSP/acquirer, card network, operational policy, and ledger capability.
+Outside the settled G-C10 Coupon/Voucher scope in Section 11.1, refunds may be full or partial where supported by PSP/acquirer, card network, operational policy, and ledger capability. Within G-C10, each selected confirmed card Payment is either not refunded or fully refunded at its actual charge; a within-card partial refund is not supported by that flow. This does not grant refund approval or bypass existing refund, Payout, recovery, risk, legal or provider gates.
 
 A refund decision should consider:
 
@@ -280,7 +280,7 @@ Refunds must not:
 
 Where a payment is funded by multiple credit cards, refunds and reversals must support allocation across funding sources.
 
-Default allocation should be proportional to the amount funded by each card unless PSP/acquirer capability, card-network rules, risk decision, or approved policy requires another method.
+Outside Section 11.1's settled G-C10 scope, default allocation should be proportional to the amount funded by each card unless PSP/acquirer capability, card-network rules, risk decision, or approved policy requires another method. That default must not turn a G-C10 whole-card refund into a pro-rata refund across every card.
 
 The system must track:
 
@@ -297,6 +297,22 @@ DOC-18 supplies the reviewed business-recording, lineage and explainability cont
 Refund, reversal, dispute, chargeback, support, evidence-package, funding-source-allocation, and recovery history must preserve DOC-15 classification, approved-purpose access, masking, retention and visibility treatment, together with DOC-18 business lineage and explainability. This requirement does not approve fields, access roles, schema, storage, or implementation.
 
 ---
+
+### 11.1 G-C10 Coupon, Voucher and Direct-Code Refunds
+
+The Founder-authorized G-C10 handoff fixes the following rules. DOC-11/Payment verifies the original card Payment and effective refund/correction; DOC-13 owns the resulting coupon/code/actual-discount consequence. Preserve original Checkout, Leg, quote, Payment, actual charge, selected benefit, operation and effective correction history.
+
+| Original result and selected refund | Required treatment |
+| --- | --- |
+| One or more confirmed card Payments in a Checkout | Select which card Payments to fully refund. Each selected card returns its actual charged amount, not coupon face value or another card's principal. Unselected cards retain their original result. Reject within-card partial refund in this flow. |
+| Fully refund the card that used a route-2 coupon | After the effective refund is verified, Promotion corrects the original actual discount and restores that same coupon once with the original expiry. Already-expired restoration is retained historically but does not extend usability. |
+| Fully refund only another card | Do not restore the coupon used by the unrefunded card. |
+| Fully refund the route-3 direct-code charge | Correct the actual discount against the original use. Restore one finite use once, preserving original expiry. An unlimited/count-0 code keeps correction history; no coupon or monetary balance is created. |
+| HK$0 original charge | Handle an approved cancellation/correction against the original zero-charge and benefit result. No bank refund is recorded unless bank money actually returned. Correct the actual CardMore-borne benefit/support once against the same original result. Preserve any original Payment/Applications and record only the approved effective obligation-attributed adjustment; no company subsidy/face value becomes a cash refund or fake bank receipt. |
+| Route-1 external coupon | CardMore Payment refund does not restore activation/opening opportunity or external coupon use. Preserve activation/display and any separately evidenced merchant redemption. |
+| Earlier qualifying Payment later refunded | Apply the published Offer and existing effective qualification/entitlement correction rules. This earning relationship is distinct from refund of a later coupon-using Payment. |
+
+The actual card refund and correction of its original CardMore-borne benefit/support are separate traceable effects of the same approved operation; do not infer obligation coverage adjustment from reduced cash refund alone or count fee/non-obligation benefit as principal. Original Payments/Applications stay immutable under the existing effective-adjustment rules. Unknown, late, repeated or concurrent refund/correction results reconcile the same original operation and may not restore a coupon/code use or correct company support twice. Separate card results remain independently traceable. `GC10-23` to `GC10-25` and `GC10-27` in DOC-20 map this accepted scope; tax, cost allocation, actual rail capability, other reward/chargeback policies and unprovided earning-payment clawback remain owner-gated rather than invented.
 
 ## 12. Fee, Promotion, and Revenue Treatment
 
@@ -317,7 +333,7 @@ Refund, cancellation, reversal, dispute, and chargeback cases may affect:
 - revenue share;
 - tax and accounting treatment.
 
-Exact fee refundability, fee reversal, coupon restoration, voucher reversal, reward entitlement clawback, miles reversal, promotion clawback, and allocation logic remain to be confirmed and should be configurable where appropriate.
+Section 11.1 fixes the G-C10 whole-card actual-charge amount and specified coupon/code restoration; generic fee or allocation uncertainty must not shrink that settled full-refund amount or reopen those restoration rules. Outside that bounded scope, exact fee refundability, fee reversal, voucher reversal, reward entitlement clawback, miles reversal, promotion clawback and allocation logic remain to be confirmed and should be configurable where appropriate.
 
 Case handling must keep the selected fee-applicability treatment, applicable amount and currency, CardMore-versus-user responsibility, and actor/time/reason explainable as business records. These records do not themselves charge a fee, execute or confirm a Refund, establish a bank/partner result or select refundability, pro-rata, allocation, fee rates or liquidity policy. Actual financial consequences remain subject to the applicable owner policy and evidence.
 
@@ -522,12 +538,12 @@ DOC-11 does not create a cross-domain activity model. DOC-06B is the sole normat
 | ID | Question | Owner | Priority | Status |
 | --- | --- | --- | --- | --- |
 | OQ-11-001 | What final refund window applies by payment status, category, and payout status? | Payments / Legal / Operations | High | Open |
-| OQ-11-002 | Which fees are refundable, non-refundable, partially refundable, or reversible? | Finance / Product / Legal | High | Open |
-| OQ-11-003 | How should promotions, coupons, discount codes, and subsidies be reversed or clawed back? | Commercial / Finance | Medium | Open |
-| OQ-11-003A | How should DOC-13 reward entitlement, coupon/voucher restoration, external voucher reversal, membership benefit reversal, and miles clawback work after refund or chargeback? | Commercial / Finance / Growth | Medium | Open |
+| OQ-11-002 | Which fee refundability or reversal rules remain outside Section 11.1's settled G-C10 whole-card actual-charge refund and specified coupon/code restoration? That full-refund amount cannot be reduced through this open question; other refund windows, chargeback, earning-payment clawback, Finance/accounting and provider gates remain with their owners. | Finance / Product / Legal | High | Partially decided; remaining scope Open |
+| OQ-11-003 | What promotion/subsidy reversal and clawback policy remains outside the settled G-C10 whole-card actual-charge and coupon/code correction rules in Section 11.1? | Commercial / Finance | Medium | Partially decided; remaining scope Open |
+| OQ-11-003A | What reward-entitlement, external-partner reversal, membership and Miles policy remains after the settled G-C10 coupon/code restoration and external activation non-restoration rules? Earning-payment clawback and chargeback treatment retain their owner policy. | Commercial / Finance / Growth | Medium | Partially decided; remaining scope Open |
 | OQ-11-004 | How will chargeback liability be allocated between CardMore, Payer, economic Payee, PSP/acquirer, and partners? | Legal / Finance / Risk | High | Open |
 | OQ-11-005 | What reserve, holdback, or recovery model is required for paid-out transactions? | Finance / Payments / Risk | High | Open |
-| OQ-11-006 | What partial refund allocation method is supported for multi-card payments? | Payments / Engineering | High | Open |
+| OQ-11-006 | What partial refund allocation is supported outside G-C10 Section 11.1, which permits selected whole-card refunds but no within-card partial refund? | Payments / Engineering | High | Partially decided; other scope Open |
 | OQ-11-007 | What chargeback evidence package format and deadline rules apply under the selected PSP/acquirer? | Payments / Operations | High | Open |
 | OQ-11-008 | Which support ownership, follow-up and escalation arrangements apply to refund, cancellation, dispute and chargeback cases, while preserving actual external deadlines and the settled absence of an automatic internal completion/Refund deadline? | Operations / Support | Medium | Partially decided; operating arrangements remain Open |
 | OQ-11-009 | What owner-approved status values, reason codes, and DOC-22 workflow configuration are required for case execution? | Product / Operations / Engineering | Medium | Open |
@@ -554,7 +570,7 @@ DOC-11 is acceptable when it clearly defines:
 - Adjustment arithmetic preserves immutable Payment and Payment Application facts, applies only the legally attributable portion to valid Application coverage, never fabricates an Application or negative coverage, and leaves any excess adjustment fact outside coverage arithmetic for the existing DOC-09/DOC-10 controlled boundary;
 - owner-permitted Admin execution boundary;
 - customer support ownership, actor/time/reason/follow-up records and no automatic internal case/Refund completion deadline, without weakening actual partner/network/legal/chargeback deadlines or the separate risk-review SLA;
-- fee-applicability, amount/currency and CardMore/user responsibility records remain distinct from actual charges, Refund execution and bank outcomes, with no selected refundability, allocation or liquidity model;
+- fee-applicability, amount/currency and CardMore/user responsibility records remain distinct from actual charges, Refund execution and bank outcomes; Section 11.1 supplies the settled G-C10 whole-card actual-charge refund and specified coupon/code restoration, while other refundability/allocation policy and liquidity, Finance/accounting and provider treatment remain unresolved with their owners;
 - accounting, ledger, data, audit, reporting, and reconciliation requirements;
 - risk and anti-cashout controls;
 - owning documents for detailed implementation;
@@ -581,6 +597,7 @@ It should not become:
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.0.0 | 2026-12-03 | Canonical Writer | Replaced generic partial/pro-rata/TBC treatment within G-C10 with selected whole-card actual-charge refunds, original coupon/finite-code restoration once, external activation non-restoration and actual-only bank refund handling; retained broader policy and financial recognition gates. |
 | 2.0.0 | 2026-11-16 | Product Documentation Team | Retired Instruction cancellation context; recorded accountable CS and fee-responsibility meaning without automatic internal completion/Refund deadline or financial-result fabrication, preserving external deadlines and unresolved finance policy. |
 | 1.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 1.1.1 | 2026-08-27 | Product Documentation Team | Removed overbroad DOC-18 accounting, ledger, field, reason-code and technical-representation ownership while preserving distinct immutable case and financial histories. |

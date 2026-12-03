@@ -1,7 +1,7 @@
 ---
 document_id: DOC-22
 title: Admin Management Dashboard & Operations Workflow
-version: 3.0.0
+version: 3.1.0
 status: Founder Working Baseline
 owner: Operations / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Operations Lead
   - Compliance Lead
-last_updated: 2026-11-27
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-22` |
 | **Title** | Admin Management Dashboard & Operations Workflow |
-| **Version** | `3.0.0` |
+| **Version** | `3.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Product |
 | **Reviewers** | Product Lead<br>Operations Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Security Lead<br>Engineering Lead<br>Data Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Operations Lead<br>Compliance Lead |
-| **Last Updated** | `2026-11-27` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -188,13 +188,40 @@ DOC-06B owns route presentation, DOC-09 payment behaviour, DOC-16 the provider-c
 
 DOC-13 owns Offers, eligibility, entitlement, placement truth and all promotion decisions; DOC-09 owns payment behaviour; DOC-06B owns route presentation. DOC-22 may execute only an expressly owner-permitted operational workflow using approved facts. It does not define eligibility, collection, placement, priority, targeting, application, benefit, audit, data or event requirements.
 
+DOC-13 Sections 4.5 to 4.7, 5.5 and 6 now expressly permit the G-C10/GR-29 preparation/publication capabilities below. Implement their execution under applicable current staff authority, not as a new role or independent policy source.
+
+| Permitted operation | Required execution and truthful preview |
+| --- | --- |
+| Campaign and published Offer lookup | Maintain authorized partner, Campaign/claim periods, common terms and applicable capacity. Query related Offer publications while each historical result resolves to its exact published terms. |
+| Same Offer editor | Start blank, copy settings from a source batch, or load named saved settings. Save/find named settings independently of customer Offer title and approved message template. Load/copy opens a draft, not reused old codes/coupons/results. |
+| Select one route | Show the relevant merchant-original/issued Checkout/direct-code inputs. Route 1 selects original-code or QR method; route 3 direct-use deadline. Validate required minimum (0 none), configured code count (0 unlimited count only), usage period, actual stock/capacity and qualifications against DOC-13. |
+| Preview calculation and messages | Distinguish fee-only versus payment-amount discount and designated-card minimum with source arithmetic. Select an approved event/channel/language template under DOC-08 and preview permitted synthetic coupon amount/expiry. Preserve exact selected version at publication; no arbitrary copy or policy edit. |
+| Publish or batch again | Show partner, route, changes, new terms/period, current applicable capacity and messages before confirmation. Unchanged valid terms may add a batch; changed terms/period require new publication. Preserve source batch and old results; copying does not renew expired Campaigns or reset cumulative limits. |
+
+Publication/retry/result reconciliation must retain the original operation and actor/time/basis. Exact screens, roles, permission names, approval procedure and technical representation remain with their owners; these open details do not reopen the accepted functional capability or authorize a bypass.
+
 ### 18.6 Referral Program, Campaign, and Qualification Configuration
 
 DOC-13 owns Referral, qualification, entitlement and Reward truth; DOC-06B owns route presentation; DOC-15 owns privacy; and DOC-18 owns business-recording and explainability obligations, with technical representation separately gated. DOC-22 may execute an expressly owner-permitted operational workflow only. It does not define campaign, qualification, entitlement, reward, timing, status, access, notification, audit, data or event policy.
 
+For G-C10, staff views must show earned entitlement separately from actual claim/issue and current issuance quota. Earning, including Referral, reserves no issuance place; formal claim/issue consumes once. A full-capacity/unknown result does not justify manual duplicate issue, erased qualification or changed earned terms. Preserve claim deadline/post-issue usage rule separately from actual coupon issue/expiry. This replaces prior active entitlement-time issuance-quota assumptions, not historical records or independent owner-approved budget treatment.
+
 ### 18.7 Reward Instrument and Fulfilment Operations
 
 DOC-13 owns Reward truth and any lifecycle outcome. DOC-22 may execute only an expressly owner-permitted operational workflow; it does not define actions, expiry, status, credential access, user notices or fulfilment policy. DOC-06B owns presentation, DOC-15 privacy, DOC-19 security and DOC-18 business-recording/explainability obligations; technical representation remains separately gated.
+
+For DOC-13's G-C10/GR-29 scope the permitted capability is:
+
+| Operation | Execution boundary and evidence |
+| --- | --- |
+| Import merchant originals | Preview requested versus valid independent codes, duplicate/rejection reasons and intended merchant/purpose. Accept only actual valid originals with merchant-required format/value; actual stock bounds issuance. New merchant-code import is normal capability, not v0.7 historical migration. |
+| Generate CardMore codes and hand over | Use the published Offer and original operation; unknown/retry retrieves the same batch. For route 3 preserve actual merchant recipient, which codes were handed over and when. Protect any authorized credential delivery/export under DOC-15/19. |
+| Inspect batch and coupon lineage | Show source publication/batch or earned basis, prepared/handed-over/actually issued/actually used/unconfirmed counts with their separate meanings. Inspect original operation, actual expiry and selected method without ordinary-list raw codes/QR. |
+| Inspect activation or merchant use | Present original activation/deadline/display-ended facts independently of verified merchant redemption. No assumed merchant success from reveal, external return, timeout or staff assertion; no replacement opening window. |
+| Inspect actual discount/refund/correction | Follow original coupon/code, quote, designated Checkout/Leg/Payment or verified zero-charge result, actual used amount and effective correction. Payment/Refund and Promotion each confirm their own results. G-C10 whole-card amount/restoration is DOC-11 Section 11.1, not staff-selected pro-rata policy. |
+| Capacity/report query | Explain full-capacity result against original rule/unit/usage. Separate handover, issue, activation, evidenced redemption and actual discount; user-use rate needs complete deduplicated issuance roster and approved formula. Otherwise show known counts/amounts with missing-denominator limitation. Merchant cost sharing stays separate with Commercial. |
+
+All reads and publication/import/handover/reveal/export/correction requests enforce current purpose and corresponding action scope; read authority alone grants no write/reveal right. Protect credentials and safe business history under DOC-15 Section 9.3, DOC-19 and DOC-18 Section 4.9. No staff action manufactures eligibility, merchant redemption, Payment, funded principal, Settlement or Payout. CardMore bears actual applied amount of its own accepted benefit. Show original principal/fee, actual company support/discount, card charge and same-Leg/one-Payment basis separately; accepted sponsor/terms, not code-generation origin, identify own benefits. Staff cannot manufacture provider/bank/company funds evidence or set funded truth; read actual source-qualified available-funds/Settlement/Payout and approved original support corrections under DOC-09/10/11/18. No second subsidy Payment, suppressed genuine Payment or new accounting/rail mechanism is authorized. v0.7 historical migration remains outside MVP. DOC-20 `GC10-01` to `GC10-28` and DOC-06D map evidence; technical table/field candidates, mechanisms, actual partner capability and operational readiness remain separately gated.
 
 ### 18.8 Me Route, Account-Control, and Receiving Info Configuration
 
@@ -253,6 +280,7 @@ The bounded privacy-request execution meaning above is accepted; remaining exact
 ## 28. Revision History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 3.1.0 | 2026-12-03 | Added owner-permitted G-C10/GR-29 editor/settings/publication, code import/generation/handover and history/capacity operations, aligned Referral issue-time quota and protected activation/discount/refund reporting without new roles, policy or financial authority. |
 | 3.0.0 | 2026-11-27 | Replace active privacy assignment/transfer with same-purpose shared list and current per-action enforcement. |
 | 2.2.0 | 2026-11-23 | Added only owner-permitted privacy request assignment/supplement/result execution and account/support/Copy handoffs, preserving purpose, current authority, original-operation history, staff reset controls and open mechanisms without new roles, permissions or truth overrides. |
 | 2.1.0 | 2026-11-20 | Added execution-only handoffs for a single editable configuration source and eligible owner-approved App Copy/Locale publication, real-consumer/readback evidence and new-version rollback while preserving open roles/permissions, owner policy and historical bases. |

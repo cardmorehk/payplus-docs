@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06A
 title: Core User Journeys & Service Blueprint
-version: 5.0.0
+version: 5.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-27
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06A` |
 | **Title** | Core User Journeys & Service Blueprint |
-| **Version** | `5.0.0` |
+| **Version** | `5.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-27` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -179,6 +179,7 @@ The MVP must support the following essential journeys:
 | 15 | Retired Request/BILLS-LINKING ID and documentation-lineage treatment | Yes |
 | 16 | Failure, cancellation, dispute and exception touchpoints | Yes |
 | 21 | Referral registration attribution and qualification tracking | Yes, where Referral campaign is enabled |
+| 22 | Owner-approved Coupon/Voucher claim, external activation and Checkout-code journey | Yes, under the published DOC-13 Offer and applicable capability gates |
 
 ---
 
@@ -299,6 +300,22 @@ Referral attribution is not payer/payee participant linking, a Request, payment 
 ---
 
 ---
+
+#### Coupon, Voucher and Direct-Code Service Journey
+
+DOC-13 Sections 4.5 to 4.7, 5.5, 6 and 11 own the three routes and their business decisions. DOC-06B owns existing destination and actual-caller return; no new Coupon/Voucher route is introduced. Staff and user actions below request backend operations, not direct writes of business truth.
+
+| Step / actor intent | Frontstage and return | Backstage authority and preserved boundary |
+| --- | --- | --- |
+| Authorized staff prepares/publishes | In the same Offer editor start blank, copy old-batch settings or load named settings; preview current terms, selected route, dates, quantity/capacity and approved messages before the permitted publication/batch operation. | DOC-13 supplies terms, source publication and actual code stock; DOC-22 executes only permitted operations. Copy does not renew old coupons/codes or reset limits. Preserve source/settings/publication history. |
+| Route 1 merchant stock and issue | Staff previews valid independent original codes and rejection reasons; eligible user receives an issued coupon. | Validate actual stock, current recipient/terms and issuance quota. Preserve merchant handover/import/allocation and original issuance. No fabricated codes or assumed redemption capability. |
+| Route 2 earned or otherwise eligible claim | Offers or existing reward/Referral entry shows qualification/claim deadline and usage rule. Successful claim shows the same issued coupon and permits return to the original caller. Exhaustion explains full capacity; interruption queries the original claim. | Earning preserves entitlement/terms but reserves no issuance place. Formal issue consumes quota once, including Referral, and fixes actual issue time/expiry under DOC-13. Concurrent/repeated/unknown requests cannot issue twice. |
+| Route 1 deliberate activation | Existing reward detail first explains method, original expiry and one-opening consequence. Confirm displays only the configured original code or QR and its original countdown. Reopen/retry returns the same activation; display-ended history does not claim merchant redemption. | Current ownership/authority and original operation are checked. Preserve first activation/deadline without a new window. Merchant use needs authorized verifiable evidence; Payment refund does not restore external opening. |
+| Route 2 or 3 Checkout choice | After card/split selection, select one issued coupon or enter one direct code in the same self-selected slot. Show designated card, its minimum, original fee, automatic Card Offer, actual proposed discount and final charge; changing material facts triggers updated review. | DOC-09 owns quote/confirmation and each financial result; DOC-13 owns benefit, selected-Leg minimum and actual effect. Route 3 creates no entitlement/issued coupon or My Rewards item. No leftover cash/balance or transfer to another card. |
+| CardMore-own discount, zero charge or split interruption | Show original principal/fee, actual discount, payer charge and that CardMore bears its own actual benefit; preserve each Leg's known/unknown result and original caller. Confirm the current zero quote explicitly and query original work before retry. | Valid company-supported benefit plus genuine positive-card result or the verified own-zero confirmation confirms the SAME Leg and one Payment for original supported principal, not another subsidy Payment. Commit zero Target/allocations/snapshot; applicable Applications and bank Payout remain separate, with real funds/readiness checked by DOC-10. Other Legs and every admission/assurance gate remain independent. |
+| Refund/correction and history | Show only verified original refund/coupon/code corrections; My Rewards reflects actual restored coupon/expiry, while direct-code discount stays in the original Checkout/payment history. | DOC-11 verifies G-C10 whole-card actual-charge refund/correction; DOC-13 determines one restoration or external non-restoration. Original results, periods, terms and corrections remain retrievable under DOC-15/18. |
+
+Notifications use DOC-08's eligible event and selected approved template; delivery/retry never issues or consumes another coupon. Staff queries/reveal/export remain purpose- and permission-bound under DOC-15/19/22. DOC-20 `GC10-01` to `GC10-28` and DOC-06D map later evidence; other campaign/merchant capabilities and actual company/provider/bank funds or execution evidence are not inferred from a quote. CardMore bearing its own actual discount is settled, not a continuing who-funds question.
 
 ### Non-Active Documentation Register - Retired Request and Two-Sided IDs
 
@@ -694,6 +711,7 @@ Core journey open questions should remain here when they affect Payer journeys, 
 ## 7. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.1.0 | 2026-12-03 | Added the accepted Coupon/Voucher staff-to-user story and latest fixed CardMore-own actual-discount/same-Leg positive-or-zero Payment handoff, preserving current callers, immutability and separate actual funds/Payout/merchant evidence. |
 | 5.0.0 | 2026-11-27 | Record the privacy shared-purpose staff list and original-request workflow in the accepted replacement. |
 | 4.0.0 | 2026-11-24 | Aligned automatic qualifying cold PIN and under-three-minute live-process return versus existing lock rules; preserved authority, caller and secret-cleanup guards and narrowed reminder-only limit wording. |
 | 3.0.0 | 2026-11-23 | Consolidated current account entry/cancellations and provider deferral, original-operation recovery, and complete Payer/staff privacy case/local-Copy journeys through existing domain, permission, history and acceptance owners without implementation or native-delivery claims. |

@@ -1,7 +1,7 @@
 ---
 document_id: DOC-09
 title: Payment Domain Architecture
-version: 4.0.0
+version: 4.1.0
 status: Founder Working Baseline
 owner: Payments / Product
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Product Lead
   - Payments Lead
-last_updated: 2026-11-24
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-09` |
 | **Title** | Payment Domain Architecture |
-| **Version** | `4.0.0` |
+| **Version** | `4.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Payments / Product |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Payments Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow |
 
@@ -353,7 +353,7 @@ flowchart TD
     OUT -->|informs scheduling and eligibility| PR
 ```
 
-The normal relationship from accepted Provider Confirmation to Payment remains valid even when confirmation arrives late. What changes in the late-confirmation case is automatic Payment Application, not Payment creation.
+The diagram's Provider Submission/Confirmation branch describes actual card attempts. Section 17.3 also permits DOC-09's verified CardMore-covered zero confirmation to confirm that SAME Funding Leg and produce its one Payment, without a provider attempt or second company Payment. The normal accepted-provider-confirmation relationship remains valid when evidence arrives late; that late case changes automatic Application, not genuine Payment creation.
 
 ---
 
@@ -418,7 +418,7 @@ Funding Leg
 Payment
 ├── confirmed obligation-funded amount
 ├── payer charge and applicable commercial results
-├── provider-confirmation reference
+├── authoritative confirmation and CardMore-benefit basis; actual provider reference where applicable
 ├── destination-snapshot reference
 └── Payment Applications
 ```
@@ -741,14 +741,14 @@ A Payment may temporarily have zero Payment Applications in the controlled late-
 
 ## 15. Checkout Target Lock and Funding Changes
 
-Before first Provider Submission:
+Before the first Provider Submission or the first effective CardMore-covered zero-charge Leg confirmation (whichever occurs first):
 
 - Checkout Target may be amended within current payable capacity;
 - Obligation Allocations may be recalculated;
 - Funding Allocation may be edited;
 - affected eligibility, fees, benefits, methods, destination and risk controls must be revalidated.
 
-Checkout Target becomes immutable when first Provider Submission is initiated for any Funding Leg in Checkout Workspace.
+Checkout Target and Obligation Allocations become immutable when first Provider Submission is initiated or first CardMore-covered zero-charge Leg confirmation becomes effective in the Workspace, whichever occurs first. The zero-charge confirmation commits the same final quote, original principal/allocations and existing effective destination snapshot before its financial result; absence of a provider attempt does not leave confirmed work editable.
 
 From that point:
 
@@ -761,7 +761,7 @@ From that point:
 - affected fees, benefits, methods and risk controls must be revalidated;
 - renewed payer authorization is required before revised execution.
 
-Provider Submission is the provider-neutral domain boundary. DOC-17 maps provider-specific mechanics to it.
+Provider Submission remains the provider-neutral actual external-action boundary mapped by DOC-17. The CardMore-covered zero-charge boundary is DOC-09's existing owner-confirmation action under Section 17.3, not an invented Provider Submission, timer, state, object or mechanism.
 
 ---
 
@@ -855,7 +855,7 @@ These reservations provide current payable-capacity protection only. They do not
 - Each Funding Leg may have multiple Payment Attempts.
 - An unsuccessful attempt creates no Payment.
 - Retry controls remain subject to security, risk and provider rules.
-- Initiating first Provider Submission locks Checkout Target and Obligation Allocations.
+- Initiating first Provider Submission or accepting the first effective CardMore-covered zero-charge Leg confirmation locks Checkout Target and Obligation Allocations under Section 15.
 - Applicable fees, benefits and provider eligibility must be revalidated before each Provider Submission.
 
 ### 17.2 Accepted Provider Confirmation
@@ -876,6 +876,24 @@ Repeated, duplicated or replayed confirmation evidence must not produce duplicat
 DOC-17 owns provider-specific authorization, browser return, callback, webhook, capture, query and confirmation mechanics.
 
 ---
+
+### 17.3 Coupon/Code Results, Principal-Covering Benefits and Zero Charge
+
+DOC-13 Sections 4.5 and 6.1 to 6.3 define the accepted Coupon/Voucher routes and actual discount. One issued coupon or direct code occupies the self-selected Checkout slot, assigned to one Funding Leg; its minimum uses that Leg's eligible amount. Automatic Card Offers keep their separate per-Leg rule. Payment owns the final quote, selected card/allocation, explicit payer confirmation and its original result; Promotion owns eligibility, coupon/code/quota and actual benefit effect. A material card, amount, allocation, terms or capacity change requires re-evaluation and applicable renewed quote review/confirmation before execution.
+
+If final payer charge for the designated Leg is HK$0, require explicit final-quote confirmation and recheck current applicable admission, authority and assurance conditions. Preserve a verified zero-card-charge confirmation against the original Checkout, Leg, quote and operation. Do not send a card-charge request for that zero amount or invent Provider Submission/Confirmation. Promotion may rely on this specific verified result to confirm its actual discount/use once. Other Legs retain their own positive-charge, failed or unknown results; another Leg's result does not confirm this one.
+
+For a wholly zero-card-charge Checkout the same explicit confirmation, original result and no-fictional-submission rule applies. For example, where DOC-13 permits HK$250 to offset an otherwise eligible HK$212, actual discount is HK$212, charge is HK$0 and HK$38 is not change. Original obligation-funded principal, fee, discount, payer charge and actual incoming/outgoing value remain separate. A timeout/disconnection queries the original confirmation result; it does not authorize a second benefit or Gateway submission. Preserve confirmed zero-charge/benefit history without rewriting it when another Leg later resolves.
+
+The Founder has settled CardMore's responsibility for the actual applied amount of its own accepted coupon/discount. Consume DOC-13 benefit and DOC-02 cost meaning, identified by the accepted Offer/terms, not merely code-generation origin. In the same original Leg retain original obligation principal, fee, actual CardMore-borne discount and actual payer charge. For principal HK$200 + fee HK$12 − actual discount HK$50, provider charge is HK$162, company-borne benefit HK$50 and original principal HK$200. Fees/non-obligation value are not extra principal Applications; unused coupon face value is not cash, a balance or additional company benefit.
+
+For positive payer charge, require the actual accepted provider result for that charge and the valid then-effective CardMore-supported benefit basis for this Leg/quote. For a wholly covered HK$0 Leg, current explicit final confirmation and verified eligible CardMore-borne benefit supply DOC-09's authoritative internal confirmation basis without a Provider Submission/Confirmation or fabricated attempt. On successful owner confirmation, the SAME original Leg creates/returns exactly ONE immutable Payment for its original supported obligation principal; normal applicable Applications/conservation then follow. Do not create another company Leg/Payment, suppress a genuine provider-confirmed Payment, equate reduced charge with original principal, or count fee/discount twice. A quote/zero number alone, an unknown card result or an unverified benefit is not successful confirmation.
+
+Before the zero result becomes effective commit the existing quote, Target/allocations and destination snapshot under Section 15. Preserve the then-effective own-benefit responsibility for submitted/confirmed work; ordinary later Offer/budget edits do not rewrite the original quoted/authorised/result basis. Unknown, replayed or late deliveries resolve the same operation/Leg/Payment and company-benefit effect once. C1/G2 use the existing obligation-principal basis, not reduced payer charge; G1/Bill/Rent/Evidence/security/authorization rules remain unchanged. Recognised provider confirmation and recognised internal CardMore-covered zero confirmation are different evidence bases for the same PDA-06 invariant, not two Payments.
+
+The commercial who-pays ambiguity is closed. Payment/Applications are still separate from DOC-10 actual source-qualified Settlement/available funds, bank Payout and receipt of funds. Record card charge and company support separately; do not fabricate upstream PSP settlement for HK$0 or claim bank availability/execution from the benefit alone. Exact security/provider mechanisms, accounting/tax and representation remain existing owner work, not a relabelled Open about CardMore bearing its own actual discount.
+
+DOC-11 owns any approved zero-charge cancellation/correction; only an actual bank refund may be represented as such. DOC-18 preserves original result and business lineage, not technical schema. DOC-06B/DOC-07 present known zero-charge, actual benefit and independent financial progress. DOC-20 `GC10-14` to `GC10-25` provide the related acceptance mapping; these requirements make no implementation/readiness claim.
 
 ## 18. Late Provider Confirmation
 
@@ -981,7 +999,7 @@ A Payment:
 - is produced by exactly one successfully confirmed Funding Leg;
 - represents an immutable confirmed financial fact;
 - records confirmed obligation-funded value separately from payer charge;
-- preserves Provider Confirmation and destination-snapshot references;
+- preserves its authoritative confirmation/then-effective company-benefit basis and destination snapshot, with actual Provider Confirmation reference only where a provider action occurred;
 - may temporarily have zero Payment Applications in the late-confirmation case;
 - must not be modified by refunds, reversals, cancellations, chargebacks or dispute outcomes.
 
@@ -1096,7 +1114,7 @@ Payment Profile ratios
 
 Payer may adjust proposed Funding Allocation before Provider Submission.
 
-After first Provider Submission, Section 15 applies.
+After first Provider Submission or first effective CardMore-covered zero Leg confirmation, Section 15 applies.
 
 ### 22.2 Retired Deliberate Payment Instruction
 
@@ -1146,12 +1164,12 @@ Detailed authentication and security controls remain owned by DOC-19.
 
 ## 24. Semantic Conditions and Deferred Technical Boundary
 
-DOC-09 defines semantic business conditions rather than final implementation enums.
+DOC-09 defines semantic business conditions rather than final implementation enums. A first CardMore-covered zero confirmation commits the same Target/allocations/destination as a financial effect under Section 15; no-provider work is not left editable.
 
 | Subject | Semantic Meaning |
 |---|---|
-| Checkout editable | No Provider Submission has been initiated and current eligibility remains valid. |
-| Checkout target locked | At least one Provider Submission has been initiated. |
+| Checkout editable | Neither Provider Submission nor an effective CardMore-covered zero Leg confirmation has committed the Target, and current eligibility remains valid. |
+| Checkout target locked | A Provider Submission or effective CardMore-covered zero Leg confirmation has committed Target/allocations under Section 15. |
 | Checkout partially funded | Confirmed obligation-funded value is greater than zero but below Checkout Target. |
 | Checkout fully funded | Confirmed obligation-funded value equals Checkout Target. |
 | Checkout closed | Payer deliberately ended continuation. |
@@ -1192,7 +1210,7 @@ Status-display reference matrix owns display mapping. DOC-07 owns Outcomes, Mess
 Business invariants and record-meaning handoffs that later authorized work must preserve:
 
 - the business identities and relationships of Payable Basis, Projection context, Payment Obligation, Checkout Workspace, Obligation Allocation, reservation, Funding Allocation Version, Funding Leg, Payment Attempt, Payment and Payment Application;
-- the relationship of Provider Submission and Provider Confirmation to the applicable Funding Leg and Payment consequence;
+- the relationship of actual Provider Submission/Confirmation, or the verified internal CardMore-covered zero confirmation where applicable, to the same Funding Leg/Payment, original quote/company-benefit basis and distinct actual cash evidence;
 - payer-authorization basis;
 - authorization-time Effective Payout Destination Snapshot relationship;
 - allocation and reservation history;
@@ -1287,7 +1305,7 @@ DOC-09 is satisfied when implementation and downstream specifications demonstrat
 12. Payment Obligation owns Effective Coverage and Outstanding Amount.
 13. Checkout Target equals sum of Obligation Allocations.
 14. Funding Leg obligation-funded amount remains distinct from Funding Leg payer charge.
-15. First Provider Submission locks Checkout Target and Obligation Allocations.
+15. First Provider Submission or first effective CardMore-covered zero Leg confirmation locks Checkout Target and Obligation Allocations; confirmed zero work is not editable merely because no provider submission occurred.
 16. Only unexecuted funding arrangements may change after locking.
 17. Changed funding arrangements remain auditable, revalidated and reauthorized.
 18. Active Reserved Amount equals sum of active reservations for one Payment Obligation.
@@ -1366,6 +1384,7 @@ DOC-09 is satisfied when implementation and downstream specifications demonstrat
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 4.1.0 | 2026-12-03 | Canonical Writer | Added designated-Leg coupon/code and CardMore-borne actual-discount basis, same-Leg positive/zero confirmation-to-one-Payment, committed-zero Target/snapshot integrity and separate actual funds/Payout evidence; closed who-pays ambiguity without fake provider/bank facts or selected mechanisms/accounting. |
 | 4.0.0 | 2026-11-24 | Canonical Writer | Consumed no-limit Add/Save admission and Pay-only C1/G1/G2 with proposed principal not already counted in confirmed usage, preserving independent Save outcomes, historical basis and all financial/Tier boundaries. |
 | 3.0.0 | 2026-11-16 | Product Documentation Team | Retired deliberate pay-later Instruction and its dedicated caller while preserving common resolver, thirty-day continuation, immutable funding/history and current C1/approval consumption. |
 | 2.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |

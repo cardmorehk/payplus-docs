@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 4.0.1
+version: 5.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-27
+last_updated: 2026-12-03
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `4.0.1` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-27` |
+| **Last Updated** | `2026-12-03` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -436,6 +436,25 @@ For an issued reward, `REWARD-DETAIL` must disclose the full benefit, eligibilit
 
 CardMore must not hide payer-facing fees inside vague or misleading wording.
 
+### 11.1 Coupon/Voucher Bounded Communication Slice
+
+This slice implements DOC-13 Sections 4.5 to 4.7, 5.5, 6, 8.7, 10 and 11; DOC-09 Section 17.3; DOC-11 Section 11.1; and DOC-06B Sections 5.16/5.20. It does not select a route, status, notification or technical representation. The accepted source is the G-C10/GR-29 handoff, SHA-256 `029eb33673310a8d9912b91e32a419b72b03dfbe4a57cb49d55cac55644fa067`. Source `GC10-01` to `GC10-28` and DOC-20 Section 4.1 provide acceptance anchors. Final machine Outcome codes, Message IDs, unapproved exact Copy/Locale, presentation slots and accessibility details remain owner-assigned `TBD`; source-required meaning and permitted next handling below are not optional.
+
+| Source/context and outcome meaning | Semantic/disclosure contract | Owner-permitted CTA, revalidation and return | Notification / history / acceptance |
+| --- | --- | --- | --- |
+| Offer/Referral claim succeeds or already succeeded | Explain earned versus formally issued. Show the same coupon, actual issue/expiry and preserved terms; route 3 is direct code, not an issued reward. Authenticated owner context only (`D2`). | Claim only while currently permitted; repeated/unknown result queries the original operation. View Reward/Done uses DOC-06B's actual original caller and existing shared detail/list. No second claim from an already issued item. | DOC-08 `NOTIF-PROM-001` and applicable existing Referral relationship, without duplicate issuance; DOC-18 Section 4.9; GC10-02/05/08/09. |
+| Issuance capacity exhausted | Explain the known full-capacity outcome (source expression "已滿額") without claiming entitlement was never earned or promising a reserved place. Do not expose private budget or unrelated users. | No new issue. Use existing safe detail/list return; any later claim requires a fresh permitted capacity check, not guessed release or repeated unknown submission. | No new notification selected; original claim/quota basis under DOC-18; GC10-08. |
+| External route-1 coupon before confirmed activation | Disclose selected original-code/QR method, original expiry, display duration and that successful opening consumes the one opening opportunity; even unredeemed merchant use will not reopen the ended window. Detail alone does not activate. Credential is concealed. | Deliberate confirmation activates only after current owner/availability/method checks; Cancel before activation returns to the same detail without consuming the opportunity. A submitted unknown first queries its original result. | No new activation notification selected; access/activation history under DOC-18 and DOC-15/19; GC10-10/11/13. |
+| External activation known; display active or ended | Communicate known "已啟用" / "顯示已結束" facts and original deadline separately from merchant redemption. Do not say Used merely from activation, display end, reveal/copy or external return. Merchant expiry enforcement is not promised. Credential disclosure needs current `D2` owner context and DOC-15/19 controls. | Reopen/retry reads the same activation and countdown; no new window. Display only the selected method while permitted. Ended/expired/foreign context offers safe existing return, no credential or reset action. | Existing `NOTIF-PROM-009` can express only owner-confirmed eligible facts, never fabricated redemption; no new trigger selected; GC10-11/12/13/25. |
+| Checkout coupon/code quote | Identify the one designated card/Leg, its minimum, auto Card Offer, fee-only versus payment-amount discount, capped actual proposed benefit and final charge. Remaining face value is not cash/change or another card's credit. | Select one issued coupon or enter one direct code in the same slot. Re-evaluate material card/amount/split/terms/capacity changes and obtain current quote review. Detail Close retains selection and the real Checkout caller. | Quotation alone is not `NOTIF-PROM-003` or consumption; original quote history; GC10-14 to GC10-18/22. |
+| CardMore-own discount, HK$0 or split known/unknown result | Approved source annotation: 「CardMore提供的折扣券，扣減的額由CardMore承擔」. Explain actual applied benefit, not unused face value; keep original principal/fee/card charge/company responsibility separate. Valid own support and DOC-09 accepted positive-card or explicit zero confirmation can confirm the same Leg/one Payment, not provider capture of the subsidy or another Payment. Actual bank funds/Settlement/Payout are separate. Other sponsors are determined by accepted Offer, not code origin. | Recheck current quote/gates and recover original operation. Effective zero confirmation commits Target/allocations/snapshot; no editing/replay or unsafe Pay again. Existing caller only, no new route/factor. | Existing eligible source-result notification/receipt only; no fictitious Provider Submission/bank result. DOC-18 company-support history; GC10-18/19/20/21/27. |
+| Effective G-C10 refund/correction | Selected card is not refunded or fully refunded at actual charge; no within-card partial refund. Show verified original-coupon/finite-code restoration once with original expiry, not extended value. Another card's refund does not restore this coupon; external activation is not restored. HK$0 is not bank money refunded. | Only currently permitted DOC-11 action/return. Refresh My Rewards from actual restoration, and direct-code benefit in original Checkout/payment history. Unknown correction queries the same operation. | Existing eligible reversal notification under DOC-08, not a new policy. DOC-18 preserves original/effective correction; GC10-23/24/25/27. |
+| Unauthorized/foreign/stale/unavailable protected action | Safe neutral unavailability; never reveal credential, another person's coupon, internal reason, merchant payload or raw backend error. Staff content is purpose-limited (`DI`/permitted role context), not public copy. | Stop the protected action and use the existing safe owner return or already-permitted Support handoff; no override or substitute coupon is invented. Revalidate any later allowed action. | No new notification/Support capability selected; existing DOC-21/22 owner-permitted handling, safe denial/access history; GC10-13/28. |
+
+The exact Chinese CardMore-own cost annotation above is Founder-supplied approved expression within its stated scope; other translations/IDs still require their existing owner treatment. It does not reassign merchant/partner liability or approve a new notification. Permitted variables use verified customer-visible name, actual benefit/currency, applicable minimum, original issue/expiry/display deadline, masked selected card and safe status explanation. Usable original codes/QR appear only through the protected authorized in-detail method, never ordinary cards, notifications, reports or general copy variables. Missing material facts must not be replaced with guessed values or success. DOC-08 owns eligible channel/template expression; selecting a template does not approve unapproved text or change recipient/channel/preference policy. Retain the exact selected approved template/version and actual-at-send facts. Notification failure changes neither issuance nor use.
+
+DOC-06B supplies the surface and actual-caller focus/return; preserve understandable warning-before-confirmation, accessible countdown meaning and known/unknown distinction without requiring a new screen. Exact locale, focus/announcement mapping and IDs remain DOC-07/Design-owned `TBD`, with DOC-20 evidence required before acceptance. DOC-15 supplies masking/purpose, DOC-19 enforcement, DOC-18 business history, and DOC-22 only expressly permitted staff execution. Neither this slice nor its `TBD` items grant new permissions, financial consequences or provider capability.
+
 ---
 
 ## 12. Multi-Card Disclosure
@@ -515,7 +534,7 @@ Private Single/Combined receipt wording preserves actual eligible confirmed Paym
 
 Receipt/Statement views render the actual permitted PDF and Download uses that file. Statistics is not a Statement and owner-supplied metric definitions remain Open. Result Save Image has no App thumbnail/new preview route: observed write completion alone permits Saved; a started download says initiated, while cancel/failure does not report saved. User-requested WhatsApp carries the same PNG and requires user-confirmed transmission; a source phone may select the recipient chat but is not public payload. Link/clipboard preparation is not attachment/send. Unsupported capabilities use truthful fallback, not fictitious completion. Exact unadopted copy, locale, Message/Outcome IDs and presentation mappings remain owner-assigned TBD.
 
-Reward expressions distinguish earning source, category and current status; Restricted/Soon are conditions, not product categories. Unassigned qualification offers browsing active choices, while a named issued instrument uses its configured Use action rather than Claim again. Explain separate qualification and usage expiry using owner facts; no 30-day demo replaces the existing configurable seven-day Soon default. Viewing/reveal/copy does not consume a reward, and external return does not prove use.
+Reward expressions distinguish earning source, category and current status; Restricted/Soon are conditions, not product categories. Unassigned qualification offers browsing active choices, while a named issued instrument uses its configured Use action rather than Claim again. Explain separate qualification, claim and issued usage rules/actual expiry using owner facts; no 30-day demo replaces the existing configurable seven-day Soon default. Viewing or ordinary permitted credential access/copy does not establish merchant use; route-1 deliberate confirmed activation consumes its one opening opportunity under Section 11.1, not redemption. External return does not prove use.
 
 CardMore may disclose working settlement and payout assumptions only when the applicable PSP/acquirer, bank, payout, risk, legal, partner and reconciliation owners have confirmed them.
 
@@ -938,6 +957,7 @@ DOC-07 is acceptable when:
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.0.0 | 2026-12-03 | Added Coupon/Voucher semantic/disclosure/CTA coverage, distinct opening versus redemption and latest Founder-approved own-cost annotation with same-Leg positive/zero Payment and actual funds separation; no new route, factor, provider or bank claim. |
 | 4.0.1 | 2026-11-27 | Clarify privacy historical-assignment and internal-note disclosure protection. |
 | 4.0.0 | 2026-11-24 | Aligned source-owned Add/Save versus Pay explanation and superseded the C1 no-Save fallback; retained truthful independent failures/unknowns and qualified automatic cold PIN versus safe warm return without new copy IDs. |
 | 3.0.0 | 2026-11-23 | Aligned current account cancellations/provider deferral and bounded registration, original-operation, privacy case/local-file Copy meanings and safe returns, preserving disclosure and future contracts without new Copy IDs, mechanisms or runtime claims. |
