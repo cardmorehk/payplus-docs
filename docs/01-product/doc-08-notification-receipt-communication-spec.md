@@ -1,7 +1,7 @@
 ---
 document_id: DOC-08
 title: Notification, Receipt & Communication Rules
-version: 4.2.0
+version: 5.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-08` |
 | **Title** | Notification, Receipt & Communication Rules |
-| **Version** | `4.2.0` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -555,6 +555,74 @@ Detailed policy and operational handling belong in DOC-11 and DOC-21.
 
 ---
 
+### 11.11 G-C12 Conditional, Uploaded and Automatic Communications
+
+G-C12 is an accepted notification capability, not a second Inbox or permission to write another domain's facts. Its six menus/22 original condition IDs below are retained. A one-off mode includes immediate OR one scheduled evaluation, not continuous automation. Mode plans and source readiness are separate: no listed condition, provider or App capability is claimed implemented/verified. DOC-22 owns the authorized staff work; Marketing Junior/Senior draft/list/test versus Senior formal-send authority and DOC-15's exact three-field target-list download apply without adding a human audience-review/approval page.
+
+| Menu | Original ID / meaning | Matching and first-version mode |
+| --- | --- | --- |
+| Account / return | 01 registration time | Trusted final account creation, date/range or reached/not-yet-reached N Hong Kong calendar days (registration day0); the Nth-day automatic trigger is separate. Temporary attempts/activation are not registration. Automatic and one-off, subject to proven reads. |
+| Account / return | 02 last successful login | Earlier/not-earlier/range or strictly over/not-over N elapsed days; no successful history is not a guessed old date/App inactivity. Automatic and one-off. |
+| Bill / Rent | 03 ever first confirmed Save | Bill/Rent/either, ever/never; ID/OCR/edit are not first Save and Archive does not erase it. Automatic and one-off. |
+| Bill / Rent | 04 currently saved count | Type/combined current Saved excluding Archive; =, ≥, ≤, between including zero. One-off only. |
+| Bill / Rent | 05 currently saved Bill Category | Approved multi-select categories; positive any, negative ALL absent with complete scope. One-off only. |
+| Bill / Rent | 06 saved source never paid | SAME currently saved source, first confirmed Save aged N days and no related confirmed Payment; partial/eligible own-zero confirmation is not never-paid. Automatic and one-off. |
+| Payment experience | 07 confirmed payment existence | Has/none in the SAME matched period/card/purpose set. Automatic/one-off; any specified-card scope is one-off/W11. |
+| Payment experience | 08 confirmed payment count | =, ≥, ≤, between; match by Payment confirmation time, then deduplicate Checkout so split/retry counts once, not whole-Checkout completion. Automatic/one-off; specified card one-off/W11. |
+| Payment experience | 09 confirmed applicable principal sum | Currency and ≥, ≤, between; original matched principal once, excluding fees/actual card charge/Target and not refund-net consumption. One-off only. |
+| Payment experience | 10 latest confirmed payment | Latest within the SAME selected set, elapsed/range; historical-window latest is not 'no later payment until now'. Automatic/one-off; specified card one-off/W11. |
+| Payment experience | 11 actual specified issuer/product use | Trusted THEN-applicable card classification on the SAME successful positive card charge; nickname/current settings/unverified BIN are insufficient. One-off only/W11, inherited by 07–10 when selected. |
+| Payment experience | 12 payment purpose/category scope | Shared approved Bill/Rent/category scope of the selected payment predicate; preserve positive/negative SAME-set meaning and its principal/card mode restriction, not a duplicate required entry. |
+| Payment experience | 13 effective refund situation | Effective refund/full-refunded/not-fully-refunded linked to ORIGINAL Payment, with payment and refund dates separately limited. Not-full includes never refunded; unknown is neither result. One-off only; no new G-C10 within-card partial refund. |
+| Offer / Reward | 14 entitlement/claim progress | Same beneficiary/Offer/qualification period: earned unclaimed / currently claimable unclaimed / claimed, with claim deadline. Earned entitlement can remain unclaimed despite full quota or hold; current claimability is the narrower subset requiring current quota/deadline/hold/terms. Automatic only at the defined follow-up time; one-off allowed. |
+| Offer / Reward | 15 current issued-coupon condition | Owner-defined usable/used/expired etc on SAME coupon; automatic only as same-coupon filter for16, one-off allowed. |
+| Offer / Reward | 16 actual issued-coupon expiry | Future N days/date range against actual issued-coupon expiry, not claim deadline. Automatic and one-off; current usability/state/activation is an OPTIONAL selected same-coupon filter, not mandatory for every expiry query. |
+| Offer / Reward | 17 actual Offer use | Internal actual discount versus authorized evidenced merchant redemption, not quote/activation/display end. One-off only; external W17. |
+| Offer / Reward | 18 external-coupon activation | Same issued coupon: not activated/activated-display-open/display-ended, never inferred redemption. Automatic as16 same-coupon filter and one-off. |
+| Offer / Reward | 21 qualified goal progress | Owner-approved goal/qualified amount/count/period/beneficiary, not raw09 principal. One-off after trustworthy W21 reads; automatic additionally needs reliable updates. |
+| Referral | 19 attributed registration count | Same campaign/period and successful attributed account creation, not share/link open. One-off only. |
+| Referral | 20 qualification progress | Same campaign/role/qualification period and owner status; one-off when reliable reads exist, automatic additionally W20 reliable updates. |
+| Follow-up | 22 prior notification send | Same campaign/batch/user, owner-recognized sent fact and latest time, not schedule/provider retry/delivery/read. No history does not satisfy 'since latest ≥N'; newer unknown remains unknown. One-off only/W22. |
+
+For 07–12, match dates/card/purpose/principal in ONE set: overall three payments, separately ever A-card and separately Rent is not three A-card Rent payments. General genuine own-zero Payments may contribute confirmed count/principal, but cannot manufacture actual specified-card use. Refund never deletes original history or changes09 to net spend. For 14–18, don't combine coupon A's usable state with B's expiry or change bound coupon after membership is formal. For19–21 retain the same role/period/goal; notification cannot recompute qualification or rewrite rights.
+
+Unknown is not false/zero. Negative/multi-select absence and =/≤/between/sums require complete scope; one trustworthy positive match may establish existence. Group logic is1–3 groups, AND within/OR between, one user once: another true group may select despite one unknown; no true and any unknown is unconfirmed/not selected. No arbitrary SQL/script or unspecified field/condition is authorized.
+
+#### Formal Audience Production and Freeze
+
+| Mode | Formal result | Dispatch and recovery |
+| --- | --- | --- |
+| Conditional immediate | Apply evaluates once and completes/persists the formal audience, definition/purpose/scope/time and original reference. Count/detail/download/send use THAT exact result. A changed definition/purpose/target/current-authority binding requires new Apply. | No second filter or human audience-reapproval. Later newly matching users do not join; an original member's later login/claim does not remove them. Current independent delivery-safety checks may skip. |
+| Criteria schedule | Apply is preview only. At due time evaluate ONCE over the full lawful candidate scope using THEN available qualified facts; final membership may increase/decrease/be zero. Preserve definition/template version and preview separately. | Persist the complete formal result before any dispatch. After ready, retry resumes only the same original membership; no new 'now' per page or dispatch-time reselection. |
+| Uploaded immediate/scheduled | Parse the PROVIDED accounts, format/identity and deduplication; show invalid/no-such/ambiguous/duplicate rows. No guessed/new accounts, database expansion, extra filter or human approval. | Use only the valid original supplied membership at immediate/due time. Independent safety checks still apply; recent login or an unselected Offer condition is not exclusion. |
+| Enabled automatic rule | Evaluate only the applicable original owner event/related user or due scope, under saved rule version/purpose and the fixed mode/data restrictions above. | Preserve original trigger/period and complete result; event/job replay, rule edit/re-enable/retry cannot create another notification for the same protected occurrence. |
+
+The formal evaluation fixes one evaluation time, version, legal scope, expanded time bounds and reproducible source/read basis. Pagination/interruption continues that basis. Incomplete enumeration, timeout or lost consistent-read basis is not ready/zero and must not partially dispatch. Individual reliably returned unknown facts use the declared three-valued rules and recorded limitations; an overall required source that cannot support the query is source-not-ready, not successful empty data. A failed incomplete original run retains history. Only an explicit permitted recovery, before any formal ready result/dispatch, may start a traceable new evaluation attempt; it cannot masquerade as the old run or let a late old attempt overwrite the current result. Exact consistency/locking/worker methods are technical choices, not adopted here.
+
+Time semantics: Hong Kong time; registration date is day0 for these notification milestones, Nth day uses calendar dates. Conditions02/06/10 elapsed N days are N×24hours and 'over' is strict>. Relative months use the formal evaluation instant, clamping missing day to that month's last day/same time, not30days; absolute dates include both selected calendar days via [first00:00,next-after-last00:00), past period [start,T_eval), future expiry T_eval < expiry ≤ T_eval+N days. No R4 fixed/moving switch. This differs from DOC-02's30-day registration-INSTANT Analytics observation. Quantities may be zero; period day/month N is positive.
+
+#### Delivery Safety, Stable Occurrence and Unknown Work
+
+After formal membership is saved, check only independently applicable CURRENT actor/purpose/recipient eligibility, marketing consent/privacy choice, delivery preference, channel/OS/device availability, allowed template version, frequency and duplicate-safety. Preserve member history and separate skip reason/result, never re-run original not-logged-in/unclaimed/card/progress predicates under another name. Purpose-page actions revalidate domain eligibility; notification neither reserves quota nor executes claim/payment. System default notifications and owner-editable settings remain independent; the G-C12 conditions do not make arbitrary CMS/config or mandatory messages optional.
+
+Each original rule/user/cycle and each same-campaign/same-reminder-purpose/user/campaign-period is protected across batches/rules. Automatic login/payment inactivity also protects the SAME reminder kind/user/episode across rules: only a new successful login/confirmed Payment starts a new episode, not App open/failure/attempt/refund/rule edit. Coupon reminders bind owner period/type/source; multiple coupons/OR groups or renamed rules do not bypass the one occurrence. These are scoped reminder rules, not a global cap for all marketing.
+
+Processing claim/reservation is not sent/delivered. In-flight/unknown in ANY channel cannot be released into a blind new notification; preserve original attempt/provider reference and reconcile. An already readable valid Inbox message may constitute the same established notification while other channels fail; continue only allowed channels of that original notification. Only owner-proved no effect AND no possibility of later effect, old handler exclusion and CURRENT permission can permit safe original-notification continuation. Same user/cycle/audience/source/template/purpose and original history remain; no delete-row reset, new batch ownership, changed coupon/template or automatic revival of a terminal stopped/cancelled result. Exact claim states, tables, keys and concurrency mechanisms remain candidates.
+
+Rule create/edit/disable/enable/delete preserve versions and original batches; edits affect later triggers only. Disable/delete stops later and not-yet-dispatched work, not proven recall of in-flight messages. Scheduled reschedule races with takeover use current version: only one succeeds; once preparation starts do not pretend it is untouched scheduled work. Cancel/stop distinguishes unsent/stopped/in-flight/known results. Browser/Drawer close is not Server cancel. Provider contradictory/out-of-order evidence is preserved and owner-evaluated, not last-arrival-wins. Unknown queries original work; not-found alone never authorizes a new key/send.
+
+Apply/upload/send/schedule/rule changes follow original-operation recovery: preserve the permitted minimal reference before effect, reconcile required pending state before another command; required read/decode/save failure permits ZERO new command and never clears an unresolved reference. Large lists/raw files/credentials do not enter generic pending. Late Apply replies are bound to original run, staff logical authority/session/caller, purpose/target and full definition/version; they cannot overwrite a newer draft, enable send or reopen closed work. Exact storage/wire/header choices are not selected by this contract.
+
+#### Sources, App and Template Enablement
+
+W11 trusted card/product coverage, W17 actual merchant redemption, W20 reliable Referral update, W21 qualified goal/read/update and W22 notification-layer sent history remain explicit data/evidence gates. Reliable reads do not automatically enable an automatic mode; insufficient required scope does not become no-history. Named fact producers Account/Bill/Rent/Payment/Promotion/Privacy own their facts/time/coverage; notification reads narrow qualified outputs and cannot write those domains or consent.
+
+Preview uses permitted synthetic variables and approved language/template policy, tests only specified authorized test accounts/channels. Exact locale registry/fallback, production caps/timeout/retry/quiet hours, provider/SDK/device registration/background authorization continuity are owned pending inputs, not example5/7/30/60-day defaults. NotConnected is not success; login device_token is not a push destination. Existing OTP provider wiring does not prove marketing delivery.
+
+Use existing Inbox/Detail/Read/preferences with App/Server/DB/installed-version compatibility proven before new Promotion/locale/typed-target data is enabled. Do not break old account messages/decoders, silently drop unknown to fake empty Inbox, disguise marketing as account-created or add a second Inbox. Card opens its Detail; required content success determines Read; CTA/current auth/source/action and safe original caller return remain domain-owned. Stale/foreign/inaccessible target is neutral unavailable, not a push executing a financial/reward effect. Each notification retains approved type, unique message, original source/category/target, then-effective expression/terms/policy/template/locale and actual delivery facts under DOC-18; rule/trigger ID is not a notification type. Exact new IDs if needed remain owned mapping TBC, not one type per condition.
+
+DOC-20 maps all22 conditions and all64 source acceptance/example identities: AC01–20, R4-S01–08 NEW replacement expectations, R4-M01–03 mode carryover, R5-F01–14, R6-A01–10 and E1–9. All are future evidence, not executed product tests; old R4 re-filter/remove-only/fixed-moving expectations are superseded.
+
 ## 12. Receipt Rules
 
 ### 12.1 Payment Receipt
@@ -680,7 +748,7 @@ Notification delivery should support:
 - failure logging;
 - admin visibility for important failed service messages.
 
-Do not repeatedly send the same message if the user already acted on the underlying owner-governed matter.
+For ordinary source-triggered/system notifications, apply their owner-defined repeat/suppression rule when the underlying action is already complete. This does NOT authorize G-C12 dispatch to re-evaluate the original audience predicates after a formal audience is frozen. Section 11.11's original Apply/ready membership remains; only independently applicable current authority, recipient eligibility, consent/preference/channel and duplicate-safety controls may use an owner-permitted fallback or skip. Do not rename 'still unclaimed/not logged in/used A card' as a delivery-safety check.
 
 ---
 
@@ -730,7 +798,7 @@ DOC-18 owns the current business-recording, explainability and lineage obligatio
 | --- | --- | --- | --- |
 | OQ-08-001 | Which notification provider will be used for email, SMS, push, and WhatsApp? | Engineering / Product | Open |
 | OQ-08-002 | Do Legal, Product, and Compliance validate or amend the working mandatory, important, optional, admin-only, and disabled classifications in the event registry before launch? | Legal / Product / Compliance | Open; working classifications defined |
-| OQ-08-003 | What exact templates are required for each notification event and channel? | Product / Design / Legal | Open |
+| OQ-08-003 | What exact approved templates/locales/fallback and compatible App/channel expression realize each existing or owned-TBC event, including G-C12 without assuming a ready registry? | Product / Design / Legal | Open |
 | OQ-08-004 | What WhatsApp consent and opt-out flow is required? | Legal / Product | Open |
 | OQ-08-005 | What SMS consent, fallback, and cost controls are required? | Product / Operations | Open |
 | OQ-08-006 | Which additional private receipt/statement export formats, if any, are required beyond PDF, and which owner-supplied reference/date/access and native handoff inputs enable the separately defined public PNG? | Product / Finance | Open |
@@ -746,6 +814,8 @@ DOC-18 owns the current business-recording, explainability and lineage obligatio
 ---
 
 ## 20. Acceptance Criteria
+
+G-C12 additionally requires Section 11.11's complete source condition/mode/time/frozen-membership and original-operation contract, current delivery safety without reselection, reminder-effect/claim separation, partial/unknown/stop races, protected fields and old-App compatibility. DOC-20's source matrix preserves every compound acceptance branch; no example rule is pre-enabled or product test marked passed.
 
 DOC-08 is acceptable when:
 
@@ -776,6 +846,7 @@ DOC-08 is acceptable when:
 ## 21. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.0.0 | 2026-12-06 | Added accepted G-C12 22-condition/mode and formal audience contracts, evaluation-time semantics, same-operation recovery, stable reminder protection and qualified App/channel handoffs; retained independent system notifications and technical/provider choices. |
 | 4.2.0 | 2026-12-03 | Added selected approved Offer-template preview/version and actual issuance/application facts for G-C10, preserving existing event/channel policy, protected credentials and original-operation delivery deduplication without invented redemption or financial confirmation. |
 | 4.1.0 | 2026-11-23 | Qualified cancelled customer identity-update routing and deferred provider notice subcases while preserving existing IDs/history, current mandatory communications, pending-source separation and protected privacy Copy handoffs. |
 | 4.0.0 | 2026-11-16 | Retired dedicated Instruction notification IDs and entry contracts without ID reuse; retained Payout PINS-006, existing retired IDs, ordinary reminders and current Detail/action controls. |

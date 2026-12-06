@@ -1,7 +1,7 @@
 ---
 document_id: DOC-10
 title: Payout & Reconciliation
-version: 2.1.0
+version: 3.0.0
 status: Founder Working Baseline
 owner: Payments / Finance
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Payments Lead
   - Finance Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-10` |
 | **Title** | Payout & Reconciliation |
-| **Version** | `2.1.0` |
+| **Version** | `3.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Payments / Finance |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Payments Lead<br>Finance Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Payments Lead<br>Finance Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -168,11 +168,11 @@ Bill Tier Payout rules:
 - DOC-10 creates no automatic Refund rule. An unresolved hold follows DOC-11, Finance, Legal, partner and operational ownership.
 - The Tier 3 authority boundary is settled: an applicable designated Product/Risk/Compliance/Security owner authorizes approval and DOC-22 only executes the approved workflow. Exact role assignment, workflow, segregation and evidence remain later enablement/implementation inputs; DOC-22 cannot supply policy through configuration.
 
-Normal eligible Payout requires no generic manual or dual approval. When Evidence was the only blocker, actual DOC-12 acceptance and passage of every other applicable gate return the item to ordinary readiness/release without another Payout approval.
+Ordinary eligible bank work may be completed by one currently authorized named Finance staff member (F-C02). This includes ordinary evidence-backed company-receipt confirmation, reconciliation, batch preparation, effective bank-file download, bank submission and its recording, and result import and item verification. Every applicable readiness, authorization, evidence and duplicate-prevention condition still applies. When Evidence was the only blocker, DOC-12 acceptance and passage of the other applicable gates return the item to ordinary readiness/release without another Payout approval. F-C01 manual financial/company-receipt SYSTEM-status exceptions outside ordinary evidence-backed confirmation and separately designated funds exceptions follow their specific controls. The designated funds exception retains distinct Operations and Accounting/Finance capabilities held by two different people. A human completing ordinary evidence-backed confirmation is not, for that reason alone, an F-C01 exception.
 
 A separately authorized manual exception may permit release of a specified Evidence-related Payout hold while the Evidence remains not acceptable. The exception must preserve its recorded reason, supporting Evidence, applicable authorized approval, distinct actor/approver identities, time, scope and history. It releases only the identified Evidence hold: it does not mark Evidence accepted, waive another hold, replace Payer authorization or destination-snapshot/duplicate controls, bypass Rent or Tier 3 before-Payment requirements, or imply Payout submission, success or recipient arrival. Eligible business-case enumeration and exact operating implementation remain owner-defined later work; this is not a general override permission.
 
-For designated funds exceptions, the required approval must involve two different natural persons with Operations and Accounting capabilities. A qualified Admin may participate within the applicable authorization; one person changing roles cannot supply both approvals or approve their own action. Product/Risk/Compliance/Security/Payments retain applicable policy authority; Ops/Admin performs only permitted transaction execution. No Admin grade, role matrix, queue or backend design is selected here.
+For designated funds exceptions, the required approval must involve two different natural persons with Operations and Accounting capabilities. A qualified Admin may participate within the applicable authorization; one person changing roles cannot supply both approvals or approve their own action. Product/Risk/Compliance/Security/Payments retain applicable policy authority; Ops/Admin performs only permitted transaction execution. Current accepted staff groups and scoped responsibilities are supplied by DOC-22 Sections 4–5. No exact permission identifier, queue or backend representation is selected here.
 
 For a Tier 2 Bill, a confirmed Payment remains confirmed Payment while Evidence outcome, an authorized exception and the Payout condition remain separate. An Evidence-acceptance hold is a DOC-10 Payout-held condition and must not be presented by default as `Transfer pending`, which could imply execution has started. Neither acceptance nor exception approval creates a Payout Submitted, Processing, Completed, recipient-received or automatic Refund fact. DOC-06C/DOC-07 consume only current owner-supplied meaning. DOC-19 enforces applicable controls but does not decide release.
 
@@ -222,12 +222,12 @@ An unresolved normalization rule blocks reliable G1 implementation but does not 
 
 ## 7. Payout Rails
 
-CardMore MVP payout rails may include:
+CardMore's MVP uses manual Gateway/bank files and the bank portal with one selected company bank and support for multiple Gateways. Physical cheque payout is in MVP scope, subject to the actual approved operating rail and verified bank evidence under DOC-17. Automated bank feed, bank API and Gateway settlement API remain later work. Automated settlement-report deferral does not retire card-charge provider integration under DOC-09/DOC-17.
 
 | Rail | Use | Notes |
 | --- | --- | --- |
 | FPS | Primary electronic payout rail where supported. | Suitable for Hong Kong bank transfers where payee destination supports it. |
-| Cheque | Manual or fallback payout rail. | Requires cheque issue, dispatch, clearance, and reconciliation handling. |
+| Cheque | Physical cheque payout when the rail is available for the authorized destination. | Issue, dispatch, bank debit/clearance and reconciliation have distinct evidence. |
 | EPS | Acceptable Hong Kong payout rail where operationally available. | Final operating setup and processing details remain to be confirmed. |
 | Bank API | Future or optional direct payout path. | Preserve architecture opportunity; details belong in DOC-17. |
 | Bank batch upload | Practical MVP payout path for bulk processing. | File format belongs in DOC-17; owner-permitted upload workflow belongs in DOC-22. |
@@ -235,6 +235,12 @@ CardMore MVP payout rails may include:
 Rail availability should be configurable by payee type, category, amount, risk status, destination, business day, and operations readiness.
 
 ---
+
+### 7.1 Physical Cheque Preparation and Bank-Evidenced Completion
+
+Keep the authorized payee, mailing recipient, address and payment remark from DOC-09. Link the original payout item to the company bank account, actual cheque number with leading zeroes, amount, currency, actual issue and dispatch dates. The same active cheque number under one company account may identify only one payout item. Match a debit/clearance against the company account and actual cheque number, then verify amount, currency, original payout item and bank evidence. Retain the original bank statement line, actual debit date and matching result. Uncertain, mismatched, duplicate-number, lost, returned or expired cases follow the owner-permitted exception/correction path. A replacement cheque requires evidence under that path that the original has been voided or can no longer clear. Preserve original success and later reversal/return as distinct facts. Reimport resolves the original bank observation and payout item.
+
+For a cheque, Payout Completed requires actual bank evidence of clearance and debit from the CardMore company account. Preparing, issuing, mailing or presenting the cheque leaves the item awaiting bank evidence. Continue to use existing payout status and consumer projections. Keep planned date, issue, dispatch and bank-confirmed date separately.
 
 ## 8. Settlement Calendar and Cutoff Rules
 
@@ -250,6 +256,8 @@ Default assumption:
 - settlement delay rolls forward accordingly.
 
 Exact gateway cutoff, timezone, and holiday behavior must be confirmed with the PSP/acquirer and documented in DOC-17.
+
+Accepted Gateway-specific cutoff/T+, timezone, calendars, effective dates and net rules use a traceable approved version. T+3 work-queue examples are scheduling, not a new global earliest/guaranteed payout or recipient-arrival SLA. Actual T origin/calendar remains evidence-dependent. Preserve Section 3's conditional ordinary-card same-day-after-settlement expectation and applicable selected-date minimums.
 
 ### 8.2 Hong Kong Business Days
 
@@ -348,6 +356,10 @@ Batch rules:
 - prevent duplicate inclusion of the same payout item;
 - record creator, creation time, cutoff basis, rail, amount, and status.
 
+A preview may show unresolved or excluded items with their reasons. Before creating an executable batch, at each effective bank-file issue AND again at the later final CardMore-controlled bank handoff/execution, recheck EACH selected item's ORIGINAL applicable funding/readiness basis (F-C03). For its actual card-funded component, resolve the SAME recorded real-receipt confirmation list/item references and source-qualified bank/Gateway evidence. For an existing CardMore-supported component, including a valid own-zero Leg, requery the SAME original source-qualified actual company-funds/readiness basis under Sections 5 and 9.2; do not require or fabricate a nonexistent incoming card/Gateway receipt. Discount responsibility or a benefit alone is not available cash. Revalidate current eligible amount, destination, applicable date, holds, reservation and effective version. Missing, disputed, changed, stale or invalid REQUIRED APPLICABLE evidence or any unmet gate blocks the affected batch and identifies its items/reasons. Requery creates no new receipt confirmation, Payment or other financial effect and selects no funding rail. An early download check does not replace the final controlled handoff/execution check; blocking an externally downloaded old file at the bank remains unverified without actual bank capability evidence. Keep one effective batch reservation per item under Section 16. Submitted or unknown work stays on its original operation/evidence-reconciliation path.
+
+Batch, file version, download, actual submission and bank-item result remain distinct. An affecting change creates a new effective version with the original and reason retained. Admin stops serving superseded effective files; externally blocking a file already downloaded requires actual bank capability proof. Missing partial return items remain unknown. Only evidenced failure/return and current eligibility allow linked reprocessing; unknown submission queries the original.
+
 ### 10.2 Bank File and API Options
 
 CardMore should support:
@@ -399,7 +411,7 @@ Reconciliation may use one or more bank or partner evidence sources. MVP does no
 
 Supported patterns should include:
 
-- bank feed API;
+- future automated bank feed API, not current file/portal MVP enablement;
 - bank statement import;
 - bank payout result file;
 - manual upload of batch payout result;
@@ -414,6 +426,14 @@ Integration formats, API behavior, file validation, and provider-specific rules 
 Technical data representation and matching records remain deferred without a selected owner.
 
 ---
+
+### 12.1 Source Mapping and Immutable Preview
+
+Gateway settlement detail, company-bank statements and item-result files share a controlled CSV/Excel import contract, not a mandated physical table/parser. Select purpose/location/source and file; choose applicable sheet/header. Map required columns beside actual samples under the source date/currency/amount-direction format. Preserve original reference/cheque leading zeroes.
+
+Prefill only the last SUCCESSFUL mapping for the same named staff + upload location + source + format. Changes identify fields to recheck; prefill is not confirmation. Preview that file/mapping/version with range, currency, row counts, subtotals, matches/anomalies and original row/field/reason. Unparseable/missing required data blocks import; valid unmatched rows remain pending.
+
+Confirm the SAME immutable previewed file/mapping; changes require a refreshed preview. Preserve original file/rows/values (including true zero), mapping, actor/time and row outcomes. Duplicate imports recover originals; corrected files retain old evidence, supersession/reason. Import confirmation, actual receipt confirmation and batch creation are separate operations.
 
 ## 13. Reconciliation Matching Rules
 
@@ -447,6 +467,14 @@ Matching may use:
 Auto-match thresholds and matching keys must be configurable. Detailed technical matching representation remains deferred without a selected owner.
 
 ---
+
+### 13.2 Company Receipt and Manual SYSTEM-Status Exception
+
+Finance confirms an ordinary company receipt from actual source-qualified bank and applicable Gateway evidence. Resolve the actual CardMore Payment/Submission lineage, related Gateway settlement batches and relevant original bank line. Recheck the match and previous allocation at confirmation. Preserve original dates, values, source references and any discrepancy. One bank receipt may link to multiple supported settlement batches where the evidence demonstrates their relationship, with the original bank amount recorded once. Keep expected settlement, actual company receipt and recipient Payout distinct.
+
+A permitted manual financial/company-receipt SYSTEM-status exception outside ordinary evidence-backed confirmation is a separate F-C01 exception. Present the proposed change, all affected items, current evidence and any discrepancy. Require one authorized named Maker and a different authorized named Checker to double-confirm the current scope and version before applying a system-permitted handling option. Apply this requirement to every proposed manual receipt-status change, whether bank data is absent, already present or arrives later. A later conflicting bank observation is recorded and reconciled in its own right. Any resulting proposed manual status change uses the same control. Record both actors and their authority, times, affected items, previous and resulting status, selected permitted option, reason and original evidence or correction reference. Keep the manual decision separate from independently observed bank facts. Reconcile any later evidence against the original records. An F-C01 decision alone does not establish bank receipt, Settlement readiness or eligibility for release under F-C03. Permitted handling options and any applicable evidence-specific exception rules remain with the owning Finance and policy functions.
+
+Source-qualified report net is preferred; a calculated net uses approved source components/signs. One bank total may support multiple evidenced channels/batches but is recorded ONCE, with each batch/item's own amount/relation. Same amount/date alone is not proof. Rule changes first preview affected unconfirmed expected dates/net/groups/candidates/discrepancies, then recalculate under the effective version while preserving ALL original bank values/dates/evidence, confirmed facts and correction history. Actual keys/formats/tolerance/T origin remain bank/Finance evidence inputs.
 
 ## 14. Reconciliation Process
 
@@ -624,15 +652,15 @@ DOC-10 does not create a cross-domain activity model. DOC-06B is the sole normat
 
 | ID | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OQ-10-001 | Which operating bank setup will be used for FPS, cheque, and EPS payouts? | Payments / Finance | Open |
+| OQ-10-001 | Which actual ONE company-bank setup and verified electronic/cheque files implement the accepted MVP? Demonstration banks are not selected. | Payments / Finance | Open setup/evidence; single-bank/file/cheque scope accepted |
 | OQ-10-002 | What exact bank cutoff, PSP/acquirer cutoff, and timezone rules apply? | Payments / Engineering | Open |
 | OQ-10-003 | What Hong Kong and foreign/offshore settlement calendars must be configured at launch? | Payments / Finance | Open |
-| OQ-10-004 | What bank file format or API integration will be used for payout batch submission? | Engineering / Payments | Open |
-| OQ-10-005 | What bank feed, result file, or manual upload format will confirm individual payout success? | Engineering / Finance | Open |
+| OQ-10-004 | Which selected-bank accepted file format/mapping and submission proof are verified? Direct bank and automated settlement-report APIs remain later work. | Engineering / Payments / Finance | Open evidence; file/portal path accepted |
+| OQ-10-005 | Which actual statement/result rows evidence receipts and individual electronic/cheque results, account/real cheque number/debit/clearance/returns? | Engineering / Finance | Open bank evidence, not automatic-feed activation |
 | OQ-10-006 | What auto-match confidence threshold and matching keys are approved? | Finance / Engineering | Open |
 | OQ-10-007 | What payout hold rules apply for refund, dispute, chargeback, risk, destination change, and payee verification? | Risk / Operations / Payments | Open |
 | OQ-10-008 | What cutoff rules apply to same-business-day grouping for split payments across foreign/offshore payment methods? | Payments / Engineering | Open |
-| OQ-10-009 | What owner-permitted DOC-22 workflow, permissions, and audit requirements are required for exceptional Payout and reconciliation handling? | Operations / Security / Payments | Open |
+| OQ-10-009 | What exact implementation/permission/evidence executes fixed F-C01 distinct-human exception, F-C02 ordinary one-Finance and F-C03 original per-item requery? | Operations / Security / Payments | Open implementation; accepted control split not reopened |
 | OQ-10-010 | What finance/accounting policy applies to payout payable, settlement clearing, reserves, and reconciliation breaks? | Finance | Open |
 | OQ-10-011 | Which partner-funded promotions, external vouchers, miles rewards, or campaign reimbursements require reconciliation against payout, settlement, or partner records? | Finance / Growth / Payments | Open |
 | OQ-10-012 | What payout, accounting, and payee-facing wording should apply when an incomplete DOC-09 Checkout Workspace has produced confirmed Payments but the Checkout Target remains partly unfunded? | Payments / Finance / Product | Open |
@@ -646,6 +674,10 @@ DOC-10 does not create a cross-domain activity model. DOC-06B is the sole normat
 ## 22. Acceptance Criteria
 
 DOC-10 is acceptable when:
+
+- ordinary evidence-backed work supports one authorized Finance operator, while manual SYSTEM-status exceptions use two different named people/current affected scope in either bank-evidence arrival order;
+- same-preview import, original rows/zeroes/corrections, bank-total-once relationships, rule versions and original per-item F-C03 rechecks remain queryable without another confirmation;
+- a problem item blocks its related batch, partial/unknown results never authorize blind retry, and cheque preparation/mailing cannot substitute actual clearance/debit or controlled replacement proof;
 
 - payout readiness rules are clear and normal eligible Payout has no generic manual/dual approval gate;
 - Tier 1/2/3 Bill Evidence and approval Payout gates are separated from the unchanged Rent Evidence boundary;
@@ -677,6 +709,7 @@ DOC-10 is acceptable when:
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 3.0.0 | 2026-12-06 | Recorded accepted file/bank/cheque MVP, ordinary one-Finance versus distinct-human manual system-status controls, original per-item receipt rechecks and immutable evidence/version history; retained other gates and unverified bank/provider inputs. |
 | 2.1.0 | 2026-12-03 | Qualified actual Settlement/available-funds evidence for CardMore-supported own coupon principal without fictional PSP settlement, reduced obligation payout or duplicate Payment; retained all existing release/hold/bank gates and open mechanisms/accounting. |
 | 2.0.0 | 2026-11-16 | Drafted normal Payout without generic approval, separately authorized Evidence-not-acceptable hold exception, designated distinct-person funds controls and MVP manual bank-evidence route without mandatory automatic feed. |
 | 1.2.0 | 2026-11-16 | Aligned current product branding and applicable current document-title references without changing product or control meaning. |

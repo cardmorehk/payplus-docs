@@ -1,7 +1,7 @@
 ---
 document_id: DOC-15
 title: Privacy, Data Protection & Record Retention Specification
-version: 4.1.0
+version: 5.0.0
 status: Founder Working Baseline
 owner: Privacy / Compliance
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Privacy Lead
   - Compliance Lead
   - Security Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-15` |
 | **Title** | Privacy, Data Protection & Record Retention Specification |
-| **Version** | `4.1.0` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Privacy / Compliance |
 | **Reviewers** | Product Lead<br>Privacy Lead<br>Compliance Lead<br>Risk Lead<br>Security Lead<br>Engineering Lead<br>Data Lead<br>Operations Lead<br>Legal Lead |
 | **Approvers** | Project Owner<br>Privacy Lead<br>Compliance Lead<br>Security Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -263,9 +263,15 @@ Rules:
 - identity provider reference, verification outcome, verification timestamp, and reason codes should be stored;
 - ID number and identity attributes may be stored where required for verification, risk, audit, legal, support, or partner purposes;
 - full ID document images or provider artifacts may be stored only where approved by legal, compliance, security, provider contract, and retention rules;
-- ID number, ID copy, sex, date of birth, nationality, address, and business-owner data should be masked or restricted by default;
+- ID number, ID copy, sex, date of birth, nationality, address, and business-owner data are masked/restricted by default, subject to the specifically approved Customer Service access in Section 7.1 and other already owner-approved Operations KYC / Risk-Compliance necessary-field purposes. Default restriction and each purpose's current field/action scope remain; one purpose does not grant another purpose's access.
 - admin access to identity data must be permissioned and logged;
 - KYC/KYB data should link to risk, payment, payout, refund, dispute, and chargeback records where needed for traceability.
+
+### 7.1 OPS-32 Customer Service Scope
+
+OPS-32 permits Customer Service to view full phone and email directly in an authorized lookup of the specified user or relevant support case. For that same approved support purpose, the Customer Service role may open an available authorized identity-document image/copy. Keep the identity number masked by default. Its eye control reveals the full number on deliberate activation and masks it again when toggled back. The backend validates current Customer Service authority, purpose, object and field scope before identity-number reveal or image/copy access. Record each protected access with attributable audit and safe references. DOC-15's existing lawful collection, storage and retention conditions for identity images still apply. All other identity attributes retain their existing protection.
+
+This scoped staff policy does not unmask consumer ACCOUNT-PROFILE or expand public proofs. Read/reveal/image access is not bulk ID export, an arbitrary cross-account query or permission to copy protected values into ordinary audit/logs. The eye toggle is not a new OTP/PIN/factor or manual-approval requirement; existing applicable session/assurance controls still apply. Multiple roles never blend purposes: a CS + Marketing Senior actor may view approved support identity data but cannot add it to a Marketing target-list download.
 
 Final provider API behavior belongs in DOC-17 under an accepted provider-specific contract. DOC-18 supplies the business-recording and explainability contract; a technical data schema remains separately gated. Security controls belong in DOC-19.
 
@@ -303,10 +309,14 @@ Visibility must reflect role, task, permission, and approved purpose.
 | --- | --- |
 | Payer | May view own account, applicable payment summary, owner-approved Evidence summary, selected payment-method summary, source-context destination facts, own masked card/payment-profile summaries, receipts and support history subject to approved-purpose rules. |
 | Economic Payee | Is not a CardMore User role or active reciprocal reader. Source-context intended-Payee and destination privacy remain with the applicable formal owners. |
-| Admin / Operations | May access data required for assigned queue, review, support, payout, refund, dispute, risk, or compliance task. Access must be permissioned and logged. |
+| Staff | Access is limited to current authority, approved work purpose, subject scope and permitted fields. DOC-22 executes the defined OPS-32–35 staff work. Privacy-request access follows the shared purpose rule in §13. |
 | Risk / Compliance | May access broader identity, evidence, relationship, payment, payout, refund, chargeback, promotion, and risk signals where needed for approved review. |
 | Engineering | Should not access production personal data unless approved for incident, support, debugging, migration, or security task under controlled process. |
 | Vendor / Partner | May receive only approved data needed for contracted service, integration, fulfilment, risk, payment, payout, or legal purpose. |
+
+Both Marketing/Business levels may upload and download an authorized push target list within their approved campaign and purpose. Target-list downloads include only user number, email and phone number. Generated reports and the separately controlled merchant credential operation in §9.3 retain their own permissions. A separately approved active-account CSV is available only for a named Customer Service purpose and authorized data scope. Management cross-department records and details remain subject to approved purpose and fields. IT diagnostics and connection records are protected and scoped to the authorized environment. Department staff see only permitted audit records in their work scope. Apply masking and safe references to OPS-35 audit views, including records of identity access and exports.
+
+Marketing target-list export is EXACTLY user number, email and phone, independently checked even when that actor holds CS/Finance/IT rights. It excludes identity number/image, bank information, card/token and redeemable credentials. Receipt view/download/reissue retains its original subject/recipient/channel eligibility; full CS contact display does not grant landlord/private-receipt distribution. Closed-account CSV remains deferred. An active-account CSV needs its named permitted CS purpose and approved fields; viewing an ID is not approval for bulk export.
 
 Public payment proof has only the DOC-08 Section 12.2 seven-field PNG projection: recipient name, receiving method, approved masked receiving account, Bill principal total, context payment date, authoritative arrival-date treatment and public reference. It excludes recipient phone, funding/card details, nicknames, legs, fees/discounts and private Payment IDs. Current same-account full linked-Bill coverage and valid source/transaction/reference binding are independently required; partial, foreign, stale, pending or tampered context grants no public access. User-confirmed same-image WhatsApp handoff may use the source recipient phone to select a chat without adding it to the PNG, automatically sending, public hosting or granting general external visibility. Missing authoritative date/reference/access or native capability remains an owned enablement dependency, never guessed.
 
@@ -387,6 +397,12 @@ Prohibited or highly restricted uses include raw personal data sale, raw evidenc
 
 ---
 
+### Marketing Audience and Analytics Purpose Boundary
+
+G-C12's accepted audience evaluation/freeze contract belongs to DOC-08. Selection and permitted list fields require their own current Marketing purpose, not generic account-support read. Once the formal audience is complete, current consent/preference/channel/authority safety may skip a recipient, but cannot re-label the original unclaimed/not-logged-in predicate as a privacy check and secretly reselect the audience. Keep original membership/history and minimized decision evidence; no usable credentials or raw large lists in generic logs/pending stores.
+
+Staff Analytics uses authorized aggregates/drilldown under DOC-02/18/22 grain, period, eligibility, currency, coverage and freshness. It is not consumer S24 Statistics or new tracking consent. Analytics details/exports exclude personal contact, bank and full transaction identifiers under the accepted source scope; operational CS/Finance exports and three-field Marketing target lists are separate purposes. Analytics CSV/CAC/CRM and new user-level attribution/sharing remain pending, not enabled by an existing view/export capability.
+
 ## 11. Analytics, Data Product, and Derived Data
 
 CardMore may use collected and derived data to support:
@@ -456,7 +472,7 @@ Requirements:
 
 DOC-21 may consume permitted operational evidence for support and incident handling but creates no access, presentation or retrieval authority. DOC-22 may execute only a specifically owner-permitted workflow. Detailed mechanics remain open and do not grant either document generic access.
 
-Privacy-request assignment and transfer are retired. Staff holding active read permission for an approved privacy-request purpose share the request list for that purpose, with applicable request-kind and field restrictions. The same current purpose, request-kind and field restrictions apply when reading the exact request. Staff holding the corresponding action permissions may review the exact request, ask for lawful supplementary information and record its correction/result and processing basis. Retain existing assignment history under its original access and retention obligations. The customer supplies/resubmits against the same current request and permitted prompt, not a replacement request. Validate current actor, purpose, authority and request context; stale or foreign supplements cannot apply. Preserve original/corrected references, permitted history and partial/unable-to-complete qualifications. Completion does not itself change Identity, Evidence, Payment or other owner truth. DOC-22 defines only the bounded execution; no new staff grade, generic query permission, queue or machine-state enum is supplied here.
+Privacy-request assignment and transfer are retired. Staff holding active read permission for an approved privacy-request purpose share the request list for that purpose, with applicable request-kind and field restrictions. The same current purpose, request-kind and field restrictions apply when reading the exact request. Staff holding the corresponding action permissions may review the exact request, ask for lawful supplementary information and record its correction/result and processing basis. Retain existing assignment history under its original access and retention obligations. The customer supplies/resubmits against the same current request and permitted prompt, not a replacement request. Validate current actor, purpose, authority and request context; stale or foreign supplements cannot apply. Preserve original/corrected references, permitted history and partial/unable-to-complete qualifications. Completion does not itself change Identity, Evidence, Payment or other owner truth. Authorized Operations staff use this purpose-bound shared intake for lawful privacy-request handling and preparation of a data copy. Staff identity review remains on its separately authorized workflow. Preparing the copy remains a staff operation. Customer eligibility, same-request binding, independent fresh export-purpose phone/email proofs, protected authenticated access and actual local save retain their separate requirements. A separately permitted identity reset retains its existing dual control. DOC-22 executes the corresponding authorized actions. No generic query permission, queue or machine-state enum is created; OPS role grants do not waive request-kind/field/action restrictions.
 
 Local Copy stays bound to the original request, current export, account, session and caller. A temporarily unavailable network permits safe Check Network/Retry/Cancel handling without cancelling the persistent request or duplicating confirmation/release. Save success requires an actual permitted write, not initiation, an HTTP response or an unknown result. An existing lock may require the original Login PIN during interruption; it is not a new PIN gate for every native picker background. Same-session continuation revalidates; expired, foreign or replacement-session context cannot reuse the old picker/proof/download authority. No file format, platform path, expiry value or copy quota is selected. The export proof rule does not change ordinary login, contact-change or Payment Passcode proof purposes, and their codes cannot be silently reused for it.
 
@@ -573,6 +589,8 @@ Detailed ISO/ISMS policies belong in the DOC-99 policy library. DOC-19 defines P
 
 ## 19. Acceptance Criteria
 
+Current acceptance additionally separates CS full contact/controlled ID-copy view from default-masked ID-number eye/re-mask and attributable audit, wrong subject/purpose/revoked rights, CS+Marketing export three-column restriction, same-request Operations processing and unchanged Payer/public-proof/local-Copy/recipient protections. DOC-20 owns detailed source cases.
+
 DOC-15 is acceptable when it clearly defines:
 
 - CardMore's lawful data utility principle;
@@ -612,6 +630,7 @@ It should not become:
 ## 20. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 5.0.0 | 2026-12-06 | Canonical Writer | Recorded accepted scoped Customer Service full contact/identity-copy and audited masked-number eye access, purpose-separated role/export boundaries and G-C12/Analytics privacy handoffs; preserved consumer masking, original privacy/local-Copy proof and restricted credentials. |
 | 4.1.0 | 2026-12-03 | Canonical Writer | Applied existing purpose/masking/reveal protections to original merchant-code stock, controlled handover/export and one-window external activation, preserving safe audit/report references and current account/authority checks without generic credential access or selected storage. |
 | 4.0.0 | 2026-11-27 | Canonical Writer | Retire active privacy assignment/transfer in replacement and adopt staff shared lists within an authorized read purpose. |
 | 3.0.1 | 2026-11-25 | Canonical Writer | Made the accepted local-Copy sequence explicit: folder selection, both fresh export-purpose proofs before protected file download, then save; preserved request, scope, interruption, PIN/caller and actual-write safeguards. |

@@ -1,7 +1,7 @@
 ---
 document_id: DOC-21
 title: Monitoring, Incident Response & Operational SOPs
-version: 1.1.0
+version: 1.2.0
 status: Founder Working Baseline
 owner: Operations / Support
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Operations Lead
-last_updated: 2026-11-16
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -40,12 +40,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-21` |
 | **Title** | Monitoring, Incident Response & Operational SOPs |
-| **Version** | `1.1.0` |
+| **Version** | `1.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Support |
 | **Reviewers** | Operations Lead<br>Product Lead<br>QA Lead<br>Risk / Compliance Lead<br>Privacy Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Operations Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation, Chargeback & Case<br>DOC-12 Bill Category, Document AI, OCR & Payee Verification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Risk Control<br>DOC-15 Privacy, Data Protection, Record & Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-22 Admin Management & Operations Workflow |
 
@@ -103,6 +103,16 @@ The following situations require explicit owner routing rather than silent closu
 - Archive or account-closure concern where non-erasure must be preserved;
 - any observation of retired Request/Linking/Receive/Receiving Info runtime or prohibited wallet/P2P/remittance/cashout behavior.
 
+### 5.1 Accepted Source Freshness and Recovery Evidence
+
+For approved staff Analytics sources under DOC-02/17/22, consume only permitted source-as-of, last check, last successful update, coverage and result evidence. Each source has its own timing/grain/currency and declared daily update basis where applicable. Failed/partial refresh retains last successful data WITH its date/limitation; zero/N/A/unknown/stale/denied/NotConnected are not interchangeable. Source availability, credential and actual integration evidence are not proved by a displayed dashboard.
+
+Authorized IT execution of an approved source/period backfill belongs to DOC-22 and current DOC-15/19 scope. Preserve original/new source versions, period/selection, correction/replacement basis, actor/time/result and recovery reference; repeat processing must not duplicate metrics or rewrite original financial/notification facts. A failed/incomplete replacement is not published as a successful fresh source. DOC-21 observes/routes and consumes allowed evidence; it grants no new raw read/export/connector rights or generic source platform.
+
+G-C12 concern routing distinguishes incomplete evaluation, complete-zero formal audience, original ready audience/current safety skips, in-flight/provider unknown and actual recipient/channel results. Operations cannot rerun predicates or re-send another notification to close a concern. Bank/cheque concerns keep original receipt/batch/file/item/cheque and evidence, F-C01/F-C02/F-C03 controls and unknown results under DOC-10. No diagnostic, claimed approval, mailing or case close manufactures bank success.
+
+Existing normal/error Server Log and Error Report obligations remain separate from business history; capture classified errors safely with original reference/time/trusted actor and controlled recovery under DOC-16/18/19. No new log platform, incident taxonomy, numerical retry/timeout/SLA or automatic case/Refund deadline is introduced. DOC-20 requires later actual evidence, not a report-only pass.
+
 ## 6. Operational readiness handoff
 
 Before a scope is treated as operationally ready, the owning teams should have identified the observable concern families, owner routing, permitted support and escalation outcomes, evidence responsibilities, known dependencies, and non-erasure boundaries. DOC-20 records test/UAT/go-live evidence; DOC-21 records monitoring/support/incident evidence against DOC-16 architecture obligations and may consume only permitted history. Neither document replaces DOC-18's business-recording contract, later technical representation, DOC-15 access authority, or DOC-19 security enforcement.
@@ -121,6 +131,7 @@ These questions do not authorize a severity taxonomy, numerical threshold, SLA, 
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 1.2.0 | 2026-12-06 | Added source-qualified staff Analytics freshness/last-success/backfill monitoring and original-operation notification/bank concern handoffs without creating access, outcome, SLA or implementation authority. |
 | 1.1.0 | 2026-11-16 | Clarified accountable CS follow-up without automatic internal completion/Refund deadline, retained external deadlines and risk SLA, and consumed distinct Payout exception/manual-bank-evidence owner facts without granting access or policy authority. |
 | 1.0.3 | 2026-08-27 | Made DOC-21 consume-only for already permitted operational history and removed any access, presentation, retrieval, or current technical-representation implication. |
 | 1.0.2 | 2026-08-25 | Aligned operational terminology, ownership, metadata, and deferred provider-specific monitoring handoffs with the reviewed DOC-17 provider-neutral External Interaction Contract without defining signals, runbooks, providers, mechanisms, thresholds, or readiness. |

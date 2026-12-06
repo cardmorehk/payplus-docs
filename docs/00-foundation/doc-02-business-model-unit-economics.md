@@ -1,7 +1,7 @@
 ---
 document_id: DOC-02
 title: Business Model & Unit Economics
-version: 1.3.0
+version: 1.4.0
 status: Founder Working Baseline
 owner: Commercial / Finance Owner
 reviewers:
@@ -15,7 +15,7 @@ approvers:
   - Project Owner
   - Finance Lead
   - Commercial Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -37,12 +37,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-02` |
 | **Title** | Business Model & Unit Economics |
-| **Version** | `1.3.0` |
+| **Version** | `1.4.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Commercial / Finance Owner |
 | **Reviewers** | Product Lead<br>Finance Lead<br>Commercial Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Finance Lead<br>Commercial Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification |
 
@@ -356,9 +356,36 @@ Candidate metrics include GTV, funded and paid-out volume, gross/net revenue, ap
 
 Request volume, acceptance, rejection, expiry, completion, Request-origin profitability and Payee Request activation/retention are retired MVP metrics. No historical Request measure or production reporting obligation exists.
 
-Final commercial metric definitions remain with DOC-02 and Finance approval. DOC-18 owns only business recording and explainability; technical representation remains separately authorized.
+The staff Analytics definitions in Section 17.1 are adopted; their named source/eligibility/coverage inputs remain necessary, not permission to guess missing facts. Other commercial metric/recognition definitions remain with DOC-02 and Finance. DOC-18 owns business recording/explainability, not a physical reporting schema.
 
 ---
+
+### 17.1 Adopted Staff Analytics Contract
+
+This scope is staff/Management Analytics under DOC-22, NOT a rewrite of Payer S24 spending Statistics. Each metric declares business owner, row grain and unique source, source-qualified state/date, interval/timezone/cutoff, currency/unit, numerator/denominator, adjustment basis, coverage/freshness and drilldown permissions. Summary/chart/table/detail use the SAME applied scope; compare only comparable coverage. Missing/partial/stale/unclassified/denied data is not zero, and a zero denominator is N/A.
+
+| Metric / grain | Accepted basis and limitation |
+| --- | --- |
+| Confirmed payment count | Count each authoritative DOC-09 confirmed Payment once by its confirmation time, including a genuinely confirmed own-zero result where applicable. Attempts/quotes/provider return/Checkout creation are not success. |
+| Payment-progression count | Separately count distinct Checkout references with qualifying confirmed Payments in the chosen scope. Split/retry does not multiply that Checkout count and a partially confirmed Checkout is not represented as fully paid. Do not silently substitute this grain for Payment count. |
+| Payers | Deduplicate account within the applied scope and re-deduplicate across Campaigns; one payer with three valid Payments is one person and three Payment facts. |
+| TPV | Sum confirmed applicable ORIGINAL obligation principal once, not actual card charge, fee, Checkout Target, company-support cost or Payout. Preserve per-Payment/Leg and Checkout relationships; no fee/non-obligation double count. |
+| Fees, benefits and adjustments | Keep customer fee, actual card charge, actual company/approved sponsor benefit, Gateway MDR percent versus MDR amount and other evidenced costs distinct. Effective refund/reversal/adjustment is shown separately at its effective period; retain original confirmation/history and declared net/report basis. Do not invent revenue-recognition/tax or absent cost as zero. |
+| Campaign use / issuance | Actual qualifying benefit/Payment and source publication/batch are traceable. Show actual issue/claim/use/amount/correction separately; activation/display-end is not merchant redemption. Issued-user use rate needs a trustworthy deduplicated SAME issued roster and observation period; public codes/missing roster show known counts/amounts and missing-denominator reason, not a fabricated rate. |
+
+| Three adopted usage rates | Numerator / denominator and observation |
+| --- | --- |
+| Monthly paid usage | Unique qualified users with at least one confirmed qualifying Payment in the month / users who were payment-eligible at ANY time during that month. Read temporal eligibility from the Product/Account/Payment owner with its scope/version; today's or month-end flag is not historical eligibility. |
+| New-user 30-day first-payment rate | Within the SAME registration-month cohort, fully 30-day-observed users whose authoritative first qualifying Payment is within their registration-based 30-day interval / all users of that cohort with the full 30 days observed. The clock starts at the verified REGISTRATION INSTANT, not the G-C12 calendar-day milestone or later activation. Unmatured users/history gaps are separately explained, not denominator padding. |
+| Next-month returning-payment rate | Unique users with qualifying confirmed Payment in BOTH prior and current month / prior-month qualifying payers. An unfinished current month is provisional; do not present it as a completed-period rate. |
+
+Month/interval, timezone, eligibility and first-payment source predicates must be named and supported at the required historical granularity; unresolved exact source/boundary inputs block that affected ratio, not all permitted totals. All filters apply consistently to numerator/denominator. Retained closed-account history follows DOC-15 lawful scope; missing identity/history does not silently drop or fabricate a cohort.
+
+First/returning classification and rent/registration/payment conversion require sufficiently complete matched user/case history and observation. Otherwise show stage populations and a limitation. A separately approved historical-window estimate must be explicitly labeled estimated with its window, never true first payment. Trusted card-product mapping/version/coverage permits classification; insufficient mapping is unclassified, not a nickname/demo BIN guess. Zero without actual positive card funding cannot manufacture card-product use.
+
+The Management overview has four source-qualified figures: TPV, confirmed Payment ROW count, service-fee revenue and evidenced advertising spend. Trends show TPV/count/fee. Service-fee revenue consumes the approved commercial/Finance source; displaying it does not invent revenue recognition or tax policy. Adopted views include Campaign overview/use-and-issued detail; the three rate tabs; Management KPI/trends (daily point and monthly view)/payer composition/card products; Marketing source pages and Sales/rent-payment stage totals. Approved CardMore facts come first, then individually authorized read-only Sheet/Meta/GA4/App Store/Google Play sources. Meta hierarchy is Campaign/Ad Set/Ad; GA4 configured button/event facts are not installs/registration/payment; platform install metrics stay separately defined. Source-specific filters, granularity/currency/timezone/coverage/freshness cannot be guessed or silently summed. Link source identities only where a verified mapping exists.
+
+Each supplied source updates independently on its daily source-supported basis, without inventing a fixed update time. Each source exposes source-as-of, last check, last successful update, coverage and result; failed refresh retains last successful data with its date and coverage. Authorized IT may backfill approved source/period using traceable version/replacement rules under DOC-17/21 without changing original financial facts. Access/drilldown/exports remain purpose/field bounded under DOC-15/19/22. CAC/attribution, CRM and Analytics CSV are not adopted; no lead/stage/source match or new tracking consent is invented. G-T03d wording remains pending; source Campaign meanings remain distinct. This contract selects no connector/SDK/schema, ordinary price/rounding or accounting/tax policy.
 
 ## 18. Data and Ledger Expectations
 
@@ -548,6 +575,8 @@ This document establishes no accounting or tax policy.
 
 ## 26. Acceptance Criteria
 
+Staff Analytics acceptance additionally verifies both Payment/Checkout counts, confirmed-principal TPV and effective-period adjustments, all three precise ratios, registration-INSTANT maturity, denominator-zero versus missing input, incomplete matched history/unclassified product/source freshness and unchanged consumer S24 scope. DOC-20 supplies full source cases; no runtime evidence is claimed.
+
 DOC-02 is acceptable when it:
 
 1. retains the transaction-level revenue, cost, margin, promotion, settlement, partner and accounting framework;
@@ -568,6 +597,7 @@ This document remains a commercial framework, not a pricing sheet, accounting po
 ## 27. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 1.4.0 | 2026-12-06 | Canonical Writer | Added accepted staff Analytics grain/count/principal/usage-rate contracts and source/coverage/freshness qualifications while retaining actual own-discount cost, commercial/privacy owners and pending pricing/accounting/CAC/CRM/export choices. |
 | 1.3.0 | 2026-12-03 | Canonical Writer | Recorded Founder-set actual CardMore-own coupon/discount cost responsibility and separate payer charge/company support/principal history, preserving other sponsors and existing funds/accounting/tax controls without a schema or rail choice. |
 | 1.2.0 | 2026-11-16 | Product Documentation Team | Retired Instruction-specific commercial constraints/reporting and narrowed mixed partial-funding economics dependencies without selecting fees or accounting policy. |
 | 1.1.0 | 2026-11-16 | Product Documentation Team | Aligned the current name and the bounded DOC-18 business-recording versus future representation handoff. |

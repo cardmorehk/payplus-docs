@@ -2496,3 +2496,53 @@ These are exactly the 22 files in the actual substantive commit; external Handof
 - Revision 8 is outside this canonical commit: `CardMore-Rewrite-Handoff-2026-12-03-r8.zip`,337188 bytes,SHA-256 `0f1ba9a43612e7452a363bacf397e7d49ad9a4c72be8749427cfe0049d95caf6`,39 entries (10 changed/29 exact versus R7;7 changed/32 exact versus prior R8). Later actual-publication binding cites real substantive/records SHAs without changing reviewed functional/AC/SVG bytes. Active Coding Manager source-lock remains R7/unactivated.
 - Own actual-discount responsibility is settled and G27 visual debt is actually resolved. Valid benefit/authority/budget, actual provider/company available funds/Settlement/bank Payout, exact security/provider/representation/accounting-tax and merchant/native/runtime/professional evidence remain required controls, not completed tests or another cost-bearer Open.
 - This is the mandatory immediate records-only follow-up preparation for the real source commit. Its own future commit SHA and remote publication success are not invented. Preserve branches/history/held worktree and user-owned `docs/00-foundation.zip` (SHA-256 `43933f0b026d0361bf4772d5177750736b17cdb61c92808bfd59c39c266e65d9`); only normal separately verified authorized publication follows.
+
+
+### `2026-12-06` - CardMore R9 Scope And Handoff
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| Primary owner | DOC-02, DOC-08, DOC-09, DOC-10, DOC-13, DOC-19 and DOC-22 by owned concern |
+| Decision records | [DEC-2026-077](../decision-log/decisionlog.md#dec-2026-077---staff-roles-purpose-based-access-and-account-support), [DEC-2026-078](../decision-log/decisionlog.md#dec-2026-078---reconciliation-payout-and-transaction-references), [DEC-2026-079](../decision-log/decisionlog.md#dec-2026-079---staff-notification-lists-scheduling-and-recovery), [DEC-2026-080](../decision-log/decisionlog.md#dec-2026-080---non-coupon-promotion-and-staged-quoting), [DEC-2026-081](../decision-log/decisionlog.md#dec-2026-081---staff-analytics-measures-and-read-only-sources) |
+| Founder approval | Explicit approval to adopt R9 and publish the reviewed documents by PR after CI on 2026-12-06 (Hong Kong). |
+
+**Files Changed**
+
+- [docs/00-foundation/doc-02-business-model-unit-economics.md](../00-foundation/doc-02-business-model-unit-economics.md) (1.3.0 → 1.4.0)
+- [docs/01-product/doc-05-master-prd-feature-requirement-index.md](../01-product/doc-05-master-prd-feature-requirement-index.md) (5.0.0 → 6.0.0)
+- [docs/01-product/doc-06a-core-user-journeys-service-blueprint.md](../01-product/doc-06a-core-user-journeys-service-blueprint.md) (5.1.0 → 5.2.0)
+- [docs/01-product/doc-06b-navigation-ia-route-taxonomy.md](../01-product/doc-06b-navigation-ia-route-taxonomy.md) (7.0.0 → 7.1.0)
+- [docs/01-product/doc-06c-bills-rent-tenancy-ux-module.md](../01-product/doc-06c-bills-rent-tenancy-ux-module.md) (4.0.0 → 4.1.0)
+- [docs/01-product/doc-06d-ux-requirements-acceptance-test-matrix.md](../01-product/doc-06d-ux-requirements-acceptance-test-matrix.md) (6.0.0 → 6.1.0)
+- [docs/01-product/doc-07-content-disclosure-user-authorization-spec.md](../01-product/doc-07-content-disclosure-user-authorization-spec.md) (5.0.0 → 5.1.0)
+- [docs/01-product/doc-08-notification-receipt-communication-spec.md](../01-product/doc-08-notification-receipt-communication-spec.md) (4.2.0 → 5.0.0)
+- [docs/02-payment-domain/doc-09-payment-domain-architecture.md](../02-payment-domain/doc-09-payment-domain-architecture.md) (4.1.0 → 4.2.0)
+- [docs/02-payment-domain/doc-10-payout-reconciliation.md](../02-payment-domain/doc-10-payout-reconciliation.md) (2.1.0 → 3.0.0)
+- [docs/02-payment-domain/doc-11-refund-cancellation-chargeback.md](../02-payment-domain/doc-11-refund-cancellation-chargeback.md) (3.0.0 → 3.1.0)
+- [docs/04-growth-ecosystem/doc-13-promotion-engine-coupon-voucher-referral-membership-spec.md](../04-growth-ecosystem/doc-13-promotion-engine-coupon-voucher-referral-membership-spec.md) (3.0.0 → 4.0.0)
+- [docs/05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md) (4.1.0 → 5.0.0)
+- [docs/06-engineering/doc-17-api-third-party-integration-spec.md](../06-engineering/doc-17-api-third-party-integration-spec.md) (0.2.0 → 0.3.0)
+- [docs/06-engineering/doc-18-data-model-transaction-state-audit-event-spec.md](../06-engineering/doc-18-data-model-transaction-state-audit-event-spec.md) (3.2.0 → 3.3.0)
+- [docs/07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md) (0.3.0 → 0.4.0)
+- [docs/08-qa-release-operations/doc-20-testing-uat-golive-checklist.md](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) (2.1.0 → 2.2.0)
+- [docs/08-qa-release-operations/doc-21-monitoring-incident-response-operational-sops.md](../08-qa-release-operations/doc-21-monitoring-incident-response-operational-sops.md) (1.1.0 → 1.2.0)
+- [docs/08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) (3.1.0 → 4.0.0)
+- [docs/glossary/glossary.md](../glossary/glossary.md)
+- [docs/traceability/open-questions-register.md](../traceability/open-questions-register.md)
+- [docs/traceability/requirements-traceability-matrix.md](../traceability/requirements-traceability-matrix.md)
+- [docs/traceability/status-display-reference-matrix.md](../traceability/status-display-reference-matrix.md)
+
+**Material Changes**
+
+Recorded the approved staff access, Finance, transaction reference, notification, non-coupon Promotion and Analytics decisions. Aligned approved rent and bill terminology, retained purpose and provenance, preserved existing acceptance and decision history, and left unresolved product and provider choices open.
+
+The separate implementation handoff is CardMore-Rewrite-Handoff-2026-12-06-r9.zip, SHA-256 `d281257a3ee76e39da95702bb3ea1603fed0c1fd3a6992787e8e5df54d0d81dc`. Its four guides own architecture, implementation responsibilities, conventions and patterns. The domain handoff and Canonical owners carry the product requirements and functional acceptance. Original R7 evidence remains historical.
+
+**Checks Performed**
+
+Independent Primary review and all 15 integrated documentation checks passed. All 23 staged paths and the exact staged patch matched the reviewed patch (SHA-256 `e1305384f3f7780c8b747997f0c9120fc1244f64df2b61c39069d603ce6edf5d`).
+
+**Remaining Open Items**
+
+CF-0035 Section 8, named notification evidence, bank and Gateway formats, provider and pinned visual proof remain outstanding with their owners. This commit contains documentation and supplies no production test or release authorization.

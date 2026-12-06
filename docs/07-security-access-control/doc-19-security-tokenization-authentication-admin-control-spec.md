@@ -1,7 +1,7 @@
 ---
 document_id: DOC-19
 title: Security, Tokenization, Authentication & Admin Control Specification
-version: 0.3.0
+version: 0.4.0
 status: Draft
 owner: Security Architecture Owner
 reviewers:
@@ -10,7 +10,7 @@ reviewers:
   - Operations/Acceptance
 approvers:
   - Founder
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -39,12 +39,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | DOC-19 |
 | **Title** | Security, Tokenization, Authentication & Admin Control Specification |
-| **Version** | 0.3.0 |
+| **Version** | `0.4.0` |
 | **Status** | Draft |
 | **Owner** | Security Architecture Owner |
 | **Reviewers** | Security Architecture<br>Risk/Privacy<br>Operations/Acceptance |
 | **Approvers** | Founder |
-| **Last Updated** | 2026-12-03 |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Auth Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -150,6 +150,14 @@ Each card lists one or more applicable consequence classifications below. A clas
 | **Reasonable non-sensitive verification evidence** | Current-authority and reauthentication scenarios; permitted audit evidence; proof that no generic Admin queue, role catalogue, override policy, or action matrix was created. |
 | **Handoffs** | DOC-18: business history, action-basis, lineage and audit-meaning obligations only. DOC-20: privileged-access and negative-path evidence. DOC-21: consume-only security/operations escalation evidence, with no access/presentation/retrieval authority. DOC-15: purpose, masking, visibility and retention constraints. DOC-17: N/A unless later provider privileged access applies. DOC-10: Payout/reconciliation meaning where a privileged action affects that domain; security does not decide it. DOC-22: only a specifically owner-permitted action; no generic access or policy authority. |
 
+#### Owner-Defined Staff-Control Application
+
+For the OPS-32–35 owner-permitted workflows, enforce current named actor, effective permissions, work purpose, object, field and exact action at the backend. A staff member may hold several groups using their own identity. Grant/revocation requires current authorized Management capability and records the actor, affected scope and outcome. Revalidate changes in authority, including revocation, before processing pending work or any direct request. For an owner-defined two-person action, require two different named people and verify both authorities for the permitted step. Changing roles cannot substitute for a second person. Apply the distinct rules for DOC-10 F-C01 manual financial/company-receipt SYSTEM-status exceptions, designated funds exceptions and the existing specific identity-reset action. F-C02 ordinary Finance work retains its single-actor scope and existing readiness/evidence rules.
+
+Enforce DOC-15's current-purpose contact/identity display, identity-number reveal, image access and scoped export rules. Under CTRL-19-006, record allowed attributable evidence with protected references. Keep full identity numbers, images and other protected values out of ordinary audit and diagnostic output. Existing Coupon/Voucher controls apply to their original owner-permitted operations.
+
+Management grant/revocation is one authorized named person's operation within delegated scope, not generic highest-capability/full-policy discretion. Multi-role cannot combine field purposes or satisfy dual control through two roles/accounts of the same human. Enforce Marketing download's exact three fields despite additional CS/Finance rights. The OPS-32 ID-number eye/re-mask and copy view enforce current object/purpose/audit; no new per-value OTP, factor or second manual approval is invented. Consumer masking/ordinary protected values and specific identity-reset/funds exceptions remain unchanged.
+
 ### CTRL-19-005 - Provider-controlled card-data and secure external boundaries
 
 | Field | Requirement |
@@ -222,9 +230,9 @@ These do not block documentation expression. They block the affected scope from 
 | SEC19-AC-002 | Every material control has an ID, source owner/rule, invariant, prohibited behaviour, business risk, non-sensitive verification evidence, applicable handoffs, and justified N/A. |
 | SEC19-AC-003 | Every Control Card uses one or more applicable consequence classifications, omits or gives a reasoned N/A for inapplicable classifications, and avoids blanket blocking, unsafe permissiveness, or manufactured control paths. |
 | SEC19-AC-004 | Bills/Rent source and Evidence meaning, authentication/session, payer authorization, risk decision, provider challenge/observation, Provider Confirmation, Payment, Payment Application, Settlement/Payout/reconciliation, and Payout release remain separate and with their named owners. |
-| SEC19-AC-005 | Privileged-operation controls require authority revalidation, proportionate reauthentication, auditability, segregation support, and owner-defined maker/checker support without creating Admin policy. |
+| SEC19-AC-005 | Privileged controls enforce current owner/Privacy authority, purpose/object/field/action, proportionate existing assurance and audit. Test revoked/stale permissions, single authorized Management grant/revoke, two distinct named humans for explicit dual controls, same-person multi-role denial and ordinary one-Finance work without a new blanket approval or factor. |
 | SEC19-AC-006 | Provider-controlled capture/tokenization and no raw PAN/card-verification values are preserved across normal, failure, retry, support, reconciliation, audit, telemetry, analytics, test, and handoff paths. |
-| SEC19-AC-007 | Protected values are minimised/redacted while permitted non-sensitive evidence remains available. |
+| SEC19-AC-007 | Protected values are minimised/redacted while permitted safe evidence remains. Test DOC-15's scoped CS full contact/ID-copy and masked-number eye access without ordinary log/analytics disclosure; Marketing target-list three fields cannot expand from combined roles. Consumer and credential protections remain. |
 | SEC19-AC-008 | Operational expiry/revocation remains distinct from record retention and DOC-15 ownership. |
 | SEC19-AC-009 | PCI, provider, privacy, data, acceptance, operations, Admin, and ISMS dependencies remain enablement gates without assurance claims. |
 | SEC19-AC-010 | Provider mechanics, schemas/events, parameters, thresholds, protocols, algorithms/keys, session values, factors, timeouts, and rate limits remain deferred to the proper owner. |
@@ -237,7 +245,7 @@ These do not block documentation expression. They block the affected scope from 
 | OQ-19-002 | Which provider security, callback, credential, payment-page, and shared-responsibility contract applies to each enabled path? | DOC-17 / Security / Payments | Open; provider enablement gate. |
 | OQ-19-003 | Which fields, events, correlations, and audit representations implement the control cards while preserving DOC-18's reviewed business meaning? | Engineering / Data / Security under separate future authority | Open; DOC-18 does not currently approve the mechanism. |
 | OQ-19-004 | Which detailed tests, UAT evidence, release gates, monitoring signals, and runbooks demonstrate enabled controls? | DOC-20 / DOC-21 / Security | Open. |
-| OQ-19-005 | Which privileged actions, maker/checker rules, roles, queues, exceptions, and configurations are owner-permitted? | Affected owner / DOC-22 | Open; not owned by DOC-19. |
+| OQ-19-005 | Which exact implementation/permission identifiers and remaining owner-permitted operations realize the accepted DOC-22 role matrix, Management grants, DOC-15 CS/export scope and DOC-10 F-C01/02/03 plus existing distinct controls? | Affected owner / DOC-22 / Security | Open implementation/details, not a re-vote on adopted role/control boundaries; DOC-19 creates no action policy |
 | OQ-19-006 | Which lawful-scope, exception, restricted-data, purpose, masking, retention, and supplier-security treatments apply? | DOC-15 / Legal / Privacy / Compliance | Open. |
 | OQ-19-007 | What PCI scope, assessment path, shared responsibility, acquirer/QSA expectations, and evidence apply before launch? | Security / Payments / Compliance | Open; professional confirmation required. |
 
@@ -245,6 +253,7 @@ These do not block documentation expression. They block the affected scope from 
 
 | Version | Date | Owner | Change Summary |
 | --- | --- | --- | --- |
+| 0.4.0 | 2026-12-06 | Canonical Writer | Added enforcement handoffs for accepted named multi-role staff/current purpose-field authority, distinct-human versus ordinary single-Finance controls and scoped identity/export privacy without selecting mechanisms, factors or permission identifiers. |
 | 0.3.0 | 2026-12-03 | Canonical Writer | Applied existing protected-value, privileged-access and safe-telemetry controls to owner-permitted Coupon/Voucher handling and original one-window operations, preserving mechanism neutrality, non-financial authority and enablement gates. |
 | 0.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 0.1.2 | 2026-08-27 | Security Architecture Owner | Made the history-access handoff explicitly enforcement-only after owner and DOC-15 permission, with no access, presentation, retrieval, or technical-representation authority. |

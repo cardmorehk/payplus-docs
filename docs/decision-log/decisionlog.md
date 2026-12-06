@@ -97,6 +97,11 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-074` | `2026-11-28` | Bounded R7 Admin/Backend And Operational Evidence Handoffs | Accepted | `DOC-16` | `a23cec62fc2196d4ea9212e2366d8888be81913c` |
 | `DEC-2026-075` | `2026-12-03` | Coupon And Voucher Lifecycle And Actual-Charge Refunds | Accepted | `DOC-13` / `DOC-11` by concern | `83321a21c31a186fa4169824b15ad6968ebc40d0` |
 | `DEC-2026-076` | `2026-12-03` | CardMore Own Actual Discount And Same-Leg Confirmation | Accepted | `DOC-02` / `DOC-13` / `DOC-09` by concern | `83321a21c31a186fa4169824b15ad6968ebc40d0` |
+| `DEC-2026-077` | `2026-12-06` | Staff Roles, Purpose-Based Access And Account Support | Accepted | `DOC-19` / `DOC-22` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| `DEC-2026-078` | `2026-12-06` | Reconciliation, Payout And Transaction References | Accepted | `DOC-09` / `DOC-10` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| `DEC-2026-079` | `2026-12-06` | Staff Notification Lists, Scheduling And Recovery | Accepted | `DOC-08` / `DOC-22` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| `DEC-2026-080` | `2026-12-06` | Non-Coupon Promotion And Staged Quoting | Accepted | `DOC-13` / `DOC-09` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| `DEC-2026-081` | `2026-12-06` | Staff Analytics Measures And Read-Only Sources | Accepted | `DOC-02` / `DOC-22` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3520,3 +3525,74 @@ Closes the own-benefit commercial responsibility and supported-principal/recogni
 **Remaining Open Items**
 
 Eligible own benefit/authority/budget, actual provider result/company available funds/Settlement/bank Payout, exact security/provider/representation/accounting-tax and merchant/native/runtime/professional evidence remain required owned controls, not an unresolved question about who bears an own coupon. No App/Figma/source-lock implementation or activation follows from this source publication.
+
+
+### `DEC-2026-077` - Staff Roles, Purpose-Based Access And Account Support
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-06` |
+| Status | Accepted |
+| Primary owners | [DOC-19](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md) / [DOC-22](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) |
+| Substantive commit | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| Founder approval | R9 adopted on 2026-12-06 with the approved source decisions and deferred items retained. |
+
+**Decision and consequences**
+
+One named staff account can hold several of the six approved role families, with Junior/Senior Marketing and Business actions. An authorized Management person may grant or revoke bounded access. Current permission, purpose, field and action still govern each operation. Distinct people are required only where the owning rule requires two. Approved Customer Service may read complete contact values and the permitted identity copy. The identity number remains masked until an authorized audited reveal. Retain existing account, privacy, OTP and reset controls.
+
+### `DEC-2026-078` - Reconciliation, Payout And Transaction References
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-06` |
+| Status | Accepted |
+| Primary owners | [DOC-09](../02-payment-domain/doc-09-payment-domain-architecture.md) / [DOC-10](../02-payment-domain/doc-10-payout-reconciliation.md) |
+| Substantive commit | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| Founder approval | R9 adopted on 2026-12-06 with the approved source decisions and deferred items retained. |
+
+**Decision and consequences**
+
+Use bank feed or import where qualified, with file and bank-portal workflows in MVP. Manual changes to actual-receipt status require two distinct authorized people and a record of each action. Ordinary eligible Finance work can be performed by one authorized person. Execution checks applicable original funds evidence per item and identifies any blocked items. Checkout references and individual Gateway submission references remain distinct. Cheque arrangement, verified bank outcome, and any established receipt are recorded separately. Technical formats and actual provider proof remain pending.
+
+### `DEC-2026-079` - Staff Notification Lists, Scheduling And Recovery
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-06` |
+| Status | Accepted |
+| Primary owners | [DOC-08](../01-product/doc-08-notification-receipt-communication-spec.md) / [DOC-22](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) |
+| Substantive commit | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| Founder approval | R9 adopted on 2026-12-06 with the approved source decisions and deferred items retained. |
+
+**Decision and consequences**
+
+Record immediate application to a selected list, one formal evaluation for a due condition schedule, and supplied-list membership as distinct modes. Preserve the original frozen recipient list on recovery. Recheck current delivery authority, consent, channels and duplicate prevention at dispatch. Keep the adopted conditions, source cases and open channel evidence separate.
+
+### `DEC-2026-080` - Non-Coupon Promotion And Staged Quoting
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-06` |
+| Status | Accepted |
+| Primary owners | [DOC-13](../04-growth-ecosystem/doc-13-promotion-engine-coupon-voucher-referral-membership-spec.md) / [DOC-09](../02-payment-domain/doc-09-payment-domain-architecture.md) |
+| Substantive commit | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| Founder approval | R9 adopted on 2026-12-06 with the approved source decisions and deferred items retained. |
+
+**Decision and consequences**
+
+Use the merged CF-0035 DESIGN for the adopted triggers, calculations, application order, numeric examples and Admin workflow. Keep the approved G-C10 coupon and code rules. Preserve original quote and payment history. The disputed defaults and all unresolved Section 8 matters remain open.
+
+### `DEC-2026-081` - Staff Analytics Measures And Read-Only Sources
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-06` |
+| Status | Accepted |
+| Primary owners | [DOC-02](../00-foundation/doc-02-business-model-unit-economics.md) / [DOC-22](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) |
+| Substantive commit | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| Founder approval | R9 adopted on 2026-12-06 with the approved source decisions and deferred items retained. |
+
+**Decision and consequences**
+
+Keep the confirmed-payment count and Checkout count as separate measures. TPV uses applicable confirmed principal. Effective-period reversals, defined audience denominators, registration-time cohort windows, source freshness and missing history are recorded explicitly. Start with approved CardMore transaction records and qualify Sheet, Meta, GA4, App Store and Google Play independently for read-only access. CAC, attribution and CRM remain deferred. Analytics CSV remains unselected.

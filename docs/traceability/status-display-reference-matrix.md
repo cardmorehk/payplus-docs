@@ -2,7 +2,7 @@
 
 Status: Working alignment reference  
 Owner: Product / Founder  
-Last updated: 2026-12-03
+Last updated: 2026-12-06
 Classification: Internal
 
 This matrix aligns CardMore system/domain statuses with user-facing labels across activity, receipts, checkout, bills, notifications, statements, and future admin views.
@@ -45,6 +45,8 @@ Notification UI must keep four signal families separate:
 
 Message delivery outcomes such as queued, sent, delivered, failed, or retried belong to notification operations. They are not payment, request, evidence, reward, privacy-request, or other product-domain statuses.
 
+For G-C12, DOC-08 Section 11.11 distinguishes preview, complete formal audience, dispatchable recipients, skips and per-channel results. Immediate Apply, due criteria evaluation and supplied lists produce their own formal audience. Current dispatch controls leave frozen membership intact. A complete zero audience, incomplete evaluation, unavailable delivery and successful permitted Detail content have distinct evidence. DOC-06B Section 5.19.4 and DOC-07 Section 13.1 retain current Detail permission/action and actual-caller behavior.
+
 ---
 
 ## Matrix Structure
@@ -74,6 +76,8 @@ Message delivery outcomes such as queued, sent, delivered, failed, or retried be
 | Payment Lifecycle | Refund completed | `Refund Completed` | DOC-11 | `Refunded` | `Reversed` / `Adjusted` | Activity, receipt re-issue where applicable, statement | Payee label needs final policy confirmation. |
 | Payment Lifecycle | Reversal completed | `Reversal Completed` | DOC-11 | `Reversed` | `Reversed` | Activity, statement | Must link to original transaction. |
 | Payment Lifecycle | Case under review | `Under Review` | DOC-11 / DOC-14 / DOC-22 | `Under Review` | `Under Review` | Activity detail, action-required surfaces | Do not expose hidden risk, fraud, AML, or internal review reasons unless approved. |
+
+For authorized cheque Payout, use the existing DOC-10 Payout mapping. Preparation, issue and mailing each preserve their dates and leave the item awaiting bank evidence. Payout Completed requires actual clearance/debit against the company account and the original cheque item. The displayed recipient-arrival fact requires its own authoritative evidence. DOC-09 Section 13 owns the authorized snapshot, DOC-10 Section 7.1 owns cheque completion, and DOC-07 Section 13.1 owns semantic expression.
 
 ---
 
@@ -120,6 +124,8 @@ External-provider results and CardMore policy outcomes must map into these five 
 
 Provider-specific states, internal review states, suspension, retry restrictions, duplicate checks, and admin workflow states are not additional user-facing labels. They must map to the five labels above according to the owning domain meaning. `Verified` to `Not Verified` requires dual admin approval for MVP.
 
+In the applicable Account Information presentation, DOC-06B Section 5.17.4.2 adopts the field header 身份驗證(KYC)狀態. The five existing values, current reset/OTP controls and context-specific authority continue to apply.
+
 ## Privacy Request - MVP Display Mapping
 
 | Domain | Stage / Status Type | User-Facing Label | Owning Docs | Appears In | Notes |
@@ -144,11 +150,15 @@ The following domains already have human-readable status requirements or explici
 | Payment Obligation Coverage | `Fully Paid`, `Partially Paid`, or `Unpaid` semantic condition derived from Effective Coverage against Due Amount. Final cross-surface display mapping must not be inferred beyond DOC-09. | DOC-09, DOC-18 |
 | Evidence Lifecycle | `Not Provided`, `Pending Review`, `Accepted`, `Correction Needed`, `Update Needed`, `Rejected`, and `Duplicate Suspected`. Evidence status may affect obligation readiness but is not payment activity or archive visibility. | DOC-06C, DOC-12, DOC-18, DOC-22 |
 | Obligation Archive and Evidence History | Payer Saved/Archived is a visibility projection of the same authoritative Bill/Rent source, not an Evidence-processing status; retained Evidence and history are not erased or rewritten. `ARCHIVED-DOCS-LIST` is provisional with no active entry or interaction. Detailed Restore eligibility, revalidation, prior-version and Evidence-version presentation remain deferred to the applicable owners. | DOC-06B, DOC-06C, DOC-12, DOC-15, DOC-18 |
-| Promotion Eligibility and Quote Lifecycle | Eligible, selected, applied, reserved, recalculated, released, or rejected before or during checkout. Issued reward-instrument display uses the MVP mapping above. | DOC-09, DOC-13, DOC-18, DOC-22 |
+| Promotion Eligibility and Quote Lifecycle | Eligible, selected, applied, reserved, recalculated, released, or rejected before or during checkout. Issued reward-instrument display uses the MVP mapping above. DOC-13 Sections 4.8, 5.6 and 6.4 and DOC-09 Section 17.4 keep non-coupon eligibility, versioned quote/application, unsupported composition and authoritative Payment facts separate. Apply the existing distinctions and safe reasons for the actual context. | DOC-09, DOC-13, DOC-18, DOC-22 |
 | Referral Qualification Lifecycle | `In Progress`, `Qualified`, `Not Qualified`, `Under Review`. These labels belong to attributed-referee progress in `REFERRAL-ROOT`. | DOC-06B, DOC-13, DOC-18, DOC-22 |
 | Referral Reward Presentation | `Available to Claim`, `Issued`, `Expired`, `Reversed`. Entitlement presentation does not create a referral-only issued-instrument status family. `Processing` is transient/internal. A held claim record may remain inactive in Referral History as `Under Review`, while the canonical issued instrument follows the Reward Instrument Lifecycle mapping above. | DOC-06B, DOC-13, DOC-18, DOC-22 |
 | Account / Security Lifecycle | Login, device, passcode, suspended, restricted, and account-closure states not explicitly mapped above. Identity-verification and privacy-request display use the MVP mappings above. DOC-19 may constrain secure use but does not define persistent states or user-facing labels. | DOC-06B and applicable account/domain owner for meaning; DOC-15 for privacy; DOC-18 for business recording/history only; technical representation separately gated; DOC-22 for specifically owner-permitted execution |
 | Support / Case Lifecycle | Existing `Open`, `Pending Information`, `Under Review`, `Resolved` and `Closed` meanings remain owner-defined; elapsed time does not automatically complete a case or Refund. Fee applicability/amount/currency/responsibility records are not charge/Refund/bank-result states. Operational actions, holds, actual external deadlines and the separate risk-review SLA remain distinct. No new status or completion deadline is selected. | DOC-11, DOC-14, DOC-18, DOC-21, DOC-22 |
+
+DOC-06C Section 5.15.1 uses 租約列表、租約／租約編號、租約及證明文件 and 交租紀錄 in the applicable Rent contexts, and 帳單／帳單編號、帳單文件 and 交費紀錄 in the applicable Bill contexts. Keep 租約編號 separate from 合約原有編號, and keep rent amount, term, payment principal and full date-field names tied to their source meanings.
+
+For staff, DOC-07 Section 13.1 maps 核對 and 已核對 to document/Evidence checks, 付款已確認 to owner-confirmed Payment, 已收款 to actual company-bank receipt, 已出賬 to actual bank execution, 業主已到賬 to authoritative recipient arrival, and 交易已完結 to its applicable owner-confirmed outcome. DOC-11 Section 16 uses 需退款跟進 as an independently reversible work mark with retained history. Staff Analytics consumes DOC-02 Section 17.1 and shows grain, period, source coverage and freshness with the applicable provisional, missing or N/A explanation. Continue using the existing domain statuses and separate Consumer Statistics mapping.
 
 ---
 

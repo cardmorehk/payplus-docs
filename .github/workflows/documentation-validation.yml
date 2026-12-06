@@ -1,0 +1,45 @@
+name: Documentation validation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    name: Documentation validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the documentation diff and Markdown encoding
+        run: |
+          git diff --check "$BASE_SHA...$HEAD_SHA"
+          python3 - <<'PY'
+          import os
+          import subprocess
+
+          base = os.environ["BASE_SHA"]
+          head = os.environ["HEAD_SHA"]
+          changed = subprocess.check_output([
+              "git", "diff", "--name-only", "--diff-filter=ACMR", "-z",
+              f"{base}...{head}", "--", "docs",
+          ]).split(b"\0")
+
+          documents = [os.fsdecode(path) for path in changed if path.endswith(b".md")]
+          for path in documents:
+              contents = subprocess.check_output(["git", "show", f"{head}:{path}"])
+              text = contents.decode("utf-8")
+              if not text.strip() or "\0" in text:
+                  raise SystemExit(f"Invalid Markdown contents: {path}")
+
+          print(f"Checked {len(documents)} changed Markdown files.")
+          PY
