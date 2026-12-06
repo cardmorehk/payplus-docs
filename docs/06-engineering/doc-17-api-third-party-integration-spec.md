@@ -1,14 +1,14 @@
 ---
 document_id: DOC-17
 title: API & Third-party Integration Specification
-version: 0.2.0
+version: 0.3.0
 status: Draft
 owner: Engineering / Integration
 reviewers:
   - TBD
 approvers:
   - TBD
-last_updated: 2026-11-16
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -37,12 +37,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-17` |
 | **Title** | API & Third-party Integration Specification |
-| **Version** | `0.2.0` |
+| **Version** | `0.3.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Integration |
 | **Reviewers** | TBD |
 | **Approvers** | TBD |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow |
 
@@ -186,12 +186,25 @@ This matrix is a complete coverage classification for currently identified CardM
 | `FSC-17` Provider replacement and exit | DOC-15 / DOC-16 / DOC-21 | Continuity of evidence and owner routing across provider change or termination. | Operational provider or bidirectional system | Operational Provider | Applicable owner with DOC-15, DOC-16, and DOC-21 | `PNIC-16` exit evidence for in-flight, historical, reconciliation, access, and support concerns. | Required Coverage |
 | `FSC-18` External authorized AI-agent interaction | Founder decision | Potential future authorized-agent capability. | Future provider-neutral interaction | External Action Provider | Founder and future owners | A future decision package defining actor, authority, data access, consent, revocation, risk, and stop/review authority. | Future Decision |
 | `FSC-19` Engineering tooling, SDK, and build support | Engineering | Later evaluation of maintainability, compatibility, lifecycle, testability, and deployment criteria. | No product external interaction | Operational Provider | Engineering | Evaluation criteria and owner evidence only; no language, framework, SDK, provider, or implementation selection. | No external interaction |
+| `FSC-20` Staff Analytics source ingestion | DOC-02 / DOC-15 / DOC-18 / DOC-21 / DOC-22 | Owner-approved staff metrics with source/period/currency/coverage/freshness and scoped drilldown. | Read-only inbound data where individually authorized | Inbound Data Source | Domain metric owner / DOC-02, with DOC-15 purpose | Qualified CardMore sources first; separately approved Sheet/Meta/GA4/App Store/Google Play source definition, permitted scope, period/grain/currency, completeness, freshness, version/correction and safe backfill evidence. No account/connector/SDK, attribution or tracking consent is inferred. | Conditional |
 
 ### 6.2 Extension Rule
 
 A future or newly externalised capability must enter this matrix through one new row before it is treated as covered by DOC-17. The row must identify the owning source, purpose, interaction classification, applicable pattern lens, authoritative owner, evidence obligation, and exactly one current result. The addition itself does not approve a capability, provider, integration, permission, route, status, architecture, schema, or implementation.
 
 If the new row requires a material product, ownership, risk, privacy, security, commercial, or architecture decision, it must return through the applicable owner and the Documentation Development Workflow before DOC-17 is changed.
+
+### 6.3 Current Scoped Evidence Obligations
+
+For FSC-01, DOC-09 owns one Checkout application reference versus each ACTUAL Provider Submission's CardMore transaction/merchant reference, the required verified Gateway echo/correlation and separate Gateway-native ID/source. Candidate-specific evidence must demonstrate actual contract/correlation across normal, duplicate, unknown and late observations; an unverified required echo remains an affected-path gap, not fabricated confirmation. Eligible internal own-zero work has no fictitious Submission, echo or Gateway-native result.
+
+For FSC-02/03, accepted MVP is ONE operating bank, multiple Gateway settlement-file formats, manual CSV/Excel and bank portal, with physical cheques. Automated bank feed/payout APIs and settlement-report APIs are deferred; actual card-charge integrations are not retired. Obtain authorized/redacted real samples, source/format/version/column definitions, transaction/batch/item/statement references, amount/currency/sign/net/fee/refund/chargeback direction, cutoff/T origin/timezone/calendar, posting/value dates, result/failure/return/missing/partial/corrected records and permitted reconciliation tolerance. No demonstration bank, sample amount, guessed key, universal T+3 origin or external old-file interception is a verified provider fact.
+
+Cheque evidence must support company account + actual cheque number (leading zeroes), amount/currency/original item, actual bank debit/clearance and return/reversal. Preparation/issue/mailing evidence is not bank completion/arrival. Immutable source/mapping preview must correspond to the actual confirmed file; source changes retain original rows/values and correction provenance. DOC-10 evaluates original receipt, per-item readiness and manual SYSTEM-status decisions; external evidence does not become a second confirmation or release by itself.
+
+For FSC-08, DOC-08 owns G-C12 formal audience timing/freeze/current delivery safety and original-notification recovery. Required provider/effect/uncertainty/query/dedupe, template/locale and installation/device/App-Server-DB compatibility evidence remains a gate. OTP wiring/login device references are not bulk/push readiness. Preserve original operations and contradictory/partial observations, not last-arrival truth; do not silently reselect a formal audience.
+
+For FSC-20, prove each approved read-only source's identity/purpose/allowed fields, grain/timezone/currency/definition/filters, period completeness/as-of/last successful update, correction/version and authorized backfill bounds. Meta/GA4/store metrics are not interchangeable with installs/accounts/Payments; missing matches permit stage counts/limitation, not fabricated attribution/rates. Named platform categories are accepted source scope, not proof of an actual supplier account, credential, entitlement, SDK, API or operating integration. CAC/CRM/Analytics CSV remain pending.
 
 ## 7. External observations, uncertainty, and owner evaluation
 
@@ -270,7 +283,7 @@ The following are intentionally open or deferred. They do not block faithful exp
 | API, file, callback, report, portal, payload, schema, event, status, correlation, credential, and environment detail | DOC-17, DOC-18, DOC-19, and Engineering after required decisions | Deferred |
 | Security mechanism, PCI scope, shared responsibility, legal, privacy, DPA, cross-border, and vendor determination | Security, Compliance, Privacy, Legal, and professional owners | Deferred professional gate |
 | Accounting, reserve, settlement, matching, and reconciliation policy | Finance and DOC-10 | Deferred |
-| Acceptance, UAT, monitoring, incident, support, operations, and Admin permissions | DOC-20, DOC-21, DOC-22, and applicable owners | Deferred evidence gate |
+| Acceptance, UAT, monitoring, incident, support, operations, and Admin permissions | DOC-20, DOC-21, DOC-22, and applicable owners | Deferred implementation/evidence gate; accepted OPS/Finance/G-C12 owner boundaries are inputs, not reopened |
 | External authorized AI-agent capability | Founder and future owners | Future Decision |
 
 ## 12. Decision coverage and acceptance criteria
@@ -279,7 +292,7 @@ The following are intentionally open or deferred. They do not block faithful exp
 | --- | --- | --- |
 | `DOC17-FD-01` | Sections 1-6 establish one provider-neutral contract, pattern lenses, evidence method, and Functional-Surface Coverage. | `D17-AC-01` |
 | `DOC17-FD-02` and `CORR-02` | Sections 2-4, 7, and 8 preserve External Observation separation and the exact Bill/Rent consume-and-must-not-weaken boundary. | `D17-AC-02` |
-| `DOC17-FD-03` and `CORR-04` | Section 6 provides the eight-column, 19-row Functional-Surface matrix, four exclusive results, and Extension Rule. | `D17-AC-03` |
+| `DOC17-FD-03` and `CORR-04` | Section 6 preserves the baseline 19-row Functional-Surface matrix plus the explicitly source-authorized conditional FSC-20 extension, four exclusive results and Extension Rule. | `D17-AC-03` |
 | `DOC17-FD-04` and `CORR-03` | Sections 1, 4, 6, and 9 preserve candidate separation and qualified DOC-12 participation. | `D17-AC-04` |
 | `DOC17-FD-05` and `CORR-01` | Sections 4 and 7 preserve uncertainty, duplicate-effect prevention, and the exact DOC-08 delivery-retry boundary. | `D17-AC-05` |
 | `DOC17-FD-06` and `CORR-05` | Section 10 requires replacement and exit evidence and separates DOC-17 from DOC-16, DOC-18, DOC-19, and later Engineering realisation. | `D17-AC-06` |
@@ -301,5 +314,6 @@ The following are intentionally open or deferred. They do not block faithful exp
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 0.3.0 | 2026-12-06 | Canonical Writer | Qualified accepted Submission-reference, manual bank/cheque file and notification evidence plus conditional read-only staff Analytics source coverage; preserved provider-neutral boundaries and actual capability/format/security readiness gaps. |
 | 0.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | `0.1.0` | `2026-08-25` | Engineering / Integration | Initial Draft of the approved provider-neutral External Interaction Contract, including settled correction and traceability coverage; no provider selection or implementation detail. |

@@ -1,7 +1,7 @@
 ---
 document_id: DOC-22
 title: Admin Management Dashboard & Operations Workflow
-version: 3.1.0
+version: 4.0.0
 status: Founder Working Baseline
 owner: Operations / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Operations Lead
   - Compliance Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-22` |
 | **Title** | Admin Management Dashboard & Operations Workflow |
-| **Version** | `3.1.0` |
+| **Version** | `4.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Product |
 | **Reviewers** | Product Lead<br>Operations Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Security Lead<br>Engineering Lead<br>Data Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Operations Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -73,9 +73,31 @@ The active product is Payer-only. An economic Payee need not be a User. Request,
 
 ## 4. Admin User Roles
 
+Use six basic staff groups with named staff identities. A staff member may hold multiple groups. Marketing/Business has Junior and Senior levels.
+
+| Group | Owner-permitted execution and access |
+| --- | --- |
+| Customer Service | Look up the specified user and relevant case, viewing authorized full contact values and controlled identity reads under DOC-15. Follow applicable support work for Bill/Rent, payment/Payout progress and receipts. Track cases, start recovery, handle closure requests and download/resend relevant receipts only under the existing approved case, identity, recipient and action rules. |
+| Operations | Handle approved identity reviews, purpose-bound privacy requests and preparation of data copies. Continue authorized Bill attachments, recipient review and institution directory work. In the permitted Gateway workflow, import reports, follow anomalies and propose matching/correction. |
+| Finance | Read permitted Gateway settlements, actual bank receipt, payment, fees, refunds, discrepancies, Payout batches and bank results. Confirm evidenced receipts and authorized corrections. Perform ordinary bank and cheque work under F-C02. Manual company-receipt status changes and specified funds exceptions follow their distinct DOC-10 controls. |
+| Marketing/Business Junior | Inspect permitted campaign work, create/edit drafts, preview and test. Upload and download authorized push target lists. |
+| Marketing/Business Senior | Junior capabilities plus owner-permitted formal Offer publication, live push and bulk coupon issuance. |
+| Management | Read authorized cross-department summaries, records and audit details under approved purpose/field rules. One currently authorized named Management staff member may grant or revoke allowed staff access and record the decision. |
+| IT | Inspect masked errors, protected technical diagnostics and approved connection/update/import results for authorized environments. Maintain approved connections and recover approved sources and periods. Management executes staff grants and revocations. |
+
+These are six basic role families; Marketing's two levels are one family, not another policy hierarchy. Role grants do not create broader Product/Risk/Compliance policy authority. Multiple roles belong to the same named person and never substitute for a second human in an explicit dual control.
+
 ## 5. Admin Permission Model Summary
 
+The backend checks current actor, effective permission, approved purpose, object, permitted fields and action on every request. Read authority carries only the approved projection. Reveal, download, send, publish, issue, change and approve require applicable action authority. Each owner-defined two-person action uses two different named people even if either holds multiple roles. Customer Service identity reveal/access follows DOC-15 §7 and authorized push target-list downloads by either Marketing/Business level follow DOC-15 §9. Existing G-C10 controlled merchant handover, reveal/export and credential rules remain in §18.7. Existing privacy-request and Local Copy boundaries remain in §24.
+
+One authorized Management operator may grant/revoke ONLY within the delegated scope, with actor/subject/old-new/time/result audit. No generic highest-capability/full-policy discretion is restored. Separate CS lookup/reveal/copy, Marketing list download and Finance fields by the current operation's purpose; CS + Marketing Senior does not permit ID image/number/bank/credential export. Existing identity-reset and specified funds exceptions retain two different humans. No new per-field OTP or unapproved approval page is implied.
+
 ## 6. Admin Dashboard Overview
+
+Provide the accepted department/Management work overview and separately scoped Analytics views, not a consumer S24 Statistics replacement. The Management overview exposes TPV, confirmed Payment ROW count, source-defined service-fee revenue and evidenced advertising spend; trend views show TPV/count/fee. Overview/Usage and Issuance Detail/three user-usage views/Management daily-monthly trends/Marketing source pages/Sales-stage views consume DOC-02's exact metric dictionary, domain truth and DOC-18 coverage/history. Summary/chart/table/drilldown share grain, date, currency, numerator/denominator and filters; Back restores the prior view. Show true zero, denominator-zero N/A, incomplete/unknown/stale/partial/permission-denied separately.
+
+CardMore transaction sources come first; approved Sheet/Meta/GA4/App Store/Google Play sources are read-only and separately scoped/versioned/freshness-qualified under DOC-17/21. Each supplied source has its independent daily update basis, no invented fixed time, and last-success/coverage retained visibly after failure. Missing attribution or matched history shows source counts/limitation, not a guessed conversion. CAC/CRM/Analytics CSV remain pending. Product-card mapping needs trusted safe metadata; otherwise show unclassified/coverage. No prototype bank/card/price or historical Figma image establishes a current capability.
 
 ## 7. Operations Queues
 
@@ -115,9 +137,15 @@ DOC-06B and applicable account/route owners determine authentication/recovery be
 
 ## 9. User Management Workflows
 
+Use the current 用戶／帳戶編號 and 帳戶關閉紀錄 labels and named case work. CS full contact/controlled identity-copy and masked-number eye access follows DOC-15, without broad bulk-ID export. Identity uses 身份驗證(KYC)狀態 with the SAME five labels and existing reset/OTP/recovery controls; no direct Verified setter or secret exposure. Operations performs approved identity/privacy/document/directory work; privacy stays a shared-purpose list, not assignment/transfer. Receipt download/reissue retains original subject/recipient gates; active-account CSV needs a named permitted CS purpose/fields, closed-account CSV remains deferred.
+
 ## 10. Evidence and Bill Verification Workflows
 
+Use adopted rent/bill/document/date wording from DOC-06C/DOC-07. Document 已核對 is a document-owner fact, not Payment/Settlement/Payout readiness or accepted Evidence inferred from a label. Keep original source/version, permitted attachment/review history and linked rent/bill payments. DOC-12 alone owns Evidence qualification/review outcomes; unresolved rental subtypes are not new payment Categories.
+
 ## 11. Payment Operations Workflows
+
+Staff lists identify the original Checkout application and expand actual per-Submission transaction references/results under DOC-09, preserving split/Continue/late/unknown identity. An application summary is not one card charge or proof the whole Bill is paid. Verified Gateway merchant echo/native ID and eligible own-zero references remain distinct; staff cannot manufacture provider identities. Cheque preparation uses the Payer-authorized payee/mailing/address/remark snapshot; bank-file formatting correction never substitutes a receiving account.
 
 DOC-09 owns Checkout and retained continuation; deliberate pay-later Instruction setup/actions and dedicated notifications are retired. DOC-22 may execute only a specifically owner-permitted operation using current approved facts, without defining partial funding, quotes, alerts, holds, Close/Expiry, policy or a replacement feature. Locked Target/Allocations, Funding Allocation Versions, confirmed Payment/Application history, current revalidation and fresh authorization remain protected.
 
@@ -125,11 +153,45 @@ DOC-09 owns Checkout and retained continuation; deliberate pay-later Instruction
 
 DOC-10 owns normal readiness/release and reconciliation; normal eligible Payout has no generic manual/dual approval. Actual Evidence acceptance plus other gates removes an Evidence-only blocker without another Payout approval. DOC-22 may execute a separately authorized specified Evidence-hold exception only with owner-required reason, supporting Evidence, authority, actor/approver identities, time, scope and history. It does not mark Evidence accepted, release another hold, bypass Rent/Tier 3 before-Payment gates, or establish submission, success or arrival.
 
-For designated funds exceptions, two different natural persons with Operations and Accounting capabilities are required. Qualified Admin participation is permitted only within actual authorization; one person switching roles cannot provide both approvals or self-approve. Product/Risk/Compliance/Security/Payments retain applicable policy authority. Exact Admin grades, permission matrix, queue, workflow and implementation are not selected here.
+For designated funds exceptions, two different natural persons with Operations and Accounting capabilities are required. Qualified Admin participation is permitted only within actual authorization; one person switching roles cannot provide both approvals or self-approve. Product/Risk/Compliance/Security/Payments retain applicable policy authority. The accepted groups and action boundaries in Sections 4–5 apply; exact permission identifiers and technical implementation remain separate inputs.
 
 MVP manual bank portal/file/upload evidence remains a permitted route without mandatory automatic bank feed. Execute only the owner-permitted operation with actual item outcomes and reconciliation evidence. Manual action cannot fabricate bank success; missing/unknown results are not failure or success and do not authorize blind resend. DOC-17 retains provider-specific contracts, and no bank, format, API or matching mechanism is selected.
 
+Execute DOC-10's evidence-backed receipt confirmation and ordinary one-actor Finance path under F-C02. When a manual financial/company-receipt SYSTEM-status exception is proposed, show all affected items and allowed options, obtain distinct authorized Maker and Checker confirmation under F-C01 and retain both decisions and independent bank evidence. Under F-C03 requery each item's original APPLICABLE real-card receipt or CardMore-supported actual-funds/readiness basis and show blocking items/reasons if that required basis or another gate fails; do not invent an incoming card receipt for own-zero. Display the original batch, effective file and independent submission/item results. Show separate FPS and cheque worklists. Authorized Finance may inspect and export the applicable daily cheque preparation list, confirm the original payer-authorized snapshot, record the actual cheque number, issue and dispatch, and reconcile the original item to verified bank debit/clearance. Support views use only their approved fields and actual progress. Reconcile unknown work through the original operation before any new effect. Apply the existing owner-permitted Payout correction or replacement path to evidenced failures, returns or replacement requests.
+
+Finance import work selects purpose/source/file/sheet/header, maps required columns with real samples, presses Next for preview and explicitly confirms that SAME immutable file/mapping. Successful mapping is personal to staff+upload location+source+format. Show original rows/zeroes/leading references, parse errors, unmatched/ambiguous/partial/duplicate results and corrected-version lineage; do not hide missing data as zero. Rule changes preview affected unconfirmed expected dates/net/groups and preserve original bank values/confirmed evidence.
+
+Create electronic batches as date/method selection → eligible/pending/excluded preview → confirm effective version. Ordinary Finance performs bank-file download, actual portal submission, per-row return import and linked result verification without Maker/Approver/Processor staffing gates. F-C01 and other explicit exceptions alone use their required distinct-human steps; F-C03 queries each original applicable receipt/funds basis, not another confirmation. Keep separate FPS/cheque daily worklists, effective versions, original/current dates/reasons, actual bank submission/proof, partial/missing results and permitted linked retry. External old-file blocking and bank formats/keys/T origin/tolerance need actual bank evidence.
+
+### 12.1 Adopted FIN Workbench Coverage
+
+DOC-10 owns eligibility and financial results; DOC-17 owns actual external evidence. These are source-bound workbench/list projections, not new finance statuses.
+
+| FIN source | Required Admin execution / visible result |
+| --- | --- |
+| FIN-13 | Bank-receipt workbench starts from uploaded statement and selected actual receipt line: company account, actual date, currency, amount, narrative/reference. Gateway channel detail never splits or replaces the original bank amount. |
+| FIN-14 | Match Gateway rows to actual CardMore per-Submission/Payment, then bank line to supported settlement batches; show receipt/net/difference/candidate and per-item detail, with reciprocal original-record access. |
+| FIN-15 | Finance confirms actual receipt only from sufficient original evidence; submission rechecks qualification and previous matching/allocation. Retain confirmation date/original bank row/batch; refund-follow-up is separate. |
+| FIN-16 | Exception list exposes missing report/transaction, discrepancy, same-amount ambiguity, duplicate and partial receipt reasons; bank total once, each channel/batch/item its supported part. |
+| FIN-17 | Manage approved per-Gateway cutoff/T+/timezone/business days/holidays/effective date and original transaction time/version. Expected settlement and actual receipt dates are separate. |
+| FIN-18 | Prefer evidenced report net; calculations use approved source components/signs. Merge channels only with actual bank/Gateway proof and no twice-counted channel/matched amount. |
+| FIN-19 | Preview affected unconfirmed batches' expected date/net/group/candidate/difference before rule change; effective recalculation preserves original bank values/source/confirmed history. |
+| FIN-21 | Distinguish original/current payout day, expected recipient arrival, actual bank submission/confirmation; cheque issue/mail/debit dates separate. Allowed pre-execution reschedule keeps old/new/reason/actor; submitted/unknown queries original. |
+| FIN-22 | Detail shows original transaction/amount/authorized destination/bank result/batch/file version; purpose-permitted cheque payee/mail/address/remark/actual number/issue/mail/clearance. CS progress remains support-purpose bounded. |
+| FIN-23 | Batch creation entry; date/method/status filters; batch-number search; count/total/bank/effective version/progress/bank reference/last update. Separate FPS and cheque worklist entry/views. |
+| FIN-24 | Electronic date/method → eligible/pending-receipt/excluded preview → eligible-item/effective-version confirmation; validate count/amount/destination and reserve once. Balance only from permitted trustworthy source, missing distinct from insufficient. Cheque daily list retains the same item duplicate guard. |
+| FIN-25 | Detail separates transactions/file versions/submission/results/history; tasks link original batch/item/evidence/reason. Cheque not-prepared/awaiting-mail/mailed-awaiting-debit/exception are work facts, not arrival. |
+| FIN-28 | Only current effective bank-accepted file; download and actual portal submission have separate actor/time/reference/proof. Retire former Admin downloads without claiming external interception. Cheque export prepares physical work/actual number. |
+| FIN-29 | Same mapping/preview/confirm for per-row bank results and cheque debits. Electronic original batch/item/reference; cheque account+actual number, then amount/currency/item. Preserve raw status/date/reason/reference/row; reimport original once. |
+| FIN-30 | Reprocess only evidenced failed/returned and still-eligible originals, linked to prior attempt/reason. Unknown queries original bank record; cheque replacement first proves original void/cannot clear. |
+| FIN-31 | Batch progress and individual result are independent. Arranged/issued/mailed/awaiting bank remain cheque work facts; only actual clearance AND debit permits Payout Completed. |
+| FIN-32 | Today/overdue/currently-ineligible due worklist shows original/current date, expected arrival, actual receipt/Settlement basis, bank/amount/reason. FPS preview/batch and cheque daily list/export; approved cutoff/calendar/T origin, not global T+3 SLA. |
+
+F-C03 applies at each effective-file issue AND the later final CardMore-controlled bank handoff/execution, using each item's SAME original APPLICABLE real-card receipt confirmation or CardMore-supported actual-funds/readiness basis and current item eligibility. Valid own-zero requires no fictional Gateway receipt; missing required actual company funds still blocks, and benefit/cost responsibility is not cash. An early download does not replace that final check. Finance-purpose bank exports do not grant Marketing bank access or acquire Marketing's unrelated three-column target-list scope.
+
 ## 13. Refund, Cancellation, and Chargeback Operations
+
+A permitted 需退款跟進 mark may be set/withdrawn as accountable follow-up under DOC-11; it is not actual Refund/bank return, and never changes confirmed monetary amounts/history. G-C10 refunds stay selected whole-card actual-charge and original coupon/finite-code restoration once; non-coupon counter/restoration policy is not imported from that exception. Private receipt/public proof/any new landlord document and channel remain separately eligible under DOC-08/15; no blanket bulk landlord send is granted.
 
 ## 14. Risk, Fraud, AML, and Anti-Cashout Operations
 
@@ -140,6 +202,8 @@ MVP manual bank portal/file/upload evidence remains a permitted route without ma
 Within specifically owner-permitted case handling, record who acted, when, why, responsible owner and follow-up under DOC-11/DOC-21. No automatic internal case-resolution or Refund-completion deadline is introduced; actual partner/network/legal/chargeback deadlines and DOC-14 risk-review SLA remain separate. Preserve selected fee applicability, amount/currency and CardMore/user responsibility with actor/time/reason as business records only, not actual charge, Refund or bank-result evidence. This permission creates no generic history retrieval/access, fee/refundability/allocation/liquidity policy or closure outcome, and does not close `OQ-10-015`.
 
 ## 17. Admin Actions and Status Changes
+
+Only source-owned permitted financial handling exists. F-C01 manual SYSTEM-status exceptions show ALL affected items/evidence/current version/options and require two different named authorized people under DOC-10. F-C02 normal one-Finance and F-C03 original item recheck are not a general status dropdown. Preserve manual decision versus actual bank observation, including either arrival order; a follow-up close/tag cannot create financial or Evidence truth.
 
 For C1 configuration, DOC-05 Section 7.2 owns the sole Category value/policy table under designated product/risk authority. DOC-22 executes only authorized backend configuration; 0 disables only that Category's C1. Preserve actor/time, old/new values, version and then-effective evaluation basis without rewriting old evaluations. This does not choose an Admin grade, UI, schema, range/precision/FX rule or change mechanism, nor delegate policy authority to Ops/Admin.
 
@@ -194,11 +258,12 @@ DOC-13 Sections 4.5 to 4.7, 5.5 and 6 now expressly permit the G-C10/GR-29 prepa
 | --- | --- |
 | Campaign and published Offer lookup | Maintain authorized partner, Campaign/claim periods, common terms and applicable capacity. Query related Offer publications while each historical result resolves to its exact published terms. |
 | Same Offer editor | Start blank, copy settings from a source batch, or load named saved settings. Save/find named settings independently of customer Offer title and approved message template. Load/copy opens a draft, not reused old codes/coupons/results. |
+| Choose batch distribution BEFORE creation | Require targeted distribution OR public promotional code as its own choice, separate from route and non-coupon trigger. Retain the selected basis and trustworthy deduplicated actual recipient roster where known; public or missing-roster data cannot create an issued-account denominator. |
 | Select one route | Show the relevant merchant-original/issued Checkout/direct-code inputs. Route 1 selects original-code or QR method; route 3 direct-use deadline. Validate required minimum (0 none), configured code count (0 unlimited count only), usage period, actual stock/capacity and qualifications against DOC-13. |
 | Preview calculation and messages | Distinguish fee-only versus payment-amount discount and designated-card minimum with source arithmetic. Select an approved event/channel/language template under DOC-08 and preview permitted synthetic coupon amount/expiry. Preserve exact selected version at publication; no arbitrary copy or policy edit. |
-| Publish or batch again | Show partner, route, changes, new terms/period, current applicable capacity and messages before confirmation. Unchanged valid terms may add a batch; changed terms/period require new publication. Preserve source batch and old results; copying does not renew expired Campaigns or reset cumulative limits. |
+| Publish or batch again | Show partner, route, separately chosen targeted/public distribution basis, changes, new terms/period, current applicable capacity and messages before confirmation. Unchanged valid terms may add a batch; changed terms/period require new publication. Preserve source batch and old results; copying does not renew expired Campaigns or reset cumulative limits. |
 
-Publication/retry/result reconciliation must retain the original operation and actor/time/basis. Exact screens, roles, permission names, approval procedure and technical representation remain with their owners; these open details do not reopen the accepted functional capability or authorize a bypass.
+Publication/retry/result reconciliation must retain the original operation and actor/time/basis. Accepted Marketing Junior/Senior capabilities in Sections 4–5 apply to these operations. Exact technical permission names/representation and separately unresolved publication policy remain with their owners; no extra audience review/approval is introduced and no accepted capability is reopened.
 
 ### 18.6 Referral Program, Campaign, and Qualification Configuration
 
@@ -229,6 +294,14 @@ All reads and publication/import/handover/reveal/export/correction requests enfo
 
 ### 18.9 Notification Configuration and Operations
 
+Execute DOC-08's G-C12 contract in the existing notification workspace: choose approved template/channel and condition or uploaded source; maintain six menus/22 conditions and their fixed first-version mode/data limits. Current option/read/query completeness and W11/17/20/21/22 gates are not assumed enabled.
+
+For conditional immediate send, Apply completes the formal audience; count/detail/download/send use THAT exact result. Changed definition/purpose/target/authority invalidates the current send binding and requires new Apply; late old results cannot overwrite a new draft or reopen a closed work. No second human audience-confirmation/reapproval step is added. For criteria schedules, Apply is preview only: evaluate once at due time over the full lawful scope, finish/persist formal result before dispatch, then resume the same audience. Upload uses only the valid deduplicated supplied accounts, no filter expansion/new accounts. Dispatch safety checks current authority/consent/preference/channel/dedupe, NOT the original audience predicates.
+
+Provide rule create/edit/disable/enable/delete/history, schedule list/detail/current permitted reschedule/cancel/stop and durable per-person/channel results. Back/Drawer/tab close does not cancel submitted work; unknown response queries original operation. Stop distinguishes not-dispatched versus in-flight/not-recallable. Re-enable/revision/retry cannot reset a stable reminder episode/cycle. Incomplete query is not zero/ready and must not partially dispatch.
+
+Template preview uses permitted variables/languages and source-approved fallback only; test-send stays in specified test scope. NotConnected channels are not success. Current system-default notifications/settings stay independent and only explicitly owner-editable settings are exposed. New Promotion/locale/typed target must preserve existing Inbox/Detail/Read/preferences and installed-App/DB/decoder compatibility; no second Inbox, fabricated account-message type or push directly executing reward/payment.
+
 DOC-08 owns notification identity, eligibility, recipients, channels, templates, preferences and delivery. DOC-06B owns routes; domain owners own status; DOC-15 owns approved-purpose retention/access; DOC-18 owns business-recording and explainability obligations, while technical representation remains separately gated. DOC-22 may execute an expressly owner-permitted workflow and record operational evidence without defining an event, category, route, status, channel, template, schedule, provider, retention or notification mechanism.
 
 ### 18.10 Eligible App-copy publication execution
@@ -241,7 +314,33 @@ An owner-permitted rollback republishes permitted prior expression as a new vers
 
 Exact operational actors, roles, permissions, approval screens/procedures, activation and rollback mechanisms, API/schema, technical representation and implementation remain open under their existing owners. DOC-18 supplies business-recording and explainability obligations, not a new technical representation; DOC-20 requires later publication, negative-permission, compatible/old-App, offline/malformed, consumer-effect and versioned-rollback evidence. This section does not claim that publication, staff execution or App behavior is implemented or ready.
 
+### 18.11 Accepted Non-Coupon Draft Workspace
+
+The accepted promotion workspace has 優惠總覽／建立優惠／已儲存草稿 entries within existing Admin navigation, not new consumer routes. Establish two tabs editing ONE draft: 優惠設定 owns whole-draft save/publication and same-page calculation; 圖片及內容 edits the three language views and two list/detail images per language with read-only App card/detail preview. Tab/language return preserves draft/input/assets.
+
+Draft accepts incomplete input; authorized publication validates active trigger/calculation/minimum/parameters and current allowed terms/content/version. Switching a calculation never consumes hidden stale parameters. Apply the explicit minimum/tier transitions below; hidden/removed tiers never calculate or become required active inputs. Pending image/read callbacks belong to the same draft/version/selection and cannot overwrite later replacement/removal or omitted snapshot. Preview never creates customer use, quota, Payment or publishing rights.
+
+**Applied minimum and safe tier transitions (merged DESIGN Section 5.4).** The minimum being edited and the last APPLIED minimum are distinct draft facts, not prescribed stored fields.
+
+| Transition | Required visible and effective outcome |
+| --- | --- |
+| Substantive unapplied or invalid minimum | Until a real changed minimum is applied, block dependent tier-count changes, effective calculation and publication; invalid input keeps the previous applied tier configuration. Numerically equivalent 5000 → 5000.00 is not a change and preserves all tiers. |
+| Apply a changed minimum to filled tiers | Obtain confirmation; cancel preserves the prior configuration. Confirm retains selected tier count but CLEARS old rates and old boundaries, rebuilding only the first interval controlled by the new minimum; keep ordinary rate R0. M0/N0 → M5000 becomes one tier [0,5000) with required rate blank. M returning to0 makes the first upper bound editable. |
+| Decrease or increase tier count | Removing a populated tier, including a stored0, requires confirmation; cancel preserves the old selection/configuration. Confirm retains surviving tiers and clears removed data; re-added tiers start with blank upper/rate. Increasing preserves existing tiers and adds blank upper/rates without destructive reset. |
+| Edit one upper boundary | Change only the next lower boundary; do not automatically change another upper boundary/rate. Invalid successor width is shown and blocks publication. Any changed calculation basis invalidates the prior calculation result. |
+| Switch calculation / return to old tiered draft | Keep re-editable drafts but validate/use only the active method's fields. If a minimum changed in another method, returning to the saved tiered method reconciles to the new applied minimum through the required confirmation/rebuild/cleared rates. Cancel stays in the preceding calculation; never leave a locked inconsistent new minimum/old first upper bound. Hidden tier errors cannot block a non-tiered method. |
+
+These are functional editor outcomes, not adoption of demo JSON export/restore, local version mechanics, prototype maxima or production ordinary-rounding/content policy.
+
+Use DOC-13's exact four-calculation and source-qualified terms/limit rules, actual ordinary pricing source and selected version. Display contribution/eligibility/unverified/unsupported-composition without inventing defaults. Senior publication/issue/send is owner-permitted, Junior remains draft/preview/test/list work. Three-language/six-image authoring is adopted structure, not prototype mandatory-three-title/fallback/media-size/code-format/1970/Monday production policy. Formal allowed language/content/media/external-link rules and template propagation scope remain owned pending choices; old coupons/quotes/results never silently acquire new terms.
+
 ## 19. Audit Logging Requirements
+
+Preserve OPS-35 audit under DOC-18, with target reference, named actor, effective authority/purpose, time, action, prior/resulting value or version when applicable, result, disclosable reason and original approval/evidence reference. Record both named people in a dual-control operation. Cover identity number reveals and identity copy access, recovery, closure, identity/privacy reviews, receipt downloads/resends, bank file download/submission, result imports, formal offer/coupon/push publication, target-list imports/downloads and staff grants/revocations. Receipt confirmation/correction includes original bank line, Gateway batches, original Payment/business reference, expected/actual amounts, discrepancy and applied rule version when applicable. Department audit access follows authorized work scope. Management cross-department access is limited to authorized records and fields. IT sees protected technical error and connection records in authorized environments. Use protected safe references and masking. Link permitted operational evidence through the existing Log/Error Report scope under DOC-21 without adding access authority.
+
+Before/after and audit detail use safe source-approved representations, not full ID/credential/raw list leakage. Audit read scope is department/current-purpose bounded; Management's authorized cross-department view is not unrestricted raw/export access. Business history and existing durable Server Log/Error Report remain different evidence, neither substitutes owner truth.
+
+OPS-35 specifically records ID-number reveal/remask and ID-copy view; recovery/closure; identity/privacy review; receipt download/reissue; bank-file download/submission/result import; Offer/coupon/push publication; list import/download; and staff grant/revoke. Retain object, actual named actor, then-authority/purpose, time/action, before-after or version, result, safe reason and original approval/evidence. Departments read only permitted work; Management approved cross-department records and IT protected environment diagnostics retain distinct scopes. Safe references grant no diagnostic or protected-value access.
 
 ## 20. Notifications and Escalations
 
@@ -273,13 +372,14 @@ Detailed acceptance and UAT evidence belong to DOC-20. This document supplies on
 
 ## 27. Open Questions
 
-Exact Admin workflow, queue, permission, approval, history presentation/retrieval, technical, monitoring and implementation detail remains open with the applicable formal owners. These open matters do not authorize DOC-22 to establish generic access or mechanics, or product, security, privacy, route, notification, source, payment, Payout, risk or representation policy.
+The adopted six staff families/Marketing levels, named multi-role identity, scoped Management grant/revoke, CS field access, exact Marketing download fields and F-C01/02/03 split in this document are settled. Remaining exact technical permission IDs, implementation/evidence, source readiness and explicitly pending domain policies retain their owners. They do not authorize generic access/mechanics or reopen accepted role/capability decisions, nor alter product/privacy/security/financial truth.
 
 The bounded privacy-request execution meaning above is accepted; remaining exact roles, procedures, UI, technical representation and operating evidence are not new unresolved product votes or permission grants.
 
 ## 28. Revision History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.0.0 | 2026-12-06 | Recorded Founder-adopted staff/field/action split, original-evidence Finance and cheque workflows, controlled promotion and frozen-audience notification operations plus qualified Analytics; preserved other owner gates, history and unselected implementation details. |
 | 3.1.0 | 2026-12-03 | Added owner-permitted G-C10/GR-29 editor/settings/publication, code import/generation/handover and history/capacity operations, aligned Referral issue-time quota and protected activation/discount/refund reporting without new roles, policy or financial authority. |
 | 3.0.0 | 2026-11-27 | Replace active privacy assignment/transfer with same-purpose shared list and current per-action enforcement. |
 | 2.2.0 | 2026-11-23 | Added only owner-permitted privacy request assignment/supplement/result execution and account/support/Copy handoffs, preserving purpose, current authority, original-operation history, staff reset controls and open mechanisms without new roles, permissions or truth overrides. |

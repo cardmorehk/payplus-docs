@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06A
 title: Core User Journeys & Service Blueprint
-version: 5.1.0
+version: 5.2.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06A` |
 | **Title** | Core User Journeys & Service Blueprint |
-| **Version** | `5.1.0` |
+| **Version** | `5.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -543,6 +543,13 @@ Represents the journey-level handoff when an applicable formal owner requires co
 
 ---
 
+#### December 6 Controlled Journey Handoffs
+
+- Before cheque authorization, review the actual cheque payee separately from the chosen postal recipient (Payer or payee), that recipient's address and the applicable remark/reference. Freeze them with the existing payout-destination snapshot; subsequent edits cannot silently change an authorized payment. Issuance, mailing, bank clearing/debit and recipient arrival are separate DOC-10 facts.
+- Checkout retains ordinary pricing, the best eligible automatic benefit per Leg and one separately selected user benefit under DOC-13. Carry both current fee and current charge through composition; changed input requires quote review. Pending direct-code overwrite/invite-MGM/coexistence or ordinary rounding policy is not executable scope. Existing own-zero and confirmed-payment/Target-lock rules remain.
+- G-C12 uses the existing Inbox → Detail → currently permitted owning destination. A frozen recipient audience is not reselected during dispatch; current consent/channel/authority checks and current destination eligibility remain separate. Stale/foreign/unavailable context cannot execute a benefit or payment and preserves the actual caller/return context.
+- Authorized CS, Ops and Finance act only within DOC-15/22 purpose and DOC-10 controls. One Finance handles ordinary eligible work; the specified manual SYSTEM-status exception requires two different named people, not role switching. Per-item rechecks resolve the original applicable real-card receipt or CardMore-supported actual-funds/readiness basis under DOC-10, at effective-file issue and final controlled handoff. Own-zero support does not invent an incoming card receipt; missing applicable actual funds still blocks. Requery/unknown recovery does not recreate financial confirmation. No generic assignment workflow or new Consumer Payee journey is introduced.
+
 ### Notification Touchpoints  - Governed Individual-Payee Handoff
 
 DOC-06A consumes the governed Individual-Payee eligibility/determination outcome; it does not determine Payee type or make an Admin determination. Institution/company and unresolved/insufficient Individual determination leave notification unavailable. A governed Individual determination plus Payer choice may expose an optional one-way informational capability only. It is not Request, Linking, acceptance, consent proof, invitation, reciprocal visibility, payment authorization or a payment-state change. DOC-05 owns only the eligibility boundary; DOC-07 owns approved Copy/disclosure/CTA; DOC-08 owns notification identity/channel/template/preference/delivery; DOC-14 owns risk/abuse; DOC-15 owns privacy/retention requirements; DOC-18 represents approved data/audit requirements; DOC-19 owns security; DOC-21 owns support/operations; and DOC-22 performs only permitted Admin execution. DOC-12 supplies any Evidence-derived classification input but does not own notification delivery. Contact provenance and lawful-basis or consent treatment remain with their applicable formal owners. No Request notification behavior is active.
@@ -711,6 +718,7 @@ Core journey open questions should remain here when they affect Payer journeys, 
 ## 7. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.2.0 | 2026-12-06 | Aligned cheque authorization, current non-coupon and notification journeys, and scoped staff handoffs without new routes or financial truth. |
 | 5.1.0 | 2026-12-03 | Added the accepted Coupon/Voucher staff-to-user story and latest fixed CardMore-own actual-discount/same-Leg positive-or-zero Payment handoff, preserving current callers, immutability and separate actual funds/Payout/merchant evidence. |
 | 5.0.0 | 2026-11-27 | Record the privacy shared-purpose staff list and original-request workflow in the accepted replacement. |
 | 4.0.0 | 2026-11-24 | Aligned automatic qualifying cold PIN and under-three-minute live-process return versus existing lock rules; preserved authority, caller and secret-cleanup guards and narrowed reminder-only limit wording. |

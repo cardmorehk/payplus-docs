@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 7.0.0
+version: 7.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `7.0.0` |
+| **Version** | `7.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -1716,7 +1716,7 @@ The user-facing title is `Account Information`. The MVP screen order is:
 2. account Action Required banner, hidden when empty;
 3. Profile Details;
 4. Contact Details;
-5. Identity Verification;
+5. 身份驗證(KYC)狀態 (Identity Verification);
 6. Account Management, with `Close Account` at the bottom.
 
 Profile Details show the editable nickname/display name and copyable CardMore User ID. The nickname/display name is not a login identifier. Contact Details show masked registered phone and email plus their verification states.
@@ -2075,6 +2075,10 @@ The notification record may preserve status and action-at-send snapshots for aud
 Dedicated deliberate Instruction notifications and their `Pay Now` caller are retired. Existing Notification Detail rules remain: authenticate and revalidate current owner state, permission, target and action before exposing an already owner-permitted action. No new continuation notification or direct notification-to-Checkout edge is introduced; retained Checkout actions follow Sections 5.12/5.20 and DOC-09.
 
 A stale, withdrawn, expired, ineligible, or unavailable notification target remains in Detail with the applicable current resolution or returns to an owner-approved source context. Notification content, delivery, reading/historical record metadata and stored status/action/quote snapshots do not establish current Checkout eligibility, payer authorization, Provider Confirmation, Payment, or payment result.
+
+G-C12 recipient selection and dispatch follow DOC-08 Section 11.11. A conditional-immediate Apply freezes the complete audience used by its count/detail/download/send; a criteria schedule evaluates once at its due basis; an uploaded list retains its validated deduplicated supplied accounts. Dispatch does not reapply the original audience predicate. This distinction does not waive current authenticated recipient access, consent/channel safety or the current domain-action check when Detail is opened.
+
+The existing typed Inbox/Detail/Read/preferences and installed-App compatibility must be evidenced before enabling a new template/target; missing or unsupported content is not an empty successful Inbox or a new account-message type. No second Inbox, new route, direct push-to-payment action, notification archive UI or new Figma frame is authorized.
 
 #### 5.19.5 `NOTIFICATION-SETTINGS` Screen
 
@@ -2529,6 +2533,14 @@ No numerical accessibility, performance, or usability threshold is established h
 | Implementation/UAT | Verify resolver outcomes, no duplicate active continuable Checkout, revalidation gates, protected return, sequential authorization/submission, allocation traceability, locking, pending safeguards, closure/expiry, and late-confirmation separation. | DOC-20 dependency; no implementation or UAT evidence claimed. |
 | Owner acceptance | Verify DOC-06C handoff facts, DOC-07 wording/disclosures, DOC-08 notification treatment, DOC-09 invariants, and DOC-17/DOC-18/DOC-19 technical mappings without changing this route boundary. | Required through later owning-document alignment, validation, and acceptance evidence. |
 
+#### 5.20.13 December 6 Checkout and Promotion Input Alignment
+
+Within the existing Checkout workspace, cheque selection shows the actual payee, a separately chosen mailing recipient (Payer suggested, or payee), that recipient's required postal address and any applicable payment remark/reference before authorization. These values join the existing immutable destination snapshot; the actual cheque number and bank execution remain Finance facts, not Payer-entered confirmation.
+
+Offer/Reward Detail and Checkout render the selected publication's actual trigger, calculation, eligibility, limitations and current result under DOC-13. All-card offers require an actual selected card/Leg; trusted classification metadata is necessary only for a restricted card condition. Show unsupported/pending composition without guessing a quote. Preserve current fee and current charge across ordinary → best automatic → one selected benefit; do not reconstruct the charge from principal plus remaining fee. The X04 source case yields remaining fee 9 and charge 0, not a new fee-first reorder.
+
+An issued coupon, direct discount code, automatic Card Offer and business-invite registration source remain distinct. Pending two-code/MGM coexistence and overwrite choices create no extra registration field, route or production entry. Existing caller, quote revalidation, original-operation recovery, own-zero one-Payment and Target/allocation commitment remain unchanged.
+
 ## 6. Route Completion Status
 
 | Route / Area | Status | Next Required Work |
@@ -2571,6 +2583,7 @@ No numerical accessibility, performance, or usability threshold is established h
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 7.1.0 | 2026-12-06 | Aligned existing Checkout cheque inputs, source-qualified promotions and G-C12 Detail/current-action entry while preserving all destination IDs and return rules. |
 | 7.0.0 | 2026-12-03 | Replaced blanket external reveal/non-consumption presentation with the distinct one-activation/display and evidenced-redemption contract; aligned claim-time quota, issue-time expiry, direct-code and designated-Leg/zero-charge Checkout presentation without adding routes or financial truth. |
 | 6.0.2 | 2026-11-27 | Clarify protected internal staff list, processing and prior assignment for the same privacy routes. |
 | 6.0.1 | 2026-11-25 | Clarified mandatory new-device verification without the cancelled routine Two-Step setting premise; preserved existing proof, assurance and cold/warm/caller controls. |

@@ -1,7 +1,7 @@
 ---
 document_id: DOC-13
 title: Promotion Engine, Coupon, Voucher, Referral & Membership Specification
-version: 3.0.0
+version: 4.0.0
 status: Founder Working Baseline
 owner: Growth / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Commercial Lead
   - Finance Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -52,12 +52,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-13` |
 | **Title** | Promotion Engine, Coupon, Voucher, Referral & Membership Specification |
-| **Version** | `3.0.0` |
+| **Version** | `4.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Growth / Product |
 | **Reviewers** | Product Lead<br>Commercial Lead<br>Finance Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Engineering Lead<br>Data Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Commercial Lead<br>Finance Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -113,7 +113,7 @@ DOC-13 does not own:
 | Checkout impact | Promotion impact must be calculated before payer authorization and included in the payment quote. |
 | Checkout continuation | Current promotion eligibility, quote, quota, budget and instrument facts must be revalidated before applicable funding submission under DOC-09. Deliberate pay-later Instruction and its feature-specific reservation behavior are retired. |
 | Card-linked offers | Selected tokenized payment-card reference or gateway-returned card metadata is preferred; BIN check is supplementary. |
-| Service-fee benefits | Service-fee rate changes, reductions, or waivers are calculated before absolute checkout amount discounts. |
+| Service-fee benefits | Use the approved stage-aware sequence: ordinary quote → best eligible automatic Card Offer per Leg → one selected benefit, carrying BOTH remaining fee and remaining charge. Fee-before-price shorthand applies only within an expressly approved stage; it never moves a later selected fee coupon ahead of an already applied automatic price discount. Sections 5.6/6.4 own composition and pending combinations. |
 | Spending rewards | Accumulated spend rewards track entitlement, not raw card usage. |
 | Issued rewards management | Reward instruments from different sources may appear together in DOC-06B `REWARDS-ROOT` under the confirmed label `My Rewards`, with independent source, instrument, role, program, campaign/offer/entitlement, and fulfilment dimensions preserved. This must not create a wallet, stored balance, transferable value, or cashout right. |
 | MGM and membership | Referral/MGM and membership/tier are separate qualification modules. |
@@ -304,6 +304,16 @@ Campaign participation period and claim deadline are separate from the Offer's p
 
 ---
 
+### 4.8 Non-Coupon Trigger, Calculation and Terms Dimensions
+
+The accepted non-coupon scope has three independent trigger meanings: (1) a Promotion whose selected card and other published conditions are verified; (2) a designated business Invitation code used in successful account creation, supported by the Registration owner's trusted original success basis; (3) a Discount code entered and verified in the current Checkout. Trigger is distinct from the four benefit calculations in Section 6.4, the three Coupon/Voucher delivery routes, and the existing General Promotion/Referral/Membership engine contexts. No coupon, entitlement, My Rewards item or merchant relationship is manufactured merely because a non-coupon quote exists.
+
+Sharing, opening a link, entering an unverified string, completing OTP or an incomplete registration does not establish business-invitation qualification. Missing trusted registration/card facts yields unverified, not eligible. Business Invitation versus MGM coexistence, two-code entry, retroactive recognition, slot/automatic position and stacking remain with Product/Registration/Referral/Promotion under the Open questions below; the prototype's temporary automatic-candidate placement is not adopted.
+
+Each Offer chooses one active calculation, its required units/parameters, minimum spend, eligible Bill/Rent/card scope, published version and effective period. Evaluate the selected Leg's original principal, never the whole Checkout or another card/history to satisfy its threshold. The twelve DOC-05 Bill Categories and independent DOC-06C Rent remain; unmapped prototype rental/merchant categories do not become payment categories. An actual selected card/Leg is always required. Where the Offer restricts card attributes, use trusted token/provider classification for those required attributes; BIN/display bank name is only a prefilter. All-card scope adds no classification restriction, so missing optional issuer/product metadata alone does not disqualify an otherwise verified selected card. No selected card is not eligible.
+
+Offer publication and reusable settings preserve exact effective terms and historical relationships under Section 4.6. A template may supply or update applicable terms only through a versioned, explicitly bounded owner-permitted change; propagation to existing publications/rights remains Open, not a live edit of old coupons/quotes/results. BEFORE creating a permitted code/distribution batch, choose targeted distribution OR public promotional code as a separate business dimension from the three G-C10 routes and the three non-coupon triggers. Preserve the selected distribution basis; where targeted recipients are actually known, preserve the trustworthy deduplicated actual recipient roster. A user-use rate requires that established issued-recipient denominator and observation scope. Public codes or an unproven roster show known counts/amounts plus the missing-denominator reason, never an invented issued-account list or 0%. This choice creates no route-3 issued instrument or new formula. DOC-22 owns the accepted three-entry/two-tab shared-draft workspace; DOC-07 owns expression and DOC-08 message templates, not eligibility or calculation.
+
 ## 5. Rule Families
 
 Rules should be grouped by purpose instead of placing every condition under generic "eligibility".
@@ -419,7 +429,7 @@ Payment amount
 -> final service fee
 ```
 
-Checkout amount discounts apply after service fee calculation unless the offer explicitly defines another approved order.
+Within an applicable approved stage, checkout-amount discounts follow that stage's service-fee calculation unless its terms define another approved order. This shorthand cannot reorder the cross-stage ordinary quote → best automatic Card Offer → one selected benefit sequence in Section 6.4; each stage consumes BOTH actual remaining fee and remaining charge.
 
 ### 5.5 Usage / Quota Rules
 
@@ -480,7 +490,7 @@ Options include:
 
 Recommended default:
 
-- service-fee rate, reduction, or waiver benefits apply before absolute checkout amount discounts;
+- within an approved benefit stage, apply its fee/price rules in the defined order; across stages first select/apply the best eligible automatic Card Offer, then apply the one self-selected benefit to BOTH the preceding remaining fee and remaining payer charge. Do not move a selected fee coupon ahead of an already applied automatic price discount or rebuild remaining charge as principal plus remaining fee; Section 6.4 defines the non-coupon composition;
 - only one payment-method-sensitive Card Offer may apply to each selected payment card or split-payment funding leg;
 - if more than one Card Offer is eligible for the same payment card or funding leg, CardMore must automatically apply the offer with the highest user value and display the applied offer and benefit;
 - highest user value means the highest approved quantified benefit for the current payment context; equal or non-directly-comparable values use a deterministic admin-configured priority until the final valuation method is specified;
@@ -594,7 +604,7 @@ Apply the eligible automatic Card Offer first, then calculate remaining service 
 
 | Benefit type | Permitted offset and example |
 | --- | --- |
-| Fixed service-fee discount | Offset only the eligible remaining fee. With principal HK$200 and post-Card-Offer fee HK$12, a HK$50 fee coupon applies HK$12; payer charge remains HK$200. |
+| Fixed service-fee discount | Offset only the eligible remaining fee and remaining payer charge: actual use is min(coupon amount, remaining fee, remaining charge). With principal HK$200 and post-Card-Offer fee HK$12/charge HK$212, a HK$50 fee coupon applies HK$12; charge remains HK$200. A prior price discount may leave charge below remaining fee; do not reconstruct it. |
 | Payment-amount discount | Offset the current amount permitted by the Offer, which may include principal. With the same HK$212 pre-coupon charge, HK$50 applies HK$50 and leaves HK$162. HK$250 applies at most HK$212 and leaves HK$0; HK$38 is not change. |
 
 Retain actual used amount/currency, original quote, applicable Checkout/Leg or Payment result, original operation and effective time. For CardMore's own coupons/direct codes this actual-used-amount scope is required. Merchant cost sharing is handled separately by Commercial; this does not select an accounting split, funding rail, tax treatment or partner reimbursement commitment.
@@ -620,6 +630,33 @@ When the whole Checkout charge is HK$0, preserve the same explicit final confirm
 Zero price or an unchecked quote alone is not confirmation. Once DOC-09 accepts the explicit original confirmation with the valid CardMore-borne benefit covering the required amount and all current gates, that same Leg is successfully confirmed and produces/returns its one Payment for its original obligation-funded principal; applicable Applications follow the existing rules. This is not Provider Confirmation, card charge, bank receipt, Settlement or Payout completion. Lock the committed Target/allocations and preserve the same destination/quote/support basis under DOC-09 even though no Provider Submission exists. Retry/reopen/late delivery returns the same result without another Payment, coupon use or company-benefit effect. Existing Bill/Rent, risk, Evidence, authorization and G1/G2 meaning remain; actual cash readiness/execution stays with DOC-10, and exact mechanisms/accounting/tax with their existing owners.
 
 ---
+
+### 6.4 Non-Coupon Four-Calculation Contract
+
+This accepted contract consumes the merged CF-0035 DESIGN Sections 1–4 numeric requirements, not its historical HTML/JS output or prototype settings. DOC-20 preserves the complete Set A–J, Case 01–20, D01–D07, six rate-boundary cases, six amount-threshold cases and X01–X09 reference corpus. Examples are HKD arithmetic acceptance inputs, not approved ordinary prices, enabled production rules or runtime test passes.
+
+For the SAME Leg and allocation/terms version retain original principal P, approved ordinary-fee amount/version, current remaining fee S_in and current remaining payer charge A_in. Each stage returns S_out, A_out and its separate actual fee-reduction/price-reduction contribution, qualification/reason and terms basis. The next stage consumes BOTH outputs. A price discount can reduce A while leaving S unchanged; P + S is not a safe reconstruction of A.
+
+| Calculation | Accepted input/qualification and result |
+| --- | --- |
+| Fixed actual service fee | With P at least the required minimum M, take K_fee. ONLY in an approved standalone or automatic stage, with no previous price discount AND A_in = P + S_in, may it replace the fee: S_out = K_fee; A_out = A_in − S_in + K_fee. Record the fee change; savings includes only a positive reduction. Otherwise keep the prior result and expose the unsupported combination, not a guessed clamp. A selected direct code overwriting an already applied automatic card fee remains Pending even when the money happens to match or there was no prior price discount; retain BOTH original outputs and no new effect. Higher fixed-fee publication/valuation remains Open. |
+| Fixed service-fee reduction | At P at least M, D_fee = min(K_cut, S_in, A_in); S_out = S_in − D_fee; A_out = A_in − D_fee. Excess is not change or transferable value. Below M keep the preceding result and the unmet reason. |
+| Specified tiered service-fee rate | Use the exact 0–4-tier contract below. Fee replacement is ONLY for an approved standalone/automatic stage and also requires no preceding price discount and A_in = P + S_in. Those numeric equalities do not authorize selected direct-code re-pricing after an applied automatic benefit: retain BOTH original outputs/Pending and do not replace its rate. |
+| Incremental payment-amount reduction | At P at least M, independently include each same-Offer increment I_j whose threshold H_j is reached (P at least H_j); thresholds strictly increase. D_nominal is the sum of hit increments; D_price = min(D_nominal, A_in); S_out = S_in; A_out = A_in − D_price. Below M and reaching M but no first threshold are different zero-discount reasons. No cross-card/history aggregation or unused balance follows. |
+
+Admin monetary/rate/threshold inputs are non-negative decimal values with at most two decimal places; invalid excess precision identifies the field rather than silently rounding/truncating. Enabled parameters are required; zero is not missing. P retains the Payment source's allowed precision and every intermediate value remains exact. Hidden/inactive calculation fields cannot affect validation or money. DOC-22 Section 18.11 owns the accepted applied-minimum/tier-editor transitions and DOC-20 Section 4.5 carries their independent acceptance; a generic confirmation cannot preserve stale rates/boundaries after an accepted reset. Formal maximum values, ordinary pricing and general currency/split rounding require their respective owners; prototype capacities are not adopted.
+
+Non-coupon limit input structure is accepted: global/per-person caps are non-negative integers, with 0 meaning no aggregate count cap; an optional every-N day/week/month/year cap uses positive integer N and non-negative integer K. Enabled limits require their needed values and trustworthy usage; missing/unknown is not zero or usable capacity. This fixes input meanings, not a production maximum, count period or recovery policy. The precise new non-coupon period/anchor/timezone, frequency K = 0 meaning, cross-version counting, protection and restoration remain Open; prototype 1970/Monday/Hong Kong-period choices are not adopted. Settled route-3 code-use 0/unlimited and its correction are unchanged.
+
+**Specified-rate calculation.** N is an integer from 0 to 4; M > 0 requires at least one tier. The first lower boundary is 0; with M > 0 its upper boundary is M, otherwise editable. Each interval [L_i,U_i) has width at least HK$0.01 and the next lower boundary inherits the prior upper boundary. Required R0 and enabled R_i are percentages (1.5 means 1.5%); the accepted mathematical corpus permits zero/equal/increasing/decreasing rates, rates above R0 and above 100%, without inventing a production limit or publish policy.
+
+- If P < M or N = 0, numeric mode T0 computes the whole-principal fee P × R0 / 100; tier/tail contributions are zero. M = 0/N = 0 is a valid whole-principal mode. P < M remains INELIGIBLE: a diagnostic T0 numeric output or floor difference cannot beat another eligible Card Offer or replace its actual quote.
+- Otherwise mode T1–T4 equals N. Each tier principal p_i = max(0,min(P,U_i) − L_i), tier fee f_i = p_i × R_i / 100; tail principal = max(0,P − U_last), tail fee uses R0. Whole-principal fee is zero in this mode, and all tier principals plus tail conserve P. At an upper boundary the preceding tier is full and the next added principal is zero.
+- Sum the exact whole/tier/tail fees to S_raw, then floor ONCE to whole HKD for this specified-rate calculator. Do not floor each segment, truncate intermediate decimals or use a four-decimal intermediate cutoff. Case 20 is 50 + 0 + 24.99995 + 30 = 104.99995 → 104. This floor is NOT ordinary-fee, full-Checkout, split-remainder or universal-currency rounding policy.
+
+**Stage-aware composition.** Start with the approved ordinary quote, select one best verified automatic Card Offer per Leg using the existing approved value/priority policy, then the single designated-Leg selected coupon OR direct code. An Invitation's unresolved placement is not a second self-selected slot. X04 preserves P = 100, ordinary fee 10, automatic price reduction 109: S_card = 10 but A = 1. A selected fee coupon of 10 applies only 1, giving S_out = 9/A_out = 0. X01 ordinary fee 196 → automatic fee reduction 30 → selected fee reduction 100 gives fee 66/charge 10,066. Never globally reorder the selected fee coupon to precede the automatic price stage.
+
+Quote/re-quote retains every stage, exact version and original operation; changed card/allocation/terms invalidates the old authorizable result. A quote, preview, failed/unverified input or another Leg's success does not consume actual usage. Actual positive/own-zero confirmation, CardMore actual own-benefit responsibility, one original Leg/Payment, committed scope and actual funds/Payout separation remain Sections 6.1–6.3/DOC-09–11. Non-coupon limit periods/counters/protection/refund restoration are separately pending; do not copy settled route-3 code restoration or the prototype's period K = 0, Hong Kong/1970/Monday or other defaults into production policy.
 
 ## 7. Examples
 
@@ -1059,10 +1096,10 @@ Exact technical realisation remains deferred under separate authority. This docu
 
 | Question ID | Question | Owner | Status |
 | --- | --- | --- | --- |
-| OQ-13-001 | Which promotion types are MVP versus launch-gated? | Product / Commercial | Open |
+| OQ-13-001 | Three Coupon/Voucher routes and the non-coupon trigger/calculation requirements in Sections 4.8/6.4 are accepted. Which other promotion types and actual integrations are enabled at launch? | Product / Commercial | Partially open; accepted scoped requirements are not reopened |
 | OQ-13-002 | Which approved exceptions, equal-value tie-breaks, or non-monetary valuation methods may vary from the confirmed one-best-Card-Offer plus one checkout coupon/voucher/discount default? | Product / Finance / Risk | Open |
 | OQ-13-003 | Which card metadata fields will PSP/acquirer/gateway return for tokenized card eligibility? | Payments / Engineering / Security | Open |
-| OQ-13-004 | What normal service fee rates, special rates, fee reductions, and waivers are approved? | Commercial / Finance | Open |
+| OQ-13-004 | What approved ordinary pricing/source, general currency/split rounding and production values apply? Section 6.4's four mathematical branches and specified-rate final floor are accepted, not an ordinary-price selection or permission to overwrite an already applied card fee. | Commercial / Finance / Payment | Open for those remaining inputs, not the accepted calculation contract |
 | OQ-13-005 | What campaign budget and approval workflow is required? | Commercial / Finance / Project Owner | Open |
 | OQ-13-006 | Which external voucher partners and fulfilment methods are operationally ready for launch activation? External vouchers are a launch-supported reward type. | Product / Commercial / Operations / Engineering | Open; launch capability confirmed |
 | OQ-13-007 | Is Asia Miles auto-credit through API available, or will fulfilment start with manual/batch reconciliation? | Product / Partnerships / Engineering | Open |
@@ -1077,6 +1114,11 @@ Exact technical realisation remains deferred under separate authority. This docu
 | OQ-13-016 | What aggregation, de-identification, report approval, and partner-contract controls are required before campaign performance data is shared externally? | Growth / Privacy / Legal | Open |
 | OQ-13-017 | When a reward is held, does expiry continue, pause, extend, or lead to reversal, and what user notice and admin authority apply? | Product / Growth / Risk / Operations | Open |
 | OQ-13-018 | Resolved for CardMore's own accepted coupon/discount: CardMore bears actual applied discount; valid company-supported benefit and actual payer-charge/own-zero confirmation support the same original Leg's one Payment under DOC-09. Trace company responsibility separately from principal, fee and card charge; no unused-face-value balance or second Payment. Other sponsored benefits retain their accepted terms. | DOC-13 / DOC-02 for benefit/cost; DOC-09 for confirmation; DOC-10 for funds/readiness | Decided by current Founder instruction; actual available-funds/Settlement/bank evidence and exact mechanisms/accounting-tax remain existing execution controls, not a who-pays Open |
+| OQ-13-019 | Business Invitation/MGM coexistence, trustworthy registration input, code entry/retroactive recognition and benefit placement/stacking. | Product / Registration / Referral / Promotion | Open; designated-code successful-registration qualification itself is accepted |
+| OQ-13-020 | Higher fixed-fee publication/valuation and direct-code replacement of existing automatic card fee/rate. | Product / Commercial / Finance / Payment | Open; do not enable unsupported composition |
+| OQ-13-021 | New non-coupon counting/effect timing, period/epoch/timezone, frequency-K-zero meaning, cross-version continuity, pre-protection and refund/restoration; accepted global/per-person non-negative caps/0-unlimited and optional N-positive/K-non-negative input shapes are not reopened. | Product / Promotion / Payment | Open for those remaining semantics; trustworthy usage required under enabled limits; settled Coupon route-3 use/restoration unchanged |
+| OQ-13-022 | Formal language requirements/fallback, media/external-link policy, genuine input maxima and the undefined legacy inline setting. | Content / Privacy / Admin / original field owner | Open; prototype three-title/2 MiB/code-format defaults are not adopted |
+| OQ-13-023 | Exact versioned propagation scope for template changes and remaining merchant/activity management beyond accepted capabilities; final G-T03d wording. | Product / Promotion / Content / Admin | Open; preserve prior effective terms and separate source meanings |
 
 ---
 
@@ -1113,6 +1155,7 @@ This document should remain a compact promotion engine specification. It should 
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.0.0 | 2026-12-06 | Added accepted non-coupon trigger/calculation and exact stage-aware monetary contracts, source-qualified publication/history and explicit remaining choices; retained published G-C10 own-cost, issue/activation, zero-one-Payment and refund boundaries without adopting prototype defaults or technical candidates. |
 | 3.0.0 | 2026-12-03 | Implemented the Founder-authorized three routes, formal-issue quota, original external opening, designated-Leg actual discounts and specified refunds; latest Founder instruction fixes CardMore-own actual-discount responsibility and same-Leg supported Payment basis while retaining actual funds/provider/bank and mechanism/accounting controls. |
 | 2.1.0 | 2026-11-17 | Qualified the independently retained public-promotion/detail and placement-control contract as having no adopted current Splash caller or coding-handoff obligation; preserved source truth, existing controls and histories without global retirement, relocation or a replacement entry. |
 | 2.0.0 | 2026-11-16 | Retired Instruction-specific quote reservation/expiry and related dependency while preserving current Checkout quote revalidation, benefit truth and fresh authorization. |

@@ -1,7 +1,7 @@
 ---
 document_id: DOC-18
 title: Data Model, Transaction State, Audit Event & Reporting Specification
-version: 3.2.0
+version: 3.3.0
 status: Draft
 owner: Engineering / Data
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Engineering Lead
   - Data Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-18` |
 | **Title** | Data Model, Transaction State, Audit Event & Reporting Specification |
-| **Version** | `3.2.0` |
+| **Version** | `3.3.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Data |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Data Lead<br>Privacy Lead<br>Security Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Data Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-23 Engineering Core<br>DOC-24 Payment Confirmation & Financial-Effect Integrity Engineering Spec<br>DOC-25 Settlement, Payout & Reconciliation Integrity Engineering Spec |
 
@@ -361,6 +361,23 @@ DOC-13 Sections 4.5 to 4.7, 5.5, 6, 8.7 to 8.8, 10 and 11 supply the accepted G-
 
 Promotion is authoritative only for its own rules, operations, quota/coupon/code and actual benefit; Payment confirms only its own quote/authorization/financial or permitted zero-charge result. Handoffs preserve original evidence, uncertainty, safe retry and reconciliation under DOC-16 without promoting external observation, App action or staff report to authority. Merchant sharing/reporting remains subject to DOC-15 and applicable commercial/legal approval. Source-handoff candidate table/field names remain separately authorized future design, not DOC-18 approval. `GC10-01` to `GC10-28` in DOC-20 and DOC-06D map later evidence, not implementation or readiness.
 
+### 4.10 December 6 Material Recording and Explainability
+
+Each following settled fact is material and must be remembered/explainable under its named primary owner, not merely listed as a topic. This is a business contract, not a required table/field/event/identifier/actor registry or retention implementation.
+
+| Material fact | What CardMore must distinguish and explain | Owner |
+| --- | --- | --- |
+| Ordinary work and manual SYSTEM-status exception | Actual named actor, current permitted purpose/scope, action/time/reason, before/after/result and original evidence; ordinary one-Finance execution versus the specified exceptional two-DIFFERENT-person authorization, preserving both actual identities and permitted options. Role switching cannot supply the second person. | DOC-10/22 policy; DOC-15 purpose; DOC-19 enforcement |
+| Original receipt and effective execution | Preserve EACH item's SAME original APPLICABLE funding/readiness basis: actual card-funded receipt-confirmation items/evidence where applicable; original source-qualified actual company-funds/readiness for its CardMore-supported component, including own-zero without a fictional incoming Gateway receipt. Explain both effective-file issue and final controlled handoff rechecks, current item gates/version, blocking reasons and reservation/submission/unknown/requery/result independently. Required missing real funds still blocks; cost responsibility alone is not cash. No re-created receipt confirmation or financial effect. | DOC-10; DOC-17 external evidence |
+| File preview/confirmation and corrections | Actual upload source/staff/location/format and mapping version, source original/leading zero/zero, immutable preview basis/confirmed version, row grouping/net, bank total counted once, correction/supersession and item partial/unknown/retry results. A corrected file does not erase or duplicate prior financial facts. | DOC-10/17/22 |
+| Cheque and delivery | Authorized actual payee, separately chosen mailing recipient/address/remark, original destination snapshot, actual bank account/cheque number/currency/amount, issuance, mailing, clearing/debit and recipient-arrival evidence as distinct facts; replacement links actual void/cannot-clear proof. | DOC-09/10 |
+| Staff access and permission | Named staff and effective role/purpose/action/field scope/version, bounded Management grant/revoke, structured ID-number reveal/remask and actual queries/exports/results. CS view and Marketing three-column list use are different purposes; historic privacy assignment is not current access. Do not copy protected raw data into ordinary audit logs. | DOC-15/19/22 |
+| G-C12 selection and dispatch | Definition/source version, evaluation time/read basis/completeness, exact immediate/due/upload audience/count/detail/download, ready/frozen relationship, original attempt and same-user/cycle/cross-rule dedupe basis, current dispatch safety/skips, independent claim versus actual channel/Inbox effect and original-operation recovery. Unknown/in-flight is not proved no effect. | DOC-08; DOC-17 source/provider handoff |
+| Promotion calculation and publication | Exact selected source/publication/trigger, per-Leg principal/current fee/current charge, eligible versus ineligible or pending decision, four-method inputs/outputs, actual company discount versus unused face value, original terms/usage basis and permitted corrections. Non-coupon pending counter/restoration policy cannot inherit G-C10 automatically. | DOC-13/09/11 |
+| Staff Analytics | Metric and row grain, owner-qualified eligibility/history/date/currency, numerator and denominator/cohort/maturity, source identity/version/coverage/as-of/last success/failure/backfill and transformation, current/provisional/estimated/missing/unclassified distinction and purpose-bounded drilldown. No source gap becomes zero or a fabricated financial fact. | DOC-02/17/21/22 |
+
+The six staff families and Marketing levels are domain-owned actors/permissions, not authority for a generic actor registry. G-C12 candidate physical tables/APIs/Workers and CF-0035 technical examples remain candidates. These obligations neither prescribe their storage nor prove runtime effectiveness.
+
 ## 5. Relationships, business time, current effectiveness, material change, supersession, and non-rewrite
 
 ### 5.1 Relationship rule
@@ -561,6 +578,8 @@ Reporting and analytics must remain traceable to owner-defined facts and preserv
 
 An aggregate, dashboard, report, metric, or analytic inference is not automatically an authoritative domain fact and must not silently drive an owner consequence.
 
+DOC-02 Section 17.1 now supplies the adopted staff Analytics definitions and three rates; DOC-22 owns the scoped staff views and DOC-17/21 consume source/freshness evidence. Their requirements do not redefine Payer Statistics or approve CAC/CRM/Analytics CSV. Preserve original confirmed financial facts, effective-period adjustments, source-specific coverage and missing-denominator limitations; read-only external sources cannot become authority over Payment or bank truth.
+
 ### 9.3 AI and model-use boundaries
 
 DOC-18 may state the business evidence and explainability obligations for a separately approved AI-assisted or model-supported use. It does not approve any model, feature, input, output, training use, automated decision, external activation, marketing use, credit use, insurance use, partner sharing, or production deployment.
@@ -708,6 +727,7 @@ No open dependency authorizes DOC-18 to infer missing owner truth or technical d
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.3.0 | 2026-12-06 | Canonical Writer | Added December 6 owner-backed Finance, staff, audience, promotion and Analytics explainability without selecting technical representation. |
 | 3.2.0 | 2026-12-03 | Canonical Writer | Added business-only Coupon/Voucher publication/settings, code-stock/handover, issue-time quota/date, activation/redemption, actual-benefit, zero-charge and refund/reporting lineage, preserving source authority, protected values and separately gated technical representation. |
 | 3.1.0 | 2026-11-24 | Canonical Writer | Synchronized current Pay-only limit and non-double-counted G2 recording inputs while preserving historical C1 Save rejections and then-effective basis; no representation, schema, event or storage choice. |
 | 3.0.0 | 2026-11-16 | Product Documentation Team | Recorded accepted C1 configuration history, retired Instruction producer, separate Evidence exception/approval and CS/fee/manual-bank-evidence meaning without selecting technical representation or rewriting history. |

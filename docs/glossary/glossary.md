@@ -5,7 +5,7 @@ Status: Working alignment reference
 
 Owner: Product / Documentation Owner
 
-Last updated: 2026-12-03
+Last updated: 2026-12-06
 Classification: Internal
 
 This glossary defines approved CardMore terminology. It does not replace the owning documents. When a definition changes, update the primary owner first and then this glossary.
@@ -45,6 +45,7 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Materialization | Demand-driven creation of a formal Payment Obligation from an eligible projected period or another approved business trigger. | DOC-09 |
 | Payment Obligation | The authoritative materialized payable aggregate that owns Due Amount, Effective Coverage, Outstanding Amount, payable capacity, and active reservations. | DOC-09 |
 | Checkout Workspace | The execution workspace for one payment intent scoped to exactly one Bill/Rent Payable Basis and its effective payee relationship. | DOC-09 |
+| Checkout Application Reference | CardMore's stable reference to the original Checkout Workspace, shown as 交租申請號 for Rent or 交費申請號 for Bill. Split funding, continuation, retry and late results retain that Checkout reference. | DOC-09 Section 17.1 |
 | Checkout Target | The total obligation-applicable amount selected for one Checkout Workspace. It becomes immutable when the first Provider Submission is initiated or the first eligible original CardMore-supported zero confirmation becomes effective; the same existing Target/allocations and destination basis are committed. | DOC-09 |
 | Obligation Allocation | The Checkout-owned allocation of Checkout Target value across one or more Payment Obligations from the same Payable Basis. | DOC-09 |
 | Payable-Capacity Reservation | The Payment Obligation-owned reservation representing the unconfirmed portion of an associated Obligation Allocation. Funding Legs do not own duplicate reservations. | DOC-09 |
@@ -59,9 +60,10 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Funding Leg | One separately authorized funding component within a Checkout Workspace. Each successfully confirmed Funding Leg produces exactly one Payment. | DOC-09 |
 | Payment Attempt | One execution attempt for a Funding Leg. A Funding Leg may have multiple attempts, but failed or unconfirmed attempts produce no Payment. | DOC-09 |
 | Provider Submission | The provider-neutral boundary at which a Payment Attempt is initiated toward a provider and the Checkout Target and Obligation Allocations become locked. Eligible own-zero confirmation separately locks them without a fictional provider submission. | DOC-09 |
+| Provider Submission Transaction Reference | CardMore's 交易編號 for each actual Provider Submission. Replays of the same Submission retain it. A genuinely new Submission has its own reference and applicable fresh authorization. Retain any actual Gateway merchant-reference echo and its separate native identifier under the selected contract. | DOC-09 Sections 17.1–17.2 / DOC-17 Section 6.3 |
 | Provider Confirmation Event | Provider evidence evaluated under CardMore confirmation policy. Acceptance confirms the Funding Leg and produces one Payment; provider-specific mechanics remain with DOC-17. | DOC-09 / DOC-17 |
 | Split-Card Payment | One obligation payment funded through sequential authorization of multiple card funding legs, subject to an MVP maximum of 6 cards. | DOC-09 |
-| Payment Quote | The current calculated payment amount, fee, promotion effect, and payable total requiring payer review before authorization. | DOC-09 / DOC-13 |
+| Payment Quote | Current payer-reviewed calculation for the same Leg and applicable version, with original principal, ordinary fee, actual benefit and resulting card charge separate. Ordinary pricing, best eligible automatic benefit and at most one permitted selected benefit run in that order. Each later stage consumes both remaining fee and remaining payer charge. | DOC-09 Section 17.4 / DOC-13 Sections 5.6, 6.4 |
 | Effective Financial Adjustment | A separate downstream financial fact whose effective obligation-attributed amount reduces previously applied obligation coverage without modifying the original Payment or Payment Application. | DOC-11 / DOC-09 |
 | Effective Coverage | The derived portion of a Payment Obligation's Due Amount that remains covered by confirmed Payment Applications after effective coverage-reducing adjustments. | DOC-09 |
 | Outstanding Amount | The Payment Obligation's derived unpaid amount: Due Amount minus Effective Coverage. | DOC-09 |
@@ -69,7 +71,8 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Destination Snapshot | An immutable context-specific copy of approved destination information selected or entered for an obligation, Checkout, Payment, or Payout. Later source changes must not mutate it. | DOC-09 / DOC-10 / DOC-15 / DOC-18 |
 | Effective Payout Destination Snapshot | The authorization-time destination snapshot frozen for a Checkout and referenced by each resulting Payment. Later Bill/Rent, payee-profile, or payout-configuration changes must not silently mutate it. | DOC-09 / DOC-10 / DOC-18 |
 | Payout | CardMore's transfer of settlement-ready funds to the designated economic Payee's receiving destination. It remains distinct from Payment, Refund, case and reconciliation truth. | DOC-10 |
-| Payout Rail | The operational method used for payout. FPS, cheque, and EPS are accepted Hong Kong rails, subject to operating-bank support and enablement. | DOC-10 |
+| Payout Rail | The operational method used for Payout. FPS, cheque and EPS remain recognized Hong Kong rails subject to availability and enablement. MVP uses files and portal work with one company bank and multiple supported Gateways, including authorized physical cheques where available. | DOC-10 Sections 7, 7.1, 10.2 / DOC-17 Section 6.3 |
+| Cheque Authorization Snapshot | Authorized actual cheque payee, separately chosen postal recipient and their address, and applicable payment remark/reference. Issue and mailing are recorded separately from actual bank clearance/debit and authoritative recipient arrival. | DOC-09 Section 13 / DOC-10 Section 7.1 |
 | Reconciliation | Matching payment, settlement, payout, bank, batch/API, return, and exception records to confirm financial completeness and identify differences. | DOC-10 |
 
 ## Technical Architecture Terms
@@ -134,6 +137,7 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Notification Event | A stable configurable communication trigger linked to a system or domain event. It does not replace the source event or domain status. | DOC-08 |
 | Notification Message | One recipient-specific communication/Inbox record created from a notification event. | DOC-08 / DOC-18 |
 | Notification Batch | Optional grouping for campaign, scheduled, manual, support, or other approved multi-message activity. | DOC-08 / DOC-18 / DOC-22 |
+| G-C12 Formal Audience | Complete membership frozen from immediate Apply, due-time criteria evaluation or a valid supplied list. Dispatch consumes that membership and independently checks current authorization, consent and channel safety. A complete zero audience and incomplete or unreliable evaluation carry different facts. | DOC-08 Section 11.11 |
 | Notification Category | Inbox presentation grouping: `System`, `Service`, `Transaction`, or `Promotion`. It is not a lifecycle status. | DOC-08 |
 | Inbox Presentation State | Recipient-specific `Unread`, `Read`, or `Archived` state. It does not change the owning domain object or resolve Action Required. | DOC-06B / DOC-08 |
 | Notification Inbox | `NOTIFICATION-INBOX`, the default child screen under `NOTIFICATION-ROOT` for searching, filtering and reading permitted notification records. The adopted MVP has no Inbox Archive/Restore affordance or Archived filter; retained historical metadata is not deleted by this UI boundary. | DOC-06B / DOC-08 |
@@ -157,6 +161,8 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Code-use Count | Configured finite uses or 0/unlimited code uses, still constrained by current period, eligibility, stock and other capacity; not a monetary partial-use balance. | DOC-13 |
 | External Coupon Activation | Route-1 deliberate confirmed consumption of one opening opportunity under its original display deadline. Activation/display-end facts do not prove merchant redemption or create another expiry policy. | DOC-13 / DOC-06B |
 | Actual Benefit Application | Owner-confirmed actual promotion effect linked to exact published terms, quote and original operation/Leg/result. CardMore bears its own actual applied discount, not unused face value; valid own benefit plus genuine positive-card result or eligible explicit original own-zero confirmation supplies DOC-09's same-Leg one-Payment basis. It is not a Payment Application or bank-funds proof. | DOC-13 / DOC-02 / DOC-09 |
+| Non-Coupon Benefit Trigger | Verified conditions for the selected card, trusted successful account creation using a designated business Invitation code, or a verified Discount code entered in the current Checkout. Each selects eligibility independently of the four calculation methods and existing Coupon/Voucher routes. | DOC-13 Section 4.8 |
+| Promotion Batch Distribution | Targeted distribution or public promotional code, chosen before creating a permitted batch. A use rate requires a trustworthy deduplicated actual issued-recipient roster and observation scope. A public or unproven roster can support known counts and amounts with a missing-denominator explanation. | DOC-13 Section 4.8 / DOC-22 Section 18.5 |
 | Principal-covering Benefit | A permitted payment-amount discount that offsets original principal without reducing that obligation principal. CardMore bears the actual amount of its own accepted benefit; original principal/fee/discount/actual card charge remain distinct. DOC-09 recognises one same-Leg Payment and principal-only Applications from the valid then-effective benefit and accepted positive-card or original own-zero result. Actual available funds/Settlement/Payout remain separately evidenced under DOC-10, not an unresolved own-benefit cost-bearer question; no rail/accounting or unprovided merchant liability is implied. | DOC-13 / DOC-02 / DOC-09 / DOC-10 |
 | My Rewards | `REWARDS-ROOT`, the route managing issued reward instruments through Active and History views. | DOC-06B |
 | Referral Program | CardMore's existing-user-to-new-user invitation program. Every eligible user may share a reusable user-linked code/link; campaign conditions govern qualification and reward. | DOC-13 / DOC-06B |
@@ -187,7 +193,7 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 | Authentication Occurrence / Correlation ID | The unique event and flow references used to trace one authentication occurrence and related operations without exposing credentials or sensitive values. | DOC-18 |
 | Nickname / Display Name | Optional editable account-profile text used for user-facing recognition. It is not a login identifier and does not change an authentication method. | DOC-06B / DOC-15 |
 | Masked Display | A permitted projection that conceals sensitive values while retaining enough context for recognition. | DOC-15 |
-| Sensitive Reveal | Temporary display of an approved masked sensitive value after payment passcode or approved reauthentication. Prohibited fields remain unavailable. | DOC-15 / DOC-19 |
+| Sensitive Reveal | Temporary display of an approved masked value under the applicable owner control. Consumer paths use applicable payment passcode or approved reauthentication. In an approved Customer Service identity lookup, the structured ID number starts masked and the permitted eye action is named, scoped and audited, with remasking. Prohibited fields remain unavailable. | DOC-15 Section 7.1 / DOC-19 / DOC-22 Sections 4–6 |
 | Material Sensitive Change | A change to existing identity, contact, security, credential, or approved destination data requiring payment passcode or approved reauthentication before route-specific controls. First-time identity verification during Account Activation is not treated as a change to an existing identity record. | DOC-15 / DOC-19 |
 | Ordinary Document Access | Permitted evidence, invoice, receipt, statement, or payment-proof view/download within an authenticated approved-purpose context. It does not require an extra prompt solely because the file is opened or downloaded. | DOC-15 |
 | Route | A navigable product destination or deep-link target. | DOC-06B |

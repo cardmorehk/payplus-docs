@@ -1,7 +1,7 @@
 ---
 document_id: DOC-20
 title: Testing, UAT & Go-Live Checklist
-version: 2.1.0
+version: 2.2.0
 status: Founder Working Baseline
 owner: QA / Product / Operations
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -41,12 +41,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-20` |
 | **Title** | Testing, UAT & Go-Live Checklist |
-| **Version** | `2.1.0` |
+| **Version** | `2.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | QA / Product / Operations |
 | **Reviewers** | Product Lead<br>QA Lead<br>Engineering Lead<br>Compliance Lead<br>Security Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation, Chargeback & Case<br>DOC-12 Bill Category, Document AI, OCR & Payee Verification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Risk Control<br>DOC-15 Privacy, Data Protection, Record & Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -149,6 +149,347 @@ The Founder-authorized source is `CardMore-G-C10-Coupon-Voucher-Handoff.md`, SHA
 
 Later evidence must identify actual App/Admin actions, authoritative backend responses and original-record queries; include normal, negative, cancellation, concurrency, expiry, stale/foreign, interruption, unknown, late and duplicate branches independently where applicable. Builds, mock data or HTTP success cannot substitute for real credential display/native behavior, merchant compatibility or financial confirmation. Record unimplemented/unverified branches honestly. Retain other accepted reward, referral, split, security and privacy cases; a new G-C10 qualifier is not deletion of non-G-C10 policy. CardMore bearing its own actual discount and the same-Leg supported-principal confirmation are settled current requirements, not an unanswered funding-owner test. Actual source-qualified funds/Settlement/bank execution, exact mechanisms and accounting-tax evidence remain controls with their existing owners. Do not fake that evidence, create duplicate subsidy Payments, suppress genuine Payments or count fee/non-obligation/unused-face-value as principal.
 
+### 4.2 December 6 Accepted Source and Preservation Contract
+
+The Founder-authorized actual documentation synchronisation adopts the settled items of the M0–M8 change register, not the entire v0.7 PRD or unselected options. It does not change the original M0–M8 order or assert implementation, provider/bank behavior or native-App results. Preserve all 493 R7 legacy acceptance identities, their original homes/order and independently applicable branches (484 current, 7 historical, 2 provider-deferred), plus all 28 published GC10-01–28. S27-AC46 remains its original historical Public Entrance placement acceptance, excluded from active build/tests; it is not staff-policy authority. The new bounded grant creates no generic policy discretion; S27-AC03 keeps its actual configured staff-permission/fixed-gate meaning.
+
+| Source | SHA-256 / scope |
+| --- | --- |
+| M0–M8 change register, December 5 / Founder current December 6 instruction | `885001f2fc912b6c3ff28f0a9d9eaf24451fcbe578d975615f512b0a8fbdf060`; accepted versus pending versus evidence classification |
+| G-C10 handoff | `029eb33673310a8d9912b91e32a419b72b03dfbe4a57cb49d55cac55644fa067`; already published with later settled own-company actual discount/zero same-Leg one-Payment/Target commitment |
+| G-C12 R6 | `9e8b083c174524f6cd4eb811a9d9e3c6c0d194b8f56c42b3b110a188cb8648dd`; 22 conditions, six menus, all 64 acceptance/example identities below |
+| OPS-32–35 decision | `4d83a631145f7335b8358452aa2417cc88c70996729d7f8e3f4ef09a9096bac5`; named staff, role/purpose and scoped list/query/action controls |
+| FIN-13/19/21/25/28/32 decision | `476e21b16a69f0ef6909ab9bca5710c36ed112bf2b4681bd75f2f1604c423a8f`; file/bank/receipt/cheque truth and original-operation work |
+| CF-0035 DESIGN merged Section 4 | `72fe418c4b87b711b40a548c9ec3daebcea90f9a6e84d0671cf4668f179839fe`; accepted trigger/formula/numeric corpus; Section 7 physical candidates and Section 8 unselected choices remain separate |
+
+Source identities below are qualified by their source family: G-C12 AC01 is not a replacement for a similarly numbered existing AC. Each compound alternative is an independent evidence obligation; these tables do not claim that tests ran. DOC-08/13 own business rules, DOC-06D owns UX mapping and applicable domain owners remain authoritative. Candidate API paths/HTTP codes/header/table/Worker/state spellings in source scenarios require the behavioral result without selecting that physical design.
+
+### 4.3 Finance, Staff, Operations and Analytics Acceptance
+
+| Acceptance anchor | Setup / positive evidence | Negative and independent controls retained | Primary owners / source |
+| --- | --- | --- | --- |
+| DS-F01 | One named authorized Finance person completes ordinary eligible receipt confirmation, reconciliation, batch/file/bank/result work. | No invented Maker/Approver/Processor personnel split. Existing identity-reset and specified funds exceptions still require their own distinct-human controls. | DOC-10/22; F-C02 |
+| DS-F02 | The specified manual money/real-receipt SYSTEM-status exception identifies all affected items, reason, original evidence, before/after, permitted options and two DIFFERENT named people. | The same person switching roles/accounts cannot satisfy it. Generic normal evidence-backed handling does not automatically require two people; manual status cannot fabricate receipt/execution. | DOC-10/19/22; F-C01 |
+| DS-F03 | At effective bank-file issue AND later final CardMore-controlled handoff/execution, requery EACH item's SAME original APPLICABLE real-card receipt confirmation or CardMore-supported actual-funds/readiness basis under DOC-10 Sections 5/9.2, with current amount/destination/date/holds/reservation/version. A valid own-zero Leg can proceed on evidenced original company funds without an invented incoming card receipt. | Missing/disputed/stale/invalid required applicable basis or an ineligible item blocks the related batch. Independently test missing real company funds still blocks own-zero, while an actual card-funded component still requires its original real receipt. Cost/benefit is not cash; early download is not final recheck. No extra confirmation/Payment/effect/fake PSP receipt or unproved external old-file blocking. | DOC-10; F-C03 |
+| DS-F04 | Saved mapping binds successful staff/upload location/source/format; original leading zeros, real zero, mapping/version and full preview are inspectable before confirmation. | Missing is not zero. Confirm uses immutable preview/source/mapping; changed input needs new preview/version. Grouping/net/bank total once, correction lineage and duplicate/partial/unknown/requery/retry preserve original financial facts. | DOC-10/17/18/22; FIN-19/21/25/28 |
+| DS-F05 | Checkout exposes per-Checkout versus each Submission/provider-native/echo references separately, retaining exact actual available evidence and each item's status. | Missing echo/format/T+ origin/tolerance is unverified, not a made-up accepted reference, deadline, successful bank result or blind resubmission. Multiple Gateway settlement files and one working bank do not imply automatic bank APIs. | DOC-09/10/17; FIN-13/19/21 |
+| DS-F06 | Before cheque authorization review actual payee, separate chosen mail recipient/address and applicable remark/reference; freeze original snapshot. Finance records actual bank account/cheque number/currency/amount and actual clearance/debit. | Source/mail-recipient edit cannot change cheque payee/snapshot. Mailing is not arrival; issuance alone is not Payout completion. Replacement requires actual original void/cannot-clear evidence, not another live cheque. | DOC-09/10/22; FIN-32 |
+| DS-F07 | A reversible 需退款跟進 tag identifies actual handler/reason/follow-up without altering Refund/payment/bank facts. G-C10 actual-charge refund and original company-support correction occur once. | Tag is not refund authorization, cash return or a completion deadline. Preserve original Payments and non-coupon restoration as separately pending. | DOC-11/18/22; FIN-25 |
+| DS-O01 | Six families with Marketing Junior/Senior levels and named multi-role staff; a currently authorized Management person grants/revokes only delegated scope with before/after/result audit. | No new hierarchy or blanket highest-capability policy control. Historical S27-AC46 is Public Entrance placement, not staff authority, and remains non-current. Existing explicit dual-human controls cannot be met by one multi-role person. | DOC-22/19; OPS preamble / OPS-34; OPS-35 audit |
+| DS-O02 | Purpose-authorized CS directly queries full email/phone and available permitted ID copy/image; ID number starts masked and eye reveal/remask is scoped/audited. | Existing Ops KYC/Risk Compliance purpose/necessary fields stay. Consumer Account Profile masks, public PNG limits, credentials, privacy Copy proofs and receipt-recipient controls remain. Viewing does not grant bulk ID export or a new factor. | DOC-15/19/22; OPS-32 |
+| DS-O03 | Junior/Senior can perform allowed draft/preview/test and provided list work; only authorized Senior formally publishes/sends/bulk-issues. Marketing target download contains EXACTLY user ID/email/phone. | CS+Marketing Senior does not add ID copy/number/bank/credential columns; wrong purpose, withdrawn authority, unapproved recipient field and test-to-customer effect fail. Analytics CSV remains unselected. | DOC-15/22; OPS-34/35 |
+| DS-O04 | Privacy access follows current shared-purpose list/read/action authority and records actual handler/time/reason. Current KYC/document/source labels consume their existing owner facts. | Historical assignments are history, not permission. No assignment rollback, new staff grade, reset bypass or conversion of document 已核對 into money 已收款/已出賬/recipient arrival. | DOC-15/22; register labels; published G27 |
+| DS-A01 | Every summary/chart/table/detail shares applied period/timezone/currency/grain/source/filters; confirmed Payment rows, Checkout-deduplicated progress, payers and original-principal TPV remain distinct. | Refund/correction uses effective period and preserves originals. Missing/partial/stale/unclassified is not zero; no invented accounting recognition, source match, cost or denominator. Consumer S24 meaning is unchanged. | DOC-02 Section 17.1; DOC-22 |
+| DS-A02 | Monthly usage uses unique month payers / anyone eligible at ANY point in the same month; new-user rate uses same fully observed registration-month cohort with 30 days from REGISTRATION INSTANT; return uses both-month payers / prior-month payers. | Month-end current flag, G-C12 day0, immature cohort padding and completed-looking unfinished-month rate fail. Zero denominator=N/A; absent temporal source blocks only that affected ratio and exposes reason. | DOC-02; register Analytics/v0.7 Sections 4–6 |
+| DS-A03 | Top overview TPV/confirmed-Payment ROW count/service-fee revenue/source-backed ad spend; trends TPV/count/fee; source-qualified Campaign use/issuance and permitted drilldowns. Authorized external sources retain their own grain/coverage/as-of/last success and daily independent updates when supplied. | Failed refresh shows retained last success/coverage. No fabricated first/return/source mapping; no unauthorized joins or assumption of CAC/CRM/Analytics CSV/G-T03d choices. Read-only/backfill never edits original financial truth. | DOC-02/17/18/21/22 |
+
+| Acceptance anchor | Setup / positive evidence | Negative and independent controls retained | Primary owners / source |
+| --- | --- | --- | --- |
+| DS-G01 | BEFORE a permitted batch is created, separately choose targeted distribution or public promotional code, independent of G-C10 route/non-coupon trigger; retain its basis and actual trustworthy deduplicated target roster where applicable. | Test both modes; no creation relying only on a route selector or later inferred mode. Public/missing-roster results keep known counts/amounts and missing-denominator reason, not invented accounts/0%. No route-3 issued instrument, quota change or new formula. | DOC-13 Section 4.8; DOC-22 Section 18.5; register M7 |
+
+#### FIN Source Section 7 and Cheque Section 8 Scenario Preservation
+
+| Acceptance anchor / source scenario | Required evidence and independent negative branch |
+| --- | --- |
+| DS-F08 / two Gateway formats | Two column orders/real samples; same staff/location/source/format recalls SUCCESSFUL mapping, changed staff/source/format does not borrow another mapping. Explicit Next and same immutable preview confirmation. |
+| DS-F09 / receipt/discrepancy | Original bank line expands supported Gateway batches/actual Payments/net. Same-amount ambiguity, missing report, partial receipt and duplicate file remain pending with original bank value/row/reasons, never guessed matched success. |
+| DS-F10 / rule recalculation | Old/new cutoff/T+/net/group/candidate preview for unconfirmed work, then effective-version recalculation; original actual receipt/date/source and confirmed history unchanged. |
+| DS-F11 / create/reschedule/handoff | Only eligible items and one effective reservation; concurrent creates do not duplicate. Reschedule preserves original/current date/version/reason. Unknown bank submission stays original; actual effective format/submission/version inspectable. |
+| DS-F12 / partial return | Success/failure/no-return retain actual success reference/original failure reason/missing unknown. Reimport has no duplicate effect; linked reprocess only for evidenced failed/returned and currently eligible items. |
+| DS-F13 / both mail choices | Mail to Payer or payee keeps separate actual cheque payee. Missing necessary payee/chosen-recipient address/required remark prevents confirmation; Finance sees exact authorized snapshot. |
+| DS-F14 / same-day FPS/cheque | Separate worklists; FPS actual bank file versus cheque daily export/physical preparation/actual number/issue/mail dates, not electronic Submission or bank success. |
+| DS-F15 / mailed without debit | Next day/later presentation without evidence remains SAME cheque/item awaiting bank result with original mail history. Elapsed time alone cannot complete or permit replacement. |
+| DS-F16 / genuine debit/replay | Verify company account+actual number, amount/currency/item and clearance/debit; complete once, retain original bank row. Replay rereads original, not second Payout. |
+| DS-F17 / cheque exceptions | Another account's same number, differing amount, unknown or returned cheque retains original evidence/exception. No replacement merely because debit absent. Later reversal preserves original completion plus separately permitted correction. |
+
+Selected bank format/cheque fields/clearance/return identifiers, Gateway signs/cutoffs/calendars/tolerance and available-funds sources remain actual evidence prerequisites, not proof supplied by this table.
+
+### 4.4 G-C12 Complete Condition and Source-Acceptance Coverage
+
+The following complete catalogue and 64 source identities are adopted test definitions. Test days, people, card names and example rule thresholds are fixtures, not enabled production defaults. Mode/source restrictions survive a common UI entry. Unavailable W11/W17/W20/W21/W22 or old-App/provider evidence blocks the affected capability, not permission to replace an unknown with an absent/zero fact.
+
+#### G-C12 condition inventory — 22 stable IDs, six menus
+
+One-off means immediate OR scheduled one-time sending, not a persistent automatic rule. “Both” below means one-off and automatic only under the source's actual data/trigger prerequisites. Formal evaluation occurs at Apply for immediate criteria sending, at the scheduled formal evaluation for criteria schedules, or the relevant rule event/time for automatic work. Once the complete formal audience is ready, dispatch/retry does not reapply these audience conditions. Independent current authority, consent/preferences, channel/recipient eligibility and duplicate protections remain.
+
+| Condition ID | Menu / subject | Required evaluation meaning and comparisons | First-version mode | Waiting source / evidence boundary | Governing source |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Account and re-engagement — registration time | Formal account creation, not temporary registration or later full activation; date/range and reached/not-reached N Hong Kong calendar days, registration day = day0. | Both; a day5 teaching rule is staff-created test scope, not a default. | Authoritative creation time/read coverage remains to be verified. | R6 §1 L41; §§3.1,4.2–4.3 |
+| 02 | Account and re-engagement — last successful login | Strictly more/not more than N elapsed days, before/not-before or date range; use final successful login, not OTP first step, failed login or App opening. | Both. | Successful-login history/coverage; never-logged-in is not an invented old timestamp. | R6 §1 L42; §§3.1,4.2–4.3 |
+| 03 | Bills and tenancy — ever successfully saved | Yes/no for Bill, Rent or either, using the first confirmed new-source Save; ID/OCR/Edit Save is not first Save; Archive preserves ever-saved history. | Both. | Complete confirmed Save history/read contract. | R6 §1 L43; §3.1 |
+| 04 | Bills and tenancy — currently saved count | `=N`, `>=N`, `<=N`, inclusive range; by type or combined current Saved sources, excluding Archive. | One-off only. | Current-source read completeness. | R6 §1 L44; §§3.1,9.1 |
+| 05 | Bills and tenancy — currently saved Bill categories | Contains/does not contain selected approved categories; positive multi-select matches any selected value; negative needs complete absence of all selected values. | One-off only. | Current Saved/category facts; no inferred payment eligibility. | R6 §1 L45; §§3.1,9.1 |
+| 06 | Bills and tenancy — saved but never paid for that source | Same still-Saved source: first confirmed Save at least N elapsed days ago AND no related confirmed Payment; partial confirmed principal means not “never paid.” | Both. | Same-source first-Save/current/history linkage and completeness. | R6 §1 L46; §§3.1,4.3 |
+| 07 | Payment experience — confirmed Payment exists | Payment-record yes/no, with a coherent matching set and period; no history is not inferred from null latest-payment time. | Both generally; any specified-card scope is one-off only. | General Payment read contract; specified-card version inherits W11. | R6 §1 L47; §2 L70; §3.1 |
+| 08 | Payment experience — count | `=N`, `>=N`, `<=N`, range; select matching confirmed Payments by confirmation time then deduplicate Checkout; split/retries do not add another Checkout count or imply full Checkout completion. | Both generally; specified-card scope is one-off only. | Complete period/confirmation inputs and Checkout deduplication; W11 if card-filtered. | R6 §1 L48; §2 L71; §3.1 |
+| 09 | Payment experience — cumulative confirmed principal | `>=`, `<=`, range with currency; sum only attributable matching original principal once, not payer charge, fee, Checkout Target or refund-net spend. | One-off only. | Principal attribution/aggregation and scope completeness; W11 if card-filtered. | R6 §1 L49; §2 L72; §§3.1,9.1 |
+| 10 | Payment experience — most recent matching confirmed Payment | More/not more than N elapsed days or date/range; a closed historical search is labelled latest “within that range,” not no later payment to now. | Both generally; specified-card scope is one-off only. | Latest confirmed-payment/period coverage; null history is not elapsed inactivity; W11 if card-filtered. | R6 §1 L50; §2 L73; §§3.1,4.3 |
+| 11 | Payment experience — specified issuer/card product | Shared Payment-record scope for existence/count/principal/latest; trustworthy then-effective issuer/product on the SAME confirmed positive-card payment. | One-off only, even after data is available. | **W11:** provider/token metadata, approved product mapping and coverage; issuer-only, nickname/current card settings or unverified BIN cannot prove product. Zero card charge is not actual specified-card use. | R6 §1 L51; §2 L74; §3.2 |
+| 12 | Payment experience — payment purpose/Bill category | Shared matching-set scope with positive/negative meaning; Bill/Rent/category and attributable principal belong to the same matched records. | Inherits selected main judgment; principal or specified-card versions remain one-off. | Same-set attribution/completeness, not facts assembled from unrelated Payments. | R6 §1 L52; §2 L75; §§3.1,9.1 |
+| 13 | Payment experience — refund situation | Effective refund / fully refunded Payment / not-fully-refunded Payment; original Payment confirmation and refund effective dates are separate filters. “Not fully refunded” includes never refunded. | One-off only. | Effective refund/original-Payment relationship and unknown handling. Do not add within-card partial refund to G-C10 or call zero-charge correction a bank refund. | R6 §1 L53; §2 L76; §3.1 |
+| 14 | Offers and rewards — specified benefit claim progress | Earned but unclaimed / currently claimable but unclaimed / issued, with Offer and claim deadline within N days; same beneficiary/Offer/qualification period; claimability checks quota/deadline/hold. | Both; automatic only at the concrete follow-up trigger points in §4.3. | Current owner claimability/entitlement/issuance; entitlement does not reserve issuance quota. | R6 §1 L54; §§3.1,4.3 |
+| 15 | Offers and rewards — current issued-coupon state | Has/does not have a specified issued coupon and owner-defined currently available/used/expired etc.; bind state and other coupon predicates to the SAME coupon. | Both; automatic as condition16's same-coupon filter. | Owner current state/complete scope; no new status family inferred. | R6 §1 L55; §§3.1,4.3 |
+| 16 | Offers and rewards — actual issued expiry | Future N days or absolute range, optionally still available on the same coupon; actual issue-time expiry, not claim deadline. | Both. | Actual coupon expiry/current-state read contract. Future window is `T_eval < expiry <= T_eval + N days`. | R6 §1 L56; §§3.1,4.2–4.3 |
+| 17 | Offers and rewards — actual use of specified Offer | Yes/no by Offer/type/period; internal actual discount is distinct from verified external merchant redemption. | One-off only. | Internal owner actual-effect read; **W17** for external authorized merchant evidence/coverage. Missing external report is not unused. | R6 §1 L57; §§3.1–3.2 |
+| 18 | Offers and rewards — external coupon activation | Issued but not activated / activated with display open / display ended, for the same external coupon; neither activation nor display end is merchant redemption or original coupon expiry. | Both; automatic as condition16's same-coupon filter. | Original activation/window/current-state facts. Notification never activates the coupon. | R6 §1 L58; §§3.1,4.3 |
+| 21 | Offers and rewards — specified campaign qualification progress | Same beneficiary/Offer/qualification period, owner goal and qualified amount/count; not-qualified/qualified and remaining amount/count `>0`, `<=X/N`, or range. | Plan supports both: trustworthy read enables one-off; reliable update also required for automatic. | **W21:** trustworthy goal/qualified progress plus reliable updates for automatic; raw condition09 principal cannot substitute. Hold/reversed/expired keep owner meaning. | R6 §1 L59; §§3.1–3.2,4.3 |
+| 19 | Referral progress — successfully attributed referee count | `=N`, `>=N`, `<=N`, range for the same referral campaign/period; completed eligible registration attribution, not sharing. | One-off only. | Attribution-list/count completeness; successful registration is not qualification completion. | R6 §1 L60; §3.1 |
+| 20 | Referral progress — qualification state | In Progress / Qualified / Not Qualified / Under Review for the same campaign, role and qualification period. | Both only when their prerequisites hold; reliable owner update required for automatic. | **W20:** trustworthy state/read first, reliable update/date trigger for automatic; notification does not calculate or change qualification. | R6 §1 L61; §§3.1–3.2,4.3 |
+| 22 | Campaign follow-up — notification send history | Campaign/batch: has/no confirmed notification-level send; elapsed time since most recent confirmed send `>=N days`; distinguish send, delivery and Read. | One-off only. | **W22:** notification-level effect/time, recipient/campaign/batch linkage, channel-attempt aggregation and completeness; newer unknown may make answer unknown; no history does not match a since-last-send threshold. | R6 §1 L62; §§3.1–3.2 |
+
+##### Shared evaluation contract that every relevant identity consumes
+
+- R6 §§2–3: matching date/card/purpose/principal predicates refer to the same Payment/set; coupon state/expiry/activation predicates refer to the same coupon. Positive existence can be proven by one trustworthy match; negative/summary/range judgments require complete scope. Within-group AND / between-group OR uses three-valued logic: another true group may include a user; no true group plus unknown is not a false/absent-data fact.
+- R6 §4.2: relative periods are expanded at the one formal `T_eval`; absolute dates keep their original interval. Hong Kong registration day0 is separate from elapsed `N*24h` checks for 02/06/10. “More than” is strict `>`. Calendar-month subtraction clamps to the last day at the same time. Absolute date range includes both dates using `[start 00:00, day-after-end 00:00)`; past interval includes its start and excludes `T_eval`. No extra fixed/moving-window toggle.
+- R6 §§4.1–4.2: immediate list/details/download/send share the completed Apply result. Criteria schedules evaluate once across the entire legal candidate scope at execution time, then freeze the complete result. Uploads use only validated provided identities. Incomplete enumeration/read basis cannot become ready/zero or dispatch partially. After ready, only original audience work is resumed; independent current dispatch controls may skip without deleting or reselecting original members.
+- OPS §34: Junior and Senior may upload/download authorized target lists; the download has exactly user/account identifier, email and telephone. Publication/formal send/bulk issuance remains Senior's authorized work. This is not Analytics CSV approval or merchant-credential export permission.
+
+#### G-C12 source-to-acceptance table — all 64 identities
+
+##### Current AC01–AC20
+
+| Source identity | Input / operation and independent alternatives to retain | Required result / forbidden effect | Governing section |
+| --- | --- | --- | --- |
+| AC01 | Staff-created test day5 rule at days4/5/6; exactly30 elapsed days and one second beyond; month-end three-calendar-month subtraction. | No enabled-by-default production rule. Match only the enabled test scope; strict `>` and calendar months, not 90 days; expand relative time at formal evaluation. | R6 §9 L437; §§4.2–4.3 |
+| AC02 | Temporary registration, ID/OCR-only, complete no-Save history, unknown Save, Save then Archive, Pay-now decline of Save. | Temporary attempt is not an account. Complete absence can prove no Save; unknown cannot. Archive preserves ever-saved; Pay-now without Save is not “never used.” | R6 §9 L438; §3.1 |
+| AC03 | Management-fee source A archived, different-category source B current; positive and negative multi-select. | Current counts/categories exclude Archive. Positive any-selected match; negative requires all selected absent and complete. No inferred payment readiness. | R6 §9 L439; §3.1 |
+| AC04 | A saved10days with partial confirmed principal; B saved2days without payment; separately archive A. | Do not combine A's age with B's no-payment fact. Partial confirmation disqualifies “never.” B qualifies only after its own7days, still current and never confirmed; overall condition07 cannot replace source-specific06. | R6 §9 L440; §§2–3 |
+| AC05 | Checkout C1 has A-card Rent600 and B-card Rent400; C2/C3 each B-card Rent1000; also two A cards within one Checkout. | Overall Checkout-deduplicated count3/principal3000; A-card Rent count1/principal600. Two matching cards in one Checkout still count once. Use original principal, not fee/card charge. | R6 §9 L441; §2 |
+| AC06 | Fully refunded A-card Payment; Checkout before period but Payment confirms inside; independent genuine zero-card-charge principal200; replay; another Leg of same Checkout. | Preserve confirmed-payment history despite refund; period uses confirmation time. Zero-card-charge counts generally once/principal200, not in any actual-specified-card-use set. Same Checkout's other Leg adds no second Checkout count; replay adds no effect. | R6 §9 L442; §§2–3 |
+| AC07 | Fully refunded, never refunded, unknown refund and zero-charge correction; independently filter original confirmation date/refund effective date. | Not-fully-refunded is not synonymous with partially refunded; unknown is neither refunded nor unrefunded. Zero correction is not bank refund; no new G-C10 within-card partial-refund support. | R6 §9 L443; §3.1 |
+| AC08 | Entitlement with quota full, hold, already issued; change state again after audience is saved. | Evaluate actual claimable-unclaimed truth only at formal evaluation. Afterwards do not re-filter original claim state; independent dispatch controls remain. Notification reserves no reward quota and destination rechecks current action. | R6 §9 L444; §§3.1,3.3 |
+| AC09 | Coupon A available/expiry30days; B used/expiry3days; C available/expiry5days. | Do not join A availability to B expiry; C can satisfy both. Preserve same-coupon/original-Offer basis; never swap coupon after audience freeze to maintain the match. | R6 §9 L445; §§3.1,4.2 |
+| AC10 | Quote only, QR opening only, display ended, no merchant report; another coupon of same Offer has verified actual use. | None of quote/activation/display end proves use. Missing merchant report is not unused. Verified Offer use is not erased by another unused coupon. | R6 §9 L446; §§3.1–3.2 |
+| AC11 | Campaign A has three attributed registrations, but another campaign or beneficiary role qualified; only a shared link. | Campaign/period/role must match. Sharing is not registration attribution; no cross-campaign/role qualification assembly. | R6 §9 L447; §3.1 |
+| AC12 | Goal2000; raw principal4000 but qualified progress900; owner then adds100. | Remaining1100 does not satisfy `<=1000`; remaining1000 does. Read owner-qualified progress, not condition09; no automatic rule without reliable update. | R6 §9 L448; §§3.1–3.2 |
+| AC13 | One notification with multiple channels/retries; scheduled but unsent, confirmed send, newer unknown, no history. | One notification-level contact; schedule is not send and unknown is not absence. Newer relevant unknown prevents claiming since-last-send threshold; no-history is not `>=7days`. | R6 §9 L449; §3.1 |
+| AC14 | One/two/three groups; multiple groups match same user; unknown G1 with true G2, and unknown G1 with false G2. | AND within / OR between at evaluation. Any true includes once; absent true plus unknown does not become a match. Dispatcher never reruns OR. | R6 §9 L450; §3.1 |
+| AC15 | Repeat event/job, edit wording, disable/enable, day10 still unsaved; login episodes L1/L2, Payment episodes P1/P2 and new campaign period. | Same occurrence never resends; day5 is no production default. Only new successful login/confirmed Payment or owner-defined new period opens the applicable new cycle; revision/retry does not. | R6 §9 L451; §4.3 |
+| AC16 | Apply returns A/B and same-ID list/download; C later qualifies; B logs in/claims; separately B withdraws consent. | Immediate send still uses A/B; C excluded. Original audience-condition changes do not re-filter. Applicable consent withdrawal can independently skip B. Changed definition requires new Apply; no additional manual audience review. | R6 §9 L452; §§4.1,3.3 |
+| AC17 | Same provided person three times; malformed row, missing identity, non-unique identity; staff has read but no export/send. | Only valid provided identities, deduplicated; no database expansion, guessed match, account creation, audience filter or new approval. Enforce current action/purpose/field authority. | R6 §9 L453; §§4,7 |
+| AC18 | After freeze: consent withdrawn, optional channel disabled, recipient eligibility lost; destination Offer already claimed. | Skip/allowed fallback under independent dispatch policy; preserve original membership and do not re-filter “unclaimed.” Destination displays current legitimate actions; notification promises no successful action. | R6 §9 L454; §3.3 |
+| AC19 | Formal evaluation half-complete/timeout/missing segments; known subtotal3 plus unknown data; complete trustworthy zero. | No partial ready/zero or early dispatch. Subtotal cannot prove `=`, `<=` or range. Resume only valid original read basis; otherwise fail visibly with history. Only completed full-scope zero is a real zero result. | R6 §9 L455; §4.2 |
+| AC20 | Query preview/formal audience, batch, rule/template versions, member/recipient/channel attempt and retries. | Explain evaluation time/definition/scope/source/matched groups, independent skips and channel results. Preview is not formal membership; unknown queries original operation rather than blind new send. Technical representation stays candidate. | R6 §9 L456; §§5–7 |
+
+##### Replacement R4-S01–R4-S08 and retained R4-M01–R4-M03
+
+| Source identity | Current source expectation to adopt | Supersession / restriction | Governing section |
+| --- | --- | --- | --- |
+| R4-S01 | Immediate Apply result is shared by visible count/detail/download/send; later new matches do not enter; changed criteria require new Apply. | Replaces any immediate pre-send audience query/manual review. | R6 §9.1 L464 |
+| R4-S02 | At criteria-schedule formal evaluation, a newly ineligible person may leave and a new match may join. | Only the scheduled formal evaluation selects again; do not apply this to immediate frozen Apply. | R6 §9.1 L465 |
+| R4-S03 | Offer X issued/quota/hold truth is evaluated at schedule time; never substitute Offer Y. | After complete formal result, retry does not re-evaluate claim state or replace/delete members; consent remains independent. | R6 §9.1 L466 |
+| R4-S04 | Formal evaluation12/11 expands three-calendar-month range to9/11–12/11; absolute dates remain original; new matches may join. | No fixed/moving switch; preview members do not define final scope. | R6 §9.1 L467 |
+| R4-S05 | Upload uses provided identities plus independent dispatch controls. | Removes additional Offer-X-unclaimed filtering, unselected criteria and extra manual review for uploads. | R6 §9.1 L468 |
+| R4-S06 | Same-coupon/Offer conditions hold at formal evaluation; an existential user query may find an actually matching coupon then. | After saving membership, do not swap coupon or rerun conditions to preserve a match. | R6 §9.1 L469 |
+| R4-S07 | Resolve OR/unknown during audience evaluation; unknown mandatory consent at dispatch cannot send. | Dispatcher does not rerun audience OR under the name of eligibility. | R6 §9.1 L470 |
+| R4-S08 | Apply5; one later claims and another withdraws consent: membership stays5 and only consent skip makes dispatchable4. Schedule separately shows preview5/formalX/dispatchableY, and X may exceed5. | No deletion merely because original unclaimed condition changed. | R6 §9.1 L471 |
+| R4-M01 | Conditions04/05/09/13/19/22 remain one-off; condition11 and07–10 with specified-card scope cannot become automatic. | Common Payment-record entry must not bypass mode restrictions; enforce both frontend/backend. | R6 §9.1 L477; R5-F10 |
+| R4-M02 | Without trustworthy product data, do not offer product values; issuer-only does not prove product. Unknown completeness does not prove absence. | Even complete specified-card data stays one-off; zero card charge is not actual specified-card use. | R6 §9.1 L478; W11/AC06 |
+| R4-M03 | Trustworthy rereadable W21 goal/progress permits one-off; reliable updates additionally permit automatic. Update alone without trustworthy goal/progress is insufficient. | Never calculate progress from condition09; replay never opens a new period. W20 also needs its automatic prerequisites. | R6 §9.1 L479; W20/W21/R5-F10 |
+
+##### R5 workflow / race / integration identities
+
+| Source identity | Independent setup / operation to retain | Required result / forbidden effect | Governing section |
+| --- | --- | --- | --- |
+| R5-F01 | Schedule preview A/B; B no longer matches and C newly matches at due time; after ready A/C, D qualifies and A logs in. | Formal A/C can differ from preview. Ready retry remains A/C; no adding D or original-login re-filtering of A. Independent current dispatch controls remain. | R6 §9.2 L485; §4.2 |
+| R5-F02 | Half formal evaluation interrupted; another worker resumes; read basis expires and explicit recovery is attempted; separately full zero. | Never dispatch before complete ready. Resume original evaluation/time/read basis where valid. Otherwise retain failed/partial original attempt, trace any expressly allowed new attempt to the same batch; only current valid attempt publishes one result, no late overwrite. Per-user known unknown uses three-valued logic; globally unreliable sources are not success. | R6 §9.2 L486; §4.2 |
+| R5-F03 | Reschedule races due-time acquisition; response to successful reschedule is lost and retried. | One side wins; successful new time prevents old-time execution. Already-started work returns current conflict, not a silent reschedule. Same original retry does not revise again. Candidate HTTP409 is not a selected API requirement. | R6 §9.2 L487; §§4.4,7 |
+| R5-F04 | Cancel before execution, during preparation and while dispatching, with some in-flight and late callback. | No selection before canceled due work; never dispatch a partial prepared list. Stop prevents future acquisition, does not promise in-flight recall. Late result remains on original attempt; already-dispatched/in-flight/stopped-unstarted remain distinct. | R6 §9.2 L488; §4.4 |
+| R5-F05 | Rule create/edit/disable/enable/delete, direct unauthorized API and old in-flight batch. | Current authority for every action; edits affect future triggers only; stop future/unstarted work and preserve history. Re-enable or another equivalent campaign-reminder rule does not reset period protection. | R6 §9.2 L489; §4.3 |
+| R5-F06 | Staff loses send/export authority after schedule; user withdraws consent/disables channel. | Deny new unauthorized download; background work checks effective current authorization, not eternal original rights. Independent skip leaves audience member intact. Session expiry is not assumed to require a browser/manual approval; actual background authority contract needs proof. | R6 §9.2 L490; §§3.3,4.4 |
+| R5-F07 | Two workers dispatch one recipient; provider accepts but reply times out; duplicate/out-of-order/contradictory callbacks. | One effective processing right; unknown queries original operation, never blind new key without reliable owner/provider safety. Do not duplicate contact or use last-arrival-wins; preserve evidence and unresolved uncertainty. | R6 §9.2 L491; §4.4 |
+| R5-F08 | Within L1 episode across batches/versions/two same-purpose rules; L2 login and new inactivity; P1/P2; two same campaign/reminder/period rules and a new owner period. | Independent deduplication: stable rule/user/cycle; inactivity-kind/user/episode across rules; campaign/reminder-kind/period/user across rules. Only new successful fact/owner period permits new evaluation. Do not invent unverified namespaces or cap every unrelated promotion. | R6 §9.2 L492; §4.3 |
+| R5-F09 | Three-language preview with missing locale/variables; approved version withdrawn; test specified account; channel NotConnected. | Explain missing content/owner-permitted fallback without live send; no silent formal version switch. Test only approved test scope, outside customer/reward effects. Unconnected channel is not delivery success. | R6 §9.2 L493; §6.1 |
+| R5-F10 | Automatic rule selects09/13, or07/08/10 with specified card; W21 read-without-update and update-without-trustworthy-progress. | Frontend/backend preserve one-off restrictions. Trustworthy read alone supports one-off; automatic additionally needs reliable update. No condition09 substitution or entry bypass. | R6 §9.2 L494; §§1–3 |
+| R5-F11 | Same operation key/same content, changed content, foreign actor/purpose, successful effect but failed readback. | Return same original result/resource; reject content/scope mismatch. Failed readback only rereads; not-found alone does not authorize new send. Candidate key/header/status naming is not selected infrastructure. | R6 §9.2 L495; §7 |
+| R5-F12 | Arbitrary SQL/unlisted or hidden field; read-only staff downloads; customer token calls Admin; forged callback. | Reject definition/action/purpose/field/realm violations. Downloads exclude card tokens, OTP, redeemable codes and unapproved contact fields. OPS-authorized target download is only its three columns. Callback cannot create another domain's truth. | R6 §9.2 L496; §7; OPS §34 |
+| R5-F13 | Legacy App account Inbox/Read/preferences; new Promotion type/three languages; push registration/logout/revocation. | Preserve original DTO/decoder/Read/preferences; prove new compatibility. Fixed traditional-Chinese account templates are not general three-language support. Push destination belongs to verified account/installation; login device token is not push token; OS refusal/revocation cannot become fake send. | R6 §9.2 L497; §7.2 |
+| R5-F14 | Change only owner-permitted system setting; attempt unauthorized key; read prior send results. | Validate key/value/scope/effective method, retain version/history and real consumer proof. G-C12 cannot rewrite mandatory/optional/channel/consent policy; prior result stays explainable. | R6 §9.2 L498; §6.1 |
+
+##### R6 additional production-work identities
+
+| Source identity | Independent setup / operation to retain | Required result / forbidden effect | Governing section |
+| --- | --- | --- | --- |
+| R6-A01 | First Apply/send reply entirely lost; client has pre-submission reference only; query not-found then original request arrives late. | Pure original-operation query can return receipt/resources without preknown audience/batch ID. Not-found never licenses a new key; only owner-safe original-command continuation may write. | R6 §9.3 L506; §7 |
+| R6-A02 | Independently fail necessary pending-store read, decode and write; unresolved reference exists; refresh/restart. | Zero new command in every failure; never clear/overwrite unresolved reference or treat corrupt storage as empty. Recover original result first; no large audience/secrets in general pending store. | R6 §9.3 L507; §4.1 |
+| R6-A03 | D1 Apply then D2/changed purpose; reverse response order; change staff or replace session/caller; close/reopen work. | Old result remains historical only; cannot overwrite current draft, reopen closed work, enable send or auto-dispatch. Server validates saved definition/scope rather than a client hash assertion. | R6 §9.3 L508; §4.1 |
+| R6-A04 | List/detail entry; unsent Back/drawer close, submitted-pending departure, conflict, success with failed readback; old receipt versus newer current state. | Before submission no effect; departure is not server cancel. Restore actual list context/same target; preserve safe draft on conflict, reread after success, never downgrade current facts. Same-command replay is not rejected merely by later base revision; wrong purpose/target denied. | R6 §9.3 L509; §§4.1,7 |
+| R6-A05 | Delivery-processing right reserved before crash/cancel/consent skip; Inbox effect exists but push fails; push no-effect with email unknown; possible late effect; safe continuation races stale worker. | Unsent is not notified. Any established effect or unknown prevents blind release/resend; enable does not revive terminal work. Only owner-proven no effect and no possible late effect, fenced old worker and currently allowed continuation can resume original user/cycle/message/member/template/purpose once, preserving batch/receipt association. Candidate claim-state words do not become DB enums. | R6 §9.3 L510; §6 |
+| R6-A06 | New rule version; mutable batch/recipient changed by background execution; callback; original capture versus diagnostic backfill; reads/downloads. | Version creator is that version's actual creator; old version unchanged. Mutable metadata/system/original staff linkage is truthful. Read/download/log does not mutate business metadata; backfill preserves original reference/time/actor. No actor registry requirement. | R6 §9.3 L511; §6.2 |
+| R6-A07 | Normal Apply/real zero/download, permission/parser errors, worker/provider unknown, rollback/DB failure. | Normal durable Log without invented error; one classified error reference in Log/Report. Existing reliable fallback/backfill preserves evidence outside rollback without resending. A reference grants no diagnostic access. | R6 §9.3 L512; §5.4 |
+| R6-A08 | After issue change Offer/policy/template/locale; query old notification and invoke CTA; resume after original template withdrawal. | Retain original type/message/source/category/route and then-expression/terms/decision basis. Current CTA revalidates. No historical rewrite, silent template replacement or revived authority. | R6 §9.3 L513; §6.3 |
+| R6-A09 | Unknown Promotion type at DB/Rust/App, mixed old account/new messages, missing locale; unauthenticated external entry, stale source and Back. | New format cannot break supported legacy Inbox/Read or be swallowed as empty success. Open message Detail first; Read only after necessary permitted content succeeds. Neutral stale/denied state, current CTA/caller and safe authentication return; no push-driven business effect. | R6 §9.3 L514; §7.2 |
+| R6-A10 | Actual staff transport carries original operation/version using chosen supported header/body method; lost reply; old GET/POST callers/decoder. | Narrow compatible adaptation preserves credentials/origin/timeout/decoding. Pure original query and decoded business-error branches work. Candidate PATCH/headers are not existing capability; no mandatory generic API engine. | R6 §9.3 L515; §7 |
+
+##### Purpose/test examples E1–E9
+
+| Source identity | Source fixture / staff-created use | Required audience / effect boundary | Governing section |
+| --- | --- | --- | --- |
+| E1 | Test rule on registration day5, condition03 any-kind = no successful Save. | Not a default production rule. Complete no-Save history required; unknown is not no. Pay-now declined Save receives Save teaching only. Once per user/rule; day10, wording edit, enable/retry do not resend. | R6 §8 L421; §§4.3,9 |
+| E2 | Same still-Saved source, first Save at least7days, never related confirmed Payment. | Partial principal means not never; archived A/current B facts cannot combine. Same-run multiple sources merge; once per person/campaign. Seven days is a fixture. | R6 §8 L422 |
+| E3 | OR groups: last successful login >30days AND current saved count>=1; OR historical Payment exists AND latest Payment >60days. | Apply A/B is the list/detail/download/send audience. Later C is not added; B's later successful login does not remove B. Independent consent withdrawal may skip. Multiple matching groups still one notification; changed definition needs Apply. | R6 §8 L423 |
+| E4 | Card-filtered Rent count>=3 in past3calendar-months; preview12/4 10:00, schedule12/11 10:00. | W11 first. A's9/5–9/7 Payments can leave; C's12/6 third Payment can join. Formal relative interval `[9/11 10:00,12/11 10:00)`; absolute dates unchanged. No fixed/moving toggle; after ready resume original audience. | R6 §8 L424 |
+| E5 | W21 goal/progress/reliable update; remaining qualified progress `>0` and `<=1000` for same beneficiary/Offer/period. | Raw principal4000 is not qualified amount. Once per beneficiary/Offer/period; replay, oscillation and rule revision do not reset. Owner new period may evaluate anew; frozen membership does not recalculate. | R6 §8 L425 |
+| E6 | Expiry-in7days; OR same available fee coupon / same available unactivated external coupon. | Do not join availability of coupon A to expiry of B. Multiple coupons/groups/equivalent same-period reminder rules still once per user/campaign/reminder/period. No activation/quota effect and no false merchant redemption. | R6 §8 L426 |
+| E7 | Scheduled follow-up for campaign X/old batch B1/same Offer: confirmed contact at least7days ago AND currently claimable-unclaimed. | Preview A/B may become formal B/C after A claims/C qualifies. After freeze, D not added and B not removed merely for later claiming. Independent dispatch and current destination action remain. | R6 §8 L427 |
+| E8 | Upload A,B,B and an unknown identifier, immediate OR scheduled. | Valid provided A/B only; expose errors/deduplication without guessing/account creation/filter/manual approval. Recent login does not remove A; new external match C is not added. Independent dispatch safeguards remain. | R6 §8 L428 |
+| E9 | Successful-login episodes L1/L2 and confirmed-Payment episodes P1/P2. | Same episode across scans/rules/revisions/disable-enable does not resend. New successful login/confirmed Payment opens the applicable new episode; failed login, App opening, Payment Attempt and refund do not. | R6 §8 L429 |
+
+### 4.5 CF-0035 Complete Calculation and Numeric Acceptance
+
+These are the accepted source's exact input/output oracles and boundary/interaction tests, not evidence of production pricing, live quotation or a successful Payment. Preserve all ten Sets, twenty main cases, seven independent decimals, TWO separate six-row boundary tables and nine X identities; each compound branch must remain observable. DOC-13 owns accepted business mathematics; production questions in Section 4.6 remain pending.
+
+#### CF-0035 calculation contract — functional source, not Engineering policy selection
+
+All symbols are explanatory source notation, not prescribed fields/types. `P` is this selected Leg's original principal; `S_in` and `A_in` are the actual prior-step remaining service fee and payable amount. Do not substitute Checkout total/history/another Leg for `P`, or reconstruct `A_in` as `P + S_in` after a prior price discount.
+
+##### Qualification and independent limit inputs
+
+- The three independent triggers are public Promotion, designated Invitation proven by successful registration, and direct Discount code entered at Checkout. Invitation proof is not a raw submitted string, link opening, OTP success or incomplete registration. Its coexistence/slot relationship with personal MGM remains pending, not a new automatic-candidate default.
+- “All cards” means the terms add no issuer/product/BIN restriction, not that a selected card/actual Leg is unnecessary. Require trustworthy classification only when an active predicate actually depends on it; do not block an otherwise valid all-card Offer solely because unneeded issuer/product metadata is missing. A class-dependent Offer cannot use unverified BIN, nickname or UI assertion as final proof. See DESIGN §5.2 L248–249.
+- Global and per-person total-use caps are independent integer limits; an explicit0 means unlimited for each such cap. Missing usage is not0 and cannot grant capacity. Each scope/unit/period and then-published basis remains explainable; do not reuse G-C10 issuance quota as noncoupon use count.
+- The optional frequency limit is a separate `(positive integer N, day/week/month/year unit, nonnegative integer K)` control. Demo K=0 means unavailable within that demo period; **its production meaning, anchors, calendar/rolling treatment, timezone, cross-version count and restoration remain pending** in DESIGN §5.2/§8. Do not import1970/Monday or equate this K=0 with total-cap0/unlimited. G-C10 direct-code count0 already has its own accepted unlimited-count meaning under its other gates.
+
+| Source branch | Source-required calculation / qualification | Pending boundary |
+| --- | --- | --- |
+| Fixed service fee, §2.1 | Under valid minimum and only an allowed standalone/automatic composition with no prior price deduction and `A_in=P+S_in`: `S_out=K_fee`, `A_out=A_in-S_in+S_out`; savings only positive decrease. Below minimum preserves incoming values/reason. | Publication of increased fixed fee and direct-code overwrite of existing card benefit remain DESIGN §8 matters. Unsupported composition preserves prior result and shows pending; no negative amount/clamp invention. |
+| Fixed fee reduction, §2.2 | Valid minimum: `D_fee=min(K_cut,S_in,A_in)`; `S_out=S_in-D_fee`, `A_out=A_in-D_fee`. Below minimum preserves incoming values. Excess is not change. | No new production rounding or noncoupon restoration rule. |
+| Specified service rate, §2.3 | N is integer0–4. M>0 needs at least one tier. First lower bound0; first upper=M when M>0, editable when M=0; next lower inherits prior upper; each width>=0.01. Rates may be0, equal, decreasing, above R0 or above100%. T0 if P<M or N=0; otherwise T1–T4=N. For tiers: `p_i=max(0,min(P,U_i)-L_i)`, `f_i=p_i*R_i/100`, tail=`max(0,P-U_last)` at R0. Sum exact whole/tier/tail fees and **floor once at the end to whole HKD**. | Below-M T0 is a mathematical reference, not eligible winning benefit. M=0/N=0 is valid whole-amount T0. Production ordinary fee/split rounding and direct-code fee reset remain pending. No per-tier rounding/four-decimal truncation or arbitrary100% ceiling. |
+| Price-amount deduction, §2.4 | Same selected Offer/version and this Leg's P: after minimum, sum each increment I_j whose `P>=H_j`, with strictly increasing H_j. `D_price=min(sum,A_in)`, `S_out=S_in`, `A_out=A_in-D_price`. Below minimum and below first threshold are different reasons. | This is current-transaction tier increment, not accumulated-spend reward entitlement. No cross-Leg/period/Offer combination, rollover or change. |
+
+DESIGN §1/§5.4 additionally requires explicit missing-versus-zero values, branch-specific active fields, no hidden inactive-tier validation/effects, appropriate numeric validation, safe minimum/tier changes and invalidation of stale calculation. Amount/rate form inputs allow at most two decimals without silent conversion; transaction principal retains its permitted original precision. The final specified-rate floor does not define ordinary production fee rounding for every currency/Checkout.
+
+##### Applied-Minimum and Tier-Editor Acceptance — DESIGN Section 5.4
+
+| Acceptance anchor | Independent operation / expected outcome |
+| --- | --- |
+| CF-EDIT01 | Edit an actually changed minimum without Apply: dependent tier-count changes, effective calculation/publication cannot proceed. Invalid input preserves the previously applied configuration. 5000 → 5000.00 is equivalent and preserves tiers. |
+| CF-EDIT02 | With populated tiers, change minimum: cancel keeps old settings; confirm retains selected count, CLEARS prior rates/boundaries and rebuilds only new-minimum-controlled first interval. Ordinary R0 survives. Retaining old populated rates after confirmation fails. |
+| CF-EDIT03 | M0/N0 → M5000 becomes N1/[0,5000) with rate blank/required; M returning to0 makes first upper editable. No fabricated default rate or old locked boundary. |
+| CF-EDIT04 | Reduce four populated tiers to two, including explicit0 in a removed tier: require confirmation. Cancel preserves original selection/configuration; confirm retains first two and clears removed data. Re-add two: newly added upper/rates blank. Removing only empty tiers needs no destructive-data confirmation. |
+| CF-EDIT05 | Increase count: preserve retained bounds/rates/R0, new upper/rates blank. Hidden or removed tier values neither calculate nor become active required fields; do not silently reuse removed values. |
+| CF-EDIT06 | Edit one upper bound: only next lower follows, other uppers/rates remain. An invalid next width surfaces an error and blocks publication. Changed input invalidates prior calculation output. |
+| CF-EDIT07 | Change minimum in another calculation, then return to saved tiered draft: confirm required rebuild/clear rates against new applied minimum; cancel remains in preceding calculation. No inconsistent locked minimum6000/old first upper5000; non-tiered mode ignores hidden-tier errors. |
+| CF-EDIT08 | Switch methods/return: retain re-editable draft inputs, validate/use only active parameters and exact selected publication. Preserve same draft/caller and stale image/read-result protections, no quota/customer/Payment effect from preview. Prototype JSON export/restore/local versions/maxima remain unselected; actual existing maximum, if supplied, comes from its owner. |
+
+##### Fixed-fee source examples — not newly named ACs
+
+| Governing source | Explicit inputs | Actual source output |
+| --- | --- | --- |
+| DESIGN §2.1 L49 | P10000, S_in196, A_in10196, M5000, K_fee50 | S_out50; positive saving146; A_out10050. |
+| DESIGN §2.1 L49 | Same, K_fee250 | S_out250; fee increase54; A_out10250. Numerical result is not approval to publish a higher-fee Offer. |
+| DESIGN §2.1 L48 | P100, S_in10, A_in1 after prior price deduction; proposed fixed fee0 | Unsupported/pending composition retains S_in10/A_in1. Do not produce -9 or invent a clamp-to-zero rule. |
+
+#### CF-0035 Set A–J — exact input rows
+
+Source: DESIGN §4.1 L123–140. Percentages are percentage inputs, not fractional ratios. Boundaries are consecutive cumulative principal boundaries. An em dash means no enabled field, not an assumed active zero tier.
+
+| Set | M | N | R0 | Boundaries from0 | Tier rates |
+| --- | --- | --- | --- | --- | --- |
+| A | 0 | 0 | 1.5 | — | — |
+| B | 5000 | 1 | 1.5 | 0 / 5000 | 0 |
+| C | 5000 | 2 | 1.5 | 0 / 5000 / 10000 | 1.5 / 0 |
+| D | 0 | 2 | 1.5 | 0 / 5000 / 10000 | 0 / 1 |
+| E | 0 | 4 | 2.2 | 0 / 4000 / 8000 / 20000 / 30000 | 0.2 / 0.7 / 1.2 / 1.7 |
+| F | 5000 | 1 | 1.8 | 0 / 5000 | 0.3 |
+| G | 0 | 3 | 2 | 0 / 1000 / 3000 / 6000 | 0 / 0.5 / 1 |
+| H | 0 | 2 | 0 | 0 / 5000 / 10000 | 1 / 0.5 |
+| I | 0 | 3 | 1.5 | 0 / 5000 / 10000 / 20000 | 0.5 / 2 / 1 |
+| J | 5000 | 3 | 1.5 | 0 / 5000 / 5000.01 / 10000 | 1 / 0 / 0.5 |
+
+#### CF-0035 Case01–20 — exact principal and fee outputs
+
+Source: DESIGN §4.2 L146–175. Each principal/fee vector has four source positions. Enabled but unused tier is0; inactive tier is an em dash. T0 has whole-amount fee and zero tail; tiered modes have zero whole-amount fee. `Final fee` is the one final whole-HKD floor, not payer charge or a Payment/Payout result.
+
+| Case | Set | P | Mode | Whole fee | Tier principals | Tier fees | Tail principal | Tail fee | Exact total fee | Final fee |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Case 01 | A | 1000 | T0 | 15 | — / — / — / — | — / — / — / — | 0 | 0 | 15 | 15 |
+| Case 02 | B | 4999 | T0 | 74.985 | — / — / — / — | — / — / — / — | 0 | 0 | 74.985 | 74 |
+| Case 03 | B | 5000 | T1 | 0 | 5000 / — / — / — | 0 / — / — / — | 0 | 0 | 0 | 0 |
+| Case 04 | B | 6000 | T1 | 0 | 5000 / — / — / — | 0 / — / — / — | 1000 | 15 | 15 | 15 |
+| Case 05 | C | 5000 | T2 | 0 | 5000 / 0 / — / — | 75 / 0 / — / — | 0 | 0 | 75 | 75 |
+| Case 06 | C | 8000 | T2 | 0 | 5000 / 3000 / — / — | 75 / 0 / — / — | 0 | 0 | 75 | 75 |
+| Case 07 | C | 12000 | T2 | 0 | 5000 / 5000 / — / — | 75 / 0 / — / — | 2000 | 30 | 105 | 105 |
+| Case 08 | D | 3000 | T2 | 0 | 3000 / 0 / — / — | 0 / 0 / — / — | 0 | 0 | 0 | 0 |
+| Case 09 | D | 7500 | T2 | 0 | 5000 / 2500 / — / — | 0 / 25 / — / — | 0 | 0 | 25 | 25 |
+| Case 10 | D | 12000 | T2 | 0 | 5000 / 5000 / — / — | 0 / 50 / — / — | 2000 | 30 | 80 | 80 |
+| Case 11 | E | 3000 | T4 | 0 | 3000 / 0 / 0 / 0 | 6 / 0 / 0 / 0 | 0 | 0 | 6 | 6 |
+| Case 12 | E | 7500 | T4 | 0 | 4000 / 3500 / 0 / 0 | 8 / 24.5 / 0 / 0 | 0 | 0 | 32.5 | 32 |
+| Case 13 | E | 14000 | T4 | 0 | 4000 / 4000 / 6000 / 0 | 8 / 28 / 72 / 0 | 0 | 0 | 108 | 108 |
+| Case 14 | E | 25000 | T4 | 0 | 4000 / 4000 / 12000 / 5000 | 8 / 28 / 144 / 85 | 0 | 0 | 265 | 265 |
+| Case 15 | E | 35000 | T4 | 0 | 4000 / 4000 / 12000 / 10000 | 8 / 28 / 144 / 170 | 5000 | 110 | 460 | 460 |
+| Case 16 | F | 5000 | T1 | 0 | 5000 / — / — / — | 15 / — / — / — | 0 | 0 | 15 | 15 |
+| Case 17 | G | 8000 | T3 | 0 | 1000 / 2000 / 3000 / — | 0 / 10 / 30 / — | 2000 | 40 | 80 | 80 |
+| Case 18 | H | 12000 | T2 | 0 | 5000 / 5000 / — / — | 50 / 25 / — / — | 2000 | 0 | 75 | 75 |
+| Case 19 | I | 25000 | T3 | 0 | 5000 / 5000 / 10000 / — | 25 / 100 / 100 / — | 5000 | 75 | 300 | 300 |
+| Case 20 | J | 12000 | T3 | 0 | 5000 / 0.01 / 4999.99 / — | 50 / 0 / 24.99995 / — | 2000 | 30 | 104.99995 | 104 |
+
+#### CF-0035 D01–D07 — exact independent decimal outputs
+
+Source: DESIGN §4.3 L181–195. D04 proves summation before floor; D05 proves a sub-HKD T0 fee; D07 proves no invented100% rate ceiling. These are the integrated DESIGN oracles, not the older HTML's inconsistent T0 quotation behavior.
+
+| Case | M | N | R0 | Boundaries from0 | Tier rates | P | Mode | Whole fee | Tier principals | Tier fees | Tail principal | Tail fee | Exact total fee | Final fee |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D01 | 100.50 | 1 | 1.5 | 0 / 100.50 | 0 | 100.49 | T0 | 1.50735 | — / — / — / — | — / — / — / — | 0 | 0 | 1.50735 | 1 |
+| D02 | 100.50 | 1 | 1.5 | 0 / 100.50 | 0 | 100.50 | T1 | 0 | 100.5 / — / — / — | 0 / — / — / — | 0 | 0 | 0 | 0 |
+| D03 | 100.25 | 2 | 2 | 0 / 100.25 / 200.75 | 1 / 0.5 | 200.80 | T2 | 0 | 100.25 / 100.5 / — / — | 1.0025 / 0.5025 / — / — | 0.05 | 0.001 | 1.506 | 1 |
+| D04 | 0 | 2 | 1 | 0 / 60 / 120 | 1 / 1 | 120 | T2 | 0 | 60 / 60 / — / — | 0.6 / 0.6 / — / — | 0 | 0 | 1.2 | 1 |
+| D05 | 0 | 0 | 1 | — | — | 99.99 | T0 | 0.9999 | — / — / — / — | — / — / — / — | 0 | 0 | 0.9999 | 0 |
+| D06 | 0 | 0 | 1.40 | — | — | 100.25 | T0 | 1.4035 | — / — / — / — | — / — / — / — | 0 | 0 | 1.4035 | 1 |
+| D07 | 0 | 0 | 100.01 | — | — | 100 | T0 | 100.01 | — / — / — / — | — / — / — / — | 0 | 0 | 100.01 | 100 |
+
+#### CF-0035 six rate-tier boundary rows
+
+Source: DESIGN §4.3 L197–206. Shared inputs: M3000, N2, R0=1.9%, boundaries0/3000/5000, tier rates0.4%/0.4%. Left-inclusive/right-exclusive tier intervals; equality at an upper boundary adds zero principal to the next tier. No new boundary IDs are assigned here.
+
+| P | Mode | Tier1 principal | Tier2 principal | Principal at R0 | Exact total fee | Final fee |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2999.99 | T0 | 0 | 0 | 2999.99 | 56.99981 | 56 |
+| 3000.00 | T2 | 3000 | 0 | 0 | 12 | 12 |
+| 3000.01 | T2 | 3000 | 0.01 | 0 | 12.00004 | 12 |
+| 4999.99 | T2 | 3000 | 1999.99 | 0 | 19.99996 | 19 |
+| 5000.00 | T2 | 3000 | 2000 | 0 | 20 | 20 |
+| 5000.01 | T2 | 3000 | 2000 | 0.01 | 20.00019 | 20 |
+
+Additional source check at P6000: tier fees12 and8, tail1000 at1.9% gives19; exact/final fee39. This is source arithmetic, not an additional invented AC identity.
+
+#### CF-0035 six price-threshold boundary rows
+
+Source: DESIGN §4.4 L212–221. Shared inputs: M0 and the SAME selected Offer/version's `(threshold, added discount)` pairs `(5000,100)`, `(10000,50)`, `(15000,50)`. The ordinary-fee column is the supplied synthetic1.96%/cent fixture, not production pricing. Cumulative increments are not marginal principal segments or historical accumulated spend.
+
+| Selected-card principal | Matched increments | Actual price discount | Ordinary service fee | Final payable |
+| --- | --- | --- | --- | --- |
+| 4,999.99 | None | 0 | 98 | 5,097.99 |
+| 5,000.00 | 100 | 100 | 98 | 4,998.00 |
+| 9,999.99 | 100 | 100 | 196 | 10,095.99 |
+| 10,000.00 | 100 + 50 | 150 | 196 | 10,046.00 |
+| 14,999.99 | 100 + 50 | 150 | 294 | 15,143.99 |
+| 15,000.00 | 100 + 50 + 50 | 200 | 294 | 15,094.00 |
+
+#### CF-0035 X01–X09 — exact composition / version outcomes
+
+The original nine IDs are retained; multiple outcomes inside one identity remain independently inspectable alternatives. A mathematical zero payable still needs the accepted actual original confirmation and valid benefit basis for any real effect; this extraction proves no Payment, usage, issuance, bank or runtime result.
+
+| Source identity | Exact source inputs and sequence | Expected output / forbidden interpretation | Governing section |
+| --- | --- | --- | --- |
+| X01 | P10000, ordinary fee196; automatic card fee reduction30 gives S_card166/A_in10166; direct fee code100. | Direct fee use100; total fee reduction130; final service fee66/payable10066. Original principal10000 remains. | DESIGN §3.1 L88; §§2.2,3 |
+| X02 | P10000, ordinary fee196; this eligible candidate reduces100; another eligible Card Offer reduces120; no self-selected item. | Select the other120 benefit once, not both; service fee76/payable10076. General tie/non-comparable valuation still follows approved owner priority, not a new demo rule. | DESIGN §3.1 L89; §3 |
+| X03 | P10000, ordinary fee196; automatic fee reduction100 gives S_card96/A_in10096; verified fee coupon face120. | Coupon actually uses96; final service fee0/payable10000. Do not use the full face120 or make remaining value a balance. | DESIGN §3.1 L90; §§2.2,3 |
+| X04 | P100, ordinary fee10, M0, threshold0 adds price discount109; automatic price use109 leaves S_card10/A_in1; verified fee coupon10. | Fee coupon uses `min(10,10,1)=1`; total actual benefits110; final service fee9/payable0. Do not rebuild A as P+remaining fee or reorder the already-applied automatic price benefit. | DESIGN §3.1 L91; §§1–3 |
+| X05 | P99.99, ordinary fee1; rate candidate M100/N1/[0,100) at0%, R0=1%; T0 mathematical fee0.9999 floors0; another eligible candidate reduces0.20. | Rate candidate is below minimum and cannot win on the T0 rounding difference. Keep other candidate: service fee0.80/payable100.79. | DESIGN §3.1 L92; §2.3 |
+| X06 | P200, ordinary fee12, no prior benefit. Independently test fee coupon50, price discount50 and price discount250. | Fee use12 gives service fee0/payable200. Price use50 gives service fee12/payable162. Price use212 capped at A_in212 gives service fee12/payable0; unused38 is not change. | DESIGN §3.1 L93; §§2.2,2.4 |
+| X07 | P10000, ordinary fee196; existing automatic fee reduction50 gives S_card146/A_in10146; new direct code requests fixed-fee or rate reset. | Composition remains pending; new direct-code use0; keep service fee146/payable10146. This numerical preservation is not approval of fee overwrite. | DESIGN §3.1 L94; §8 |
+| X08 | Checkout principal15000; selected Leg P4999.99 and other Leg10000.01; selected ordinary fee98; first selected-Offer threshold5000. Separately select another Offer with only threshold10000/add50 when this Leg is5000. | First branch: price use0/service fee98/payable5097.99; other Leg/history cannot fill one cent. Other-Offer branch: price use0; keep its supplied prior-step fee/payable, not the previous Offer's100 increment. The source does not separately specify a final payable for that second branch. | DESIGN §4.4 L223; §§2.4,3 |
+| X09 | Same Offer P10000/ordinary fee196; original increments100+50; publish local-preview revision changing second increment50 to25. | New selected version: discount125/payable10071. Old version: discount150/payable10046. No rewriting old terms/quotes or substituting accumulated-spend entitlement. | DESIGN §4.4 L225; §§2.4,3 |
+
+### 4.6 Pending Choices, Technical Candidates and Evidence Gates
+
+- Keep CF-0035 Section 8 unresolved: business-invite/MGM co-entry/attribution/slot/coexistence; publishing a higher fixed fee; selected direct-code fixed/rate overwrite of an already applied automatic benefit; ordinary production currency/split rounding; non-coupon periods/K0/count continuity/pre-protection/restoration; content/language/fallback/media/external-link/caps and exact permitted template propagation. Approved trigger/formula capability is not itself pending. Prototype 1970/Monday/2MiB/code-format/mandatory-three-titles are not defaults.
+- Actual bank selection/format/tolerance/T+ origin/provider reference echo/recipient bank arrival, G-C12 source coverage/worker/provider/channel/device/App compatibility and external Analytics mapping/freshness require separately supplied evidence; examples and structural/numeric checks are not operational proof. T+3 work-queue wording is not a new global SLA.
+- Current own-CardMore actual discount responsibility is settled. Real bank receipt/available funds/Settlement/Payout execution remain separate evidence—not a revived who-pays question. A genuine positive provider-confirmed charge and verified own-zero same-Leg confirmation each retain their applicable one-Payment/Target commitment without fake bank/provider events.
+- No table/field/SQL/API/HTTP status/header/Worker/enum/security mechanism/deployment selection is approved by these source mappings. No App/Admin/Rust/SQL/CI/Figma/roadmap/source-lock work or release readiness is implied.
+- Four Engineering guides carry architecture, repository ownership, implementation collaboration and reusable patterns/examples; domain Canonical/Handoff carry full functional detail and acceptance. Candidate Handoff must preserve original R7 and later R8 acceptance with exact old/current/source side-by-side mapping before any later adoption.
+
 ## 5. UAT readiness and completion
 
 UAT is ready when the applicable source requirements, acceptance criteria, owners, expected outcomes, known dependencies, evidence responsibilities, and permitted exceptions are identified. UAT completion requires recorded evidence for the in-scope positive, negative, exception, and regression families, disposition of failed or incomplete items by the owning authority, and an explicit handoff for evidence that remains deferred to a later owner or implementation stage.
@@ -177,6 +518,7 @@ These questions do not reopen settled product meaning and do not authorize imple
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 2.2.0 | 2026-12-06 | Added complete December 6 FIN/OPS/Analytics acceptance, all 22 G-C12 conditions and 64 source identities, and the full adopted promotion numeric corpus; preserved prior acceptance and unverified evidence boundaries. |
 | 2.1.0 | 2026-12-03 | Mapped all28 G-C10 cases and latest fixed actual CardMore-own discount responsibility, same-Leg positive/zero Payment, committed-zero Target and actual source-qualified funds/refund trace; preserved other acceptance without runtime/readiness claims. |
 | 2.0.0 | 2026-11-27 | Update future evidence for authorized shared-purpose list, isolated denials and prior assignment history. |
 | 1.6.0 | 2026-11-24 | Added future evidence for no-limit Add/Save, Pay/G2 arithmetic and cold/warm/three-minute lifecycle boundaries while preserving independent failures, authority, masking/secret cleanup and unperformed native/runtime qualification. |

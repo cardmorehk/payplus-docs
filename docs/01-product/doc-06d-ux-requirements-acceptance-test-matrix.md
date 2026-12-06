@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06D
 title: UX Requirements, Acceptance Criteria & Test Matrix
-version: 6.0.0
+version: 6.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -32,12 +32,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06D` |
 | **Title** | UX Requirements, Acceptance Criteria & Test Matrix |
-| **Version** | `6.0.0` |
+| **Version** | `6.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>QA Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -409,6 +409,22 @@ The separate November 24 cold/warm policy comes from the explicit Founder instru
 | K21 / M75 | DOC-06B §§5.17.4–5/.7 and DOC-15: identity/privacy/closure/Support/Archive boundaries retained. | Verified nonactionable, approved update only, protected requests/export/closure/support, honest unsupported capability, non-erasing Archive/no invented Restore; R06 parity is not policy deletion. |
 | K22 / M76 + affected M01–75 | DOC-06/DOC-06A summaries and this matrix reference defining owners rather than screen replicas. | Keep visual-only specimens separate, existing IDs/roles/statuses intact, derived-register/diagram work conditional after Review, and untested owner dependencies visible without production/approval/coding-ready claims. |
 
+### December 6 Source-Owned UX Acceptance
+
+These are acceptance definitions, not observed runtime results. DOC-20 Sections 4.2–4.5 map the full FIN/OPS/register, all 64 G-C12 source acceptance/example identities, all 22 conditions and the complete CF-0035 numeric corpus. Existing UX criteria and published GC10-01–28 remain applicable.
+
+| Slice | Required observable and negative evidence | Rule owner |
+| --- | --- | --- |
+| Cheque review and same source | Actual payee differs from postal recipient; review the chosen recipient's address and required remark/reference before the immutable authorization snapshot. Changing mailing recipient cannot change the cheque payee; source edits cannot rewrite confirmed facts. Issuance/mailing are not bank debit or recipient arrival. | DOC-09 Section 13; DOC-10 cheque execution; DOC-06B Checkout |
+| Ordinary Finance versus exception | One authorized Finance performs normal eligible work. The specified manual money/real-receipt SYSTEM-status exception needs two different named people with permitted scope/reason/options. The same human with multiple roles/accounts fails the two-person test. Original applicable real-card receipt or CardMore-supported actual-funds/readiness rechecks at file issue AND final controlled handoff block the problematic batch without recreating confirmation. A supported-zero Leg needs no fictional card receipt, but missing real company funds/readiness still blocks. | DOC-10; DOC-22 |
+| Staff purpose and field visibility | Authorized CS may directly view permitted full email/phone and ID image/copy; structured ID number stays masked until the audited eye toggle. Other approved Ops/Risk purposes retain their existing necessary-field scope. Consumer masks, public-proof limits and credential controls do not change. CS+Marketing Senior does not add ID/bank fields to a Marketing list export: only user ID/email/phone. | DOC-15; DOC-19; DOC-22 |
+| Existing Notification flow | Immediate Apply count/detail/download/send share one complete exact audience; schedules evaluate once at due; uploads do not expand supplied accounts. Dispatch checks current channel/consent/authority/dedupe, never original-predicate re-selection. Existing Detail-first/current-action/return/Read rules remain; unsupported App/template/source data cannot become empty/success. | DOC-08 Section 11.11; DOC-06B Section 5.19 |
+| Promotion quote and numeric semantics | Eligibility precedes ranking; an ineligible below-minimum T0 cannot beat a valid offer. Carry both S_in and A_in through composition. X04 automatic price 109 on P100/S10 followed by fee coupon 10 applies only 1, leaves fee 9/charge 0. X07 direct-code overwrite remains pending even with equal money. Restricted-card unknowns and enabled-limit unknowns cannot become eligible quotes; All-card optional metadata is not a mandatory restriction. | DOC-13 Sections 4.8/6.4; DOC-20 numeric corpus |
+| Staff Analytics versus Consumer Statistics | Staff filters/grain/period/currency/source and denominator match across summary/chart/detail. Three rates preserve anytime-in-month eligibility, registration-INSTANT fully observed 30-day cohorts and provisional current-month return. Missing data is not zero; zero denominator is N/A. Payer Statistics is not silently redefined. | DOC-02 Section 17.1; DOC-22 |
+| Outcome/history and unavailable paths | Preserve current caller/original operation, show safe permission/unavailable/unknown resolution and no invented success. Current KYC/document/source labels do not convert verification or mailing into financial facts. Record actual staff/authority/before-after/result without exposing protected values. | DOC-07; DOC-18; applicable domain owners |
+
+Current role-family, Junior/Senior and bounded Management changes do not create generic highest-capability policy discretion. R7 S27-AC46 retains its original non-current Public Entrance placement identity, not a staff-permission identity or active criterion. Current accepted requirements, separately pending product choices, implementation/source evidence and native/provider tests must remain distinguishable.
+
 ## 9. Local Open Questions
 
 | ID | Question | Owner | Status |
@@ -421,6 +437,7 @@ The separate November 24 cold/warm policy comes from the explicit Founder instru
 ## 10. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.1.0 | 2026-12-06 | Mapped December 6 source-owned UX, staff-purpose, Finance, notification, promotion and Analytics acceptance without weakening existing criteria. |
 | 6.0.0 | 2026-12-03 | Mapped all 28 accepted G-C10 source cases to owned UX and later evidence, superseded blanket reveal/no-effect coverage with one-activation versus merchant-use separation, and preserved existing caller, quota/date, financial and candidate-representation boundaries. |
 | 5.0.0 | 2026-11-27 | Require purpose-specific shared list and independent permission-denial evidence for privacy work. |
 | 4.0.0 | 2026-11-24 | Mapped Pay-only limits/no Add-Save reservation and non-double-counted G2, plus independent cold/warm/three-minute/invalid-context acceptance with existing authority, cleanup and no-effect safeguards; no test execution claimed. |

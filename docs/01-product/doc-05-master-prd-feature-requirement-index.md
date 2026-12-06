@@ -1,7 +1,7 @@
 ---
 document_id: DOC-05
 title: Master PRD & Feature Requirement Index
-version: 5.0.0
+version: 6.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-24
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -51,12 +51,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-05` |
 | **Title** | Master PRD & Feature Requirement Index |
-| **Version** | `5.0.0` |
+| **Version** | `6.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -558,6 +558,21 @@ Every permitted Admin action must be permissioned and auditable under its formal
 
 ---
 
+### 11.1 December 6 Scoped Product and Staff Baseline
+
+The Founder-authorized M0–M8 change register dated December 5, applied December 6, adopts only its settled items and the named FIN/OPS/G-C12/non-coupon decisions. It does not adopt the whole RentSmart v0.7 PRD, reorder M0–M8, approve production code, or turn a pending choice or unverified bank/provider/App behavior into fact.
+
+| Adopted concern | Product requirement and controlling owner |
+| --- | --- |
+| Ordinary Finance work and exceptional system correction | Ordinary eligible bank/Payout work may be performed by one authorized Finance person. Only the specified manual money/real-receipt SYSTEM-status exception requires two different named people; multiple roles/accounts do not create a second person. Every item rechecks its ORIGINAL applicable receipt/funds basis and current gates at effective file issue AND final CardMore-controlled handoff/execution: actual card-funded receipt confirmation where applicable; original evidenced company funds/readiness for the CardMore-supported component. An own-zero Leg needs no fictional incoming card receipt; required actual funds/gates must still pass. DOC-10 owns these boundaries; existing separately specified funds/identity-reset dual controls remain. |
+| Current bank and cheque MVP | One operating bank uses actual files/online banking and cheques, with multiple Gateway settlement files. Mapping, immutable preview/confirmation, originals/corrections and item outcomes retain evidence lineage. A cheque's actual payee differs from its mailing recipient; the authorized snapshot and actual clearing/debit govern completion. DOC-09/DOC-10 own the facts; DOC-17 owns external evidence. Bank feeds/automatic bank-report or payout APIs are deferred, not claims of availability. |
+| Staff and purpose-scoped visibility | Six staff families with Junior/Senior Marketing levels, named multi-role staff and bounded single-authorized-Management grant/revoke follow DOC-22. DOC-15 owns full permitted CS contacts/ID-copy viewing, masked structured ID-number eye reveal/audit and other approved-purpose access; consumer masks and protected data remain. Marketing list exports contain only user ID/email/phone. A second role is not a cross-purpose field grant. |
+| Promotion and communication | Preserve published G-C10 routes/claim-time quota/own-company actual discount/one Leg–one Payment. DOC-13 additionally owns the three non-coupon trigger dimensions and four calculation methods; DOC-08 owns all 22 G-C12 conditions, three audience modes and complete frozen-audience dispatch safety. DOC-22 executes the three existing Promotion entries/two shared draft tabs and scoped staff operations. |
+| Staff Analytics | DOC-02 Section 17.1 owns staff metric definitions, three adopted rates, grain/period/currency/coverage/denominator and source limitations. DOC-22 owns permitted views. This does not redefine Payer Statistics, approve Analytics CSV/CAC/CRM, or create missing source facts. |
+| Proof and pending work | DOC-20 preserves original acceptance and maps every new source condition, example and numeric oracle. Exact bank formats/T+ origin, provider reference echo, G-C12 W11/W17/W20/W21/W22/App compatibility and external Analytics data require actual evidence. CF-0035 Section 8 unresolved production choices remain pending. |
+
+The four Engineering guides own reusable architecture, repository placement, coding contracts, collaboration and short pattern examples—not a second functional rulebook. Canonical owners and the domain Handoff carry full functional requirements and acceptance.
+
 ## 12. Compliance and Risk Controls
 
 ### 12.1 Required MVP Controls
@@ -936,6 +951,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 
 | Version | Date | Summary |
 |---|---|---|
+| 6.0.0 | 2026-12-06 | Adopted the December 6 scoped Finance, staff, promotion, notification and staff-Analytics requirements; retained existing MVP order, domain ownership and unverified implementation boundaries. |
 | 5.0.0 | 2026-11-24 | Superseded C1 Add/Save admission with Pay-only C1/G1/G2 evaluation and non-double-counted G2 proposed principal, preserving Declaration, independent Save requirements, Tier/Rent gates and historical evaluations. |
 | 4.0.0 | 2026-11-23 | Qualified current account cancellations and provider deferral and indexed original-operation/privacy case/local-Copy owner contracts, preserving future provider rules, historical identity/staff controls and all financial gates without a title, route or readiness change. |
 | 3.0.0 | 2026-11-16 | Drafted accepted Instruction retirement, sole twelve-Category C1 initial table and zero-disable/Save-versus-Pay policy; preserved other gates, Rent, normal Payout and distinct Evidence exception handoffs. |

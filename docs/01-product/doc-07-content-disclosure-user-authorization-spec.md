@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 5.0.0
+version: 5.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `5.0.0` |
+| **Version** | `5.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -131,7 +131,7 @@ Exact Message IDs, final Copy, CTA labels, localization and presentation remain 
 | Bill and Rent acquisition | Payer selects Directory discovery or provides a Payee within a supported Bill Category, or begins separate Rent. Bill acquisition may use optional or mandatory attached Evidence according to its tier; Rent always requires attached Evidence. Acquisition itself creates neither a Request, Payee account nor Payment. |
 | Economic Payee | An individual or institution/company recipient, subject to owner-governed source, Evidence, destination, risk, Payout and privacy outcomes. |
 | Multi-card payment | MVP scope, up to 6 credit cards per payment/profile. |
-| Payout rails | FPS, cheque, and EPS are illustrative Hong Kong rail considerations; final rail and operating-bank setup remain subject to confirmation. |
+| Payout rails | The adopted current MVP uses one operating bank with manual electronic/FPS file and online-bank work plus cheques under DOC-10; exact bank setup, format and execution evidence remain unverified. EPS is not enabled by an illustrative earlier rail mention; automatic bank feed/payout/report APIs remain deferred. |
 | Settlement timing | Gateway settlement and same-day-after-settlement payout are working assumptions subject to PSP/acquirer, bank, risk, legal, partner and reconciliation confirmation. |
 | Fee model | Online payment processing service fee as a percentage of transaction amount; exact rates, allocation, configuration mechanism, and operational authority remain to be confirmed by their formal owners. Applicable fees and total charge must still be disclosed before authorization. |
 | Bill verification | OCR/document AI may extract and autofill evidence fields; users must be able to review and correct material fields before submission. |
@@ -541,6 +541,19 @@ CardMore may disclose working settlement and payout assumptions only when the ap
 Do not promise guaranteed same-day payout unless the underlying payment, bank, risk, and operational conditions support it.
 
 ---
+
+### 13.1 December 6 Bounded Semantic and Disclosure Alignment
+
+| Actor / context | Required semantic or disclosure | Resolution and ownership boundary |
+| --- | --- | --- |
+| Payer cheque review | Distinguish actual cheque payee, chosen postal recipient, that recipient's address and applicable remark/reference; explain the immutable authorization snapshot before confirmation. | DOC-09/DOC-10 own financial consequences. Issued, mailed, cleared/debited and recipient arrival are not synonyms. An unknown result offers only the current safe owner resolution, not false completion/resend. |
+| Payer selected benefit | Explain the actual selected trigger/method/publication/eligibility and capped result, separate original principal, fee, actual card charge and actual company benefit. Preserve S_in and A_in composition and pending/unusable explanations. | DOC-13 owns mathematics and pending composition; no UI-generated quote or production default. Existing own-zero same-Leg/one-Payment and refund semantics remain. |
+| Recipient G-C12 communication | Marketing/optional purpose is not disguised as a mandatory account message. Historical sent content and frozen audience do not establish current target eligibility. | DOC-08 owns audience/channel/template/consent/delivery; existing Detail validates current permission/target/action and preserves caller. Unsupported/unknown content does not become success, Read or a new Inbox. |
+| Staff permitted identity query | Distinguish purpose-authorized full CS contacts/ID-copy access from masked structured ID-number eye reveal, consumer-account masks and Marketing three-column export. | DOC-15/19/22 own access and audit. Do not add a new factor, universal approval or bulk-ID permission in copy. Other approved Ops/Risk scopes remain. |
+| Staff financial result | 付款已確認 refers to the owner-confirmed Payment; 已收款 needs actual company-bank receipt; 已出賬 needs actual bank execution; 業主已到賬 needs authoritative recipient arrival; 交易已完結 needs the applicable owner outcome. | These are source-dependent expressions, not a new shared lifecycle/status enum. Document 已核對 and identity-verification labels never supply financial evidence. |
+| Staff Analytics | State metric/grain/period/currency, denominator, provisional/estimated scope, freshness and missing-source limitation. | Staff Analytics is distinct from Payer Statistics. Missing/partial/stale is not zero and zero denominator is N/A; accounting or attribution policy is not invented by display. |
+
+Each material action links source rule → outcome → available safe resolution → message/disclosure → current CTA → independent notification/history/evidence where applicable. Preserve existing no-action/return/cancel/retry restrictions. Exact new Message/Outcome IDs, approved final locale Copy and presentation remain owner-assigned TBD; the accepted semantic contract does not select language fallback, provider behavior, new route, new notification ID or technical status.
 
 ## 14. Refund, Cancellation, Dispute, Chargeback, and Reversal Disclosure
 
@@ -957,6 +970,7 @@ DOC-07 is acceptable when:
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.1.0 | 2026-12-06 | Aligned December 6 cheque, promotion, notification and staff-purpose semantic/disclosure requirements without inventing Copy IDs, statuses or locale policy. |
 | 5.0.0 | 2026-12-03 | Added Coupon/Voucher semantic/disclosure/CTA coverage, distinct opening versus redemption and latest Founder-approved own-cost annotation with same-Leg positive/zero Payment and actual funds separation; no new route, factor, provider or bank claim. |
 | 4.0.1 | 2026-11-27 | Clarify privacy historical-assignment and internal-note disclosure protection. |
 | 4.0.0 | 2026-11-24 | Aligned source-owned Add/Save versus Pay explanation and superseded the C1 no-Save fallback; retained truthful independent failures/unknowns and qualified automatic cold PIN versus safe warm return without new copy IDs. |

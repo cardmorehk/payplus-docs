@@ -1,7 +1,7 @@
 ---
 document_id: DOC-11
 title: Refund, Cancellation & Chargeback
-version: 3.0.0
+version: 3.1.0
 status: Founder Working Baseline
 owner: Payments / Operations
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Payments Lead
   - Operations Lead
   - Finance Lead
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -48,12 +48,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-11` |
 | **Title** | Refund, Cancellation & Chargeback |
-| **Version** | `3.0.0` |
+| **Version** | `3.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Payments / Operations |
 | **Reviewers** | Product Lead<br>Payments Lead<br>Finance Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead<br>Customer Support Lead<br>Engineering Lead |
 | **Approvers** | Project Owner<br>Payments Lead<br>Operations Lead<br>Finance Lead |
-| **Last Updated** | `2026-12-03` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -432,6 +432,10 @@ DOC-15 owns the Founder-settled indefinite-retention requirement and applicable 
 
 ## 16. Owner-Permitted Administration, Support, and Communication
 
+A permitted 需退款跟進 work mark is separate from actual Refund/cancellation/bank return. An authorized actor may set or withdraw that follow-up mark with original transaction/case, actor/time/purpose, before/after/reason and history; withdrawal does not erase prior follow-up or imply money returned. Finance's original receipt confirmation and manual SYSTEM-status exception use DOC-10, not this mark. Staff lists may show follow-up and actual effective refund separately, including true zero versus unknown.
+
+Notification/audience/Analytics consumes only effective original Payment/refund facts at their proper dates; 'not fully refunded' includes never refunded and is not a new partial-refund capability. Keep G-C10 whole-card actual-charge/original-coupon or finite-code correction once, eligible own-zero support correction and immutable original financial facts. New non-coupon counter/period/refund-restoration remains DOC-13 pending policy, not automatically copied from G-C10. CS receipt download/reissue still verifies the original subject/recipient/channel; full contact visibility creates no new private/landlord bulk-document right.
+
 DOC-11 owns case and adjustment policy. DOC-22 may execute only the owner-permitted workflow, configuration, queue, review, hold, recovery, correction, or audit step. DOC-22 does not independently determine an Evidence outcome, payment/financial truth, Payout disposition, risk outcome, privacy/retention rule, legal conclusion, or final case policy.
 
 Customer support must be able to identify case type, explain current status without overpromising outcome, request missing evidence, record communication, and escalate payment, payout, risk, compliance, legal, or finance issues. Internal handling has no automatic case-completion or Refund-completion deadline: record who acted, when, why, the responsible owner and follow-up instead of closing or refunding merely because time elapsed. Actual partner, card-network, legal and chargeback deadlines remain binding where applicable; the distinct DOC-14 risk-review SLA question is unchanged.
@@ -597,6 +601,7 @@ It should not become:
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.1.0 | 2026-12-06 | Canonical Writer | Added accountable reversible refund-follow-up and source-qualified consumer/report handoffs without changing effective Refund, G-C10 actual-charge/restoration or financial-history truth. |
 | 3.0.0 | 2026-12-03 | Canonical Writer | Replaced generic partial/pro-rata/TBC treatment within G-C10 with selected whole-card actual-charge refunds, original coupon/finite-code restoration once, external activation non-restoration and actual-only bank refund handling; retained broader policy and financial recognition gates. |
 | 2.0.0 | 2026-11-16 | Product Documentation Team | Retired Instruction cancellation context; recorded accountable CS and fee-responsibility meaning without automatic internal completion/Refund deadline or financial-result fabrication, preserving external deadlines and unresolved finance policy. |
 | 1.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |

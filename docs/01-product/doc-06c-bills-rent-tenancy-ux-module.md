@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06C
 title: Bills, Rent & Tenancy UX Module
-version: 4.0.0
+version: 4.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-24
+last_updated: 2026-12-06
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06C` |
 | **Title** | Bills, Rent & Tenancy UX Module |
-| **Version** | `4.0.0` |
+| **Version** | `4.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-12-06` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -842,6 +842,14 @@ Examples where the applicable Bill Tier, Rent rule or another owner gate require
 
 The card should show the payment readiness badge and a clear next action. Evidence-specific actions should appear inside the bill/rent detail evidence section, not as multiple evidence buttons on the card. The detail page should show the affected section, the rejected or missing field where appropriate, an `Upload`, `Update`, or `Fix` evidence action, and cautious helper text below the affected field. Exact user-facing wording belongs in DOC-07 and DOC-08.
 
+#### 5.15.1 December 6 Source Labels and Controlled Payment Handoff
+
+Use the adopted context labels 租約列表, 租約／租約編號, 租約及證明文件 and 交租紀錄; the Bill counterparts are 帳單／帳單編號, 帳單文件 and 交費紀錄. Preserve source-defined rent amount, tenancy term, payment principal and payment date as distinct meanings; use the full approved date-field name, not a generic date relabel. Do not invent a rental subtype when no authoritative classification exists. When both system and external contract numbers appear, label CardMore 租約編號 versus 合約原有編號 rather than replacing or merging either identity. Payer/source IDs, Checkout reference, each Provider Submission reference and actual confirmed Payment references retain DOC-09 meanings.
+
+Document/evidence 核對 or 已核對 is not money 已收款, 已出賬 or recipient 已到賬. Identity-verification (KYC) presentation consumes the existing five owner states and reset/OTP rules; labels do not create a new process/state. Activity and detail continue to separate source, Evidence, Payment, Payout, refund and reconciliation.
+
+Where cheque payout is offered, use the existing Checkout handoff for actual cheque payee, separately selected postal recipient/address and remark before authorization. Source edits do not rewrite the frozen authorized destination. Mailing is not arrival; only DOC-10-owned actual evidence establishes execution/clearing/debit/completion. Saved/Archive visibility, first confirmed Save history, original payment applications and reminder controls stay unchanged.
+
 ### 5.16 Data and Intelligence Signals
 
 Bills route interactions should produce structured events or signals for later DOC-18 specification, including:
@@ -910,6 +918,7 @@ DOC-06C defines the following user-journey boundaries:
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.1.0 | 2026-12-06 | Aligned Bill/Rent wording, source and payment-reference display, and cheque snapshot handoff without changing source identity or Archive policy. |
 | 4.0.0 | 2026-11-24 | Removed C1 Save admission and the C1-specific Pay fallback; preserved the pre-existing G1/G2 Add/Save exclusion and no-reservation boundary, Declaration, independent Save outcomes and history, Pay-only limits with non-double-counted G2, Tier/Rent gates and unchanged reminder policy. |
 | 3.0.0 | 2026-11-16 | Corrected enabled C1 Save/Pay consumption, retired Instruction-source-add returns and preserved source Save, reminder, Rent and Evidence/Payout truth boundaries. |
 | 2.1.0 | 2026-11-16 | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
