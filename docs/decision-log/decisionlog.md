@@ -102,6 +102,7 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-079` | `2026-12-06` | Staff Notification Lists, Scheduling And Recovery | Accepted | `DOC-08` / `DOC-22` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
 | `DEC-2026-080` | `2026-12-06` | Non-Coupon Promotion And Staged Quoting | Accepted | `DOC-13` / `DOC-09` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
 | `DEC-2026-081` | `2026-12-06` | Staff Analytics Measures And Read-Only Sources | Accepted | `DOC-02` / `DOC-22` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
+| `DEC-2026-082` | `2026-12-07` | Rent setup and changes to an existing tenancy | Accepted | `DOC-05` / `DOC-12` by concern | `4bc871d9e719b1fdceaa88f6bde4e2d4e5f4f957` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3596,3 +3597,44 @@ Use the merged CF-0035 DESIGN for the adopted triggers, calculations, applicatio
 **Decision and consequences**
 
 Keep the confirmed-payment count and Checkout count as separate measures. TPV uses applicable confirmed principal. Effective-period reversals, defined audience denominators, registration-time cohort windows, source freshness and missing history are recorded explicitly. Start with approved CardMore transaction records and qualify Sheet, Meta, GA4, App Store and Google Play independently for read-only access. CAC, attribution and CRM remain deferred. Analytics CSV remains unselected.
+
+### `DEC-2026-082` - Rent setup and changes to an existing tenancy
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-07` |
+| Status | Accepted — Rent product decision; not a document-status promotion or Handoff adoption. |
+| Primary owners | [DOC-05 §7.8](../01-product/doc-05-master-prd-feature-requirement-index.md#rent-setup-and-changes-to-an-existing-tenancy) (source/edits); [DOC-12 §5.2.2](../03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md#522-rent-negative-control) (Evidence qualification). |
+| Affected documents | DOC-05, DOC-12, DOC-06A/B/C/D, DOC-07, DOC-09, DOC-18, DOC-20 and the requirements traceability matrix; [file/version detail](../changelog/changelog.md#2026-12-07---rent-setup-and-changes-to-an-existing-tenancy). |
+| Substantive commit | `4bc871d9e719b1fdceaa88f6bde4e2d4e5f4f957` |
+| Founder approval | Rent decisions: Founder message `01a24f77-2749-7e91-8343-a9b100e6d842` on 2026-12-07. Separate Canonical publication authority: Founder message `01a25114-d7f8-7193-9ea9-c842315ed2ff` on the same date. |
+
+**Decision**
+
+1. Offer early lease or other acceptable tenancy proof for reviewed prefill; prompt again near completion when absent. Allow deliberate Save and later supplement on the same tenancy. Prefill, Save, review and Pay eligibility are different outcomes; accepted applicable proof is required before Rent Payment.
+2. If proposed monthly rent **≥ 1.5 ×** the last document-supported verified monthly rent for that tenancy on the same basis, explain on edit and enter supplementation on Save. Below the threshold, reuse is possible only if otherwise qualified. From verified HK$10,000, unverified HK$14,000 does not reset the baseline: both HK$15,000 and a later HK$17,000 trigger. Do not guess a missing comparable basis or use actual/split payment amounts, renewal confirmation or bank-instruction verification as a new monthly baseline.
+3. For term-only renewal, the Payer confirms continued occupation and the new term. Where verified property, tenant identity, payer–tenant relationship, landlord/economic Payee and receiving arrangement are unchanged, qualifying tenancy proof may be reused without a new-term or monthly upload. Preserve the original proof and its original expiry; it does not certify the extension. Do not revive rejected, withdrawn or otherwise ineligible proof or clear an independent risk hold.
+4. For the same economic Payee's changed receiving account, prompt on edit and enter supplementation on Save. A dated conversation screenshot, including WhatsApp, may support only the actual new instructions attributable to that Payee or an already verified agent. Verify before using the new details; this is not proof of the original tenancy, bank validity, payment authorization or mandatory Tier 2/3 Bill Evidence. A change of economic Payee always requires human handling: no automatic classification, approval or replacement.
+5. Property address, tenant and payer–tenant relationship cannot be changed on the original tenancy. Use appropriate new setup and retain the old history. A cheque mailing address is separate.
+6. A changed payment day requires no new proof. Successful Save makes it immediately effective for applicable arrangements; tell the Payer to use the new date. Do not backdate an authorized or confirmed Payment, locked destination or historical record.
+7. Evaluate combined edits per item. Proposed facts may remain pending supplement or human handling; do not use unaccepted new data to pay or delay a separately valid saved day. Evaluate current source, destination, risk and authorization independently. Do not assume a previous arrangement remains usable or impose a blanket new hold.
+
+**Rationale**
+
+Proof should establish the fact for which it was collected. Saving a tenancy does not authorize payment; verifying one fact does not verify all the others. Keeping documentary, current, proposed and historically authorized facts distinct permits legitimate continuity without losing the original basis.
+
+**Alternatives Considered**
+
+Requiring fresh documents merely because a payment period advances or the original term ends would ignore a qualifying unchanged tenancy. Using the latest user-entered rent as the verified comparator would let intermediate unverified edits suppress required proof. Treating an instruction screenshot as general proof or approval of a new Payee would exceed its purpose. These readings do not govern the new policy.
+
+**Consequences And Handoffs**
+
+DOC-06A/B/C and DOC-07 consume the same source, caller, permitted wait/supplement, return and communication meanings. DOC-09 resolves the current payment basis separately from execution and fresh authorization; an already authorized destination is never silently redirected. DOC-18 retains source/proof/decision lineage. DOC-06D and [DOC-20 §4.7](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md#47-rent-setup-renewal-and-changes) map the eleven `RENT-01`–`RENT-11` cases.
+
+**Supersedes / Superseded By**
+
+Only the earlier blanket Rent expiry/material-change reuse and ambiguous Rent Save/edit treatment in the affected Canonical clauses are qualified or replaced. No earlier decision ID is superseded in full. Historical decisions and their then-effective bases, ordinary Bill gates and original financial facts remain unchanged.
+
+**Remaining Open Items**
+
+Purpose-specific proof sufficiency, real operating/financial evidence and implementation/UAT remain with the existing owners. The separate R10 OPEN-05 handoff and its fixed Design source do not change the active R9 implementation lock, authorize release or prove native Payment execution.

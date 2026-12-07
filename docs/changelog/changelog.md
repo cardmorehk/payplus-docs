@@ -2546,3 +2546,40 @@ Independent Primary review and all 15 integrated documentation checks passed. Al
 **Remaining Open Items**
 
 CF-0035 Section 8, named notification evidence, bank and Gateway formats, provider and pinned visual proof remain outstanding with their owners. This commit contains documentation and supplies no production test or release authorization.
+
+### `2026-12-07` - Rent setup and changes to an existing tenancy
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `4bc871d9e719b1fdceaa88f6bde4e2d4e5f4f957` |
+| Primary owners | [DOC-05 §7.8](../01-product/doc-05-master-prd-feature-requirement-index.md#rent-setup-and-changes-to-an-existing-tenancy) — source and amendment rules; [DOC-12 §5.2.2](../03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md#522-rent-negative-control) — proof qualification. |
+| Decision record | [DEC-2026-082](../decision-log/decisionlog.md#dec-2026-082---rent-setup-and-changes-to-an-existing-tenancy) |
+| Founder approval | Seven Rent-only decisions confirmed on 2026-12-07; separate same-day authority to commit the reviewed Canonical scope, record it and publish only by safe non-forced updates. This is not Handoff adoption. |
+
+**Files Changed**
+
+| File | Version | Delivered scope |
+| --- | --- | --- |
+| [DOC-05](../01-product/doc-05-master-prd-feature-requirement-index.md) | 6.0.0 → 7.0.0 | Setup, field-specific amendments and source versus Pay eligibility. |
+| [DOC-12](../03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md) | 3.0.0 → 4.0.0 | Verified monthly basis, qualifying renewal, instruction-only proof and changed-Payee manual handling. |
+| [DOC-06A](../01-product/doc-06a-core-user-journeys-service-blueprint.md) | 5.2.0 → 5.3.0 | Payer and staff handoffs. |
+| [DOC-06B](../01-product/doc-06b-navigation-ia-route-taxonomy.md) | 7.1.0 → 7.2.0 | Existing Add Rent entry: accepted proof before Payment, not before Save. |
+| [DOC-06C](../01-product/doc-06c-bills-rent-tenancy-ux-module.md) | 4.1.0 → 5.0.0 | Rent field edits, source-bound supplementation, action/return and due-day display. |
+| [DOC-06D](../01-product/doc-06d-ux-requirements-acceptance-test-matrix.md) | 6.1.0 → 6.2.0 | Observable flow and acceptance mapping. |
+| [DOC-07](../01-product/doc-07-content-disclosure-user-authorization-spec.md) | 5.1.0 → 5.2.0 | Prompt, wait and correction meanings, with purpose-bound disclosure. |
+| [DOC-09](../02-payment-domain/doc-09-payment-domain-architecture.md) | 4.2.0 → 4.3.0 | Qualified current source and destination, resolver versus execution, locked financial history. |
+| [DOC-18](../06-engineering/doc-18-data-model-transaction-state-audit-event-spec.md) | 3.3.0 → 3.4.0 | Queryable historical source/proof and proposed versus effective decisions. |
+| [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md#47-rent-setup-renewal-and-changes) | 2.2.0 → 2.3.0 | §4.7, `RENT-01`–`RENT-11`. |
+| [Requirements traceability matrix](../traceability/requirements-traceability-matrix.md) | Supporting matrix; no formal version | One Rent owner-to-case row. |
+
+**Material Changes**
+
+The original blanket expiry/material-change summary no longer controls every Rent edit. A missing proof can be supplied after a successful source Save; applicable accepted tenancy proof remains mandatory before Payment. Renewal, monthly rent, receiving instructions, changed Payee, immutable tenancy identity, payment day and combined edits follow the specific decision recorded above. Ordinary Bill tiers/official Evidence, fresh authorization, risk checks and original financial snapshots remain intact. No document status was promoted: DOC-18 remains Draft; the other formal documents retain Founder Working Baseline.
+
+**Checks Performed**
+
+Three specialist lenses, one independent whole-Draft review of the integrated primary set and final bytes, then a fresh independent Stage 9 review passed before the two dependent references were aligned. All 15 integrated documentation checks passed. The 11-file staged and committed diff matched the reviewed 1138-line patch (SHA-256 `8456d7b4858e23b34fcee545630fb8a6d8f4a75d3a585cb9323c61206a16df65`). Local documentation CI-equivalent checks passed: diff whitespace and clean Git blobs for all 11 changed Markdown files (strict UTF-8, nonempty, no NUL). This is not a remote PR CI or runtime result.
+
+**Remaining Open Items**
+
+The R10 OPEN-05 candidate remains pending and unadopted; R9 remains the effective implementation lock. Fixed Design version `2430204414373799389` identifies the source, not native end-to-end Payment, independent bank or operational evidence, UAT or production readiness. No implementation, source-lock, Figma or release change is included in this commit.
