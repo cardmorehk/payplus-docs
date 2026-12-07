@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06D
 title: UX Requirements, Acceptance Criteria & Test Matrix
-version: 6.1.0
+version: 6.2.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -32,12 +32,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06D` |
 | **Title** | UX Requirements, Acceptance Criteria & Test Matrix |
-| **Version** | `6.1.0` |
+| **Version** | `6.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>QA Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -179,7 +179,7 @@ The DOC-06 user journey scope is satisfied when:
 - Important Notice displays at most one eligible Inbox-backed notification, creates no duplicate Home record, excludes promotions, Rewards, marketing, and ordinary feature announcements by default, and hides when no eligible candidate exists;
 - Important Notice ordering uses source-supplied canonical Severity, Home category (`System`, `Payment`, `Account`, `Other Important`), Business Priority Rank, and issued timestamp newest first; Home supplies no derived, normalized, reinterpreted, or fallback ordering semantics;
 - Important Notice body enters `NOTIFICATION-DETAIL`, its Action Button enters the source-provided destination, session dismissal changes no read/archive/lifecycle/business state, and closing Details enters Inbox when another eligible notice exists or otherwise returns Home;
-- an eligible Rent reminder uses the source-provided due timestamp at `23:59` in its canonical timezone, ends Home eligibility 24 hours later, and ignores a proposed due-date change until it is applied to the canonical Bill/Rent record;
+- an eligible Rent reminder uses the source-provided due timestamp at `23:59` in its canonical timezone, ends Home eligibility 24 hours later, and ignores a proposed due-date change until successful Save, when the Rent source day becomes effective immediately for applicable arrangements;
 - Hot Offer may present a canonical Offer when `AdminHomePresentationEnabled` is true except where an explicit canonical legal, privacy, permission, masking, or prohibited-content restriction forbids presentation; status, validity, and redemption eligibility do not themselves block Home display;
 - Hot Offer supports any canonical Offer status, no `SourceHomeDisplayEligible` or multi-gate formula, no automatic status/validity/redemption filter, no more than five cards, section hiding at zero, fixed or random Admin ordering, and optional reshuffle on fresh Home entry;
 - every Hot Offer card and CTA enters `OFFER-DETAIL`, where current canonical truth and available actions are presented; Admin does not alter or suppress that truth, blank presentation fields render blank rather than Home Error, and source/retrieval/session/bootstrap failures retain their owning classification;
@@ -197,7 +197,7 @@ The DOC-06 user journey scope is satisfied when:
 - CardMore exposes the accepted four actions only; the retired `Request Payment` action and payer-to-payee linking are not active paths;
 - CardMore `Pay a Bill` and `Pay Rent` open temporary category-scoped `BILLS-PAY` selection without changing saved Bills filters and do not bypass readiness or checkout gates;
 - CardMore `Continue Payment` globally counts active continuable incomplete Checkouts: zero disables, one opens existing detail, more than one opens existing list; owner-review-blocked items remain visible but cannot continue, and retired Instructions are not counted;
-- standalone CardMore Bill/Rent setup offers `Pay Now` only when payment-ready and otherwise shows the current readiness state; there is no request-origin return path;
+- standalone CardMore Bill/Rent setup offers `Pay Now` only when payment-ready and otherwise shows the current readiness state; a tenancy saved without accepted applicable proof permits the applicable same-source supplement, View/Home, not executable Pay; there is no request-origin return path;
 - CardMore open/close, hidden-versus-disabled, unsaved-work protection, duplicate-activation prevention, and reduced-motion behavior follow DOC-06B;
 - Payer Bill acquisition selects a controlled Bill Category before its Category-scoped Directory or `Provide Payee myself`, with a self-provided individual or institution/company remaining Category-bound. Rent uses its separate existing tenancy journey, not Bill Category/Directory/self-provided acquisition mechanics;
 - the authoritative Bill/Rent source supplies source facts and identity; Evidence supports verification and readiness but is not the source, Payable Basis, Payment Obligation, Checkout, or Payment;
@@ -425,6 +425,19 @@ These are acceptance definitions, not observed runtime results. DOC-20 Sections 
 
 Current role-family, Junior/Senior and bounded Management changes do not create generic highest-capability policy discretion. R7 S27-AC46 retains its original non-current Public Entrance placement identity, not a staff-permission identity or active criterion. Current accepted requirements, separately pending product choices, implementation/source evidence and native/provider tests must remain distinguishable.
 
+### Rent setup, renewal and edit acceptance
+
+| Context | Observable result on the existing route and return | DOC-20 §4.7 |
+|---|---|---|
+| Setup / missing or pending proof | Optional early upload and reviewed prefill, or another prompt near completion; deliberate Save and later same-source supplement. Return shows what is saved, pending or accepted without enabling Pay on missing/unaccepted proof. Cancel/unknown is not successful Save. | RENT-01–02 |
+| Monthly amount | Show the change-specific prompt at edit; Save enters supplement when at or above 1.5× last comparable verified documentary monthly rent. Check exact equality, intervening unverified edits and unknown basis; actual card/split/Payment is not the comparator. | RENT-03–04 |
+| Term-only extension | Confirm continued residence and new term for the same verified tenancy, retaining original evidence/expiry visibly distinct from renewed applicability. Failed identity/arrangement continuity, rejected/withdrawn or other disqualifying evidence does not silently pass. | RENT-05–06 |
+| Receiving instruction / different Payee | Same Payee: prompt on edit, Save to same-tenancy supplement; qualifying dated screenshot is instruction-only. Show new account as not usable until verified. Different Payee: human handling, no automatic classification/approval/replacement. | RENT-07–08 |
+| Immutable identity | All three source identity edits are unavailable on original tenancy; appropriate new setup preserves existing history. Cheque mailing address is not the property address. | RENT-09 |
+| Payment day / mixed edit | On successful Save show updated day and prompt use of it now, separate other pending updates and their actions. Cancel/unknown does not claim application; current Pay/Resume still revalidates, and existing authorized/confirmed outcomes stay intact. | RENT-10–11 |
+
+DOC-06C owns these journey and return paths, DOC-07 their safe meanings. Rendered proof of the new screens, native/backend execution and end-to-end acceptance are separate downstream evidence, not established here.
+
 ## 9. Local Open Questions
 
 | ID | Question | Owner | Status |
@@ -437,6 +450,7 @@ Current role-family, Junior/Senior and bounded Management changes do not create 
 ## 10. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.2.0 | 2026-12-07 | Added traceable Rent UX acceptance for setup, field-specific edits, renewal, manual handling, current-source payment and historical guards. |
 | 6.1.0 | 2026-12-06 | Mapped December 6 source-owned UX, staff-purpose, Finance, notification, promotion and Analytics acceptance without weakening existing criteria. |
 | 6.0.0 | 2026-12-03 | Mapped all 28 accepted G-C10 source cases to owned UX and later evidence, superseded blanket reveal/no-effect coverage with one-activation versus merchant-use separation, and preserved existing caller, quota/date, financial and candidate-representation boundaries. |
 | 5.0.0 | 2026-11-27 | Require purpose-specific shared list and independent permission-denial evidence for privacy work. |

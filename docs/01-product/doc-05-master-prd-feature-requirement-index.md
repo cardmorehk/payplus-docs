@@ -1,7 +1,7 @@
 ---
 document_id: DOC-05
 title: Master PRD & Feature Requirement Index
-version: 6.0.0
+version: 7.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -51,12 +51,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-05` |
 | **Title** | Master PRD & Feature Requirement Index |
-| **Version** | `6.0.0` |
+| **Version** | `7.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -99,11 +99,11 @@ CardMore is also intended to be data-engine ready by design. MVP features should
 The MVP includes:
 
 - Payer account registration and login;
-- Payer-created controlled Bill sources and Evidence-backed Rent sources and payments;
+- Payer-created controlled Bill sources and separate Rent sources; a tenancy can be saved before proof is supplied, while Rent Payment requires accepted applicable tenancy proof;
 - specified supported controlled Bill Categories and the separate Rent journey;
 - Category-scoped Payee Directory and `Provide Payee myself` as the two Bill Payee-acquisition methods;
 - institutional and individual economic Payees who need not be CardMore Users;
-- optional attached-Evidence capture for an initial Bill flow, mandatory owner-approved official Bill Evidence for Tier 2/3, and mandatory attached Evidence for Rent; potential document examples are Evidence only where DOC-12 approves the applicable Category or Rent rule;
+- optional attached-Evidence capture for an initial Bill flow, mandatory owner-approved official Bill Evidence for Tier 2/3, and accepted applicable attached tenancy proof before Rent Payment (§7.8), not as a requirement to save a new tenancy; potential document examples are Evidence only where DOC-12 approves the applicable Category or Rent rule;
 - AI/OCR-assisted evidence capture, autofill, user correction, verification, and review routing where enabled;
 - preservation of user-selected Company/Individual type, AI-apparent type, Payer response and scoped Admin determination;
 - one authoritative Bill/Rent source record with Saved/current, Saved/Archived, history-only and established-but-unprojected treatment as applicable;
@@ -251,7 +251,7 @@ The core MVP flow allows a Payer to establish or pay a controlled Bill, or pay a
 3. In the self-provided Bill journey, Payer selects Paying a company or Paying an individual before optional attached-Evidence input. Detailed receiving and payment facts remain owner-governed and must preserve provenance.
 4. Payer provides required source facts and may provide attached Evidence for AI/OCR assistance. Tier 2/3 later require qualifying attached Evidence; Tier 1 does not. AI/OCR may derive an apparent Company/Individual type only after Evidence recognition, and a mismatch prompt preserves the Payer response and prior provenance.
 5. ID establishment consumes an owner-governed source-preservation eligibility outcome, using Evidence inputs only where applicable. Product and journey documents do not independently define the technical persistence threshold, exact minimum fields, physical identifier generation, Evidence-acceptance criteria, indefinite-retention controls or non-destructive handling mechanics.
-6. Add a Bill retains applicable Declaration and independent source/Save requirements, but C1/G1/G2 are not evaluated as Add/Save admission and reserve no payment value or progression count. They are evaluated only at Pay. Rent remains on its existing setup and mandatory-Evidence model.
+6. Add a Bill retains applicable Declaration and independent source/Save requirements, but C1/G1/G2 are not evaluated as Add/Save admission and reserve no payment value or progression count. They are evaluated only at Pay. For a new tenancy, offer early proof for prefill and prompt again near completion if absent. Allow deliberate Save and later supplementation under the other source requirements; accepted proof is mandatory before Rent Payment, not before Save.
 7. One authoritative Bill/Rent ID is established where the owner-governed preservation outcome permits it. Deliberate Save gives the same ID a current Saved projection without Payment.
 8. Saved/current means Payer persistence, visibility and reuse intent only. It does not mean Evidence accepted, Payee verified, destination ready, Payment eligible, standing authorization or future payment approval.
 9. Any later Bill Payment re-evaluates C1/G1/G2 and every applicable specialist gate. Any later Rent Payment retains mandatory attached Evidence and Evidence acceptance before Payment.
@@ -276,7 +276,7 @@ DOC-09 derives payment-facing facts and evaluates Payment Obligation and Checkou
 
 ## 7. Bill-only Tiered Evidence, Declaration, Payment and Payout Policy
 
-This section owns the high-level product policy approved for Bills. It does not redefine DOC-09 Payment Domain objects, DOC-10 Payout, DOC-11 Refund/case treatment, DOC-12 Evidence truth, DOC-14 risk outcomes, DOC-18 business-recording and explainability obligations, or DOC-22 execution.
+This section owns the high-level product policy approved for Bills. Bill tiers remain Bills-only; §7.8 separately owns the Rent setup, amendment and reuse policy. It does not redefine DOC-09 Payment Domain objects, DOC-10 Payout, DOC-11 Refund/case treatment, DOC-12 Evidence truth, DOC-14 risk outcomes, DOC-18 business-recording and explainability obligations, or DOC-22 execution.
 
 ### 7.1 Terms and scope
 
@@ -384,7 +384,7 @@ At Add a Bill, the Payer reviews the declared material facts and deliberately co
 
 The DOC-18 business-recording handoff preserves four distinct Declaration occurrence contexts without deciding wording, legal sufficiency, UI, or reconfirmation mechanics: Add Bill; a Pay progression that establishes a new Bill/Rent source; an applicable owner-defined Bill/Rent source setup; and a material change to a Saved Bill/Rent source.
 
-For owner-summary consistency, the settled material Bill facts are Category, Bill Date, declared purpose, economic Payee, Bill Amount, Payee bank name, bank code, and bank account number. The settled material Rent facts are address, period, Rent Amount, Due Day, landlord/economic Payee, Payee bank name, bank code, bank account number, stated payout method, Payer-to-tenant relationship, tenant name, and tenant mobile where applicable. Bill remark remains normally non-material; optional landlord contact remains optional with no inferred materiality. Rent Amount and each Payment Amount remain distinct, and a difference does not by itself imply an anomaly. Category is an amendable material Bill fact on the same Bill identity: the current Category changes, every prior Category remains material history, and no reason is inferred. These are business-recording and explainability facts, not a schema or field catalogue.
+For owner-summary consistency, the settled material Bill facts are Category, Bill Date, declared purpose, economic Payee, Bill Amount, Payee bank name, bank code, and bank account number. The settled material Rent facts are address, period, Rent Amount, Due Day, landlord/economic Payee, Payee bank name, bank code, bank account number, stated payout method, Payer-to-tenant relationship, tenant name, and tenant mobile where applicable. Bill remark remains normally non-material; optional landlord contact remains optional with no inferred materiality. Rent Amount and each Payment Amount remain distinct, and a difference does not by itself imply an anomaly. Category is an amendable material Bill fact on the same Bill identity: the current Category changes, every prior Category remains material history, and no reason is inferred. These are business-recording and explainability facts, not a schema or field catalogue. Materiality is a recording and proportionate-reconfirmation concept. It does not make a Rent fact editable in place, require a document for every edit or change the field-specific effective time in §7.8.
 
 ### 7.7 Add, Pay and prepayment boundaries
 
@@ -401,9 +401,24 @@ Prepayment is Category-controlled and must not be represented as automated curre
 | Context | Product-policy boundary |
 |---|---|
 | Bill | Bill date and amount are not reusable. Other owner-permitted stable context may be prefilled only and remains subject to current Declaration, Tier, destination, risk and authorization rules. |
-| Rent | Tenancy context and applicable accepted Evidence may support later Rent periods until expiry, replacement or material change requires renewed Evidence treatment. The mandatory Rent Evidence gate remains. |
+| Rent | Use the tenancy-specific rules below. Accepted tenancy proof is necessary before Rent Payment. Save, a proposed change, owner acceptance and the current eligibility of a particular Payment are separate. |
 | Every later Payment | Destination, risk, sanctions, readiness, period-specific obligation facts and Payer authorization remain current-owner decisions. |
 | Save and duplicate controls | Repeated Save of the same authoritative identity is idempotent. Duplicate Payment, duplicate Evidence and risk controls remain separate. |
+
+#### Rent setup and changes to an existing tenancy
+
+At setup, a lease or other acceptable tenancy proof may be uploaded at the start for assisted prefill. Review the proposed facts. If no proof has been supplied, prompt again near completion; the Payer may save and supply it later. Saving does not establish that the document, recipient or Payment is eligible. DOC-12 owns verification; DOC-06C owns the user path.
+
+| What the Payer changes | What happens to the existing tenancy |
+|---|---|
+| Monthly rent | Compare the new monthly rent with the **last document-supported verified monthly rent for this tenancy on the same basis**. If new rent ≥ 1.5 × that amount, explain the requirement when editing and enter supplementation on Save. Below the threshold the verified tenancy may be reused if its other conditions still hold. An unverified intermediate amount does not reset the comparator. Neither term confirmation nor verification limited to bank instructions verifies a new monthly rent. If the basis is missing or incomparable, do not guess that reuse is allowed; obtain clarification or proof under DOC-12. Use monthly rent, not actual payment, prepayment, fees or a split-card amount. |
+| Term only | If the verified property, tenant and payer–tenant relationship, landlord/economic Payee and receiving arrangement remain the same, the Payer may confirm continued occupation and the new term without a new document. Preserve the original proof and original end date and the separate confirmation; do not represent the old document as covering the new term. No monthly resubmission. Without the qualifying confirmation, or where proof is rejected, withdrawn or independently ineligible, apply the ordinary owner controls. |
+| Same economic Payee, new receiving account | Explain the instruction-proof requirement on edit; on Save enter supplementation. Do not use the new account until the new instruction has been verified under DOC-12. This is not a change of the economic Payee. |
+| Different economic Payee | Always refer the proposed change for human handling. Do not automatically classify, approve or replace the Payee. Prior authorized and confirmed destinations remain attributable to their original basis. |
+| Property address, tenant or payer–tenant relationship | None can be changed on the original tenancy. Use the applicable new setup; keep the original history. A cheque mailing address is a payment/payout detail, not a tenancy address. |
+| Rent payment day | No supplementary proof is required for this change. On successful Save, the new day takes effect immediately: update applicable arrangements and tell the Payer to use the new date. It is not a next-period-only change, new authorization, or a retrospective alteration of locked or confirmed facts. |
+
+Evaluate simultaneous edits individually. Retain a proposed item pending its supplement or manual handling; do not use its unaccepted new facts for Payment. A separately valid saved day is not held until another item is approved. At Pay or Resume, use only the currently qualified version and current period, destination, risk and authorization gates. A pending change proves neither that old facts remain eligible nor that every previous period must be blocked.
 
 ---
 
@@ -769,7 +784,7 @@ CardMore must not:
 - treat Directory enrolment, association, publication or selection as Evidence truth, destination authorization, eligibility, risk clearance, readiness or Payer authorization;
 - collapse institutional enrolment, Category association, Directory publication, acquisition source or transaction controls into an `Approved Payee` state;
 - process payments without payer authorization;
-- process a Tier 2/3 Bill without required owner-approved official Bill Evidence, or process Rent without required accepted attached Evidence;
+- process a Tier 2/3 Bill without required owner-approved official Bill Evidence, or execute Rent Payment without required accepted applicable attached tenancy proof (this is not a ban on setup, Save or later supplement);
 - treat a Company/Individual label, Payer response or scoped Admin determination as global Payee truth;
 - turn individual notification into Request, Linking, acceptance, invitation, consent proof or authorization;
 - treat Directory unpublication alone as saved-record invalidation or substantive suspension;
@@ -804,7 +819,7 @@ The Wave 1 product-policy baseline is acceptable when:
 14. A known declined Save after confirmed Payment may receive same-ID history-only treatment without a Bills/Rent UI entry. Unknown, skipped or dismissed Save is not automatically history-only and cannot negate confirmed Save. Permitted confirmed-result artifact access may precede optional Save only under independent current access/identity/eligibility; it grants no general list access or Save-from-Activity right. Pre-Payment/incomplete-Setup abandonment remains distinct.
 15. One Bill/Rent may support multiple obligations, Checkouts and Payments, and no Payment is source-less or supported by Payment ID alone.
 16. Directory acquisition provenance remains bounded historical lineage for audit/troubleshooting only; it is not used as live eligibility, pricing, promotion, profitability, margin allocation, general commercial reporting or commercial-ledger authority and is never a live dependency for source identity, visibility, usability or future eligibility.
-17. Bill date and amount are not reusable; Rent/tenancy reuse ends on expiry, replacement or material change; each payment retains fresh owner-controlled checks and Payer authorization.
+17. Bill date and amount are not reusable. Test the separate Rent setup, renewal, monthly comparison, immutable fields, receiving instruction, due day and combined-change treatments in §7.8; retain fresh checks and Payer authorization for each Payment.
 18. Active Request and BILLS-LINKING behavior is retired without a dormant runtime. Append-only documentation history and retired stable IDs remain non-active evidence; no production historical Request/Payee-role data, runtime reader, adapter or fallback exists or is required.
 19. No exact route, UI, Copy, schema, API, event, permission, SLA, legal conclusion, commercial term, prototype or implementation mechanism is defined by Wave 1; indefinite retention remains the Founder-approved product and governance direction, subject to DOC-15 and Legal/Privacy confirmation of lawful scope, required exceptions, restricted data classes and prohibited sensitive-data boundaries. That qualification does not authorize erasure or rewriting of immutable Payment, Payment Application, Payout, Refund, case, reconciliation, audit, Save or Archive lineage.
 20. Wallet, open marketplace, arbitrary recipient payment, P2P, remittance and cashout behavior remain prohibited.
@@ -827,7 +842,7 @@ The Wave 1 product-policy baseline is acceptable when:
 |---|---|---|---|
 | OQ-05-001 | What specific payment processor or PSP will be used? | Product / Payments | Open |
 | OQ-05-002 | What final KYC/KYB provider, check depth, sanctions screening, exception process, and risk-tier rules apply to the baseline onboarding model? | Compliance / Legal | Open |
-| OQ-05-003 | Which Category-by-Category official current/historical Bill Evidence types and operating criteria instantiate the approved DOC-12 acceptance framework, and which separate attached-Evidence criteria govern Rent? Communication-originated material remains excluded. | DOC-12 / Product / Compliance / Risk | Open later owner/configuration input; blocks affected-path enablement/acceptance until supplied |
+| OQ-05-003 | Which Category-by-Category official current/historical Bill Evidence types and operating criteria instantiate the approved DOC-12 acceptance framework, and which separate attached-Evidence criteria govern Rent? Communication-originated material remains excluded from mandatory Tier 2/3 Bill Evidence. The Rent-only new receiving-instruction purpose in DOC-12 §5.2.2 is separate. | DOC-12 / Product / Compliance / Risk | Open later owner/configuration input; blocks affected-path enablement/acceptance until supplied |
 | OQ-05-004 | Which rent and tenancy controls are required before initial launch enablement? | Product / Risk | Open |
 | OQ-05-005 | Initial C1 values, per-Category backend configurability and 0-disable meaning are settled in Section 7.2. Which remaining permitted adjustments, configuration representation and operating change details implement that policy under designated product/risk authority? DOC-12 binds C1, DOC-09 consumes it and DOC-22 executes only approved configuration. | Product / Risk / Compliance | Partially decided; remaining inputs block only affected configuration, acceptance and enablement |
 | OQ-05-006 | Which authorized operating role, approval workflow and segregation controls implement mandatory Tier 3 approval, and what bounded DOC-22 execution is permitted? | Product / Risk / Compliance / Security / Payments / Operations | Open later operating/security input; the normative approval gate remains unchanged, and Tier 3 enablement/implementation is blocked until supplied |
@@ -918,7 +933,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 | One authoritative Bill/Rent source preserves actual Save intent and distinct Saved/current, Saved/Archived, known history-only and established-but-unprojected treatment; unknown Save/Skip does not fabricate projection truth and permitted confirmed-result artifacts have the Section 10.1 narrow exception. Under Review, Action Required and Ready are conditions within current presentation; Archived sources are excluded from the current list. | Founder-approved |
 | No later Save-from-Activity route or separate Unsave action is accepted; ordinary Archive applies after Save. | Founder-approved |
 | Directory acquisition provenance is bounded historical lineage and is not a live identity or eligibility dependency. | Founder-approved |
-| Bill date and amount are not reusable; Rent/tenancy context reuse ends on expiry, replacement or material change; later payments retain fresh checks and authorization. | Founder-approved |
+| Bill date and amount are not reusable. Rent-specific setup and reuse, including confirmed same-tenancy renewal and the verified-monthly-rent comparison, follow §7.8; prior blanket expiry/material-change treatment is superseded only to that extent. Each Payment retains fresh checks and authorization. | Founder-approved |
 | Active Request and BILLS-LINKING behavior is retired; only append-only documentation history and retired stable IDs remain non-active evidence because no production legacy runtime or deep-link data exists. | Founder-approved clarification |
 | Every Payment remains tied to an eligible controlled Bill or Rent context. Bill Tier 1 may omit attached Evidence only under the approved tier policy; Tier 2/3 Bills and all Rent retain their required Evidence gates. | Founder-approved |
 | Bill C1/G1/G2, highest-tier precedence, Tier gates, Declaration, Add/Pay, prepayment and immutable financial boundaries follow Section 7. | Founder-approved |
@@ -951,6 +966,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 
 | Version | Date | Summary |
 |---|---|---|
+| 7.0.0 | 2026-12-07 | Replaced blanket Rent expiry/material-change reuse with scoped tenancy setup, edit, renewal and current-payment requirements; ordinary Bill policy unchanged. |
 | 6.0.0 | 2026-12-06 | Adopted the December 6 scoped Finance, staff, promotion, notification and staff-Analytics requirements; retained existing MVP order, domain ownership and unverified implementation boundaries. |
 | 5.0.0 | 2026-11-24 | Superseded C1 Add/Save admission with Pay-only C1/G1/G2 evaluation and non-double-counted G2 proposed principal, preserving Declaration, independent Save requirements, Tier/Rent gates and historical evaluations. |
 | 4.0.0 | 2026-11-23 | Qualified current account cancellations and provider deferral and indexed original-operation/privacy case/local-Copy owner contracts, preserving future provider rules, historical identity/staff controls and all financial gates without a title, route or readiness change. |

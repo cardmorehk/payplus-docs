@@ -1,7 +1,7 @@
 ---
 document_id: DOC-18
 title: Data Model, Transaction State, Audit Event & Reporting Specification
-version: 3.3.0
+version: 3.4.0
 status: Draft
 owner: Engineering / Data
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Engineering Lead
   - Data Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-18` |
 | **Title** | Data Model, Transaction State, Audit Event & Reporting Specification |
-| **Version** | `3.3.0` |
+| **Version** | `3.4.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Data |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Data Lead<br>Privacy Lead<br>Security Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Data Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-23 Engineering Core<br>DOC-24 Payment Confirmation & Financial-Effect Integrity Engineering Spec<br>DOC-25 Settlement, Payout & Reconciliation Integrity Engineering Spec |
 
@@ -182,7 +182,7 @@ Every material family below must satisfy the applicable Minimum Explainability L
 | Account and product-account context | Account and actor context, owner-defined account meaning, material account-change history, and permitted consequence relationships | DOC-05 | DOC-06B/15/19/21/22 |
 | Identity, authentication and account-control outcome context | Owner-defined identity or authentication outcome, protected-value boundary, current-versus-historical meaning, and permitted consequence relationships | DOC-06B for product and route-level outcome meaning | DOC-07/15/19/21/22 |
 | Bill source | Same authoritative Bill identity, controlled Category, declared purpose and amount, economic Payee, Payee bank name, bank code, bank account number, applicable due or period facts, source provenance, Declaration context, material-change history, and Save/Archive/history-only projection relationships | DOC-05 | DOC-06C/07/09/10/12/14/15 |
-| Rent source and tenancy context | Separate Rent identity and relationship context, Rent Amount and period, Payee/landlord, Payee bank name, bank code, bank account number, stated payout method, optional landlord contact where owner-permitted, tenant context where the Payer pays for another person, mandatory Evidence relationship, and material-change history | DOC-05 | DOC-06C/09/10/12/14/15 |
+| Rent source and tenancy context | Separate Rent identity and relationship context, Rent Amount and period, Payee/landlord, Payee bank name, bank code, bank account number, stated payout method, optional landlord contact where owner-permitted, tenant context where the Payer pays for another person, actual proof state including missing at Save and applicable accepted Evidence before Rent Payment, and material-change history | DOC-05 | DOC-06C/09/10/12/14/15 |
 | Evidence | Supplied source, processing/extraction and user correction, owner assessment, accepted or unresolved Evidence meaning, provenance, replacement/supplement history, and separately owned consequences | DOC-12 | DOC-05/06C/09/10/14/15 |
 | Payee acquisition and source context | Acquisition provenance, intended economic Payee, owner-defined relationship context, and separation from destination, risk, Payment and Payout meanings | DOC-05 | DOC-06C/09/10/12/14/15 |
 | Effective destination and destination history | Owner-approved destination fact, applicable historical basis, and separation from source, economic-Payee, Payment and Payout meaning | DOC-10 | DOC-05/09/12/14/15/22 |
@@ -231,7 +231,7 @@ This table is the positive coverage record for the complete settled Bill/Rent fa
 | Category amendment | `FD-DOC18-03`; DOC-05/06C/09/10/12/14/15 owner boundaries | CardMore must remember and explain Category amendment as a material amendment on the same Bill identity, the current authoritative Category, every prior Category retained in material history, and that CardMore does not infer or distinguish why the user changed it. |
 | Category historical and downstream boundary | `FD-DOC18-02/03`; DOC-09; DOC-10; DOC-11; DOC-12; DOC-14 | CardMore must remember and explain that a Category amendment does not rewrite historical Payment, Payment Application, Payout, reconciliation, case, adjustment, Evidence, risk, or audit facts, and that every downstream consequence remains governed by its owner. |
 | Rent is separate from Bill tiers and retains mandatory accepted Evidence | DOC-01; DOC-05; DOC-06C; DOC-09; DOC-10; DOC-12; DOC-14 | CardMore must remember and explain that Rent is not a Bill Category, does not use C1/G1/G2 or Tier 1/2/3, and requires attached Evidence and the owner-defined accepted outcome before Payment; a Declaration cannot replace, waive, reduce, or defer that requirement. |
-| Rent address | Direct Founder correction authority; DOC-05; DOC-06C; DOC-12; DOC-15 | CardMore must remember and explain address as a material Rent fact, its provenance, applicable relationship, and any later material change without defining display or access treatment. |
+| Rent address | Direct Founder correction authority; DOC-05; DOC-06C; DOC-12; DOC-15 | CardMore must remember and explain address as a material Rent fact, its provenance, applicable relationship, and why a different property requires distinct setup rather than amendment of the original tenancy without defining display or access treatment. |
 | Rent period | Direct Founder correction authority; DOC-05; DOC-06C; DOC-09; DOC-12 | CardMore must remember and explain period as a material Rent fact and its relationship to the Rent source, obligation context, Rent Amount, Due Day, and historical action basis. |
 | Rent Amount | Direct Founder correction authority; DOC-05; DOC-06C; DOC-09; DOC-12 | CardMore must remember and explain Rent Amount as a material Rent fact for the applicable period, distinct from each individual Payment Amount and later financial consequence. |
 | Rent Due Day | Direct Founder correction authority; DOC-05; DOC-06C; DOC-09; DOC-12 | CardMore must remember and explain Due Day as a material Rent fact, its business-time meaning, provenance, and any owner-governed change. |
@@ -246,7 +246,12 @@ This table is the positive coverage record for the complete settled Bill/Rent fa
 | Rent tenant mobile | Direct Founder correction authority; DOC-05; DOC-06C; DOC-09; DOC-12; DOC-15 | CardMore must remember and explain tenant mobile as required and material where the Payer-to-tenant relationship context applies, including its provenance and approved purpose. |
 | Rent Amount versus individual Payment Amount | Direct Founder correction authority; DOC-05; DOC-06C; DOC-09; DOC-10 | CardMore must remember and explain both amounts and their relationship; a difference is not automatically an anomaly, mismatch, risk result, underpayment, overpayment, or owner consequence, and any reasonableness assessment remains with its applicable owner. |
 | Applicable Rent materiality | Direct Founder correction authority; DOC-05; DOC-06C; DOC-09; DOC-10; DOC-12; DOC-15 | CardMore must remember and explain that address, period, Rent Amount, Due Day, landlord/economic Payee, Payee bank name, bank code, bank account number, stated payout method, Payer-to-tenant relationship, tenant name, and tenant mobile are material Rent facts; optional landlord contact remains a separate optional fact with no inferred materiality; and each change retains its owner-defined Evidence or reconfirmation treatment. |
-| Rent/tenancy and accepted-Evidence reuse boundary | DOC-05; DOC-06C; DOC-09; DOC-10; DOC-12; DOC-15 | CardMore must remember and explain which accepted tenancy context and Rent Evidence remain applicable for reuse, and that reuse ends when expiry, replacement, or material change requires renewed owner-governed Evidence, materiality, or payment treatment. |
+| Rent/tenancy and accepted-Evidence reuse boundary | DOC-05; DOC-06C; DOC-09; DOC-10; DOC-12; DOC-15 | Explain which accepted tenancy evidence and effective facts were applicable at the time. Distinguish its real original term/expiry from a separate qualifying continuation confirmation and new term under DOC-05 §7.8/DOC-12 §5.2.2. Never rewrite prior proof, treat it as covering the new term, or revive otherwise ineligible evidence. |
+| Rent Save and later proof | DOC-05 §§6/7.8/10.1; DOC-06C §5.9; DOC-12 §5.2.2; RENT-01/02 | Retrieve the confirmed Save, same authoritative tenancy, then-effective facts and actual absent/pending proof independently of any Payment. Relate later supplement, purpose, review/acceptance result and time without retroactively asserting proof at Save. |
+| Documentary monthly-rent comparator | DOC-05 §7.8; DOC-12 §5.2.2; RENT-03/04 | Explain which proof and decision actually verified the most recent comparable monthly amount, on what basis and when; recover the proposed amount, comparison or unknown result, retained intermediate values, then-effective amount and later verification, if any. Instruction-only verification and renewal confirmation are not amount verification. |
+| Tenancy identity and continuation | DOC-05 §7.8; DOC-12 §5.2.2; RENT-05/06/09 | Distinguish original property, tenant identity and payer–tenant relationship from any separate new setup; keep prior history. For renewal recover its continued-residence and new-term confirmation and unchanged verified identities/arrangement, independently of the old proof's actual expiry or any separate risk hold. |
+| New instruction versus proposed different Payee | DOC-05 §7.8; DOC-12 §§5.2.2/17.1; DOC-09 §§11.6/13; RENT-07/08 | Recover prior and proposed receiving facts, dated original-Payee/verified-agent attribution, exact instruction scope and verification decision/time, current effectiveness and authorized destination as then used. Distinguish a proposed changed Payee, its human referral and actual disposition from an automatically effective replacement. |
+| Day and combined-change effectiveness | DOC-05 §7.8; DOC-06C §§5.7.1/5.7.3; DOC-09 §11.6; RENT-10/11 | Recover independently for each item the requested change, decision, reason, time and pending or effective basis. Distinguish confirmed Save and immediately effective day from an unsaved day or a pending amount/account/recipient. Explain later Pay eligibility without erasing earlier due context, authorization, destination snapshot or payment history. |
 | Declaration and reconfirmation contexts | `FD-DOC18-02`; DOC-05; DOC-06C; DOC-07 | CardMore must remember and explain the facts and confirmation context for Add Bill, a Pay progression that creates a new source, applicable source setup, and material change to a Saved source, while keeping Declaration separate from Save, Evidence, payer authorization, Payment, and Payout. |
 | Ordinary Bill/Rent reminder versus Checkout continuation | DOC-06C; DOC-08; DOC-09 | Preserve source/obligation reminder meaning separately from an owner-permitted Checkout continuation communication; neither is a deliberate pay-later setup or payer authorization. Dedicated Instruction alerts are retired. |
 | Incomplete Checkout and retired Instruction provenance | DOC-06B; DOC-08; DOC-09 | Preserve incomplete, partially funded, closed, expired or otherwise non-continuable Checkout history without reactivation or conversion into the retired Instruction feature. Retirement does not rewrite actual retained historical records, if any, or decide migration/access mechanics. |
@@ -279,13 +284,19 @@ Rent is a separate tenancy or relationship journey and is not a Bill Category. R
 - optional landlord contact only where supplied and owner-permitted;
 - the Rent Amount, applicable rent period and due context;
 - when a Payer pays for another tenant, the owner-permitted tenant name, mobile and relationship context needed to explain the payment purpose;
-- mandatory attached Evidence and the owner-defined Evidence acceptance relationship;
+- the proof state when this tenancy was saved (which may be missing or pending), any later same-tenancy supplement and its owner decision, and the accepted applicable proof required before Rent Payment;
 - source provenance, Declaration or reconfirmation context where applicable, and material-change history; and
 - separate Payment amounts, because an individual Payment Amount may differ from the Rent Amount without being anomalous merely for that reason.
 
 The recording must not infer a reciprocal participant relationship, CardMore account linkage, or user-to-user runtime from factual Payer, tenant, landlord, or economic-Payee context.
 
 Address, period, Rent Amount, Due Day, landlord/economic Payee, Payee bank name, bank code, bank account number, stated payout method, and—where another-tenant context applies—the Payer-to-tenant relationship, tenant name, and tenant mobile are material Rent facts. Optional landlord contact remains a separate optional fact; its presence, absence, or change does not by itself establish materiality.
+
+Materiality records business meaning, not permission to amend a field. Explain distinct original/new setup when property, tenant or payer–tenant relationship changes; the original tenancy identity and historical action basis remain intact. Separate property address from cheque mailing recipient/address.
+
+For a changed monthly rent, preserve which same-basis monthly amount was last actually verified by which documentary evidence, the proposed and effective amounts and time, and the comparison/result or uncertainty. A later user-entered amount, term acknowledgement or acceptance limited to receiving instructions is not documentary verification of a rent amount. For a renewal preserve the original proof, original expiry and then-verified parties/property/receiving arrangement separately from confirmation of continued residence and new term, its basis and outcome.
+
+For receiving changes, distinguish the existing Payee from a proposed different Payee, the previous and proposed instructions, and the dated attributable evidence, verification scope, decision/time and current effectiveness. Human referral is not approval, bank validity, financial truth or a substitute for Payer authorization. Respect DOC-15 access/masking; do not replicate full chat content or credentials into general history. For combined edits show which outcome applied to each item, especially an immediately effective saved day versus other proposed changes awaiting action. Preserve prior due context, locked destination and historical authority and results as they stood. These are explainability obligations, not a schema, status list, event design or new retention permission.
 
 ### 4.5 Declaration coverage
 
@@ -727,6 +738,7 @@ No open dependency authorizes DOC-18 to infer missing owner truth or technical d
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.4.0 | 2026-12-07 | Canonical Writer | Qualified Rent historical-basis recording for renewal, documentary monthly comparisons and pending versus effective source changes. |
 | 3.3.0 | 2026-12-06 | Canonical Writer | Added December 6 owner-backed Finance, staff, audience, promotion and Analytics explainability without selecting technical representation. |
 | 3.2.0 | 2026-12-03 | Canonical Writer | Added business-only Coupon/Voucher publication/settings, code-stock/handover, issue-time quota/date, activation/redemption, actual-benefit, zero-charge and refund/reporting lineage, preserving source authority, protected values and separately gated technical representation. |
 | 3.1.0 | 2026-11-24 | Canonical Writer | Synchronized current Pay-only limit and non-double-counted G2 recording inputs while preserving historical C1 Save rejections and then-effective basis; no representation, schema, event or storage choice. |

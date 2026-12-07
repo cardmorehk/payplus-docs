@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06C
 title: Bills, Rent & Tenancy UX Module
-version: 4.1.0
+version: 5.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06C` |
 | **Title** | Bills, Rent & Tenancy UX Module |
-| **Version** | `4.1.0` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -76,7 +76,7 @@ This is the current normative DOC-06C Founder Working Baseline. Active sections 
 
 ### Separate Rent journey
 
-Rent is independent of the controlled-Bill Directory and the Bill tiers. A Payer does not select a Bill Category or choose Directory versus Provide Payee myself for Rent. Rent always requires attached Evidence and the required Evidence acceptance before Payment. A Rent-specific Declaration cannot replace, waive, reduce or defer Evidence. Tenancy context and applicable accepted Evidence may be reused until expiry, replacement or material change requires renewed Evidence treatment. Destination, risk, readiness, period-specific obligation facts and fresh payer authorization remain Payment-specific.
+Rent uses the separate tenancy journey, not a controlled Bill Category, Directory or Bill tier. A new tenancy can be saved for later supplementation. Before Rent Payment, the Payer needs accepted applicable tenancy proof under DOC-12 §5.2.2; a Declaration cannot waive it. Reuse under DOC-05 §7.8 depends on the changed facts, not a blanket expiry/material-change rule. Destination, risk, the current period and fresh authorization remain independent.
 
 ### Save, visibility, Activity and Archive
 
@@ -118,7 +118,7 @@ DOC-06C does not own detailed checkout/payment processing, evidence verification
 | BILLS-RECEIVE retired ID | Retired active MVP | Stable ID remains non-active documentation lineage only; no Consumer Payee route, runtime reader or Request/Remind Payer behavior. |
 | Bill/rent cards and details | Working baseline | Field set defined; final density, masking, and visual hierarchy remain open. |
 | Activity sub-route | Working baseline | Payment activity and limited milestones defined; global Activity and Receipts & Statements routes remain separate under DOC-06B. |
-| Add Bill / Rent flow | Working baseline | Add Bill Declaration and independent source/Save requirements without C1/G1/G2 admission or reservation, optional Bill Evidence assistance, separate mandatory-Evidence Rent and Pay-time Tier handoff are defined; exact Copy and visual composition remain open. |
+| Add Bill / Rent flow | Working baseline | Add Bill Declaration and independent source/Save requirements without C1/G1/G2 admission or reservation, optional Bill Evidence assistance, separate Rent Save with later supplement and accepted proof before Rent Payment and Pay-time Tier handoff are defined; exact Copy and visual composition remain open. |
 | Evidence sub-route | Working baseline | Evidence detail/upload behavior and status mapping defined; DOC-18 supplies the reviewed business-recording handoff, while exact technical representation remains separately gated. |
 | Archived Bills & Rent | Working baseline / Payer-only re-scope | Saved-source visibility projection and non-erasure are current; exact Restore, evidence-version and prior-version behavior remains deferred. |
 | Bill inline / retained Rent reminder consumers | Working baseline | Bill B/D/I and original-day/period-isolated inline policy is defined in §5.12; existing Rent list/detail/defaults remain separate. Delivery and authoritative period inputs remain owner dependencies. |
@@ -191,8 +191,8 @@ Initial route ownership:
 | Tap `Bills` bottom nav | App bottom navigation | Opens `BILLS-ROOT` with the Payer `BILLS-PAY` view. |
 | Tap `To Pay` | `BILLS-ROOT` | Retained only as a compatible label/reference for `BILLS-PAY`; no mixed-role tab pair is active. |
 | Tap `Pay a Bill` / `Pay Rent` | `PAYPLUS-ACTION-SHEET` | `Pay a Bill` opens a temporary controlled Bill selection/input scope and evaluates current C1/G1/G2 before the DOC-09 Checkout handoff. `Pay Rent` opens the separate Rent/tenancy scope and retains mandatory accepted Evidence before Payment. A permitted selection continues to the applicable Checkout or owner-approved resolution; no new route is created. |
-| Tap `Add Bill / Rent` | `BILLS-ROOT` or CardMore action sheet | Opens `BILLS-ADD`. Add a Bill applies Declaration and independent source/Save requirements without C1/G1/G2 admission evaluation or payment-value/count reservation; Add Rent follows the separate mandatory-Evidence journey. No active Request-origin return is created. |
-| Tap `Pay` on a payer-side card/detail | `BILLS-PAY`, `BILLS-CARD-BILL`, `BILLS-CARD-RENT`, `BILLS-DETAIL-BILL`, or `BILLS-DETAIL-RENT` | Opens payment/checkout flow governed by DOC-09. DOC-06C owns the entry point and route handoff only. |
+| Tap `Add Bill / Rent` | `BILLS-ROOT` or CardMore action sheet | Opens `BILLS-ADD`. Add a Bill applies Declaration and independent source/Save requirements without C1/G1/G2 admission evaluation or payment-value/count reservation; Add Rent permits initial prefill or Save with later supplementation. Applicable accepted tenancy proof is mandatory before Rent Payment. No active Request-origin return is created. |
+| Tap `Pay` on a payer-side card/detail | `BILLS-PAY`, `BILLS-CARD-BILL`, `BILLS-CARD-RENT`, `BILLS-DETAIL-BILL`, or `BILLS-DETAIL-RENT` | Bill retains its existing DOC-09 payment/checkout handoff. For Rent, missing or otherwise unaccepted required proof has no executable Pay. An owner-permitted deliberate Pay asks DOC-09 to resolve the current source; Checkout opens or resumes only on the applicable eligible result. |
 | Tap `Details` | Bill/rent card | Opens the relevant detail screen. |
 | Tap `Set Reminder` / `Edit Reminder` | Bill/rent card or detail page | Bill opens/focuses its own detail inline settings; Rent retains its separately permitted `BILLS-REMINDER-DETAIL` caller. |
 | Existing permitted Rent `Reminders` entry | Existing caller | Opens retained Rent `BILLS-REMINDER-LIST`; it is not central/manual Bill management. |
@@ -206,7 +206,7 @@ Initial route ownership:
 
 Payment/checkout ownership rule:
 
-- DOC-06C owns the user-facing entry point, route handoff, back/return behavior expectation, and the fact that payer-side `Pay` opens checkout.
+- DOC-06C owns the Payer entry and safe return. Bill Pay keeps its existing Checkout handoff. For Rent, an owner-permitted deliberate Pay calls DOC-09 §22.3 for current resolution, not unconditional Checkout navigation; consume the applicable source or historical result when blocked or unavailable.
 - DOC-06B owns reviewed `PAYMENT-CHECKOUT` adaptive UI/UX and entry/return/handoff; DOC-09 owns Payment Obligations, Checkout, monetary/funding allocations, Provider Submission, confirmed Payments/Applications and retained incomplete Checkout continuation. Deliberate pay-later Instruction is retired. `PAYMENT-PROFILE-ROOT` retains reusable card/profile support for existing Checkout callers. DOC-06C owns Bill/Rent selection, deliberate Pay, source facts, current readiness/handling consumption and source-aware return, not Checkout composition or domain meaning.
 - DOC-07 owns required user-facing wording and disclosures; DOC-08 owns checkout-related notifications and receipts; DOC-13 owns promotion/coupon/voucher checkout treatment; DOC-15 owns masking and data visibility; DOC-19 owns authentication/security controls; DOC-18 owns the business-recording and explainability handoff for route occurrences and resulting owner facts, not machine events or technical signals.
 
@@ -324,7 +324,7 @@ Payer-side card actions when rendered in `BILLS-PAY`:
 
 | Action | Route / Behavior |
 | --- | --- |
-| Pay | Opens payment/Checkout handoff for the selected Rent source; DOC-09 owns any applicable Payable Basis, Payment Obligation, eligibility and authorization rules. |
+| Pay | Known missing or unaccepted required Rent proof: no executable Pay; View Details offers the permitted same-tenancy supplement, correction or review explanation. When deliberate Pay is permitted, hand the selected source to the DOC-09 resolver. It can return a blocked, unavailable or historical resolution; only its eligible result permits New or Resume under the applicable gates. |
 | View Details | Opens `BILLS-DETAIL-RENT`. |
 | Set Reminder | Opens `BILLS-REMINDER-DETAIL` for this rent record. |
 | Update Detail | Replaces normal edit/detail prompt when the card is action-required. |
@@ -361,10 +361,10 @@ Payer-side detail actions when opened from `BILLS-PAY`:
 
 | Action | Route / Behavior |
 | --- | --- |
-| Pay | Opens payment/checkout flow. |
+| Pay | With known unqualified required proof, keep same-source detail and only the permitted next action or review explanation. For permitted deliberate Pay or continuation, DOC-09 §22.3 revalidates the current source and Checkout and returns the applicable resolution. Do not create, resume or reactivate a Checkout on a blocked or historical result; a stale entry must resolve against current facts. Invocation is not payment authorization. Each applicable execution retains DOC-09 §23 authorization. |
 | View Activities | Opens `BILLS-ACTIVITY` for payment and related payout/refund/reversal activity linked to this Rent source. |
 | Set Reminder / Edit Reminder | Opens `BILLS-REMINDER-DETAIL` for this rent record. |
-| Edit Details | Opens editable rent/landlord/payment detail fields subject to verification and audit rules. |
+| Edit Details | Opens the existing Rent detail edit context. Distinguish changes permitted here, fields requiring new setup, and changes requiring proof or human handling (§5.7.1). No edit alone changes a locked payment or payout. |
 | Archive | Moves this Saved/current Rent source to the Saved/Archived projection and removes it from the current list without deleting the source or history. It does not change Rent Evidence/readiness. Exact eligibility and Restore behavior remain deferred. |
 
 Former Payee-side rent-detail actions remain append-only documentation history only; no BILLS-RECEIVE action or runtime reader is available.
@@ -372,9 +372,20 @@ Former Payee-side rent-detail actions remain append-only documentation history o
 
 #### 5.7.1 Rent Evidence Presentation
 
-The rent detail page should include a `Rental Doc` evidence status area. `Rental Doc` covers tenancy agreements and other approved rent-supporting evidence, such as rent demand, stamp duty document, CR109, HKHA tenancy card, carpark invoice, or property management notice. It should show current evidence status and extracted rental fields approved for display. Evidence management is not a default primary detail action. If evidence is missing, rejected, expired, or otherwise action-required, the status area should show a contextual action that opens `BILLS-EVIDENCE-DETAIL` or `BILLS-EVIDENCE-UPLOAD`. Extracted fields that belong to the rent/tenancy record should be displayed in the rent detail area, not duplicated inside evidence detail.
+The rent detail page should include a `Rental Doc` evidence status area. `Rental Doc` covers tenancy agreements and other approved rent-supporting evidence, such as rent demand, stamp duty document, CR109, HKHA tenancy card, carpark invoice, or property management notice. It should show current evidence status and extracted rental fields approved for display. Evidence management is not a default primary detail action. Show the owner-required next step. If the Payer can supply missing proof or correct the issue, offer the existing contextual evidence detail/upload. If only owner or human review is pending, explain that result without a duplicate upload or a fabricated corrective action. Preserve permitted document viewing; a qualifying renewal's original proof expiry alone is not a reason to ask for replacement. Extracted fields that belong to the rent/tenancy record should be displayed in the rent detail area, not duplicated inside evidence detail.
 
-Rent normally should not require a new invoice for each payment cycle unless tenancy evidence expires, changes, is replaced, is rejected, or is flagged by risk/review rules.
+On `BILLS-DETAIL-RENT`, show the effective facts separately from any proposed change awaiting a document or human handling. Explain the next step at the affected field when editing; act on Save. Use the existing evidence detail/upload path for the same tenancy and return to its caller. Do not expose full private chat, unrelated third-party details, or a reviewer's internal risk reason.
+
+| Change | What the Payer sees and can do |
+|---|---|
+| Monthly rent | Compare with the last document-supported verified monthly rent on the same basis (DOC-05 §7.8). At or above 1.5×, explain that supporting proof is needed; Save enters supplementation. When the proposed monthly rent is below 1.5 times that verified comparable monthly amount, reuse is possible if the tenancy is otherwise applicable. Do not present a user-entered intermediate amount, payment amount, split or fee as the verified baseline; if the basis cannot be established, explain that clarification/proof is needed rather than showing eligibility. |
+| Term only | Where the verified property, tenant identity and payer–tenant relationship, landlord/Payee and receiving arrangement are unchanged, ask the Payer to confirm continued occupation and the new term. Distinguish the renewed term from the original proof and expiry; do not request a fresh document for that new term or each month, or label the old proof as covering the new term. No reuse of rejected, withdrawn or otherwise inapplicable proof. |
+| Same Payee, new receiving account | On edit explain how to support the new instruction; on Save continue to supplementation. A dated screenshot, including WhatsApp, may show actual new details from that same Payee or verified agent under DOC-12. Display the proposed instruction as awaiting verification until verified; do not offer it as an eligible payment destination. |
+| Different Payee | Refer the change to human handling. Do not offer automatic classification, approval, immediate recipient replacement or an enabled Pay action on the proposed recipient. |
+| Property address, tenant or payer–tenant relationship | Show these as not editable on this tenancy. Direct the Payer to applicable new setup, without relabelling or overwriting the old tenancy. Cheque mailing details are separate. |
+| Payment day | No proof for day alone. On successful Save show the newly effective day and prompt the Payer to use the new date; update applicable arrangements immediately. Cancel or unconfirmed Save is not success. Do not reschedule an authorized or confirmed transaction. |
+
+Apply each branch in a combined edit. Do not hide a required supplement/manual handoff or apply its pending value. Independently saved effective facts, including the day, remain distinguishable. Pay checks the then-qualified source and owner gates; neither previous eligibility nor a pending proposal establishes current readiness.
 
 #### 5.7.2 Non-Active Documentation Register - Retired Payee-Side Rent Detail IDs
 
@@ -399,7 +410,7 @@ DOC-06C also publishes the canonical card fields and masking treatment, source-r
 
 A missing amount or due date is an upstream invariant or retrieval failure. Overdue remains a Bill/Rent business state.
 
-For a Rent reminder, DOC-06C supplies the canonical due timestamp: the effective due date at `23:59` in its canonical timezone. A proposed due-date change does not change this value until applied to the canonical Bill/Rent record.
+For a Rent reminder, DOC-06C supplies the canonical due timestamp: the effective due date at `23:59` in its canonical timezone. A proposed day has no effect before successful Save. Saving applies the new day immediately to applicable source-derived arrangements and this due timestamp, not retrospectively to locked financial or historical facts.
 
 DOC-06B is the sole normative owner of the HOME-ROOT date/label windows, independent selection and calendar-view behavior, cap/Show All, deterministic ranking and ordering, card presentation, selected Home actions, Home route and return behavior, additional Home masking prohibition, and Important Notice Rent-reminder eligibility window. Manual labels remain source associations; reminder predictions never create confirmed source obligations or due candidates. DOC-06C publishes the canonical source values and revalidation truth above without restating the Home algorithm.
 
@@ -497,7 +508,7 @@ Add a Bill:
 4. Category-scoped acquisition retains compatible draft on same-category Back; category changes clear incompatible merchant, recipient, attachment and label draft. Directory error is not upload success, and fictional merchants do not establish launch inventory. At initial Bill capture, attached Evidence is optional and may be supplied through `BILLS-EVIDENCE-UPLOAD` for AI/OCR-assisted prefill. Manual source-fact input remains available for Tier 1.
 5. The Payer reviews declared material facts and deliberately confirms them before separate Save admission. C1/G1/G2 are not evaluated as Add/Save admission, do not deny Save and reserve no payment value or progression count; they are Pay-time evaluations. Other independently applicable source/Evidence/identity/risk checks and separate Payment authorization requirements are not waived.
 6. Consume the owner-governed source-preservation outcome and establish one authoritative Bill ID where permitted. Deliberate Save gives that ID the Saved/current projection without Payment.
-7. Ordinary Bill/Rent review/save presents Save, not Continue Payment. Confirmed creation of a saved source offers `立即付款` bound to that exact current same-account source, alongside View/Home; editing success does not gain the new-source Pay CTA. Instruction-origin source-add/draft/date/target return and auto-selection are retired. Cancel or unknown Save still does not take any confirmed-success path.
+7. Ordinary Bill/Rent review presents Save, not Continue Payment. Confirmed new-source Save offers View/Home. For Bills retain the existing exact-source `立即付款` result action. For Rent offer executable Immediate Pay only when the current same-account saved tenancy qualifies. Otherwise show the permitted same-source supplement or review explanation; View/Home does not depend on Pay eligibility. Edit success does not gain the new-source Pay action; instruction-origin source-add/draft/date/target return remains retired. Cancel or unknown Save is not confirmed success.
 8. Save does not establish Evidence acceptance, readiness, approval, Payment authorization or future Tier. Immediate-pay acquisition has no forced prior Save. The former C1-specific no-Save/current-payment fallback no longer applies.
 
 Independent Save validation failure, cancellation and unknown results retain their source-owned treatment. They do not create a generic alternative-Pay fallback, prove a confirmed Save or decide Payment eligibility. A separately permitted Pay entry still requires its own current evaluation. Preserve historical C1 Save rejections and their then-effective policy basis without presenting them as the current Add/Save rule or inventing a persistent no-Save status.
@@ -524,8 +535,8 @@ The recording handoff distinguishes four Declaration occurrence contexts: Add Bi
 Rent:
 
 - enter the separate tenancy journey without Bill Category, Directory, C1/G1/G2 or Bill tiers;
-- require attached Evidence and the required Evidence acceptance before Payment; and
-- do not let a Rent-specific Declaration replace, waive, reduce or defer Evidence.
+- offer a lease or other acceptable tenancy proof initially for prefill; review and correct extracted proposals. Near completion, if missing, prompt again and allow Save with later supplementation against this same tenancy. Save does not mean review complete or payment-ready;
+- require accepted applicable proof before Rent Payment; no Declaration substitutes for proof, and no enabled Pay action is offered on an unqualified source. See §5.7.1 for later edits.
 
 Where a Bill Category permits prepayment, present only the owner-approved period choices. At Pay, C1 uses the selected-period principal aggregate and G2 adds only proposed principal not already counted in confirmed monthly usage. One independent user-initiated prepayment progression counts once under G1 despite multiple periods, cards or Funding Legs. Prepayment does not create an Evidence-coverage classifier or bypass any gate.
 
@@ -563,7 +574,7 @@ An active Request is not required or available for this relationship: a Payer-cr
 
 DOC-12 owns Evidence truth, OCR/extraction, verification, Category and Evidence-to-Payee matching. DOC-06C defines only capture/view handoffs and must not decide Evidence-version presentation, Restore, expiry, revalidation, retention or technical lifecycle mechanics.
 
-Founder-update traceability: Tier 2/3 may use owner-approved formal bills, fee notices, school payment notices, statements, invoices and formal historical receipts only where DOC-12's Category framework accepts them. Examples do not create acceptance. Communication-originated material cannot satisfy, substitute for or contribute to mandatory Evidence. Category operating lists remain later owner/enablement inputs. Rent keeps its separate mandatory attached-Evidence and acceptance-before-Payment model.
+Founder-update traceability: Tier 2/3 may use owner-approved formal bills, fee notices, school payment notices, statements, invoices and formal historical receipts only where DOC-12's Category framework accepts them. Examples do not create acceptance. Communication-originated material cannot satisfy, substitute for or contribute to mandatory Tier 2/3 Bill Evidence. The Rent-only receiving-instruction supplement in DOC-12 §5.2.2 does not change this exclusion. Category operating lists remain later owner/enablement inputs. Rent keeps its separate mandatory attached-Evidence and acceptance-before-Payment model.
 
 Core model:
 
@@ -582,7 +593,7 @@ User-facing evidence labels:
 | Bill / fee / invoice | `Bill / Invoice` |
 | Rent / tenancy / rent support document | `Rental Doc` |
 
-Evidence actions must be available inside bill/rent detail, not on the bill/rent card. The bill/rent card should show payment readiness and normal card actions such as `Pay`, `View Details`, and `Set Reminder`.
+Evidence actions must be available inside bill/rent detail, not on the bill/rent card. The bill/rent card should show payment readiness and normal card actions such as `Pay`, `View Details`, and `Set Reminder`. For a Rent card the available Pay action follows §5.6; a missing or unaccepted required proof does not confer an executable Checkout entry.
 
 `BILLS-EVIDENCE-DETAIL` should show:
 
@@ -593,14 +604,16 @@ Evidence actions must be available inside bill/rent detail, not on the bill/rent
 5. Upload or review timestamp.
 6. Verified/review timestamp where applicable.
 7. Issue note where action is required.
-8. Buttons based on evidence existence.
+8. Evidence actions: use the existing Bill map or the Rent-specific, owner-permitted actions below.
 
-Evidence buttons:
+Bill evidence buttons (unchanged):
 
 | Evidence State | Buttons |
 | --- | --- |
 | Evidence exists | `View`, `Update`. |
 | Evidence does not exist | `Upload`. |
+
+For Rent, a document's existence does not itself permit an amendment. Keep `View` where access is permitted. Offer `Upload` for absent proof or `Update` for existing proof only where the current owner permits the Payer to supply, supplement or update it, including a permitted voluntary update. If only owner or human review is pending, show the known waiting result; entering the detail to view a document must not create a duplicate upload or an unpermitted Update. A permitted supplement or correction remains bound to the same tenancy and returns to its actual caller.
 
 `BILLS-EVIDENCE-UPLOAD` should support:
 
@@ -612,12 +625,12 @@ Manual Bill source-fact input remains available in `BILLS-ADD` for Tier 1. Manua
 
 Upload/update flow:
 
-1. User starts upload or update from `BILLS-EVIDENCE-DETAIL` or evidence step inside `BILLS-ADD`.
+1. Begin at the actual caller: evidence detail, the evidence step in `BILLS-ADD`, or an existing Rent detail edit whose Save requires supplementation. Retain the specific tenancy and return to the same permitted caller after completion or cancellation; do not open a new tenancy setup for an existing-source supplement.
 2. System captures evidence.
 3. AI/OCR reads and classifies evidence where enabled.
-4. System autofills extracted fields into the bill/rent record.
+4. Autofill eligible Bill fields for review. For new or saved Rent, display candidate values only; an upload or OCR output does not overwrite an immutable tenancy identity, effective monthly rent, Payee or destination.
 5. User reviews and corrects bill/rent details.
-6. User submits the Evidence and any permitted corrections.
+6. User submits the Evidence and any permitted corrections. On Rent this remains a proposed change; only the owner-authorized result within its verified purpose can establish an effective change.
 7. System records the DOC-12-owned Evidence outcome or pending review treatment.
 8. Evidence presence and acceptance feed the applicable Bill Tier or Rent gate without themselves establishing Payment Obligation, destination/Payout, risk, Checkout or authorization readiness.
 
@@ -646,7 +659,7 @@ Evidence statuses:
 | `Pending Review` | Evidence uploaded, review not complete. |
 | `Accepted` | Evidence accepted for current bill/rent purpose. |
 | `Correction Needed` | User must correct extracted or entered fields. |
-| `Update Needed` | Current evidence is expired, outdated, insufficient, or requires replacement. |
+| `Update Needed` | The owner requires action because proof is no longer applicable or sufficient. An original lease end date alone does not require new proof for a qualifying confirmed renewal. |
 | `Rejected` | Evidence cannot support the bill/rent. |
 | `Duplicate Suspected` | Evidence may be reused/duplicate and needs review. |
 
@@ -659,7 +672,7 @@ Saved/current, Saved/Archived and history-only are source projections/treatments
 | Bill Tier 1 | `Not Provided` does not by itself create Action Required or block Payment. Declaration and every other applicable gate remain. Voluntary Evidence remains attributable and owner-governed. |
 | Bill Tier 2 | Missing qualifying official Bill Evidence requires user action and blocks Payment. Qualifying presence may permit Payment while acceptance remains pending; Payout normally remains held, subject only to a separately authorized DOC-10 specified Evidence-hold exception without changing acceptance or other gates. The presentation must not imply that Under Review prevents Payment when only the Tier 2 Evidence-acceptance/Payout gate is pending. |
 | Bill Tier 3 | Missing accepted qualifying Evidence or pending per-transaction authorized human approval blocks executable Payment. A prepared Checkout Workspace may be visible only as non-executable context; no new route/object is created. |
-| Rent | Missing, pending, rejected or otherwise unaccepted required Rent Evidence blocks Payment. A Declaration cannot replace or defer it. |
+| Rent | Accepted applicable proof is needed before Pay. Save with missing proof is permitted; pending new source or receiving facts are not usable. A qualifying term confirmation does not rewrite the original proof, and a Declaration cannot waive the gate. |
 
 Evidence corrections, updates, rejection and duplicate/risk outcomes expose only owner-approved next actions. A pending Company/Individual label review does not by itself block otherwise eligible Payment when every concrete gate passes.
 
@@ -709,7 +722,7 @@ DOC-12 extracted dates remain proposals for deliberate review. DOC-09 supplies p
 
 #### Existing Rent reminder consumers — unchanged separate policy
 
-The following retained list/detail identities and management behavior apply to the existing Rent policy only. They are not a central/manual Bill entry or a new Bill route. Stable IDs retain their provenance; no global retirement is inferred from the Bill inline change.
+The following retained list/detail identities and management behavior apply to the existing Rent policy only. They are not a central/manual Bill entry or a new Bill route. Stable IDs retain their provenance; no global retirement is inferred from the Bill inline change. When the Rent payment day is successfully saved, consume the new effective source date immediately for applicable arrangements. Do not silently replace deliberate custom choices or imply notification delivery.
 
 Reminder routes must use specific route IDs:
 
@@ -832,7 +845,7 @@ Examples where the applicable Bill Tier, Rent rule or another owner gate require
 - evidence needs Payer correction or additional input;
 - required Evidence not provided; Tier 1 absence alone is excluded;
 - evidence rejected;
-- evidence expired;
+- expired evidence where the current owner requires user action; a qualifying Rent renewal's original document end date alone does not trigger replacement;
 - missing required field;
 - material mismatch between user-entered and extracted evidence data;
 - duplicate or reused evidence warning;
@@ -840,7 +853,7 @@ Examples where the applicable Bill Tier, Rent rule or another owner gate require
 - an existing incomplete Checkout requires owner-permitted continuation or current resolution;
 - reminder/action deadline is approaching.
 
-The card should show the payment readiness badge and a clear next action. Evidence-specific actions should appear inside the bill/rent detail evidence section, not as multiple evidence buttons on the card. The detail page should show the affected section, the rejected or missing field where appropriate, an `Upload`, `Update`, or `Fix` evidence action, and cautious helper text below the affected field. Exact user-facing wording belongs in DOC-07 and DOC-08.
+The card should show the payment readiness badge and a clear next action. Evidence-specific actions should appear inside the bill/rent detail evidence section, not as multiple evidence buttons on the card. The detail page should show the affected section, the rejected or missing field where appropriate, an `Upload`, `Update`, or `Fix` evidence action only when the owner requires and permits that user action, and cautious helper text below the affected field. During owner-only or human review, explain the known waiting state rather than prompting another upload. Exact user-facing wording belongs in DOC-07 and DOC-08.
 
 #### 5.15.1 December 6 Source Labels and Controlled Payment Handoff
 
@@ -911,13 +924,14 @@ DOC-06C defines the following user-journey boundaries:
 11. At Pay, Category prepayment uses its selected principal aggregate for C1, only proposed principal not already counted in confirmed monthly usage for G2, and one G1 progression, without creating Evidence-coverage classification.
 12. Rent remains outside Bill C1/G1/G2 and tiers, requires attached Evidence accepted before Payment, and cannot use Declaration to bypass that gate.
 13. Bill reminder coverage includes upfront unselected seven intervals/B/D, original-day calendar anchoring, selected-period C, explicit old-Bill forward/Single-once, no backfill/auto-skip, authoritative whole-period/partial/pending handling, shared inline Off/On/reopen and the exact valid-D/missing-B preference-only exception without source/payment-limit/projection effects.
-14. Confirmed new-source Save exposes exact-source Immediate Pay; ordinary review uses Save and edit success does not gain Pay. Immediate Checkout has no forced prior Save. Instruction-origin source-add/auto-selection and draft/date/target return are retired; cancel/unknown Save remains distinct from confirmed success.
+14. Confirmed new-source Save and View/Home are independent of Rent Pay eligibility. Preserve the ordinary Bill exact-source Immediate Pay action; for Rent offer it on the same source only when currently eligible, never on missing/unaccepted required proof. Ordinary review uses Save; edit success does not gain Pay; immediate Checkout has no forced prior Save. Retired Instruction returns and cancel/unknown distinctions remain.
 15. Settled DOC-05 C1 values/zero-disable meaning remain distinct from open operating detail, official Evidence lists, Tier 3 operating controls, Declaration presentation and professional confirmations; each remaining dependency retains its actual affected-path blocking level and cannot be invented through DOC-22.
 
 ## 8. Version History
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.0.0 | 2026-12-07 | Separated Rent Save from Pay and specified field-specific edit, renewal, supplementation, manual and immediate due-day interactions. |
 | 4.1.0 | 2026-12-06 | Aligned Bill/Rent wording, source and payment-reference display, and cheque snapshot handoff without changing source identity or Archive policy. |
 | 4.0.0 | 2026-11-24 | Removed C1 Save admission and the C1-specific Pay fallback; preserved the pre-existing G1/G2 Add/Save exclusion and no-reservation boundary, Declaration, independent Save outcomes and history, Pay-only limits with non-double-counted G2, Tier/Rent gates and unchanged reminder policy. |
 | 3.0.0 | 2026-11-16 | Corrected enabled C1 Save/Pay consumption, retired Instruction-source-add returns and preserved source Save, reminder, Rent and Evidence/Payout truth boundaries. |

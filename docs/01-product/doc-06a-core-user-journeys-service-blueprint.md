@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06A
 title: Core User Journeys & Service Blueprint
-version: 5.2.0
+version: 5.3.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06A` |
 | **Title** | Core User Journeys & Service Blueprint |
-| **Version** | `5.2.0` |
+| **Version** | `5.3.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -85,7 +85,7 @@ Failure or abandonment after Bill/Rent ID establishment may leave the source unp
 
 Deliberate Setup Bill/Rent journey:
 
-1. enter setup purpose and provide source/Evidence input;
+1. enter setup purpose and provide applicable source facts; for new Rent offer optional early tenancy proof for prefill and prompt again near completion when missing. A Payer may save and supplement that same tenancy later;
 2. consume the owner-governed source/Evidence preservation eligibility outcome and establish the authoritative Bill/Rent ID before Setup gives the source a Saved/current projection and before any Payable Basis or Payment Obligation materialization requires stable source identity;
 3. make that same ID Saved/current because Setup is deliberate reuse/collection intent, without a Payment or Payment ID; Saved/current expresses Payer Save/reuse intent and visibility only and does not imply Evidence acceptance, Payee verification, destination readiness, Payment eligibility or authorization;
 4. create a later Payment only through DOC-09 under fresh payment-specific gates.
@@ -102,7 +102,7 @@ The optional one-way Payee notification is available only where the Payee is eli
 | --- | --- |
 | Category-first controlled Bill / Directory-selected Payee | Active Payer journey; Directory is bounded discovery/pre-trust only. |
 | Category-first controlled Bill / Provide Payee myself | Active Payer journey; remains Category-bound and consumes the applicable Bill Tier 1/2/3 or separate Rent Evidence treatment. |
-| Separate Rent/tenancy | Active Payer journey; no Bill Directory or Category selection. |
+| Separate Rent/tenancy | Active Payer journey; no Bill Directory or Category. Saved setup, owner proof handling, payment eligibility and actual authorization are separate (DOC-06C §§5.7/5.9; DOC-12 §5.2.2). |
 | Company/Individual provenance and scoped Admin review | Active handoff; label-only disagreement may be asynchronous/non-user-facing; concrete defects remain owner-controlled. |
 | Immediate pay-now Save | No Save before Checkout. After confirmed Payment, retain actual same-ID Save/projection truth; Retry reconciles unknown and Skip/exit cannot fabricate history-only. Independently permitted confirmed-result artifacts use only DOC-05 §10.1. |
 | Deliberate Setup Bill/Rent | Owner-governed source/Evidence preservation eligibility establishes the same ID; Setup gives it Saved/current projection before Payment without implying acceptance or readiness. |
@@ -355,7 +355,7 @@ MVP evidence may include:
 
 #### Evidence Upload and Verification Flow
 
-1. Payer creates or updates a controlled Bill or separate Rent source context.
+1. Payer creates or updates a controlled Bill or separate Rent source context. For Rent, optional early upload supports prefill; a confirmed Save can precede proof collection or acceptance. Return later to the same tenancy to supplement. No executable Rent Pay until required proof is accepted and other gates pass.
 2. User provides evidence through `BILLS-ADD` or `BILLS-EVIDENCE-UPLOAD` where evidence is required.
 3. System validates file type and required metadata where applicable.
 4. System processes OCR/document AI where enabled.
@@ -367,7 +367,7 @@ MVP evidence may include:
 10. System assigns an evidence status.
 11. DOC-12-owned Evidence status becomes one input to the combined owner-controlled readiness evaluation; it does not itself establish Payable Basis, Payment Obligation, destination/Payout readiness, risk clearance, Checkout eligibility or payer authorization.
 12. Accepted Evidence may satisfy the Evidence dimension for role-based review and combined eligibility evaluation. DOC-09 owns Payment Obligation, Checkout and authorization readiness; DOC-10 owns destination/Payout readiness and reconciliation; DOC-14 owns sanctions, fraud and anti-cashout risk. User-facing readiness consumes the combined owner-controlled outcome without collapsing those dimensions.
-13. An owner-controlled red-flag outcome may produce an approved Payer clarification step or a bounded specialist/Admin review handoff.
+13. An owner-controlled red-flag outcome may produce an approved Payer clarification step or a bounded specialist/Admin review handoff. For Rent edits, use DOC-06C §5.7.1 and DOC-12 §5.2.2: distinguish a qualifying continued tenancy, new instruction for the same Payee and a changed economic Payee. The last always goes to human handling; no automatic classification, approval or replacement.
 
 #### Evidence Review Access
 
@@ -400,7 +400,7 @@ MVP evidence may include:
 
 ### Payer Support, Dispute, and Exception Handoff
 
-This is a bounded Payer-side support and exception handoff for a controlled Bill/Rent source, Payment, or applicable Evidence issue. Bills use their accepted tiered Evidence treatment and Rent retains mandatory attached Evidence. It does not define a Request route, acceptance flow, participant relationship, or reciprocal-visibility journey. Detailed case, dispute, notification, payment-hold, Admin and audit treatment remains with DOC-09, DOC-11, DOC-14, DOC-18, DOC-21 and DOC-22 as applicable.
+This is a bounded Payer-side support and exception handoff for a controlled Bill/Rent source, Payment, or applicable Evidence issue. Bills use their accepted tiered Evidence treatment and Rent requires accepted applicable attached proof before Payment, not before setup Save. It does not define a Request route, acceptance flow, participant relationship, or reciprocal-visibility journey. Detailed case, dispute, notification, payment-hold, Admin and audit treatment remains with DOC-09, DOC-11, DOC-14, DOC-18, DOC-21 and DOC-22 as applicable.
 
 | Boundary | Payer-only treatment |
 | --- | --- |
@@ -534,6 +534,7 @@ Represents the journey-level handoff when an applicable formal owner requires co
 | Trigger | The applicable Evidence, payment, payout, refund/reversal, risk, privacy, support or operations owner determines whether controlled review is required. DOC-06A does not create a generic review trigger or queue. |
 | Context handoff | The journey may retain a reference to the affected Payer, Bill/Rent source, Evidence, Payment or other owner-controlled object. The applicable owner and DOC-15 determine which facts may be shown, masked or withheld. |
 | Routing | Review is handed to a DOC-22 workflow or specialist-owned process only where that owner has defined and enabled it. DOC-06A does not select the queue, permission, action, disposition, status or resolution. |
+| Rent change of economic Payee | The Payer receives a human-review handoff, not an automatic classification or changed effective recipient. Staff use only the existing purpose-authorized process; the result returns to the same tenancy and remains distinct from payment or destination readiness. |
 | Scoped Company/Individual determination | Payer selection, AI-apparent assessment, Payer response and the scoped determination remain separate provenance. `Reviewed` and `Resolved` remain separate. Label-only review may be asynchronous and non-user-facing and does not block otherwise eligible payment when every concrete owner-controlled gate passes. |
 | Owner outcome | The journey consumes the applicable owner-approved outcome without converting it into global Payee truth or independently changing Evidence, risk, Payment, payout, refund/reversal, dispute or account state. |
 | Communication | Any Payer communication remains with the applicable outcome, Copy and notification owners. Payee-facing notification remains unavailable for institution/company or unresolved/insufficient Individual determination and requires governed Individual eligibility plus affirmative Payer choice. |
@@ -718,6 +719,7 @@ Core journey open questions should remain here when they affect Payer journeys, 
 ## 7. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.3.0 | 2026-12-07 | Aligned the Rent setup, renewal and staff handoff journey with the owning evidence and edit rules. |
 | 5.2.0 | 2026-12-06 | Aligned cheque authorization, current non-coupon and notification journeys, and scoped staff handoffs without new routes or financial truth. |
 | 5.1.0 | 2026-12-03 | Added the accepted Coupon/Voucher staff-to-user story and latest fixed CardMore-own actual-discount/same-Leg positive-or-zero Payment handoff, preserving current callers, immutability and separate actual funds/Payout/merchant evidence. |
 | 5.0.0 | 2026-11-27 | Record the privacy shared-purpose staff list and original-request workflow in the accepted replacement. |

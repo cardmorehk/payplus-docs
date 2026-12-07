@@ -1,7 +1,7 @@
 ---
 document_id: DOC-12
 title: Bill Category, Document AI/OCR & Payee Verification Specification
-version: 3.0.0
+version: 4.0.0
 status: Founder Working Baseline
 owner: Product / Risk
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Product Lead
   - Risk Lead
   - Compliance Lead
-last_updated: 2026-11-24
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-12` |
 | **Title** | Bill Category, Document AI/OCR & Payee Verification Specification |
-| **Version** | `3.0.0` |
+| **Version** | `4.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Risk |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Data Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Operations Lead<br>Payments Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Risk Lead<br>Compliance Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -205,7 +205,17 @@ Founder-update traceability:
 
 #### 5.2.2 Rent negative control
 
-Rent always requires attached Evidence, and the required Evidence acceptance remains a Payment gate. A Rent-specific Declaration cannot replace, waive, reduce or defer that requirement. Bill C1/G1/G2, Tier 1/2/3 and official Bill Evidence rules do not apply to Rent. Existing Rent Evidence types, expiry/replacement/material-change rules and owner controls remain unchanged.
+A new tenancy requires a lease or other acceptable tenancy proof before Rent Payment. The Payer may upload at the start for prefill, or save and supply it later after the missing-proof prompt near completion. Presence, OCR/prefill, user confirmation and saved tenancy are not Evidence acceptance. Rent stays outside Bill tiers; a Declaration never replaces accepted Rent proof.
+
+| Verification purpose | Evidence decision and limits |
+|---|---|
+| Monthly rent | Use the last documentary proof that actually verified this tenancy's monthly rent on the same basis. If the new monthly amount is at least 1.5 times that verified amount, require supporting proof of the change. When the proposed new monthly rent is below 1.5 times that verified comparable monthly amount, the tenancy may reuse the qualifying verified tenancy when the other controls hold. A sequence of unverified amendments, renewal acknowledgement, an accepted bank-instruction change, actual Payment, card split or fee cannot supply or reset this comparator. Without a comparable verified amount, do not assume the threshold passed: seek clarification or sufficient proof. |
+| Term-only renewal | Continued residence and the new term must be confirmed for the same verified property, tenant and payer–tenant relationship, landlord/economic Payee and receiving arrangement. A qualifying renewal permits reuse of the accepted tenancy context without a new document even though the original proof retains its original term and expiry; it does not verify that the document covers the extension. No monthly resubmission. A rejected, withdrawn, replaced or independently inapplicable proof is not revived. |
+| Same Payee, changed receiving account | A conversation screenshot, including WhatsApp, may **support verification of the new instruction only**. Establish its link to the original economic Payee or an already verified agent, the instruction date and the actual new receiving details. An unclear sender, unverified agent, missing date or incompatible details do not establish the instruction. New details remain unusable until the instruction is verified. This does not prove the original tenancy, a new rent amount, bank-account validity, payment authorization or payout readiness. No general chat-evidence permission follows. |
+| Changed economic Payee | Always hand off for human handling. No automatic classification, approval or replacement, including by OCR, a name/type match or a plausible screenshot. Do not mistake a change of bank account for a proven change of economic Payee. |
+| Multiple changes | Assess evidence and purpose for each proposed change. A qualifying renewal, accepted instruction or successful day-only Save is not proof of other changed facts. Under DOC-05 §7.8, a changed property, tenant or payer–tenant relationship requires applicable new setup; changing the payment day alone needs no further document. |
+
+Keep the currency/period basis, original evidence and decision distinguishable from the pending proposal and any later verification. Existing duplicate, agent, mismatch, risk, privacy, and payment controls remain independent. Reuse of accepted proof within this qualifying tenancy does not itself constitute a second upload. Section 5.2.1 still excludes communication-originated material from mandatory Tier 2/3 Bill Evidence.
 
 ### 5.3 C1 Category binding
 
@@ -222,15 +232,15 @@ Unsupported or prohibited categories must follow DOC-01, DOC-03, DOC-04, DOC-05,
 DOC-12 defines the following verification flow:
 
 1. Payer creates or edits temporary Bill/Rent source capture or an established Bill/Rent source.
-2. For a Bill, attached Evidence may be supplied initially for assistance and becomes mandatory where Tier 2/3 applies. For Rent, attached Evidence remains mandatory.
+2. For a Bill, attached Evidence may be supplied initially for assistance and becomes mandatory where Tier 2/3 applies. In Rent setup, offer early proof for prefill and allow Save with later supplementation; current Rent Payment requires accepted qualifying tenancy proof under §5.2.2.
 3. System validates file type, file size, malware/safety checks, and required metadata where applicable.
 4. System runs OCR/text extraction.
 5. System classifies document type and evidence category.
 6. System extracts candidate fields.
 7. System assigns field-level and document-level confidence.
 8. System normalizes extracted values.
-9. System autofills eligible Bill/Rent source fields.
-10. Payer reviews and corrects autofilled fields.
+9. For Bills, autofill eligible source fields for review. For Rent, whether at initial setup or when an edit leads to supplementation, extract and present candidate fields only; do not write an OCR reading into effective rent, receiving details, Payee or immutable tenancy identity.
+10. Payer reviews and corrects autofilled fields. In Rent, a correction or submission remains a proposal, not acceptance or activation. Associate it with the same tenancy and original caller; apply only the subsequent owner-authorized result, limited to the facts and purpose it actually verifies.
 11. System compares extracted values, user-corrected values, intended Payee, Payer, source amount, Category, and relevant prior Evidence signals.
 12. System applies duplicate, mismatch, same-party, and risk rules.
 13. System assigns the owner-governed verification outcome without treating an AI result as Evidence acceptance or Tier 3 approval.
@@ -449,7 +459,7 @@ The system should route evidence to human review when one or more red flags occu
 | New or unverified payee | Payee lacks sufficient verification for category. |
 | Destination mismatch | Extracted payment destination conflicts with registered payout destination. |
 
-Review routing must produce an owner-governed outcome, permitted workflow handoff, Evidence package, and audit trail. Tier 2 human review is exception-only where the owner-approved automated/system treatment cannot resolve the case. Tier 3 uses preliminary Evidence assessment but always requires the separately authorized approval owned by the applicable product/risk/compliance policy. Rent retains its existing owner-review treatment. DOC-22 does not independently determine Evidence policy, outcome, Tier 3 authority or status truth.
+Review routing must produce an owner-governed outcome, permitted workflow handoff, Evidence package, and audit trail. Tier 2 human review is exception-only where the owner-approved automated/system treatment cannot resolve the case. Tier 3 uses preliminary Evidence assessment but always requires the separately authorized approval owned by the applicable product/risk/compliance policy. For Rent, a change of economic Payee always requires human handling under §5.2.2; routine same-Payee instruction verification is a distinct purpose. Other independent Rent review controls remain. DOC-22 does not independently determine Evidence policy, outcome, Tier 3 authority or status truth.
 
 ---
 
@@ -492,11 +502,11 @@ Tier consumption rules:
 | Bill Tier 1 | `Not Provided` does not by itself create Action Required or block Payment because attached Evidence is not required. Any voluntarily supplied Evidence remains separately attributable and owner-governed. |
 | Bill Tier 2 | No qualifying official Bill Evidence blocks Payment. Qualifying presence may permit Payment while the verification outcome remains pending. Payout normally remains held until acceptance and other gates pass. Only a separately authorized DOC-10 exception may release its specified Evidence hold without acceptance; rejection, clarification, duplicate or risk outcomes remain unchanged and any other applicable hold remains. |
 | Bill Tier 3 | Accepted qualifying official Bill Evidence plus per-transaction authorized human approval is required before executable Payment. A preliminary or automated result does not substitute for approval. |
-| Rent | Attached Evidence and the required accepted outcome remain Payment gates. A Declaration does not replace or defer them. |
+| Rent | Accepted, applicable tenancy proof under §5.2.2 remains a Payment gate. Save and a pending proposal are not acceptance; an eligible renewal confirmation does not change the source document's original expiry. A Declaration cannot replace or defer the gate. |
 
 DOC-12 publishes Evidence and Evidence-to-Payee outcomes. DOC-06C owns the user-facing readiness/handling presentation and consumes the applicable tier or Rent rule. DOC-09 consumes payment-facing facts and Payment-admission outcomes; DOC-10 consumes Evidence acceptance and Tier 3 approval for Payout. Settlement and Payout remain downstream under DOC-10.
 
-Evidence replacement, expiry, Archive, Restore, prior-version, Evidence-version, replacement-source, retention, and presentation behaviour are not defined here. High-level source/non-erasure policy belongs in DOC-05; route and Bills/Rent presentation belongs in DOC-06B/DOC-06C; Evidence criteria belong in DOC-12; and retention/access belongs in DOC-15. DOC-12 preserves the applicable business provenance and historical explanation handoff; any exact technical representation is deferred under separate authority.
+Evidence replacement, expiry, Archive, Restore, prior-version, Evidence-version, replacement-source, retention, and presentation behaviour are not defined here beyond the specific Rent proof/applicability rules in §5.2.2. High-level source/non-erasure policy belongs in DOC-05; route and Bills/Rent presentation belongs in DOC-06B/DOC-06C; Evidence criteria belong in DOC-12; and retention/access belongs in DOC-15. DOC-12 preserves the applicable business provenance and historical explanation handoff; any exact technical representation is deferred under separate authority.
 
 Extracted fields approved for display should populate the bill/rent detail record in DOC-06C. Evidence detail screens should avoid duplicating those fields except where needed for evidence review, correction, or status explanation.
 
@@ -517,7 +527,7 @@ Rules:
 
 ### 17.1 Destination-Fact Handoff
 
-Evidence extraction may support owner-governed matching of intended-Payee and destination facts for one controlled Bill/Rent source. It does not establish bank-account validity, payout readiness, a reusable destination library, a Payee account, or a payment authorization.
+Evidence extraction may support owner-governed matching of intended-Payee and destination facts for one controlled Bill/Rent source. It does not establish bank-account validity, payout readiness, a reusable destination library, a Payee account, or a payment authorization. For Rent, use §5.2.2 for verified attribution and instruction purpose; new bank details may not be used before that verification and a different Payee always goes to human handling.
 
 The applicable owner must resolve Evidence-to-Payee and destination mismatches under the relevant Evidence, payout, risk, privacy, and security policies. DOC-10 owns payout destination readiness and the immutable authorization-time destination snapshot; DOC-14 and DOC-19 own applicable risk/security controls; DOC-15 owns approved-purpose access and retention; and DOC-22 executes only owner-permitted workflow. DOC-12 preserves the relevant business provenance and explainability handoff; exact technical representation is deferred under separate authority.
 
@@ -626,6 +636,7 @@ DOC-12 is acceptable when it clearly defines:
 - explicit separation of Evidence presence, acceptance, AI preliminary assessment, per-transaction Tier 3 human approval, Payment admission and Payout release; an authorized DOC-10 Evidence-hold exception never fabricates acceptance or bypasses Rent/Tier 3 before-Payment gates;
 - C1 Category binding without assigning sole policy authority to DOC-12 or DOC-14;
 - Tier 1/2/3 Bill Evidence consumption and the separate Rent mandatory-Evidence/acceptance gate;
+- verified Rent proof for the payment purpose, unchanged original expiry, like-for-like documentary rent comparator, instruction-only evidence and mandatory manual handling of a changed Payee (§5.2.2; DOC-20 RENT-01–11);
 - document AI/OCR processing flow;
 - extractable, normalized, corrected, verified, and final evidence data layers;
 - general bill, invoice, tenancy, rent, contract, and service evidence field sets;
@@ -662,6 +673,7 @@ It should not become:
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 4.0.0 | 2026-12-07 | Canonical Writer | Defined purpose-bound tenancy proof, verified monthly-rent and renewal reuse, and same-payee receiving-instruction review; retained Bill exclusions. |
 | 3.0.0 | 2026-11-24 | Canonical Writer | Aligned C1 Category binding to Pay-only limit evaluation without Add/Save admission or reservation; retained the sole source table, Evidence/Rent controls and non-double-counted G2 handoff. |
 | 2.0.0 | 2026-11-16 | Product Documentation Team | Consumed sole DOC-05 C1 policy and distinguished a DOC-10 Evidence-hold exception from acceptance; preserved Rent and Tier 3 accepted-Evidence/human-approval before-Payment requirements. |
 | 1.1.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |

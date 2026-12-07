@@ -1,7 +1,7 @@
 ---
 document_id: DOC-09
 title: Payment Domain Architecture
-version: 4.2.0
+version: 4.3.0
 status: Founder Working Baseline
 owner: Payments / Product
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Product Lead
   - Payments Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-09` |
 | **Title** | Payment Domain Architecture |
-| **Version** | `4.2.0` |
+| **Version** | `4.3.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Payments / Product |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Payments Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow |
 
@@ -508,6 +508,8 @@ A change to an already materialized Payment Obligation must occur through an app
 
 This rule does not introduce Payable Basis versioning or an obligation-revision aggregate.
 
+For Rent, read the effective rent, eligible period, payment day and receiving arrangement from the currently qualified tenancy under DOC-05 §7.8 and DOC-12 §5.2.2. A successful day change is effective immediately for applicable source/projection arrangements, not a revision to a materialized obligation, locked Checkout Target or an authorized/confirmed basis. Do not consume a proposed monthly rent requiring proof, new unverified bank instruction or pending replacement Payee as effective. This neither guarantees the old arrangement remains eligible nor places a new blanket hold on otherwise qualified periods. Revalidate on Pay, New/Resume and before applicable execution. If current destination or other required basis differs, use the existing controlled resolution and applicable fresh authorization; never silently redirect an authorization or recalculate confirmed Payment, Application, Payout or history.
+
 ---
 
 ## 12. Effective Coverage and Outstanding Amount
@@ -594,7 +596,7 @@ A Checkout Workspace is scoped to:
 
 The Effective Payout Destination Snapshot must be resolved and frozen no later than final payer authorization.
 
-Where cheque payout is available for the current Bill/Rent context, the Payer may select it before final authorization. Require the actual cheque payee name. Separately choose mailing to the Payer or to the payee and require that chosen postal recipient's address. Present mailing to the Payer as the suggested option. Changing the mailing recipient does not change the cheque payee. Provide a payment remark and require any applicable payee-required reference before confirmation. Before final confirmation, show the payout method, cheque payee, mailing recipient, address and remark. Freeze the confirmed values in the Effective Payout Destination Snapshot. Later source edits follow the existing controlled correction and reauthorization rules. Finance prepares the cheque from the same authorized snapshot under DOC-10. The actual cheque number is recorded on issuance-side work under DOC-10/DOC-22.
+Where cheque payout is available for the current Bill/Rent context, the Payer may select it before final authorization. Require the actual cheque payee name. Separately choose mailing to the Payer or to the payee and require that chosen postal recipient's address. Present mailing to the Payer as the suggested option. Changing the mailing recipient does not change the cheque payee. Provide a payment remark and require any applicable payee-required reference before confirmation. Before final confirmation, show the payout method, cheque payee, mailing recipient, address and remark. Freeze the confirmed values in the Effective Payout Destination Snapshot. Later source edits follow the existing controlled correction and reauthorization rules. Finance prepares the cheque from the same authorized snapshot under DOC-10. The actual cheque number is recorded on issuance-side work under DOC-10/DOC-22. A Rent property-address change cannot use this mailing field to amend the existing tenancy; changing where a cheque is sent does not change the tenancy property or economic Payee.
 
 Every Payment produced by Checkout must preserve a reference to that authorization-time snapshot.
 
@@ -641,7 +643,7 @@ No trigger -> Tier 1
 | Bill Tier 1 | Declaration is required; attached Evidence is not. Every other applicable product, risk, legal, security, intended-Payee, destination, provider and Payer-authorization gate remains. |
 | Bill Tier 2 | Qualifying owner-approved official Bill Evidence presence is a Payment gate. Acceptance is not normally a Payment gate: Payment may confirm while verification remains pending. DOC-10 owns the ordinary acceptance hold and any separately authorized, specified Evidence-hold exception; neither changes confirmed Payment truth. |
 | Bill Tier 3 | Accepted qualifying official Bill Evidence and per-transaction authorized human approval are required before executable Payment/First Provider Submission and remain applicable Payout gates. AI preliminary assessment is neither acceptance nor human approval; no permanent whitelist is created. |
-| Rent | Attached Evidence and the required accepted Evidence outcome remain Payment gates. Bill limits and tiers do not apply. A Rent-specific Declaration cannot replace or defer Evidence. |
+| Rent | Accepted, applicable attached tenancy proof under DOC-12 §5.2.2 is required before Payment, even if the source was saved earlier. A qualifying renewal uses its own confirmation, not a fictitious new document expiry. Bill limits/tiers do not apply; a Declaration cannot defer this gate. |
 
 The Founder-updated framework permits DOC-12 to approve formal bills, fee notices, school payment notices, statements, invoices and formal historical receipts by Category; examples do not create acceptance. Communication-originated material cannot satisfy, substitute for or contribute to Tier 2/3 mandatory Evidence. Qualifying Evidence and acceptance remain DOC-12-owned. Tier 2 unresolved cases may use exception-only owner-approved review. Category operating lists remain enablement/acceptance inputs and block the affected Category path until supplied. DOC-22 cannot manufacture Evidence, admission or approval truth.
 
@@ -1385,7 +1387,7 @@ DOC-09 is satisfied when implementation and downstream specifications demonstrat
 72. Tier 1 admits a Bill without attached Evidence only when Declaration and every other applicable gate pass.
 73. Tier 2 blocks Payment until qualifying official Bill Evidence is present, permits Payment while acceptance is pending where every other gate passes, and keeps Payout release outside DOC-09.
 74. Tier 3 permits a prepared but non-executable Checkout Workspace and prohibits executable authorization, Provider Submission and confirmed Payment before owner-approved admission approval.
-75. Rent remains outside Bill C1/G1/G2 and tiers; accepted attached Evidence remains a Rent Payment gate and cannot be replaced by Declaration.
+75. Rent remains outside Bill C1/G1/G2 and tiers; accepted attached Evidence remains a Rent Payment gate and cannot be replaced by Declaration. Exercise confirmed Save without proof vs current qualified Pay, a changed day/period and a proposed different receiving arrangement on New and Resume. Revalidate independently of checkout locks, preserve historical financial facts, and never substitute the proposed arrangement for an already authorized snapshot (DOC-20 RENT-02/07/08/10/11).
 76. C1 consumes the sole DOC-05 policy table/current backend configuration without assigning policy authority to DOC-09 or DOC-22; 0 disables only C1, and selected principal/allowed prepayment aggregate excludes fees, total charge and per-leg comparisons.
 77. At Pay, G2 pre-check uses confirmed monthly Bill principal plus proposed principal not already counted in that usage, excludes payer fees and triggers only on strict exceedance. Already-confirmed principal is not added again on partial funding, continuation or Retry.
 78. G2 final usage records actual successfully confirmed obligation-funded value, including partial funding without rewriting Checkout Target.
@@ -1402,6 +1404,7 @@ DOC-09 is satisfied when implementation and downstream specifications demonstrat
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 4.3.0 | 2026-12-07 | Canonical Writer | Consumed qualified Rent facts and pending-change boundaries on Pay/Resume without changing authorization, destination locks or financial history. |
 | 4.2.0 | 2026-12-06 | Canonical Writer | Added source-qualified Checkout/per-Submission business references, cheque pre-authorization snapshot and stage-aware quote handoff, preserving same-Leg zero/one-Payment, original results, immutability and actual provider/funds evidence gates. |
 | 4.1.0 | 2026-12-03 | Canonical Writer | Added designated-Leg coupon/code and CardMore-borne actual-discount basis, same-Leg positive/zero confirmation-to-one-Payment, committed-zero Target/snapshot integrity and separate actual funds/Payout evidence; closed who-pays ambiguity without fake provider/bank facts or selected mechanisms/accounting. |
 | 4.0.0 | 2026-11-24 | Canonical Writer | Consumed no-limit Add/Save admission and Pay-only C1/G1/G2 with proposed principal not already counted in confirmed usage, preserving independent Save outcomes, historical basis and all financial/Tier boundaries. |

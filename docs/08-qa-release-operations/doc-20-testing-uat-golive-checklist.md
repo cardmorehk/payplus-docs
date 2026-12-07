@@ -1,7 +1,7 @@
 ---
 document_id: DOC-20
 title: Testing, UAT & Go-Live Checklist
-version: 2.2.0
+version: 2.3.0
 status: Founder Working Baseline
 owner: QA / Product / Operations
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -41,12 +41,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-20` |
 | **Title** | Testing, UAT & Go-Live Checklist |
-| **Version** | `2.2.0` |
+| **Version** | `2.3.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | QA / Product / Operations |
 | **Reviewers** | Product Lead<br>QA Lead<br>Engineering Lead<br>Compliance Lead<br>Security Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation, Chargeback & Case<br>DOC-12 Bill Category, Document AI, OCR & Payee Verification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Risk Control<br>DOC-15 Privacy, Data Protection, Record & Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -490,6 +490,26 @@ The original nine IDs are retained; multiple outcomes inside one identity remain
 - No table/field/SQL/API/HTTP status/header/Worker/enum/security mechanism/deployment selection is approved by these source mappings. No App/Admin/Rust/SQL/CI/Figma/roadmap/source-lock work or release readiness is implied.
 - Four Engineering guides carry architecture, repository ownership, implementation collaboration and reusable patterns/examples; domain Canonical/Handoff carry full functional detail and acceptance. Candidate Handoff must preserve original R7 and later R8 acceptance with exact old/current/source side-by-side mapping before any later adoption.
 
+### 4.7 Rent setup, renewal and changes
+
+Use DOC-05 §7.8 (policy), DOC-12 §5.2.2 (proof/applicability), DOC-06C §§5.7/5.9 (journey), DOC-06A/06D/07 (user/staff and disclosure), DOC-09 §§11.6/13/22.3/23 (current payment and locked basis), and DOC-18 §4.4 (business history). Verify the observable user result **and** independently recover the source-qualified decision and financial history. These are required tests, not test results.
+
+| ID | Exercise | Required result / disqualifying result |
+|---|---|---|
+| RENT-01 | New tenancy with early lease or other acceptable proof; review and correct suggested fields; compare missing early upload. | Prefill is optional, not verification. If missing near completion, prompt again; deliberate Save can succeed under other requirements and later supplement returns to that same saved tenancy. No duplicated tenancy or automatic Payment. |
+| RENT-02 | Confirm Save without proof, choose View/Home and reopen the same tenancy from its card/detail. Exercise missing, pending, rejected and accepted proof; cancel an upload, interrupt Save, then try a different independent gate failure. | Missing proof gives a permitted same-source supplement and no executable Pay on the result, card or detail. Pending owner review explains waiting without duplicate upload; rejection offers only an actually permitted correction. With accepted proof, exercise an owner-permitted deliberate Pay or existing continuation. Revalidate in the resolver: allow eligible New or Resume only at its applicable gates; a stale entry now blocked by destination or risk returns the permitted source or historical resolution without duplicate Checkout, ineligible Resume or submission. Independently fail execution authorization and observe no unauthorized submission under DOC-09 §§22.3/23; calling the resolver is not final authorization. Unknown returns to the original operation; no false Save/upload. |
+| RENT-03 | Documentary verified HK$10,000 monthly. Change to HK$14,000, then HK$17,000 without another document verifying monthly rent; separately propose HK$14,999 and HK$15,000. | HK$14,000 and HK$14,999 may reuse if otherwise qualified. HK$15,000 triggers at equality; HK$17,000 after an unverified HK$14,000 also triggers against the same verified HK$10,000. State the need while editing; Save enters supplementation. A subsequently document-verified new monthly rent may be the new comparable basis. |
+| RENT-04 | Use missing/incomparable monthly proof; split or partially pay a different actual amount; acknowledge a renewal or verify only new receiving instructions. | No guessed baseline/reuse; obtain sufficient owner evidence or clarification. Split, fee, prepay, installment, renewal confirmation and bank-only verification cannot determine or reset the documentary monthly comparator. |
+| RENT-05 | Extend only the term after the original documentary end: same verified property, tenant identity and payer–tenant relationship, economic Payee and receiving arrangement. | Confirm continued occupation and new term; use qualifying verified tenancy without a fresh monthly/new-term document. Preserve original evidence and original expiry, separate confirmation and new term; never represent the document as proving the extension. |
+| RENT-06 | Omit the renewal confirmation; mismatch one continuity fact at a time, including a different tenant with the same relationship label; separately use rejected, withdrawn or otherwise inapplicable proof. Then test a fully qualifying renewal with an independent Payment risk hold. | Failed renewal predicates cannot establish reuse; follow the applicable owner path (including new setup or human handling where required). No revival or altered original expiry. In the qualifying renewal, the proof may remain applicable while Risk blocks the affected payment: no fresh upload/rejection solely for that hold, and confirmation does not lift the hold. If the owner separately disqualifies the proof, apply that actual decision. |
+| RENT-07 | For the same economic Payee, authorize destination A; propose B with a dated WhatsApp or other conversation showing actual new instructions from that Payee or verified agent. Compare wrong sender/unverified agent, missing date/details, unsuccessful or superseded/late result, pending, and verified B with an independently failed destination/risk/authorization check. Finally test genuinely current eligible B. | Prompt on edit, Save to same-source supplement; upload is not activation. No proposed, unsupported, stale or unverified B on Pay, Resume or execution. Instruction verification alone cannot bypass another gate. Only a separately eligible current payment with applicable fresh authorization can use B; earlier A-authorized/submitted/confirmed or payout-bound work is never silently redirected. Query original and current snapshots; do not assume A remains usable if its own controls fail. No proof of tenancy/rent/bank validity or payment authorization. Identical screenshot remains excluded as mandatory Tier 2/3 Bill Evidence. |
+| RENT-08 | Change actual economic Payee, even with convincing document, same-looking account label or apparently matched screenshot; test an existing authorized destination A versus proposed B. | Every actual Payee change goes to human handling; no automatic classification, approval or replacement. Pending B never redirects an earlier authorization. Manual referral is not a Pay/Payout right, bank acceptance or verified destination. |
+| RENT-09 | Try to edit property address, tenant and payer–tenant relationship independently on the original tenancy; compare permitted cheque mailing metadata. | None of the three is amended in place: route to applicable new setup and retain original history. The separate cheque mailing recipient/address does not change property, tenant or economic Payee. |
+| RENT-10 | Cancel day edit; separately interrupt Save and reconcile its outcome. Then confirm Save. Compare the effective source date and deliberate custom reminder settings. For an otherwise eligible Inbox-backed Rent reminder in Home Important Notice, inspect eligibility just before and exactly at the effective source due timestamp + 24 hours. Compare the old unapplied date and existing authorized/confirmed records. | Unsaved/cancelled/unknown does not assert a changed day. Confirmed Save immediately applies the new day without new proof; prompt to use it. The Important Notice reminder is eligible just before the +24h endpoint, no longer eligible at it, measured from 23:59 on the effective due date in its canonical timezone. This cutoff is not a rule for the underlying Rent record or the separate Upcoming Bills / Rent or calendar source card. An unapplied date has no effect and the existing custom override is respected. No newly authorized notification dispatch, automatic payment or retrospective shift to locked obligations, authorizations, destinations, confirmed payments or history. |
+| RENT-11 | Combine extended term, threshold-crossing rent, changed receiving account or changed Payee and valid saved day; independently try Pay and Resume with current and stale source/partially funded Checkout. | Evaluate each item, retaining required supplement/manual routing. Only confirmed applicable effective facts, not the pending amount/account/recipient, may be consumed. Day treatment does not await other items. Do not assume old facts are eligible or impose a blanket new hold; recheck current evidence/period/destination/risk/authorization and preserve locked targets, previously authorized and confirmed results. |
+
+Capture actual displayed messages/actions and caller return; query original proof, verification basis and effective source separately from each Payment and destination snapshot. Redact or restrict sensitive recipient/chat data to approved purpose. Missing native, backend, authorized staff or operating evidence remains unverified; historical R9 design or a mock is not evidence that these changed flows work.
+
 ## 5. UAT readiness and completion
 
 UAT is ready when the applicable source requirements, acceptance criteria, owners, expected outcomes, known dependencies, evidence responsibilities, and permitted exceptions are identified. UAT completion requires recorded evidence for the in-scope positive, negative, exception, and regression families, disposition of failed or incomplete items by the owning authority, and an explicit handoff for evidence that remains deferred to a later owner or implementation stage.
@@ -518,6 +538,7 @@ These questions do not reopen settled product meaning and do not authorize imple
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 2.3.0 | 2026-12-07 | Added Rent setup/change acceptance cases and protected ordinary Bill evidence, authorization and historical finance regressions. |
 | 2.2.0 | 2026-12-06 | Added complete December 6 FIN/OPS/Analytics acceptance, all 22 G-C12 conditions and 64 source identities, and the full adopted promotion numeric corpus; preserved prior acceptance and unverified evidence boundaries. |
 | 2.1.0 | 2026-12-03 | Mapped all28 G-C10 cases and latest fixed actual CardMore-own discount responsibility, same-Leg positive/zero Payment, committed-zero Target and actual source-qualified funds/refund trace; preserved other acceptance without runtime/readiness claims. |
 | 2.0.0 | 2026-11-27 | Update future evidence for authorized shared-purpose list, isolated denials and prior assignment history. |

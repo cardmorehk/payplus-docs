@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 5.1.0
+version: 5.2.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `5.1.0` |
+| **Version** | `5.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -127,8 +127,8 @@ Exact Message IDs, final Copy, CTA labels, localization and presentation remain 
 | Area | Baseline |
 | --- | --- |
 | Launch jurisdiction | Hong Kong. |
-| Product model | Controlled Category-bound Bills use the approved Tier 1/2/3 model; Rent remains a separate mandatory-Evidence journey. Neither creates open P2P, remittance, cashout or marketplace scope. |
-| Bill and Rent acquisition | Payer selects Directory discovery or provides a Payee within a supported Bill Category, or begins separate Rent. Bill acquisition may use optional or mandatory attached Evidence according to its tier; Rent always requires attached Evidence. Acquisition itself creates neither a Request, Payee account nor Payment. |
+| Product model | Controlled Category-bound Bills use the approved Tier 1/2/3 model; Rent remains a separate tenancy journey permitting Save before proof and requiring accepted applicable proof before Rent Payment. Neither creates open P2P, remittance, cashout or marketplace scope. |
+| Bill and Rent acquisition | Payer selects Directory discovery or provides a Payee within a supported Bill Category, or begins separate Rent. Bill acquisition may use optional or mandatory attached Evidence according to its tier; Rent acquisition may be saved for later supplementation. Rent Payment requires accepted applicable attached tenancy proof. Acquisition itself creates neither a Request, Payee account nor Payment. |
 | Economic Payee | An individual or institution/company recipient, subject to owner-governed source, Evidence, destination, risk, Payout and privacy outcomes. |
 | Multi-card payment | MVP scope, up to 6 credit cards per payment/profile. |
 | Payout rails | The adopted current MVP uses one operating bank with manual electronic/FPS file and online-bank work plus cheques under DOC-10; exact bank setup, format and execution evidence remain unverified. EPS is not enabled by an illustrative earlier rail mention; automatic bank feed/payout/report APIs remain deferred. |
@@ -268,7 +268,7 @@ CardMore may use language such as:
 - pay a Payment Obligation arising from an accepted controlled Bill Category or the separate Rent journey;
 - pay rent by card where supported;
 - payment to approved payee;
-- authoritative Bill source with the Declaration and attached Evidence required by its tier, or an authoritative Rent source with mandatory attached Evidence;
+- authoritative Bill source with the Declaration and attached Evidence required by its tier, or an authoritative Rent source (which may be saved before proof) with accepted applicable attached proof when used for Rent Payment;
 - payer authorization;
 - payment processing;
 - payout or settlement to payee;
@@ -391,7 +391,7 @@ DOC-07 may describe current Checkout, retained continuation, payer authorization
 
 DOC-07 may communicate owner-approved source capture, Declaration, tier-dependent attached Evidence, verification, Checkout, Payer authorization, Payment Result, optional post-Payment Save, Activity/Receipt and source Archive meaning. Tier 1 content must not imply mandatory attached Evidence; Tier 2/3 content must distinguish Evidence presence from acceptance; Rent content must preserve mandatory attached Evidence and acceptance-before-Payment. DOC-07 must not create Category-specific rules, a Payee action, recipient library, link, delivery, acceptance, reminder or reciprocal communication. Exact expression remains deferred to the applicable DOC-07 slice and source-owner input.
 
-Within these source-approved flows, ordinary Bill/Rent review/save communicates Save rather than Continue Payment. Only confirmed creation of a saved source adds the exact-source `立即付款` result action beside View/Home; edit success does not gain it. Immediate-pay has no forced prior Save. Add/Save has no C1/G1/G2 admission evaluation or reservation; the former C1-specific no-Save/current-payment fallback no longer applies. Independent Save failure, cancellation and unknown results retain truthful source-owned handling and do not create a generic alternative-Pay fallback. Every Pay action still revalidates current source, Declaration, Evidence/tier, destination, ownership, risk and fresh authorization; the CTA is not a readiness claim.
+Within these source-approved flows, ordinary Bill/Rent review/save communicates Save rather than Continue Payment. Confirmed creation offers View/Home independently of Pay eligibility. Retain the ordinary Bill exact-source `立即付款` result action; for Rent, executable Pay is offered only on the independently eligible current saved tenancy. If missing proof or awaiting owner review, offer only the permitted supplement or waiting explanation instead of executable Pay. Edit success does not gain this action. Immediate-pay has no forced prior Save. Add/Save has no C1/G1/G2 admission evaluation or reservation; the former C1-specific no-Save/current-payment fallback no longer applies. Independent Save failure, cancellation and unknown results retain truthful source-owned handling and do not create a generic alternative-Pay fallback. Every Pay action still revalidates current source, Declaration, Evidence/tier, destination, ownership, risk and fresh authorization; the CTA is not a readiness claim.
 
 Optional post-Payment Save uses DOC-05 §10.1: confirmed successful Save is authoritative, known decline and unknown remain distinct, Retry first reconciles the original effect, and Skip/exit must not say cancelled, failed, unsaved or history-only merely because the user left. A permitted confirmed-result receipt/public-proof artifact may precede optional Save only under independently supplied current access/identity/eligibility and returns to Result; no general history/list or Save-from-Activity right is communicated. This is not the notification-preference expired-operation contract.
 
@@ -405,7 +405,7 @@ Rent and tenancy payments are MVP scope but require enhanced content controls.
 
 Rent-related screens should explain:
 
-- attached Rent Evidence is always required and its owner-controlled acceptance remains a Payment gate;
+- a new tenancy may be saved while proof is missing or pending, but Pay requires accepted applicable tenancy proof and the other current gates;
 - extracted tenancy data may include sensitive fields that are not all displayed in the UI;
 - landlord, property manager, or payee verification may be required;
 - payer-landlord or payer-property relationship checks may apply;
@@ -413,6 +413,19 @@ Rent-related screens should explain:
 - duplicate or reused tenancy evidence may trigger warning, hold, or review;
 - payout may be delayed or blocked if checks fail;
 - each applicable Payment requires the owner-governed current authorization; this document does not define a recurring authorization model.
+
+For the authenticated Payer in `BILLS-ADD`, `BILLS-DETAIL-RENT` or its existing evidence caller, use the following bounded communication contract. DOC-05 §7.8, DOC-06C §§5.7.1/5.9 and DOC-12 §5.2.2 decide the result; Copy communicates but does not decide it.
+
+| Source result | Required meaning and owner-permitted action | Must not imply |
+|---|---|---|
+| Initial or missing tenancy proof | Offer upload for prefill; when still missing near completion explain Save now and supplement later. Confirm only the actual Save; return to the same tenancy to supply proof. | OCR, Save, upload, or pending review is acceptance or permission to pay. |
+| Monthly rent needs proof, or comparable basis unknown | At the amount edit explain that the changed monthly amount needs supporting proof or clarification; on Save lead to that action. If the proposed monthly amount is below the DOC-05 threshold against the latest document-supported verified monthly amount on the same basis, even an increase can reuse the verified tenancy if otherwise qualified. Unknown basis is not below threshold. | Card-charge comparisons, a guessed verified amount or a previous unverified edit as the new baseline. |
+| Eligible term-only renewal | Ask for continued-residence and new-term confirmation; distinguish the new term from the original proof's period/end. Where conditions fail explain the actual safe next action instead. | The old document proves the new term; rejected/withdrawn proof has been reinstated. |
+| Same Payee's new account versus changed Payee | Prompt for the new receiving instruction on edit and lead to supplement on Save. Explain the limited dated, attributable screenshot option. A different economic Payee goes to human handling; show only the known result and the existing permitted return/action. | An upload or staff referral approves bank validity, tenant facts or a new recipient; a wait is an approval or an SLA. |
+| Field cannot change on original tenancy | Explain that the property, tenant or payer–tenant relationship needs applicable new setup; keep original details/history intact. | A cheque delivery address changes the property, or setup retroactively replaces a recipient. |
+| Day saved, other facts pending | State the newly effective payment day after confirmed Save and ask the Payer to use it. Identify separately what still needs proof or human handling. | Delayed next-period-only effect, automatic payment, alteration of prior authorized results or acceptance of every change in a combined Save. |
+
+Where cancelled, interrupted, stale or unknown, report only what is known; return/reconcile the same source or operation before asserting Save, review or eligibility. If only owner/human review is pending, explain waiting: do not prompt duplicate upload or imply approval. Offer a contextual supplement/correction only if the owner actually requires and permits it. Original expiry alone is not such a requirement for a qualifying renewal. If account, assurance or source revalidation fails, retain only a safe caller reference where permitted; conceal protected content and withhold the action. Routine messages use necessary masked particulars. Preserve existing DOC-15 purpose-authorized inputs, reviews and protected document views under DOC-19 controls; create no right to new access, full reveal, download, retention or staff action. Do not expose unrelated third-party data, internal risk reasoning or a generic screenshot-sharing right. DOC-18 retains the original basis; DOC-21/22 support only already permitted handling. No new DOC-08 notification. Outcome/Message IDs, exact locale wording and final presentation remain owner/prototype TBC, not a new status. DOC-06D §8 and DOC-20 RENT-01–11 check these meanings.
 
 Final rent wording must be reviewed before launch.
 
@@ -970,6 +983,7 @@ DOC-07 is acceptable when:
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.2.0 | 2026-12-07 | Specified Rent setup and edit disclosure/CTA meanings without inventing approved literals, new notifications or staff authority. |
 | 5.1.0 | 2026-12-06 | Aligned December 6 cheque, promotion, notification and staff-purpose semantic/disclosure requirements without inventing Copy IDs, statuses or locale policy. |
 | 5.0.0 | 2026-12-03 | Added Coupon/Voucher semantic/disclosure/CTA coverage, distinct opening versus redemption and latest Founder-approved own-cost annotation with same-Leg positive/zero Payment and actual funds separation; no new route, factor, provider or bank claim. |
 | 4.0.1 | 2026-11-27 | Clarify privacy historical-assignment and internal-note disclosure protection. |

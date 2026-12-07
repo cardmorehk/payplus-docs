@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 7.1.0
+version: 7.2.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `7.1.0` |
+| **Version** | `7.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-07` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -542,7 +542,7 @@ The design must support reduced-motion accessibility. No replacement action, fif
 | --- | --- | --- |
 | `Pay a Bill` | `BILLS-PAY` | Open a temporary Bill/Fee/non-rent selection scope without overwriting the user's saved Bills filters. After selection, hand the Bill source to the owner-controlled resolver for the applicable Payable Basis, current eligibility and Checkout condition under Section 5.20. A new Checkout may begin only when DOC-09 permits and no active continuable Checkout exists for the same basis; otherwise the journey resumes/resolves the existing Checkout or remains in the source-owner context. |
 | `Pay Rent` | `BILLS-PAY` | Open a temporary Rent/Tenancy selection scope with the same saved-filter rule, then hand the Rent source to the same owner-controlled Checkout resolver while preserving Rent/tenancy context. |
-| `Add Bill / Rent` | `BILLS-ADD` | Start controlled Bill or separate Rent setup. Bill Evidence is optional for Tier 1 and required where the applicable Bill tier requires it; Rent retains mandatory attached Evidence. QR scan, file/photo upload, and manual entry remain inside this flow and are not standalone CardMore payment actions. |
+| `Add Bill / Rent` | `BILLS-ADD` | Start controlled Bill or separate Rent setup. Bill Evidence is optional for Tier 1 and required where the applicable Bill tier requires it. For Rent, offer proof for prefill and prompt again near completion if missing; the Payer may Save and supplement the same tenancy later. Accepted applicable tenancy proof is required before Rent Payment, not before Save (DOC-05 §7.8; DOC-06C §5.9; DOC-12 §5.2.2). QR scan, file/photo upload, and manual entry remain inside this flow and are not standalone CardMore payment actions. |
 | `Continue Payment` | `INSTRUCTIONS-DETAIL` or `INSTRUCTIONS-ROOT` | Count active continuable incomplete Checkout Workspaces globally, including items blocked by an applicable owner-controlled review. None disables the action; one opens its detail; more than one opens the list. A blocked item remains visible but cannot continue until its concrete owner gate resolves; label-only Company/Individual review does not block when every concrete gate passes. Deliberate pay-later Instructions are not counted. |
 | Retired Request Payment | None | The former payee-to-payer Request action is retired from active MVP. No replacement action or route is created by this route baseline. |
 
@@ -2583,6 +2583,7 @@ An issued coupon, direct discount code, automatic Card Offer and business-invite
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 7.2.0 | 2026-12-07 | Aligned the existing Add Rent entry with same-tenancy Save and later proof supplementation, retaining accepted proof before Payment and the existing route and return rules. |
 | 7.1.0 | 2026-12-06 | Aligned existing Checkout cheque inputs, source-qualified promotions and G-C12 Detail/current-action entry while preserving all destination IDs and return rules. |
 | 7.0.0 | 2026-12-03 | Replaced blanket external reveal/non-consumption presentation with the distinct one-activation/display and evidenced-redemption contract; aligned claim-time quota, issue-time expiry, direct-code and designated-Leg/zero-charge Checkout presentation without adding routes or financial truth. |
 | 6.0.2 | 2026-11-27 | Clarify protected internal staff list, processing and prior assignment for the same privacy routes. |
