@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06D
 title: UX Requirements, Acceptance Criteria & Test Matrix
-version: 6.2.0
+version: 6.3.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -32,12 +32,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06D` |
 | **Title** | UX Requirements, Acceptance Criteria & Test Matrix |
-| **Version** | `6.2.0` |
+| **Version** | `6.3.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>QA Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -324,7 +324,7 @@ The following human-readable criteria retain the reviewed Wave 1–4 baseline an
 
 | Acceptance family | Required human-level criterion | Evidence / handoff |
 | --- | --- | --- |
-| Actor, category and acquisition | The active actor is the Payer; the economic Payee may be an individual or institution/company. Bill acquisition selects one of the twelve controlled Bill Categories before the Category-scoped Directory or `Provide Payee myself`, with self-provided Payee remaining Category-bound. Rent keeps its separate tenancy journey without Bill Category/Directory/self-provided acquisition mechanics. | DOC-05/DOC-06C; DOC-20 acceptance evidence; DOC-12 verification handoff |
+| Actor, category and acquisition | The active actor is the Payer; the economic Payee may be an individual or institution/company. Bill acquisition selects an offered Category from the effective catalogue (initially twelve) before the Category-scoped Directory or `Provide Payee myself`, with self-provided Payee remaining Category-bound. Confirm a new or renamed published offering is available for new selection, a retired one is not, and reopening the original saved Bill keeps its ID and then-recorded category version/label. Rent keeps its separate tenancy journey without Bill Category/Directory/self-provided acquisition mechanics. | DOC-05/DOC-06C; DOC-20 acceptance evidence; DOC-12 verification handoff |
 | Evidence and readiness | Evidence supports source and intended-Payee verification; Evidence status is distinct from payment readiness and cannot itself become a Payable Basis, Obligation, Checkout, or Payment. | DOC-12/DOC-09; DOC-20 positive and blocked-flow evidence |
 | Tiered Bill presentation and return | Tier 3 approval preserves the current Bill context and requires a deliberate current `Pay` action before the DOC-09 resolver may admit a valid Resume; it creates no route, notification, authorization, submission, or generic status. Tier 2 presents confirmed Payment, current Evidence, and Payout-held/release facts separately, and ordinary Evidence lifecycle is excluded from Activity. Add Bill confirms declared material facts before distinct Save admission; Rent remains outside Bill tiers and requires accepted attached Evidence before Payment. | DOC-05/DOC-06B/DOC-06C/DOC-07/DOC-09/DOC-10; DOC-08/DOC-11 boundaries; DOC-20 positive, negative, exception, and regression evidence |
 | Source and projections | The authoritative Bill/Rent source, deliberate Setup, immediate pay-now, Payment Result, optional same-ID Save, Saved/current, Saved/Archived, history-only and established-but-unprojected projections, Activity/History/Receipt, and source Archive projections remain distinct and are presented without erasure. | DOC-05/DOC-06C/DOC-09; DOC-20 journey/regression evidence; DOC-21 operational handoff |
@@ -337,7 +337,7 @@ The following human-readable criteria retain the reviewed Wave 1–4 baseline an
 
 Current accepted-source correction coverage is additionally required at human-observable level; these are future evidence obligations, not executed tests:
 
-- DOC-05/06C/09/12/14: unchanged twelve Categories and sole C1 table; below/equal/above enabled threshold, 0-disabled C1, Add/Save without C1/G1/G2 admission evaluation, limit-based denial or payment-value/count reservation while retaining Declaration and independent Save requirements/failure/unknown recovery; Pay C1 selected principal/allowed prepayment aggregate, G2 proposed principal not already counted in confirmed monthly usage, strict boundaries, fees/card-charge/per-leg exclusions, other gates and separate Rent; preserve versioned then-effective configuration and prior evaluations.
+- DOC-05/06C/09/12/14: original twelve names/initial C1 table distinguished from the effective catalogue; below/equal/above enabled threshold, 0-disabled C1, Add/Save without C1/G1/G2 admission evaluation, limit-based denial or payment-value/count reservation while retaining Declaration and independent Save requirements/failure/unknown recovery; Pay C1 selected principal/allowed prepayment aggregate, G2 proposed principal not already counted in confirmed monthly usage, strict boundaries, fees/card-charge/per-leg exclusions, other gates and separate Rent; preserve versioned then-effective configuration and prior evaluations.
 - DOC-10/12/14: normal release has no generic approval; actual acceptance plus other gates removes an Evidence-only blocker. An authorized Evidence-not-acceptable exception releases only its specified hold, preserving Evidence truth/other holds and no submission/success/arrival implication or Rent/Tier 3 bypass.
 - DOC-14/10/22: accepted Evidence and per-transaction Tier 3 human approval are distinct from AI preliminary assessment/permanent whitelist. Designated funds exceptions use two different authorized people with Ops/Accounting capabilities; missing authority/reason or role-switch self-approval cannot release funds.
 - DOC-11/18/21/22: who/when/why/owner/follow-up and fee applicability/amount/currency/CardMore-user responsibility are records only, not automatic internal completion/Refund deadlines or actual charge/Refund/bank outcomes. Real external deadlines and risk-review SLA remain.
@@ -432,7 +432,7 @@ Current role-family, Junior/Senior and bounded Management changes do not create 
 | Setup / missing or pending proof | Optional early upload and reviewed prefill, or another prompt near completion; deliberate Save and later same-source supplement. Return shows what is saved, pending or accepted without enabling Pay on missing/unaccepted proof. Cancel/unknown is not successful Save. | RENT-01–02 |
 | Monthly amount | Show the change-specific prompt at edit; Save enters supplement when at or above 1.5× last comparable verified documentary monthly rent. Check exact equality, intervening unverified edits and unknown basis; actual card/split/Payment is not the comparator. | RENT-03–04 |
 | Term-only extension | Confirm continued residence and new term for the same verified tenancy, retaining original evidence/expiry visibly distinct from renewed applicability. Failed identity/arrangement continuity, rejected/withdrawn or other disqualifying evidence does not silently pass. | RENT-05–06 |
-| Receiving instruction / different Payee | Same Payee: prompt on edit, Save to same-tenancy supplement; qualifying dated screenshot is instruction-only. Show new account as not usable until verified. Different Payee: human handling, no automatic classification/approval/replacement. | RENT-07–08 |
+| Material receiving edit / same-case review | Save each substantive change of receiving name, bank or account without a Payee-change checkbox; formatting alone starts no case. Staff may contact the Payer at intake. Provide → processing → specific supplement → processing stays on one Rent case and returns to the actual entry. Same-Payee instruction proof is not evidence of a different Payee. Only scoped human approval of the submitted facts makes them effective, not submission or staff re-entry. Separately approve only the receiving change and reopen the same Rent. The still-applicable accepted lease, original expiry and verified monthly-rent basis remain; no replacement prompt or extra completed-case button. Contrast genuine proof disqualification, a pending request or uncertain original result; each retains only its permitted next action. Normal Pay or a separate hold follows its own current conditions. | RENT-07–08 |
 | Immutable identity | All three source identity edits are unavailable on original tenancy; appropriate new setup preserves existing history. Cheque mailing address is not the property address. | RENT-09 |
 | Payment day / mixed edit | On successful Save show updated day and prompt use of it now, separate other pending updates and their actions. Cancel/unknown does not claim application; current Pay/Resume still revalidates, and existing authorized/confirmed outcomes stay intact. | RENT-10–11 |
 
@@ -450,6 +450,7 @@ DOC-06C owns these journey and return paths, DOC-07 their safe meanings. Rendere
 ## 10. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.3.0 | 2026-12-09 | Extended existing Bill catalogue and Rent case UX criteria, preserving historical source and independently applicable payment checks. |
 | 6.2.0 | 2026-12-07 | Added traceable Rent UX acceptance for setup, field-specific edits, renewal, manual handling, current-source payment and historical guards. |
 | 6.1.0 | 2026-12-06 | Mapped December 6 source-owned UX, staff-purpose, Finance, notification, promotion and Analytics acceptance without weakening existing criteria. |
 | 6.0.0 | 2026-12-03 | Mapped all 28 accepted G-C10 source cases to owned UX and later evidence, superseded blanket reveal/no-effect coverage with one-activation versus merchant-use separation, and preserved existing caller, quota/date, financial and candidate-representation boundaries. |

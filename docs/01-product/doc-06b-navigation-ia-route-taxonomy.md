@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 7.2.0
+version: 7.2.1
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `7.2.0` |
+| **Version** | `7.2.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -64,7 +64,7 @@ This is the current normative DOC-06B Founder Working Baseline. Current active s
 
 - Consumer Users are Payers only. A Payee is an economic recipient who may be an individual or institution/company and need not be a CardMore User. DOC-06B does not create Payee-user navigation, account invitation, reciprocal visibility, Request or Linking routes.
 - A durable Bill/Rent ID is not established merely by opening a route. ID establishment consumes an owner-governed source/Evidence preservation eligibility outcome. DOC-06B defines route/journey timing and does not independently define the technical persistence threshold or exact minimum fields required for the authoritative identity. The outcome establishes the ID before Save/reuse materialization, Payable Basis or Payment Obligation materialization, or a payment-facing handoff requires stable source identity, including before immediate-pay Checkout; deliberate Setup consumes the same outcome before giving the same ID a Saved/current projection. Pending Evidence, mismatch or scoped Admin review does not automatically prevent ID establishment once the outcome permits it. ID establishment alone does not imply accepted Evidence, verified Payee, destination/Payout readiness, risk clearance, Payment Obligation or Checkout readiness, payer authorization, Payment success, Save or any Saved/current/Saved-Archived/history-only projection.
-- Directory and Provide Payee myself are bounded Bill-flow views/actions after selection of one of the twelve Founder-confirmed launch controlled Bill Categories in DOC-05, not new roots. Category-specific eligibility, Evidence criteria, detailed labels and Directory contents remain owner-backed deferrals. Rent is not a Bill Category; it is a separate journey and bypasses Category and Directory mechanics.
+- Directory and Provide Payee myself are bounded Bill-flow views/actions after selection of a currently offered controlled Bill Category in the DOC-05 catalogue (initially twelve), not new roots. Category-specific eligibility, Evidence criteria, detailed labels and Directory contents remain owner-backed deferrals. Rent is not a Bill Category; it is a separate journey and bypasses Category and Directory mechanics.
 - Immediate pay-now has no Save prompt before Checkout. After confirmed Payment, preserve an existing Saved/current projection without duplicate Save. Otherwise consume actual same-ID optional Save truth under DOC-05 §10.1: confirmed Save gives Saved/current; a known declined Save may receive history-only; unknown Retry reconciles the original effect. Skip/exit does not prove cancellation, failure or history-only. A permitted confirmed-result artifact may precede optional Save only with independently supplied current ownership/identity/eligibility and returns to that result, not general history/list access. Setup Save remains deliberate reuse/visibility intent, not Payment authorization.
 - An established source may remain unprojected only when immediate pay ends or fails before confirmed Payment, or deliberate Setup ends before its Saved/current projection is completed. It receives no Saved/current, Saved/Archived or history-only Bills/Rent route, Activity Save action or new visible status solely because the ID exists. After Payment, closing or leaving an unknown Save does not classify it as history-only or legitimate pre-Payment unprojected treatment; preserve known facts and reconcile that same operation without a new user-facing lifecycle state. Archive is an existing projection for Saved/current sources; exact Restore, prior-version, Evidence-version and replacement-source presentation remain deferred. DOC-09 owns applicable payment-lifecycle continuation/recovery, DOC-15 owns retention governance and requirements, and DOC-18 owns only business recording and explainability; technical representation remains separately authorized.
 
@@ -2583,6 +2583,7 @@ An issued coupon, direct discount code, automatic Card Offer and business-invite
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 7.2.1 | 2026-12-09 | Qualified the existing Bill picker catalogue reference; destinations and return behavior are unchanged. |
 | 7.2.0 | 2026-12-07 | Aligned the existing Add Rent entry with same-tenancy Save and later proof supplementation, retaining accepted proof before Payment and the existing route and return rules. |
 | 7.1.0 | 2026-12-06 | Aligned existing Checkout cheque inputs, source-qualified promotions and G-C12 Detail/current-action entry while preserving all destination IDs and return rules. |
 | 7.0.0 | 2026-12-03 | Replaced blanket external reveal/non-consumption presentation with the distinct one-activation/display and evidenced-redemption contract; aligned claim-time quota, issue-time expiry, direct-code and designated-Leg/zero-charge Checkout presentation without adding routes or financial truth. |

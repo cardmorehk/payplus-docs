@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 5.2.0
+version: 5.3.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `5.2.0` |
+| **Version** | `5.3.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -421,7 +421,7 @@ For the authenticated Payer in `BILLS-ADD`, `BILLS-DETAIL-RENT` or its existing 
 | Initial or missing tenancy proof | Offer upload for prefill; when still missing near completion explain Save now and supplement later. Confirm only the actual Save; return to the same tenancy to supply proof. | OCR, Save, upload, or pending review is acceptance or permission to pay. |
 | Monthly rent needs proof, or comparable basis unknown | At the amount edit explain that the changed monthly amount needs supporting proof or clarification; on Save lead to that action. If the proposed monthly amount is below the DOC-05 threshold against the latest document-supported verified monthly amount on the same basis, even an increase can reuse the verified tenancy if otherwise qualified. Unknown basis is not below threshold. | Card-charge comparisons, a guessed verified amount or a previous unverified edit as the new baseline. |
 | Eligible term-only renewal | Ask for continued-residence and new-term confirmation; distinguish the new term from the original proof's period/end. Where conditions fail explain the actual safe next action instead. | The old document proves the new term; rejected/withdrawn proof has been reinstated. |
-| Same Payee's new account versus changed Payee | Prompt for the new receiving instruction on edit and lead to supplement on Save. Explain the limited dated, attributable screenshot option. A different economic Payee goes to human handling; show only the known result and the existing permitted return/action. | An upload or staff referral approves bank validity, tenant facts or a new recipient; a wait is an approval or an SLA. |
+| Proposed change of receiving name, bank or account | Explain on edit that a material saved change goes to human review on this Rent; do not ask the Payer to attest that the economic Payee changed. Distinguish 提供資料, waiting (處理中) and a specific 補交資料 request; after reply, return to waiting on the original case. Mention dated attributable instruction evidence only where the Payee is unchanged. After approval show the effective arrangement, with no extra completed-case CTA or request to replace a still-applicable lease. | Formatting alone opens review; an upload, intake or referral approves the submitted facts, tenancy or new recipient; waiting promises a review time or SLA; a proposal proves a different Payee; a screenshot proves bank validity, tenancy or eligibility; “可付款” follows from approval alone. |
 | Field cannot change on original tenancy | Explain that the property, tenant or payer–tenant relationship needs applicable new setup; keep original details/history intact. | A cheque delivery address changes the property, or setup retroactively replaces a recipient. |
 | Day saved, other facts pending | State the newly effective payment day after confirmed Save and ask the Payer to use it. Identify separately what still needs proof or human handling. | Delayed next-period-only effect, automatic payment, alteration of prior authorized results or acceptance of every change in a combined Save. |
 
@@ -983,6 +983,7 @@ DOC-07 is acceptable when:
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.3.0 | 2026-12-09 | Mapped the same-Rent receiving-change prompts, waiting, supplement and approved presentation without new message or action identifiers. |
 | 5.2.0 | 2026-12-07 | Specified Rent setup and edit disclosure/CTA meanings without inventing approved literals, new notifications or staff authority. |
 | 5.1.0 | 2026-12-06 | Aligned December 6 cheque, promotion, notification and staff-purpose semantic/disclosure requirements without inventing Copy IDs, statuses or locale policy. |
 | 5.0.0 | 2026-12-03 | Added Coupon/Voucher semantic/disclosure/CTA coverage, distinct opening versus redemption and latest Founder-approved own-cost annotation with same-Leg positive/zero Payment and actual funds separation; no new route, factor, provider or bank claim. |

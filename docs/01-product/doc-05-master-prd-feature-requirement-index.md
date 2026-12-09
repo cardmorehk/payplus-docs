@@ -1,7 +1,7 @@
 ---
 document_id: DOC-05
 title: Master PRD & Feature Requirement Index
-version: 7.0.0
+version: 8.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -51,12 +51,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-05` |
 | **Title** | Master PRD & Feature Requirement Index |
-| **Version** | `7.0.0` |
+| **Version** | `8.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -120,9 +120,9 @@ The MVP includes:
 
 #### 3.1.1 Accepted Launch Bill Category Inventory
 
-The following twelve supported controlled Bill Categories are Founder-confirmed for the launch inventory. Each name identifies a controlled Bill scope; it does not by itself decide Category-specific eligibility, Evidence criteria, Directory membership, detailed UI labels or approved Copy.
+The twelve names below form the initial MVP controlled Bill Category catalogue, not a limit on its size. An authorized Admin may add, edit or retire an offering under DOC-22 §17.1. A new Bill takes its choices from the effective published catalogue: an added offering is selectable, a rename changes the current choice, and a retired offering is not selectable for new Bills. Publication does not approve payment eligibility, institutions in the Directory, per-Category Evidence or Declaration details, or final Copy.
 
-| Order | Accepted launch Category name |
+| Order | Initial controlled Bill Category name |
 |---|---|
 | 1 | 會計費用 |
 | 2 | 法律費用 |
@@ -138,6 +138,8 @@ The following twelve supported controlled Bill Categories are Founder-confirmed 
 | 12 | 寵物醫療及寄養費 |
 
 Rent is not a Bill Category in this inventory. It remains the separate tenancy/relationship journey.
+
+A saved Bill keeps the same Bill identity and the category version and label recorded for it. A catalogue edit or retirement is not a Payer amendment and does not of itself trigger a fresh Declaration. A deliberate material change by the Payer remains subject to §7.6 and retains the prior facts.
 
 ### 3.1.2 MVP Gating and Configuration
 
@@ -295,11 +297,11 @@ The tiered policy applies only to Bills. Rent remains under its existing mandato
 
 | Limit | Product invariant | Ownership boundary |
 |---|---|---|
-| C1 - Category single-Payment threshold | Use the Category configuration in the sole C1 policy table below. An enabled C1 triggers only when the applicable amount exceeds its value; equality remains within it. A configured value of 0 disables that Category's C1 check, not the Category or payment capability. | DOC-05 owns the C1 policy table under designated product/risk authority. DOC-12 binds the Category, DOC-09 consumes the current value, and DOC-22 only executes approved configuration. Backend configuration must not hard-code the initial values. |
+| C1 - Category single-Payment threshold | At Pay, use the current owner-authorized configuration for the applicable Category. The table below records the sole initial values, not a substitute for current configuration. An enabled C1 triggers only when the applicable amount exceeds its value; equality remains within it. A configured value of 0 disables that Category's C1 check, not the Category or payment capability. | DOC-05 owns the C1 policy table under designated product/risk authority. DOC-12 binds the Category, DOC-09 consumes the current value, and DOC-22 only executes approved configuration. Backend configuration must not hard-code the initial values. |
 | G1 - receiving-destination frequency | Maximum five independent user-initiated Bill payment progressions to the same receiving account/authoritative payout destination per Hong Kong calendar month. One progression/Checkout counts once despite split-card Funding Legs, Payment Attempts, confirmed Payments, retries, recovery or continuation. A genuinely new independent progression counts again. | G1 is product-semantic and is not bound here to authorization, Provider Submission, Payment confirmation, a status, an event or a schema. DOC-18 requires the accepted fact, action basis and history to remain explainable; exact technical representation requires separate Engineering/Data authority. The receiving account/authoritative payout destination is the counting key, not economic-Payee identity. |
 | G2 - monthly confirmed Bill value | Maximum HKD1,000,000 per verified Payer account per Hong Kong calendar month. At Pay, pre-check confirmed monthly Bill principal plus proposed obligation-funded principal not already counted in that confirmed usage; only a strict exceedance triggers G2. Final usage records actual successfully confirmed obligation-funded value. | DOC-09 consumes the Payment facts; DOC-14 supplies risk/control treatment; DOC-18 requires the accepted rule and historical basis to remain explainable. Exact technical representation remains separately gated. Payer fees are excluded; confirmed principal must not be counted again through the proposed amount on continuation or Retry. |
 
-The following is the sole canonical C1 value table. The accepted Category names are unchanged from Section 3.1.1; Rent is separate.
+The following is the sole canonical initial C1 table for the twelve Categories in §3.1.1. These configurable HKD5,000 values are also the current test baseline; this table does not assign a default to later additions. Offering a Category and authorizing its Pay-time policy are separate decisions. Rent is separate.
 
 | Accepted Bill Category | Initial C1 (HKD) |
 |---|---:|
@@ -413,8 +415,8 @@ At setup, a lease or other acceptable tenancy proof may be uploaded at the start
 |---|---|
 | Monthly rent | Compare the new monthly rent with the **last document-supported verified monthly rent for this tenancy on the same basis**. If new rent ≥ 1.5 × that amount, explain the requirement when editing and enter supplementation on Save. Below the threshold the verified tenancy may be reused if its other conditions still hold. An unverified intermediate amount does not reset the comparator. Neither term confirmation nor verification limited to bank instructions verifies a new monthly rent. If the basis is missing or incomparable, do not guess that reuse is allowed; obtain clarification or proof under DOC-12. Use monthly rent, not actual payment, prepayment, fees or a split-card amount. |
 | Term only | If the verified property, tenant and payer–tenant relationship, landlord/economic Payee and receiving arrangement remain the same, the Payer may confirm continued occupation and the new term without a new document. Preserve the original proof and original end date and the separate confirmation; do not represent the old document as covering the new term. No monthly resubmission. Without the qualifying confirmation, or where proof is rejected, withdrawn or independently ineligible, apply the ordinary owner controls. |
-| Same economic Payee, new receiving account | Explain the instruction-proof requirement on edit; on Save enter supplementation. Do not use the new account until the new instruction has been verified under DOC-12. This is not a change of the economic Payee. |
-| Different economic Payee | Always refer the proposed change for human handling. Do not automatically classify, approve or replace the Payee. Prior authorized and confirmed destinations remain attributable to their original basis. |
+| Receiving name, bank or account | On Save, a material difference in any of the three starts a human receiving-change case on this tenancy; equivalent formatting alone does not open a case. If Save was interrupted or repeated, recover the exact original proposal and case; a different proposal cannot overwrite that case or use its approval. The Payer does not have to declare that the economic Payee has changed. Keep the submitted proposal separate from the existing effective arrangement while staff review it. |
+| Decision on proposed receiving details | Under DOC-12, distinguish a new instruction from the same economic Payee from an actual different Payee; never infer identity from the edit. Only authorized human approval of the submitted facts can activate those facts. Approval alone neither invalidates an otherwise applicable accepted lease nor changes its original expiry or verified monthly-rent basis. Past authorized/confirmed destinations stay as recorded. |
 | Property address, tenant or payer–tenant relationship | None can be changed on the original tenancy. Use the applicable new setup; keep the original history. A cheque mailing address is a payment/payout detail, not a tenancy address. |
 | Rent payment day | No supplementary proof is required for this change. On successful Save, the new day takes effect immediately: update applicable arrangements and tell the Payer to use the new date. It is not a next-period-only change, new authorization, or a retrospective alteration of locked or confirmed facts. |
 
@@ -804,7 +806,7 @@ CardMore must not:
 The Wave 1 product-policy baseline is acceptable when:
 
 1. Consumer Users are Payers only, while a Payee is an individual or institution/company economic recipient that need not be a CardMore User.
-2. MVP is limited to the twelve accepted launch controlled Bill Categories in Section 3.1.1 and the separate Rent journey; Category-specific eligibility, Evidence criteria, Directory contents, detailed labels and Copy remain owner-backed later work.
+2. The MVP starts with the twelve Categories in §3.1.1 and maintains the effective offered catalogue separately from Rent. Adding an offering does not settle Category-specific eligibility, formal Directory contents, Evidence/Declaration details, labels or Copy.
 3. Category-scoped Directory and `Provide Payee myself` are the only Bill Payee-acquisition methods and both remain governed by the already selected supported Category.
 4. Rent remains a separate tenancy/relationship journey and does not use the controlled-Bill Directory.
 5. DOC-05 owns bounded Institutional Payee Programme and Directory policy; DOC-12 owns Category, Evidence, OCR/extraction, Evidence verification and Evidence-to-Payee matching; DOC-09 owns Payment Obligation, Checkout, payer authorization and Payment invariants; DOC-10 owns destination readiness, Payout and reconciliation; DOC-14 owns applicable sanctions, fraud and anti-cashout controls; DOC-15 owns privacy and retention governance; and DOC-22 owns only the permitted Admin execution under those owners.
@@ -829,7 +831,7 @@ The Wave 1 product-policy baseline is acceptable when:
 24. G2 uses the verified Payer's Hong Kong calendar-month confirmed obligation-funded Bill value, excludes payer fees, preserves original-month usage after Refund/reversal and permits only confirmed duplicate/error correction to restore capacity.
 25. Tier 2 requires qualifying official Bill Evidence presence before Payment and normally acceptance before Payout; only DOC-10's separately authorized Evidence-hold exception may release that specified hold without changing acceptance. Tier 3 requires accepted Evidence and per-transaction authorized human approval before executable Payment progression; AI preliminary assessment and permanent whitelisting do not satisfy it.
 26. Potential official Bill Evidence examples are not automatically accepted, and communication-originated material cannot satisfy, substitute for or contribute to Tier 2/3 mandatory Evidence.
-27. Add/Save applies Declaration and independent source/Save requirements without C1/G1/G2 evaluation, limit-based denial or payment-value/count reservation, including below/equal/above C1, C1=0 and would-be G1/G2 excess. At Pay, enabled C1 strictly compares selected principal/allowed prepayment aggregate, not fees, card charge or individual Funding Legs; G2 adds only proposed principal not already counted in confirmed monthly usage. Initial C1 remains HKD5,000 for each unchanged Category, equality does not trigger, and zero disables only C1. Current Pay re-evaluates all limits, retains all reasons, uses only the highest Tier and counts one G1 progression for prepayment. Historical Save rejections retain their then-effective basis; independent Save failure/unknown handling is not erased or converted into an arbitrary Pay fallback.
+27. Add/Save applies Declaration and independent source/Save requirements without C1/G1/G2 evaluation, limit-based denial or payment-value/count reservation, including below/equal/above C1, C1=0 and would-be G1/G2 excess. At Pay, enabled C1 strictly compares selected principal/allowed prepayment aggregate, not fees, card charge or individual Funding Legs; G2 adds only proposed principal not already counted in confirmed monthly usage. Initial C1 remains HKD5,000 for each of the initial twelve Categories, equality does not trigger, and zero disables only C1. Current Pay re-evaluates all limits, retains all reasons, uses only the highest Tier and counts one G1 progression for prepayment. Historical Save rejections retain their then-effective basis; independent Save failure/unknown handling is not erased or converted into an arbitrary Pay fallback.
 28. Unchanged declared facts require no new Declaration; limit re-evaluation alone is not a trigger; user changes use owner-defined materiality and proportionate reconfirmation.
 29. Saved/current and Saved/Archived are distinct projections; Under Review, Action Required and Ready are handling/readiness conditions; Archived sources are excluded from the current list.
 30. Rent remains outside C1/G1/G2 and the Bill tiers, always requires attached Evidence accepted before Payment, and cannot use a Declaration to replace or defer that requirement.
@@ -852,7 +854,7 @@ The Wave 1 product-policy baseline is acceptable when:
 | OQ-05-010 | What dispute process applies after payment completion? | Operations / Legal | Open |
 | OQ-05-011 | What appropriate or special MCC and transaction classification will the selected acquirer confirm for CardMore? | Payments / Legal | Open |
 | OQ-05-012 | What maximum number of credit cards per payment/profile should be allowed at launch? | Product / Payments | Answered: 6 |
-| OQ-05-013 | Which OCR/document AI provider, confidence thresholds and Category-specific OCR capabilities should apply to the accepted launch inventory and separate Rent journey? | DOC-12 / Engineering / Risk | Open; the twelve-category inventory itself is settled |
+| OQ-05-013 | Which OCR/document AI provider, confidence thresholds and Category-specific OCR capabilities should apply to the accepted launch inventory and separate Rent journey? | DOC-12 / Engineering / Risk | Open; the initial twelve-category inventory is settled |
 | OQ-05-014 | Which extracted fields are displayable, masked, or restricted by role and evidence category? | Product / Privacy / Security | Open |
 | OQ-05-015 | What final styling and optional post-replacement Undo behavior should apply to `MORE-ROOT`? The 8-slot maximum, protected More entry, user reorder/remove/add behavior, account-level preference, current-default restore, availability precedence, and secondary-service boundary are defined. | Product / Design / Operations | Partially open |
 | OQ-05-016 | Retired under the Payer-only target: the former five-action visual/composition question no longer governs. Residual exact visual, responsive and accessibility treatment for the confirmed four-action baseline is tracked by DOC-06B without reopening composition, order, material meaning or destinations. | Product / Design / Payments | Retired/superseded; any replacement-composition question requires handling under the canonical CardMore Documentation Development Workflow and a DOC-06-owned ID |
@@ -921,7 +923,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 |---|---|
 | CardMore MVP is a controlled Bill and Evidence-backed Rent Payment App; Consumer Users are Payers only. Bills use the approved tier policy, while Rent retains mandatory accepted attached Evidence before Payment. | Founder-approved |
 | A Payee is an individual or institution/company economic recipient and need not be a CardMore User. | Founder-approved |
-| MVP supports the twelve accepted launch controlled Bill Categories in Section 3.1.1 plus the separate Rent journey; Category-specific detailed policy remains owner-backed later work. | Founder-approved inventory and boundary |
+| MVP starts with the twelve controlled Bill Categories in §3.1.1; authorized changes to the effective catalogue and the separate Rent journey retain their independent qualification gates. | Founder-confirmed initial inventory and product boundary |
 | Category-scoped Directory and `Provide Payee myself` are the two Bill acquisition methods; both remain governed by the already selected Category. | Founder-approved |
 | Rent remains a separate tenancy/relationship journey and does not use the controlled-Bill Directory. | Founder-approved |
 | DOC-05 is the bounded primary human product-policy owner for the Institutional Payee Programme, Directory and related Payer-only meanings, with specialist handoffs and the stated future-owner threshold. | Founder-approved |
@@ -966,6 +968,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 
 | Version | Date | Summary |
 |---|---|---|
+| 8.0.0 | 2026-12-09 | Established the initial versus effective Bill catalogue and same-tenancy human review of saved receiving details, preserving C1 and historical sources. |
 | 7.0.0 | 2026-12-07 | Replaced blanket Rent expiry/material-change reuse with scoped tenancy setup, edit, renewal and current-payment requirements; ordinary Bill policy unchanged. |
 | 6.0.0 | 2026-12-06 | Adopted the December 6 scoped Finance, staff, promotion, notification and staff-Analytics requirements; retained existing MVP order, domain ownership and unverified implementation boundaries. |
 | 5.0.0 | 2026-11-24 | Superseded C1 Add/Save admission with Pay-only C1/G1/G2 evaluation and non-double-counted G2 proposed principal, preserving Declaration, independent Save requirements, Tier/Rent gates and historical evaluations. |

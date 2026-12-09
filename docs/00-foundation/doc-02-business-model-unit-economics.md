@@ -1,7 +1,7 @@
 ---
 document_id: DOC-02
 title: Business Model & Unit Economics
-version: 1.4.0
+version: 1.4.1
 status: Founder Working Baseline
 owner: Commercial / Finance Owner
 reviewers:
@@ -15,7 +15,7 @@ approvers:
   - Project Owner
   - Finance Lead
   - Commercial Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -37,12 +37,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-02` |
 | **Title** | Business Model & Unit Economics |
-| **Version** | `1.4.0` |
+| **Version** | `1.4.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Commercial / Finance Owner |
 | **Reviewers** | Product Lead<br>Finance Lead<br>Commercial Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Finance Lead<br>Commercial Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification |
 
@@ -260,7 +260,7 @@ Assessment may vary by average value, processing/payout cost, Evidence quality, 
 | Margin | Does the Category meet an approved threshold? |
 | Scalability | Can volume grow without excessive review, support or reconciliation burden? |
 
-The twelve-category launch inventory is fixed by DOC-05 Section 3.1.1. This commercial framework does not make any Category commercially ready or approve Category-specific pricing, fees, partner terms, programme economics or viability; those assessments remain open under DOC-02 and the applicable owners. Rent is assessed as a separate journey and economic line, not as a Bill Category.
+DOC-05 §3.1.1 records the initial twelve Categories and governs the effective catalogue; adding an offering does not establish commercial readiness. This commercial framework does not make any Category commercially ready or approve Category-specific pricing, fees, partner terms, programme economics or viability; those assessments remain open under DOC-02 and the applicable owners. Rent is assessed as a separate journey and economic line, not as a Bill Category.
 
 ---
 
@@ -467,7 +467,7 @@ This document establishes no accounting or tax policy.
 |---|---|---|---|---|
 | `DEP-DOC02-001` | PSP/acquirer pricing. | Processing cost. | Commercial / Payments | Open |
 | `DEP-DOC02-002` | Payout provider pricing. | Payout cost. | Commercial / Payments | Open |
-| `DEP-DOC02-003` | Original launch Category inventory decision. | The twelve-category inventory is fixed in DOC-05; Category-specific commercial readiness remains governed elsewhere in this document. | Product / Compliance | Resolved; retained for lineage |
+| `DEP-DOC02-003` | Original launch Category inventory decision. | DOC-05 records the twelve initial launch Categories; Category-specific commercial readiness remains governed elsewhere in this document. | Product / Compliance | Resolved; retained for lineage |
 | `DEP-DOC02-004` | Limits and risk rules. | Loss assumptions. | Risk / Compliance | Open |
 | `DEP-DOC02-005` | Refund/chargeback rules. | Reversal model. | Payments / Risk / Finance | Open |
 | `DEP-DOC02-006` | Promotion design. | Campaign economics. | Growth / Product | Open |
@@ -597,6 +597,7 @@ This document remains a commercial framework, not a pricing sheet, accounting po
 ## 27. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 1.4.1 | 2026-12-09 | Canonical Writer | Qualified the initial commercial inventory reference without changing commercial readiness or viability. |
 | 1.4.0 | 2026-12-06 | Canonical Writer | Added accepted staff Analytics grain/count/principal/usage-rate contracts and source/coverage/freshness qualifications while retaining actual own-discount cost, commercial/privacy owners and pending pricing/accounting/CAC/CRM/export choices. |
 | 1.3.0 | 2026-12-03 | Canonical Writer | Recorded Founder-set actual CardMore-own coupon/discount cost responsibility and separate payer charge/company support/principal history, preserving other sponsors and existing funds/accounting/tax controls without a schema or rail choice. |
 | 1.2.0 | 2026-11-16 | Product Documentation Team | Retired Instruction-specific commercial constraints/reporting and narrowed mixed partial-funding economics dependencies without selecting fees or accounting policy. |

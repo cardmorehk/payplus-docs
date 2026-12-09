@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06C
 title: Bills, Rent & Tenancy UX Module
-version: 5.0.0
+version: 6.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06C` |
 | **Title** | Bills, Rent & Tenancy UX Module |
-| **Version** | `5.0.0` |
+| **Version** | `6.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -67,7 +67,7 @@ This is the current normative DOC-06C Founder Working Baseline. Active sections 
 
 ### Controlled Bill journeys
 
-1. Select one of the twelve Founder-confirmed launch controlled Bill Categories in DOC-05 first. The inventory is accepted; Category-specific eligibility, Evidence criteria, detailed labels, Directory contents and Copy remain with their named owners and are not inferred here.
+1. Select an offered controlled Bill Category from the effective published catalogue in DOC-05. The twelve are the initial MVP list: additions can be selected once published; renamed offerings use the current label; retired offerings are absent from new choices. Category-specific eligibility, Evidence/Declaration details, Directory contents and Copy remain with their owners.
 2. Use either the Category-scoped Directory (institutional Payee discovery/pre-trust only) or Provide Payee myself. Neither method is unrestricted and self-provided never bypasses Category or substantive owner controls.
 3. Directory unpublication stops new discovery only; it does not hide, disable, rename or invalidate a saved Bill/Rent source or correct Payee/payment facts. Category disassociation, programme/risk suspension, invalid destination, fraud, sanctions, legal prohibition and security compromise remain separate substantive restrictions that apply across both acquisition methods.
 4. Retain bounded acquisition provenance (Directory-selected or Self-provided, stable institution/Directory reference if one already exists, acquisition Category, timestamp and relevant lineage reference) for audit/troubleshooting only; it does not govern live eligibility, visibility or commercial authority.
@@ -242,7 +242,7 @@ Action-required items should be visible through a filter and through status badg
 
 `BILLS-CARD-BILL` should show the minimum information needed for quick recognition and action:
 
-- controlled Bill Category and source type, such as Bill, Fee or Invoice;
+- the controlled Bill Category label recorded for this saved Bill (§5.5), and its source type such as Bill, Fee or Invoice;
 - bill name, required;
 - latest amount;
 - next due date;
@@ -273,7 +273,7 @@ Former Payee-side card actions remain append-only documentation history only; no
 
 `BILLS-DETAIL-BILL` should show:
 
-- category;
+- the Category label recorded for this Bill, even if the catalogue offering has since been renamed or retired (§5.9);
 - bill name, required;
 - payee information and payout/account information, masked where required;
 - latest amount;
@@ -374,18 +374,20 @@ Former Payee-side rent-detail actions remain append-only documentation history o
 
 The rent detail page should include a `Rental Doc` evidence status area. `Rental Doc` covers tenancy agreements and other approved rent-supporting evidence, such as rent demand, stamp duty document, CR109, HKHA tenancy card, carpark invoice, or property management notice. It should show current evidence status and extracted rental fields approved for display. Evidence management is not a default primary detail action. Show the owner-required next step. If the Payer can supply missing proof or correct the issue, offer the existing contextual evidence detail/upload. If only owner or human review is pending, explain that result without a duplicate upload or a fabricated corrective action. Preserve permitted document viewing; a qualifying renewal's original proof expiry alone is not a reason to ask for replacement. Extracted fields that belong to the rent/tenancy record should be displayed in the rent detail area, not duplicated inside evidence detail.
 
-On `BILLS-DETAIL-RENT`, show the effective facts separately from any proposed change awaiting a document or human handling. Explain the next step at the affected field when editing; act on Save. Use the existing evidence detail/upload path for the same tenancy and return to its caller. Do not expose full private chat, unrelated third-party details, or a reviewer's internal risk reason.
+On `BILLS-DETAIL-RENT`, show the effective facts separately from any proposed change awaiting a document or human handling. Explain the next step at the affected field when editing; act on Save. For ordinary tenancy proof, use existing evidence detail/upload and return to its caller. For a receiving-change request, provide only what the specific case asks for, within its approved purpose, and return to that case and actual caller. A reused file picker does not make this a lease update or an OCR review. Do not expose full private chat, unrelated third-party details, or a reviewer's internal risk reason.
 
 | Change | What the Payer sees and can do |
 |---|---|
 | Monthly rent | Compare with the last document-supported verified monthly rent on the same basis (DOC-05 §7.8). At or above 1.5×, explain that supporting proof is needed; Save enters supplementation. When the proposed monthly rent is below 1.5 times that verified comparable monthly amount, reuse is possible if the tenancy is otherwise applicable. Do not present a user-entered intermediate amount, payment amount, split or fee as the verified baseline; if the basis cannot be established, explain that clarification/proof is needed rather than showing eligibility. |
 | Term only | Where the verified property, tenant identity and payer–tenant relationship, landlord/Payee and receiving arrangement are unchanged, ask the Payer to confirm continued occupation and the new term. Distinguish the renewed term from the original proof and expiry; do not request a fresh document for that new term or each month, or label the old proof as covering the new term. No reuse of rejected, withdrawn or otherwise inapplicable proof. |
-| Same Payee, new receiving account | On edit explain how to support the new instruction; on Save continue to supplementation. A dated screenshot, including WhatsApp, may show actual new details from that same Payee or verified agent under DOC-12. Display the proposed instruction as awaiting verification until verified; do not offer it as an eligible payment destination. |
-| Different Payee | Refer the change to human handling. Do not offer automatic classification, approval, immediate recipient replacement or an enabled Pay action on the proposed recipient. |
+| Receiving name, bank or account | Explain the review on edit. On Save, a material difference in any one field opens a human case on this Rent; formatting alone does not open a case. On a repeated or interrupted Save, recover only its original proposal and case; a different proposal must not replace the submission or inherit its decision. Do not ask whether the actual Payee changed. Keep the proposed details separate from the current arrangement; use masked particulars where required. |
+| Follow the same receiving-change case | Show 提供資料 when the Payer must supply information. Staff can contact the Payer from that first step to confirm the reason and arrangement. Once the Payer submits the requested material, show 處理中 during review. Show 補交資料 only for the specific missing item identified on that case; reply returns to 處理中 and any further request uses the same case. Same-Payee dated instructions may support that instruction only; a true change of economic Payee needs its own human decision under DOC-12. Return to the actual caller and reconcile an unknown submission on its original operation. |
 | Property address, tenant or payer–tenant relationship | Show these as not editable on this tenancy. Direct the Payer to applicable new setup, without relabelling or overwriting the old tenancy. Cheque mailing details are separate. |
 | Payment day | No proof for day alone. On successful Save show the newly effective day and prompt the Payer to use the new date; update applicable arrangements immediately. Cancel or unconfirmed Save is not success. Do not reschedule an authorized or confirmed transaction. |
 
 Apply each branch in a combined edit. Do not hide a required supplement/manual handoff or apply its pending value. Independently saved effective facts, including the day, remain distinguishable. Pay checks the then-qualified source and owner gates; neither previous eligibility nor a pending proposal establishes current readiness.
+
+After authorized approval, reopen the same Rent with the confirmed submitted receiving details. Keep an otherwise applicable accepted lease, its original expiry and its verified monthly-rent basis; do not prompt a replacement or add a separate “查看收款資料更改” action for an already completed case. An outstanding request or unknown original operation still has its permitted follow-up. Show 可付款 only if the normal current payment checks independently allow it; never redirect an earlier authorization.
 
 #### 5.7.2 Non-Active Documentation Register - Retired Payee-Side Rent Detail IDs
 
@@ -502,7 +504,7 @@ Ordinary Evidence lifecycle conditions, including pending review, accepted, reje
 
 Add a Bill:
 
-1. Select one of the twelve accepted launch controlled Categories first.
+1. Select a currently offered Category from the published catalogue (DOC-05 §3.1.1).
 2. Choose the Category-scoped Directory or Provide Payee myself; neither bypasses Category, risk, Payee or destination controls.
 3. In the individual/company entry, select an initially unselected reminder interval: Single, every 1, 2, 3, 4, 6 or 12 calendar months, before upload/manual continuation. Later capture displays that choice without asking again. Capture Bill Date B, payment deadline D and the other Bill source facts, with the owner-required Declaration concerning Category, purpose, amount and Payee/receiving details. Declaration is not Save intent or Payment authorization.
 4. Category-scoped acquisition retains compatible draft on same-category Back; category changes clear incompatible merchant, recipient, attachment and label draft. Directory error is not upload success, and fictional merchants do not establish launch inventory. At initial Bill capture, attached Evidence is optional and may be supplied through `BILLS-EVIDENCE-UPLOAD` for AI/OCR-assisted prefill. Manual source-fact input remains available for Tier 1.
@@ -557,7 +559,7 @@ The following is a business-recording and explainability handoff, not an instruc
 | --- | --- |
 | Material Bill facts | Category, Bill Date, declared purpose, economic Payee, Bill Amount, Payee bank name, bank code, and bank account number. |
 | Material Rent facts | Address, period, Rent Amount, Due Day, landlord/economic Payee, Payee bank name, bank code, bank account number, stated payout method, Payer-to-tenant relationship, tenant name, and tenant mobile where applicable. |
-| Category amendment | Category changes on the same Bill identity; current Category updates, every prior Category remains material history, and no reason is inferred. |
+| Category amendment | A Payer's explicit change amends the same Bill and retains each prior Category in its material history; no reason is inferred. A catalogue rename or retirement is not such an amendment: reopen the same saved Bill with its recorded Category version and original label. |
 | Other explicit treatment | Bill remark is normally non-material. Optional landlord contact remains optional and unclassified for materiality. Rent Amount and each Payment Amount remain distinct; a difference is not automatically anomalous. Source facts, processing/extraction results, owner assessments, effective facts, Evidence, Payment, Payment Application, Payout, case, risk, privacy/access and downstream consequences remain separate. |
 
 QR scanning belongs inside `BILLS-ADD` and `BILLS-EVIDENCE-UPLOAD` as a setup and Evidence-capture aid. It must not bypass the applicable Bill Tier or Rent Evidence, verification, risk, destination and Payer-authorization gates.
@@ -623,9 +625,9 @@ For Rent, a document's existence does not itself permit an amendment. Keep `View
 
 Manual Bill source-fact input remains available in `BILLS-ADD` for Tier 1. Manually entered facts are not attached Evidence and must not be represented as satisfying Tier 2/3 or Rent Evidence.
 
-Upload/update flow:
+Ordinary Bill or tenancy Evidence upload/update flow (receiving-case replies remain on the specific case under §5.7.1):
 
-1. Begin at the actual caller: evidence detail, the evidence step in `BILLS-ADD`, or an existing Rent detail edit whose Save requires supplementation. Retain the specific tenancy and return to the same permitted caller after completion or cancellation; do not open a new tenancy setup for an existing-source supplement.
+1. Begin at the actual caller: evidence detail, the evidence step in `BILLS-ADD`, or an existing Rent detail edit whose Save requires ordinary tenancy proof. Retain the specific tenancy and return to the same permitted caller after completion or cancellation; do not open a new tenancy setup for an existing-source supplement. Do not put a receiving-case reply through this Evidence/OCR sequence or use it to replace the lease.
 2. System captures evidence.
 3. AI/OCR reads and classifies evidence where enabled.
 4. Autofill eligible Bill fields for review. For new or saved Rent, display candidate values only; an upload or OCR output does not overwrite an immutable tenancy identity, effective monthly rent, Payee or destination.
@@ -931,6 +933,7 @@ DOC-06C defines the following user-journey boundaries:
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.0.0 | 2026-12-09 | Aligned category selection and historical Bill display; defined the same-Rent receiving-change interaction, return and completed-case presentation. |
 | 5.0.0 | 2026-12-07 | Separated Rent Save from Pay and specified field-specific edit, renewal, supplementation, manual and immediate due-day interactions. |
 | 4.1.0 | 2026-12-06 | Aligned Bill/Rent wording, source and payment-reference display, and cheque snapshot handoff without changing source identity or Archive policy. |
 | 4.0.0 | 2026-11-24 | Removed C1 Save admission and the C1-specific Pay fallback; preserved the pre-existing G1/G2 Add/Save exclusion and no-reservation boundary, Declaration, independent Save outcomes and history, Pay-only limits with non-double-counted G2, Tier/Rent gates and unchanged reminder policy. |
