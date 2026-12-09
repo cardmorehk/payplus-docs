@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06
 title: User Journey, UX Flow & Service Blueprint
-version: 1.6.0
+version: 1.6.1
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-11-24
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -46,12 +46,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06` |
 | **Title** | User Journey, UX Flow & Service Blueprint |
-| **Version** | `1.6.0` |
+| **Version** | `1.6.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -64,7 +64,7 @@ This is the current normative Payer-only Founder Working Baseline for the DOC-06
 ### Family-level product and journey boundary
 
 - A Consumer User acts as a Payer only. A Payee is an economic recipient who may be an individual or institution/company and need not be a CardMore User.
-- MVP supports the twelve Founder-confirmed launch controlled Bill Categories owned by DOC-05 plus the separate Rent journey. Rent is not a Bill Category and never uses the controlled-Bill Directory. Category-specific eligibility, Evidence criteria, detailed labels and Directory contents remain with their named owners.
+- MVP supports the DOC-05 controlled Bill catalogue (initially twelve Categories) plus the separate Rent journey. Rent is not a Bill Category and never uses the controlled-Bill Directory. Category-specific eligibility, Evidence criteria, detailed labels and Directory contents remain with their named owners.
 - A controlled Bill journey selects its supported Category before showing either the Category-scoped Directory or Provide Payee myself. Neither method is unrestricted recipient discovery; Provide Payee myself never bypasses the selected Category.
 - Directory selection is discovery convenience/pre-trust only. Evidence truth, Payee/Evidence matching, destination readiness, Payout, risk, sanctions/fraud/anti-cashout and payer authorization remain with DOC-12, DOC-10, DOC-14 and DOC-09.
 - Directory unpublication or loss of a live Directory relationship stops new discovery only. It does not hide, disable, rename or invalidate an already saved Bill/Rent source or correct Payee/payment facts. Category disassociation, programme/risk suspension, invalid destination, fraud, sanctions, legal prohibition or security compromise remain separate substantive owner-controlled restrictions and apply across both acquisition methods.
@@ -131,7 +131,7 @@ The current DOC-06 family defines:
 
 The DOC-06 family does not own detailed payment processing, payout, refund, notification templates, evidence verification algorithms, data schema, security architecture, or admin workflow details. Those details remain with their owning documents.
 
-Rent and the twelve specified supported controlled Bill Categories remain baseline scope where supported by acceptable Evidence and enabled controls. Active Request/BILLS-LINKING, Consumer Payee, arbitrary P2P, open marketplace and uncontrolled recipient journeys are retired or prohibited. Retired stable IDs and prior meanings remain append-only documentation history only; no Request/Payee-role runtime records or readers exist.
+Rent and the qualifying controlled Bill Categories under DOC-05 §3.1.1/§3.1.2 remain baseline scope where supported by acceptable Evidence and enabled controls. Active Request/BILLS-LINKING, Consumer Payee, arbitrary P2P, open marketplace and uncontrolled recipient journeys are retired or prohibited. Retired stable IDs and prior meanings remain append-only documentation history only; no Request/Payee-role runtime records or readers exist.
 
 ### 2.1 MVP Scope Summary
 
@@ -415,7 +415,7 @@ The DOC-06 parent is acceptable when:
 - institution/company and unresolved or insufficient Individual determination make notification unavailable; governed Individual determination plus Payer choice may expose only the optional one-way informational capability, and delivery failure, suppression or opt-out does not change Payment state or outcome;
 - notification does not create Request, Linking, acceptance, consent proof, invitation, reciprocal visibility, payment authorization or a payment-review route/status;
 - no Save-from-Activity or Unsave action exists, and active Requests, `BILLS-LINKING`, `BILLS-RECEIVE` and Consumer Payee routes are retired with no runtime historical reader, adapter or fallback;
-- the twelve accepted launch Bill Categories are consumed from DOC-05, Rent remains separate, and Category-specific eligibility, Evidence criteria, detailed labels and Directory contents remain explicitly owner-backed deferrals;
+- the effective offered Bill catalogue, initially twelve Categories, is consumed from DOC-05, Rent remains separate, and Category-specific eligibility, Evidence criteria, detailed labels and Directory contents remain explicitly owner-backed deferrals;
 - detailed DOC-20 testing/UAT and DOC-21 operations/support evidence is mandatory Wave 5 work, while Route Register, status-display, requirements-traceability, open-question and governed-diagram alignment is mandatory Wave 6 work; neither is claimed or mutated here;
 - the adopted OTP/PIN/direct identity, calendar/labels, new-source exact Pay, source-bound Bill reminders, Statistics, private/public documents, read/preferences, growth and grouped Me/contact contracts are expressed only by their defining owners and connected acceptance mappings;
 - shared support returns preserve actual callers/drafts without payment/auth effects, ordinary CTAs scroll with content, and no stable route or runtime assurance is inferred from mock views;
@@ -430,6 +430,7 @@ The DOC-06 parent is acceptable when:
 ## 12. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 1.6.1 | 2026-12-09 | Aligned the family catalogue references to the initial twelve and current offerings, retaining all independent gates. |
 | 1.6.0 | 2026-11-24 | Qualified the reminder-only family summary without source or payment-limit effects; retained child-owner scope and all independent requirements. |
 | 1.5.0 | 2026-11-23 | Indexed the current account/privacy Payer and staff journeys, scoped cancellations and provider deferral through existing child/domain owners without duplicating flows, changing identities or claiming implementation readiness. |
 | 1.4.0 | 2026-11-16 | Corrected family summaries for Instruction retirement and retained exact-Checkout continuation/global counts without changing route identity or owner boundaries. |

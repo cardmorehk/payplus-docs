@@ -1,7 +1,7 @@
 ---
 document_id: DOC-12
 title: Bill Category, Document AI/OCR & Payee Verification Specification
-version: 4.0.0
+version: 5.0.0
 status: Founder Working Baseline
 owner: Product / Risk
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Product Lead
   - Risk Lead
   - Compliance Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-12` |
 | **Title** | Bill Category, Document AI/OCR & Payee Verification Specification |
-| **Version** | `4.0.0` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Risk |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Data Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Operations Lead<br>Payments Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Risk Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -141,7 +141,7 @@ Unconfirmed items should remain editable owner-assigned assumptions or gated req
 
 ### 5.1 Accepted Launch Bill Category Inventory
 
-DOC-05 is the normative product owner of the accepted controlled Bill Category inventory. DOC-12 consumes that inventory for Evidence and verification planning:
+DOC-05 §3.1.1 owns the initial catalogue and its maintenance. The twelve below are the starting point for Evidence planning, not a permanent ceiling. An authorized publication can make a new Category selectable; it does not settle official Evidence, Declaration or Directory requirements.
 
 | # | Accepted Bill Category |
 | --- | --- |
@@ -211,11 +211,11 @@ A new tenancy requires a lease or other acceptable tenancy proof before Rent Pay
 |---|---|
 | Monthly rent | Use the last documentary proof that actually verified this tenancy's monthly rent on the same basis. If the new monthly amount is at least 1.5 times that verified amount, require supporting proof of the change. When the proposed new monthly rent is below 1.5 times that verified comparable monthly amount, the tenancy may reuse the qualifying verified tenancy when the other controls hold. A sequence of unverified amendments, renewal acknowledgement, an accepted bank-instruction change, actual Payment, card split or fee cannot supply or reset this comparator. Without a comparable verified amount, do not assume the threshold passed: seek clarification or sufficient proof. |
 | Term-only renewal | Continued residence and the new term must be confirmed for the same verified property, tenant and payer–tenant relationship, landlord/economic Payee and receiving arrangement. A qualifying renewal permits reuse of the accepted tenancy context without a new document even though the original proof retains its original term and expiry; it does not verify that the document covers the extension. No monthly resubmission. A rejected, withdrawn, replaced or independently inapplicable proof is not revived. |
-| Same Payee, changed receiving account | A conversation screenshot, including WhatsApp, may **support verification of the new instruction only**. Establish its link to the original economic Payee or an already verified agent, the instruction date and the actual new receiving details. An unclear sender, unverified agent, missing date or incompatible details do not establish the instruction. New details remain unusable until the instruction is verified. This does not prove the original tenancy, a new rent amount, bank-account validity, payment authorization or payout readiness. No general chat-evidence permission follows. |
-| Changed economic Payee | Always hand off for human handling. No automatic classification, approval or replacement, including by OCR, a name/type match or a plausible screenshot. Do not mistake a change of bank account for a proven change of economic Payee. |
+| Same Payee, changed receiving account | A conversation screenshot, including WhatsApp, may **support verification of the new instruction only**. Establish its link to the original economic Payee or an already verified agent, the instruction date and the actual new receiving details. An unclear sender, unverified agent, missing date or incompatible details do not establish the instruction. Verify this instruction within the human case on the original tenancy. Proposed details remain unusable until authorized approval of the submitted arrangement. This does not prove the original tenancy, a new rent amount, bank-account validity, payment authorization or payout readiness. No general chat-evidence permission follows. |
+| Proposed receiving change and economic identity | Save of a material receiving-name, bank or account change opens one human case; equivalent formatting alone does not. No checkbox, OCR result, name/type match or screenshot establishes that the economic Payee changed. If the Payee really differs, require the applicable human Payee decision, not merely same-Payee instruction proof. The further identity/bank verification criteria remain to be specified by the policy owner. |
 | Multiple changes | Assess evidence and purpose for each proposed change. A qualifying renewal, accepted instruction or successful day-only Save is not proof of other changed facts. Under DOC-05 §7.8, a changed property, tenant or payer–tenant relationship requires applicable new setup; changing the payment day alone needs no further document. |
 
-Keep the currency/period basis, original evidence and decision distinguishable from the pending proposal and any later verification. Existing duplicate, agent, mismatch, risk, privacy, and payment controls remain independent. Reuse of accepted proof within this qualifying tenancy does not itself constitute a second upload. Section 5.2.1 still excludes communication-originated material from mandatory Tier 2/3 Bill Evidence.
+Keep the currency/period basis, original evidence and decision distinguishable from the pending proposal and any later verification. Approval limited to receiving details is not a reason to invalidate, replace or re-upload an independently applicable accepted lease, change its original expiry or reset the verified monthly-rent comparator. Independent disqualification and qualifying renewal still follow their respective rules above. Existing duplicate, agent, mismatch, risk, privacy, and payment controls remain independent. Reuse of accepted proof within this qualifying tenancy does not itself constitute a second upload. Section 5.2.1 still excludes communication-originated material from mandatory Tier 2/3 Bill Evidence.
 
 ### 5.3 C1 Category binding
 
@@ -459,7 +459,7 @@ The system should route evidence to human review when one or more red flags occu
 | New or unverified payee | Payee lacks sufficient verification for category. |
 | Destination mismatch | Extracted payment destination conflicts with registered payout destination. |
 
-Review routing must produce an owner-governed outcome, permitted workflow handoff, Evidence package, and audit trail. Tier 2 human review is exception-only where the owner-approved automated/system treatment cannot resolve the case. Tier 3 uses preliminary Evidence assessment but always requires the separately authorized approval owned by the applicable product/risk/compliance policy. For Rent, a change of economic Payee always requires human handling under §5.2.2; routine same-Payee instruction verification is a distinct purpose. Other independent Rent review controls remain. DOC-22 does not independently determine Evidence policy, outcome, Tier 3 authority or status truth.
+Review routing must produce an owner-governed outcome, permitted workflow handoff, Evidence package, and audit trail. Tier 2 human review is exception-only where the owner-approved automated/system treatment cannot resolve the case. Tier 3 uses preliminary Evidence assessment but always requires the separately authorized approval owned by the applicable product/risk/compliance policy. For Rent, every material receiving-details proposal goes through the same-tenancy human case under §5.2.2. Checking an instruction from the same economic Payee is a different verification purpose from deciding a genuine change of Payee. Other independent Rent review controls remain. DOC-22 does not independently determine Evidence policy, outcome, Tier 3 authority or status truth.
 
 ---
 
@@ -527,7 +527,7 @@ Rules:
 
 ### 17.1 Destination-Fact Handoff
 
-Evidence extraction may support owner-governed matching of intended-Payee and destination facts for one controlled Bill/Rent source. It does not establish bank-account validity, payout readiness, a reusable destination library, a Payee account, or a payment authorization. For Rent, use §5.2.2 for verified attribution and instruction purpose; new bank details may not be used before that verification and a different Payee always goes to human handling.
+Evidence extraction may support owner-governed matching of intended-Payee and destination facts for one controlled Bill/Rent source. It does not establish bank-account validity, payout readiness, a reusable destination library, a Payee account, or a payment authorization. For Rent, use §5.2.2 for verified attribution and instruction purpose; only authorized human approval of the submitted receiving details after the applicable instruction or changed-Payee review can make those details effective.
 
 The applicable owner must resolve Evidence-to-Payee and destination mismatches under the relevant Evidence, payout, risk, privacy, and security policies. DOC-10 owns payout destination readiness and the immutable authorization-time destination snapshot; DOC-14 and DOC-19 own applicable risk/security controls; DOC-15 owns approved-purpose access and retention; and DOC-22 executes only owner-permitted workflow. DOC-12 preserves the relevant business provenance and explainability handoff; exact technical representation is deferred under separate authority.
 
@@ -610,14 +610,14 @@ DOC-06 remains the parent UX source map; DOC-06C should remain a user-facing Bil
 | ID | Question | Owner | Priority | Status |
 | --- | --- | --- | --- | --- |
 | OQ-12-001 | Which OCR/document AI provider will be used for MVP? | Product / Engineering | High | Open |
-| OQ-12-002 | Retired: the accepted DOC-05 twelve-category Bill inventory is fixed and Rent is separate. Category-specific eligibility, official Bill Evidence acceptance, field sets, C1 binding, detailed labels and Directory contents remain with their named owners. | DOC-05 / DOC-12 / DOC-06C / DOC-07 / DOC-14 | High | Decided inventory; material owner rules remain Open |
+| OQ-12-002 | Retired: the twelve initial DOC-05 Categories are settled; authorized catalogue updates are governed by DOC-05/22 and Rent is separate. Category-specific eligibility, official Bill Evidence acceptance, field sets, C1 binding, detailed labels and Directory contents remain with their named owners. | DOC-05 / DOC-12 / DOC-06C / DOC-07 / DOC-14 | High | Decided inventory; material owner rules remain Open |
 | OQ-12-003 | Which Category-by-Category official Bill Evidence types and operating criteria instantiate the accepted framework, including issuer, provenance, integrity, declared-fact and temporal-relevance rules? | Product / Operations / Compliance / Risk | High | Open later owner/configuration input; the framework is defined; blocks affected-path enablement/acceptance until supplied |
 | OQ-12-004 | What confidence thresholds trigger user warning or owner-governed review? | Risk / Product / Engineering | High | Open |
 | OQ-12-005 | What duplicate strictness applies to tenancy, invoice, business fee, and low-risk categories? | Risk / Compliance / Product | High | Open |
 | OQ-12-006 | Which lawful-scope assessment, required exceptions, restricted data classes and prohibited sensitive-data boundaries govern sensitive tenancy fields that may be extracted, stored, masked or displayed while indefinite retention remains the Founder-approved product and governance direction? | Privacy / Legal / Compliance | High | Open |
 | OQ-12-007 | What user warning wording is allowed for duplicate/reused evidence without disclosing another user's information? | Legal / Product / Risk | Medium | Open |
 | OQ-12-008 | Can evidence-derived data be used for model improvement, analytics, and risk training? | Privacy / Legal / Data | High | Open |
-| OQ-12-009 | Retired as a current launch-Category question: no domestic-helper, driver, or personal-service Category is inferred outside the accepted DOC-05 inventory. Any future Category change requires handling under the canonical CardMore Documentation Development Workflow and owner evidence rules. | Product / Compliance / Risk | Medium | Not current scope |
+| OQ-12-009 | Retired as a current launch-Category question: no domestic-helper, driver, or personal-service Category is inferred outside the accepted DOC-05 inventory. Routine offering changes follow DOC-05 §3.1.1 and DOC-22 §17.1. A material change to approved product scope or Evidence qualification still requires the applicable owner and Documentation Development Workflow; publication alone grants neither. | Product / Compliance / Risk | Medium | Not current scope |
 | OQ-12-010 | What owner-permitted DOC-22 workflow/configuration and reason capture are required for Evidence review? | Operations / Risk / Product | Medium | Open |
 | OQ-12-011 | Which evidence-derived fields and model features are prohibited from marketing, partner reporting, external activation, credit scoring, or insurance-related targeting? | Privacy / Legal / Risk | High | Open |
 | OQ-12-012 | What final mapping, reason codes and exception rules should connect DOC-12 outcomes to Bill Tier 1/2/3 and separate Rent readiness presentation without treating presentation as domain truth? | Product / Risk / Operations / Engineering | High | Open; representation detail does not change the accepted gate semantics |
@@ -636,7 +636,7 @@ DOC-12 is acceptable when it clearly defines:
 - explicit separation of Evidence presence, acceptance, AI preliminary assessment, per-transaction Tier 3 human approval, Payment admission and Payout release; an authorized DOC-10 Evidence-hold exception never fabricates acceptance or bypasses Rent/Tier 3 before-Payment gates;
 - C1 Category binding without assigning sole policy authority to DOC-12 or DOC-14;
 - Tier 1/2/3 Bill Evidence consumption and the separate Rent mandatory-Evidence/acceptance gate;
-- verified Rent proof for the payment purpose, unchanged original expiry, like-for-like documentary rent comparator, instruction-only evidence and mandatory manual handling of a changed Payee (§5.2.2; DOC-20 RENT-01–11);
+- verified Rent proof for the payment purpose, unchanged original expiry, like-for-like documentary rent comparator, instruction-only evidence and human review of material receiving changes with distinct treatment for a genuine change of economic Payee (§5.2.2; DOC-20 RENT-01–11);
 - document AI/OCR processing flow;
 - extractable, normalized, corrected, verified, and final evidence data layers;
 - general bill, invoice, tenancy, rent, contract, and service evidence field sets;
@@ -673,6 +673,7 @@ It should not become:
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 5.0.0 | 2026-12-09 | Canonical Writer | Separated human intake for changed receiving details from the proof purpose and preserved applicable lease evidence, original expiry and monthly basis. |
 | 4.0.0 | 2026-12-07 | Canonical Writer | Defined purpose-bound tenancy proof, verified monthly-rent and renewal reuse, and same-payee receiving-instruction review; retained Bill exclusions. |
 | 3.0.0 | 2026-11-24 | Canonical Writer | Aligned C1 Category binding to Pay-only limit evaluation without Add/Save admission or reservation; retained the sole source table, Evidence/Rent controls and non-double-counted G2 handoff. |
 | 2.0.0 | 2026-11-16 | Product Documentation Team | Consumed sole DOC-05 C1 policy and distinguished a DOC-10 Evidence-hold exception from acceptance; preserved Rent and Tier 3 accepted-Evidence/human-approval before-Payment requirements. |

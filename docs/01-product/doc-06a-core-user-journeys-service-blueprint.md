@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06A
 title: Core User Journeys & Service Blueprint
-version: 5.3.0
+version: 5.4.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06A` |
 | **Title** | Core User Journeys & Service Blueprint |
-| **Version** | `5.3.0` |
+| **Version** | `5.4.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -367,7 +367,7 @@ MVP evidence may include:
 10. System assigns an evidence status.
 11. DOC-12-owned Evidence status becomes one input to the combined owner-controlled readiness evaluation; it does not itself establish Payable Basis, Payment Obligation, destination/Payout readiness, risk clearance, Checkout eligibility or payer authorization.
 12. Accepted Evidence may satisfy the Evidence dimension for role-based review and combined eligibility evaluation. DOC-09 owns Payment Obligation, Checkout and authorization readiness; DOC-10 owns destination/Payout readiness and reconciliation; DOC-14 owns sanctions, fraud and anti-cashout risk. User-facing readiness consumes the combined owner-controlled outcome without collapsing those dimensions.
-13. An owner-controlled red-flag outcome may produce an approved Payer clarification step or a bounded specialist/Admin review handoff. For Rent edits, use DOC-06C §5.7.1 and DOC-12 §5.2.2: distinguish a qualifying continued tenancy, new instruction for the same Payee and a changed economic Payee. The last always goes to human handling; no automatic classification, approval or replacement.
+13. An owner-controlled red-flag outcome may produce an approved Payer clarification step or a bounded specialist/Admin review handoff. For Rent edits, use DOC-06C §5.7.1 and DOC-12 §5.2.2: distinguish a qualifying continued tenancy from a material saved change of receiving name, bank or account. The latter enters one human case on the original Rent, not a decision that its economic Payee changed. Within that case distinguish instruction-only verification from actual Payee change; never classify, approve or replace the Payee automatically.
 
 #### Evidence Review Access
 
@@ -534,7 +534,7 @@ Represents the journey-level handoff when an applicable formal owner requires co
 | Trigger | The applicable Evidence, payment, payout, refund/reversal, risk, privacy, support or operations owner determines whether controlled review is required. DOC-06A does not create a generic review trigger or queue. |
 | Context handoff | The journey may retain a reference to the affected Payer, Bill/Rent source, Evidence, Payment or other owner-controlled object. The applicable owner and DOC-15 determine which facts may be shown, masked or withheld. |
 | Routing | Review is handed to a DOC-22 workflow or specialist-owned process only where that owner has defined and enabled it. DOC-06A does not select the queue, permission, action, disposition, status or resolution. |
-| Rent change of economic Payee | The Payer receives a human-review handoff, not an automatic classification or changed effective recipient. Staff use only the existing purpose-authorized process; the result returns to the same tenancy and remains distinct from payment or destination readiness. |
+| Rent receiving-detail review | On a material receiving edit the Payer supplies information on the original Rent case. Authorized staff contact the Payer, request any specific supplement on that case, and decide on the submitted facts under DOC-12 §5.2.2 and DOC-22 §7.2. Return to the actual caller; only confirmed approval activates those receiving details. It does not determine lease-proof applicability or payment readiness. |
 | Scoped Company/Individual determination | Payer selection, AI-apparent assessment, Payer response and the scoped determination remain separate provenance. `Reviewed` and `Resolved` remain separate. Label-only review may be asynchronous and non-user-facing and does not block otherwise eligible payment when every concrete owner-controlled gate passes. |
 | Owner outcome | The journey consumes the applicable owner-approved outcome without converting it into global Payee truth or independently changing Evidence, risk, Payment, payout, refund/reversal, dispute or account state. |
 | Communication | Any Payer communication remains with the applicable outcome, Copy and notification owners. Payee-facing notification remains unavailable for institution/company or unresolved/insufficient Individual determination and requires governed Individual eligibility plus affirmative Payer choice. |
@@ -719,6 +719,7 @@ Core journey open questions should remain here when they affect Payer journeys, 
 ## 7. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.4.0 | 2026-12-09 | Aligned the original Rent receiving-case and scoped staff handoffs to the existing product, proof and operations owners. |
 | 5.3.0 | 2026-12-07 | Aligned the Rent setup, renewal and staff handoff journey with the owning evidence and edit rules. |
 | 5.2.0 | 2026-12-06 | Aligned cheque authorization, current non-coupon and notification journeys, and scoped staff handoffs without new routes or financial truth. |
 | 5.1.0 | 2026-12-03 | Added the accepted Coupon/Voucher staff-to-user story and latest fixed CardMore-own actual-discount/same-Leg positive-or-zero Payment handoff, preserving current callers, immutability and separate actual funds/Payout/merchant evidence. |

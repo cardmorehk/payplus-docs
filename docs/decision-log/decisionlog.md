@@ -103,6 +103,7 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-080` | `2026-12-06` | Non-Coupon Promotion And Staged Quoting | Accepted | `DOC-13` / `DOC-09` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
 | `DEC-2026-081` | `2026-12-06` | Staff Analytics Measures And Read-Only Sources | Accepted | `DOC-02` / `DOC-22` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
 | `DEC-2026-082` | `2026-12-07` | Rent setup and changes to an existing tenancy | Accepted | `DOC-05` / `DOC-12` by concern | `4bc871d9e719b1fdceaa88f6bde4e2d4e5f4f957` |
+| `DEC-2026-083` | `2026-12-09` | Bill Category publication and Rent receiving-data review | Accepted | `DOC-05` / `DOC-12` / `DOC-06C` / `DOC-22` | `8f3ea0420ef2aaa6a8c974cff5f873743e6a804a` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3638,3 +3639,28 @@ Only the earlier blanket Rent expiry/material-change reuse and ambiguous Rent Sa
 **Remaining Open Items**
 
 Purpose-specific proof sufficiency, real operating/financial evidence and implementation/UAT remain with the existing owners. The separate R10 OPEN-05 handoff and its fixed Design source do not change the active R9 implementation lock, authorize release or prove native Payment execution.
+
+### `DEC-2026-083` - Bill Category publication and Rent receiving-data review
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-09` |
+| Status | Accepted within the CardMore R11 documentation scope. |
+| Primary owners | [DOC-05](../01-product/doc-05-master-prd-feature-requirement-index.md), [DOC-12](../03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md), [DOC-06C](../01-product/doc-06c-bills-rent-tenancy-ux-module.md) and [DOC-22](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) |
+| Substantive commit | `8f3ea0420ef2aaa6a8c974cff5f873743e6a804a` |
+| Founder approval | `01a258fe-ea71-7620-8d14-edaa88d9b601` |
+| Affected files and checks | [Canonical changelog](../changelog/changelog.md#2026-12-09---bill-category-publication-and-rent-receiving-data-review) |
+
+**Decision and consequences**
+
+- Treat the twelve categories as the initial catalogue. With the required staff authority, one confirmation publishes an add, rename or retirement to future Bill selection. Capture the actor, time, effective version and operation. Routine publication requires neither a separate saved draft nor a mandatory staff explanation. Preserve previous explanations, original operation recovery and the recorded Category version of each existing Bill.
+- A material saved change to the receiving name, bank or account opens a same-tenancy human case. Equivalent formatting does not open a case. Keep the previous active arrangement pending a decision. The customer can provide and supplement information on that case. The reviewer uses the submitted details without re-entry. Activation follows the authorized decision. Purpose-limited same-Payee instruction evidence and proof of economic-Payee identity retain their distinct requirements.
+- Preserving applicable lease proof retains its original expiry and verified monthly rent basis. Reopen the same Rent detail after an authorized approval. Keep financial history, earlier authorizations and independent payment checks intact.
+
+**Rationale and alternatives**
+
+One confirmed catalogue version records the effective change and supports recovery. Requiring a draft or staff reason for this routine action adds a step without changing its recorded authority. A single Rent case preserves the proposal and evidence through follow-up. Automatic receiver replacement or blanket expiry of otherwise applicable lease proof would lose that distinction.
+
+**Scope and remaining inputs**
+
+Qualifies the corresponding Bill Category and Rent receiving sections only. Earlier decisions remain available at their historical bases. Real bank verification, production evidence criteria, file/OCR work, payout and reconciliation remain outside this documentation delivery. The M3 pause and M8 Home priority are tracked in the CardMore delivery plan.

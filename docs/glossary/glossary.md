@@ -16,7 +16,7 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 
 | Term | Canonical Definition | Primary Owner |
 | --- | --- | --- |
-| CardMore | A controlled application for the twelve accepted Bill Categories using the tiered Evidence model plus separate Rent with mandatory attached Evidence. It is not a wallet, stored-value account, cashout, remittance, lending, or unrestricted P2P product. | DOC-01 / DOC-05 |
+| CardMore | A controlled application for eligible bills in the controlled catalogue (initially twelve Categories) using the tiered Evidence model plus separate Rent with mandatory attached Evidence. It is not a wallet, stored-value account, cashout, remittance, lending, or unrestricted P2P product. | DOC-01 / DOC-05 |
 | Payer | The user who reviews the payment context and gives the final payment authorization. | DOC-05 / DOC-06A |
 | Payee | The economic person or business intended to receive a payout. A Payee may or may not be a CardMore User; receiving destination/account is a separate matching concept. | DOC-05 / DOC-10 |
 | Economic Payee Context | Factual source or transaction context identifying the economic recipient. It does not make the Payee a CardMore User or create a participant, linking, entitlement, or notification role. | DOC-05 / DOC-09 / DOC-13 |
@@ -26,7 +26,7 @@ DOC-18 remains a Draft. Earlier Stage 9 review of its business-recording, explai
 
 | Term | Canonical Definition | Primary Owner |
 | --- | --- | --- |
-| Obligation | A real-world payment obligation arising from one of the twelve controlled Bill Categories or the separate Rent journey that a payer intends or is required to pay. | DOC-05 / DOC-06C |
+| Obligation | A real-world payment obligation arising from an applicable controlled Bill Category under DOC-05 or the separate Rent journey that a payer intends or is required to pay. | DOC-05 / DOC-06C |
 | Bill / Fee Record | A user-facing obligation record for an accepted controlled Bill Category. | DOC-06C |
 | Rent / Tenancy Record | A user-facing obligation record for rent supported by tenancy, rental, or other approved relationship evidence. | DOC-06C |
 | Category Amendment | A material change to the current Category of the same Bill identity. The current Category updates, every prior Category remains material history, and CardMore does not infer the reason for the change. | DOC-05 / DOC-18 |

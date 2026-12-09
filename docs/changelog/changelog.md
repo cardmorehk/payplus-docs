@@ -2583,3 +2583,47 @@ Three specialist lenses, one independent whole-Draft review of the integrated pr
 **Remaining Open Items**
 
 The R10 OPEN-05 candidate remains pending and unadopted; R9 remains the effective implementation lock. Fixed Design version `2430204414373799389` identifies the source, not native end-to-end Payment, independent bank or operational evidence, UAT or production readiness. No implementation, source-lock, Figma or release change is included in this commit.
+
+### `2026-12-09` - Bill Category publication and Rent receiving-data review
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `8f3ea0420ef2aaa6a8c974cff5f873743e6a804a` |
+| Primary owners | [DOC-05](../01-product/doc-05-master-prd-feature-requirement-index.md), [DOC-12](../03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md), [DOC-06C](../01-product/doc-06c-bills-rent-tenancy-ux-module.md) and [DOC-22](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) |
+| Decision record | [DEC-2026-083](../decision-log/decisionlog.md#dec-2026-083---bill-category-publication-and-rent-receiving-data-review) |
+| Founder approval | The Founder accepted R11 and authorized the Canonical PR in message `01a258fe-ea71-7620-8d14-edaa88d9b601`. The separate CardMore documentation PR binds the approved Handoff after the Canonical PR merges. |
+
+**Files Changed**
+
+| File | Delivered version or role |
+| --- | --- |
+| [README.md](../../README.md) | Stage 11 dependent alignment |
+| [DOC-02](../00-foundation/doc-02-business-model-unit-economics.md) | 1.4.1 |
+| [DOC-04](../00-foundation/doc-04-compliance-certification-roadmap-control-framework.md) | 2.0.1 |
+| [DOC-05](../01-product/doc-05-master-prd-feature-requirement-index.md) | 8.0.0 |
+| [DOC-06](../01-product/doc-06-user-journey-ux-flow-service-blueprint.md) | 1.6.1 |
+| [DOC-06A](../01-product/doc-06a-core-user-journeys-service-blueprint.md) | 5.4.0 |
+| [DOC-06B](../01-product/doc-06b-navigation-ia-route-taxonomy.md) | 7.2.1 |
+| [DOC-06C](../01-product/doc-06c-bills-rent-tenancy-ux-module.md) | 6.0.0 |
+| [DOC-06D](../01-product/doc-06d-ux-requirements-acceptance-test-matrix.md) | 6.3.0 |
+| [DOC-07](../01-product/doc-07-content-disclosure-user-authorization-spec.md) | 5.3.0 |
+| [DOC-12](../03-bill-verification/doc-12-bill-category-document-ai-ocr-payee-verification-spec.md) | 5.0.0 |
+| [DOC-14](../05-risk-compliance-privacy/doc-14-aml-anti-cashout-fraud-dynamic-auth-risk-control-spec.md) | 3.0.1 |
+| [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) | 2.4.0 |
+| [DOC-22](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) | 5.0.0 |
+| [docs/README.md](../README.md) | Stage 11 dependent alignment |
+| [docs/glossary/glossary.md](../glossary/glossary.md) | Stage 11 dependent alignment |
+| [docs/traceability/requirements-traceability-matrix.md](../traceability/requirements-traceability-matrix.md) | Stage 11 dependent alignment |
+| [docs/traceability/status-display-reference-matrix.md](../traceability/status-display-reference-matrix.md) | Stage 11 dependent alignment |
+
+**Material Changes**
+
+The initial twelve Bill Categories seed the catalogue. The authorized Category editor can add, rename and retire categories in one confirmed publication. The publication records actor, time and version. Existing Bills keep their original Category version. A saved material Rent receiving-data change opens the human review case for that tenancy. The reviewer verifies submitted data in the same case. Accepted, applicable lease proof keeps its original expiry and verified monthly basis. Payment eligibility continues to use the existing independent checks.
+
+**Checks Performed**
+
+The reviewed 18 Canonical postimages matched the publication worktree. Staged Git blobs matched after CRLF-to-LF normalization only. The specialist reviews, independent Stage 9 review and Stage 12 validation are recorded in the reviewed source evidence. GitHub PR validation is checked separately before merge.
+
+**Remaining Open Items**
+
+M3 file upload/OCR and the outstanding business inputs remain deferred. Payment, payout and reconciliation remain with their owners. M8 Home work is scheduled separately. This PR records documentation.

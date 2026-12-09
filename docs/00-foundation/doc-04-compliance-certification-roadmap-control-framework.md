@@ -1,7 +1,7 @@
 ---
 document_id: DOC-04
 title: Compliance Control Framework
-version: 2.0.0
+version: 2.0.1
 status: Founder Working Baseline
 owner: Compliance Lead
 reviewers:
@@ -22,7 +22,7 @@ approvers:
   - Risk Lead
   - Payments Lead
   - Finance Lead
-last_updated: 2026-11-16
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -55,12 +55,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-04` |
 | **Title** | Compliance Control Framework |
-| **Version** | `2.0.0` |
+| **Version** | `2.0.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Compliance Lead |
 | **Reviewers** | Legal Lead<br>Risk Lead<br>Security Lead<br>Privacy Lead<br>Payments Lead<br>Product Lead<br>Engineering Lead<br>Operations Lead<br>Finance Lead |
 | **Approvers** | Project Owner<br>Legal Lead<br>Compliance Lead<br>Security Lead<br>Risk Lead<br>Payments Lead<br>Finance Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory Assessment<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Communication<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT, Release & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -95,7 +95,7 @@ CardMore controls must support the following objectives.
 
 | Objective ID | Objective |
 | --- | --- |
-| `OBJ-DOC04-001` | Payments must be tied to an accepted controlled Bill source within the twelve accepted controlled Bill Categories or the separate Rent journey. |
+| `OBJ-DOC04-001` | Payments must be tied to an accepted controlled Bill source within a qualifying controlled Bill Category under DOC-05 §3.1.1/§3.1.2 or the separate Rent journey. |
 | `OBJ-DOC04-002` | Payment contexts must reference authoritative Bill/Rent sources supported by applicable Evidence outcomes. |
 | `OBJ-DOC04-003` | Payers must review and authorize payment before funding, capture, or payout. |
 | `OBJ-DOC04-004` | No source, Evidence outcome or Checkout continuation automatically triggers payment; fresh Payer authorization remains required for each applicable Provider Submission. |
@@ -151,7 +151,7 @@ Examples:
 - `T1 if rent enabled`
 - `T1 if multi-source enabled`
 
-The twelve accepted controlled Bill Categories and separate Rent journey are the only Wave 4 inventory boundary. Category-specific eligibility, Evidence criteria, labels, Directory contents, partner acceptance and commercial viability remain owner-governed. Conditional wording does not create a new Category, economic Payee capability, route or payment path.
+The Wave 4 inventory comprised the twelve initial controlled Bill Categories and separate Rent. DOC-05 §3.1.1 governs current catalogue offerings; publishing one does not authorize a payment. Category-specific eligibility, Evidence criteria, labels, Directory contents, partner acceptance and commercial viability remain owner-governed. Conditional wording does not create a new Category, economic Payee capability, route or payment path.
 
 ---
 
@@ -687,6 +687,7 @@ It should not become:
 ## 25. Revision History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 2.0.1 | 2026-12-09 | Canonical Writer | Distinguished the initial controlled Bill inventory from the current catalogue without granting eligibility or partner approval. |
 | 2.0.0 | 2026-11-16 | Product Documentation Team | Retired Instruction-specific controls without reusing IDs and preserved current Checkout revalidation, authorization and partial-funding control coverage. |
 | 1.1.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 1.0.0 | 2026-08-19 | Stage 11 Alignment: synchronized accepted Bills-tier, Rent, owner-handoff, projection, retention and non-invention meaning without adding implementation detail. | Stage 11 alignment evidence |

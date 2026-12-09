@@ -1,7 +1,7 @@
 ---
 document_id: DOC-22
 title: Admin Management Dashboard & Operations Workflow
-version: 4.0.0
+version: 5.0.0
 status: Founder Working Baseline
 owner: Operations / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Operations Lead
   - Compliance Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-22` |
 | **Title** | Admin Management Dashboard & Operations Workflow |
-| **Version** | `4.0.0` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Product |
 | **Reviewers** | Product Lead<br>Operations Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Security Lead<br>Engineering Lead<br>Data Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Operations Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -103,6 +103,11 @@ CardMore transaction sources come first; approved Sheet/Meta/GA4/App Store/Googl
 
 ### 7.1 Account Review
 ### 7.2 Intended-Payee/Destination Review
+
+For a material receiving-name, bank or account change saved on an existing Rent, an authorized staff member opens the exact case from its permitted Rent detail or review-list entry. From intake, while initial supporting information may still be outstanding, contact the Payer to confirm the reason and new arrangement; review the already submitted receiving facts and purpose-appropriate support under DOC-12 §5.2.2. Staff may record receipt, contact and review separately while the Payer sees the same pending review. If material is missing, specify what is needed and record each request and response on this case. Return to the actual entry; access to another case, attachment or KYC purpose does not follow.
+
+Only a staff member with current authority for this action may approve the submitted version and its supporting basis. Do not ask staff to type the bank or account number again or substitute another destination. Record the named actor, time, source/case version, basis and original result. The prior arrangement remains effective pending approval; only confirmed approval activates the submitted details. Reconcile an uncertain result against that original action. This changes neither the original lease-proof decision nor an earlier payment destination or independent payment gate.
+
 ### 7.3 Evidence Review
 
 Where a formal owner specifically permits an operational workflow, presentation or retrieval, DOC-22 may execute only that bounded operation and record permitted operational evidence. The applicable domain owner defines the purpose and relevant history; DOC-15 owns approved-purpose access, masking, visibility and retention; DOC-19 enforces already permitted access; and DOC-21 may only consume permitted operational evidence. DOC-22 creates no generic history access, search, raw access, export, queue, maker-checker or workflow mechanics. It does not assign or override Evidence, readiness, risk, Payment, Payout, privacy, retention or Archive truth, and does not define queue contents, statuses, permissions, dispositions, Archive/Restore or version presentation.
@@ -205,7 +210,9 @@ Within specifically owner-permitted case handling, record who acted, when, why, 
 
 Only source-owned permitted financial handling exists. F-C01 manual SYSTEM-status exceptions show ALL affected items/evidence/current version/options and require two different named authorized people under DOC-10. F-C02 normal one-Finance and F-C03 original item recheck are not a general status dropdown. Preserve manual decision versus actual bank observation, including either arrival order; a follow-up close/tag cannot create financial or Evidence truth.
 
-For C1 configuration, DOC-05 Section 7.2 owns the sole Category value/policy table under designated product/risk authority. DOC-22 executes only authorized backend configuration; 0 disables only that Category's C1. Preserve actor/time, old/new values, version and then-effective evaluation basis without rewriting old evaluations. This does not choose an Admin grade, UI, schema, range/precision/FX rule or change mechanism, nor delegate policy authority to Ops/Admin.
+For C1 configuration, DOC-05 Section 7.2 owns C1 policy and its sole initial value table under designated product/risk authority. DOC-22 executes only authorized backend configuration; 0 disables only that Category's C1. Preserve actor/time, old/new values, version and then-effective evaluation basis without rewriting old evaluations. This does not choose an Admin grade, UI, schema, range/precision/FX rule or change mechanism, nor delegate policy authority to Ops/Admin.
+
+Existing Category settings permit an authorized Admin to set the applicable current per-Category C1 value within the designated owner's authority. Merely offering a Category does not assign or change its threshold, imply zero, or qualify a payment; no new default or extra publication step is specified.
 
 ### 17.1 Execution boundary for an owner-authorized setting
 
@@ -218,6 +225,8 @@ Apply DOC-16 Section 4.5 to a setting only within the capability and effective s
 - Rollback publishes a permitted prior value as a new version instead of overwriting history, and remains subject to current owner policy and authority.
 
 This is execution of an existing owner-permitted capability, not a new role, permission, generic configuration catalogue, override, queue or approval gate. DOC-18 retains historical-basis/explainability meaning; DOC-15 and DOC-19 retain approved-purpose access and security enforcement. Exact settings, code paths, APIs, schema, technical locks, timers and operating procedures remain with their existing owners and implementation guidance.
+
+**Bill Category catalogue.** An authorized Admin adds, edits or retires a Category with one Confirm Publish. There is no separate Save Draft step and no publication-reason field in this routine editor. Unconfirmed edits are not effective. A successful publication applies one complete version with its original receipt: readers see the prior or the new effective version, never a partial update. Replaying that same operation returns its original result, not another publication. Record the actual operator, time, prior and published versions, operation result and version history; preserve any reasons and drafts genuinely recorded by earlier workflows. Denied, invalid or stale actions do not publish. If the result is unknown, establish the original outcome before retrying. The App reads the effective offering; an old Bill retains its recorded category version and label. This exception does not remove an approval basis or reason elsewhere, including Rent review, or grant authority to alter C1 policy.
 
 ## 18. Campaign, Promotion, Coupon, Voucher, Reward, and Referral Operations
 
@@ -336,7 +345,7 @@ Use DOC-13's exact four-calculation and source-qualified terms/limit rules, actu
 
 ## 19. Audit Logging Requirements
 
-Preserve OPS-35 audit under DOC-18, with target reference, named actor, effective authority/purpose, time, action, prior/resulting value or version when applicable, result, disclosable reason and original approval/evidence reference. Record both named people in a dual-control operation. Cover identity number reveals and identity copy access, recovery, closure, identity/privacy reviews, receipt downloads/resends, bank file download/submission, result imports, formal offer/coupon/push publication, target-list imports/downloads and staff grants/revocations. Receipt confirmation/correction includes original bank line, Gateway batches, original Payment/business reference, expected/actual amounts, discrepancy and applied rule version when applicable. Department audit access follows authorized work scope. Management cross-department access is limited to authorized records and fields. IT sees protected technical error and connection records in authorized environments. Use protected safe references and masking. Link permitted operational evidence through the existing Log/Error Report scope under DOC-21 without adding access authority.
+Preserve OPS-35 audit under DOC-18, with target reference, named actor, effective authority/purpose, time, action, prior/resulting value or version when applicable, result, applicable disclosable reason and original approval/evidence reference. Record both named people in a dual-control operation. Cover identity number reveals and identity copy access, recovery, closure, identity/privacy reviews, receipt downloads/resends, bank file download/submission, result imports, formal offer/coupon/push publication, target-list imports/downloads and staff grants/revocations. Receipt confirmation/correction includes original bank line, Gateway batches, original Payment/business reference, expected/actual amounts, discrepancy and applied rule version when applicable. Department audit access follows authorized work scope. Management cross-department access is limited to authorized records and fields. IT sees protected technical error and connection records in authorized environments. Use protected safe references and masking. Link permitted operational evidence through the existing Log/Error Report scope under DOC-21 without adding access authority.
 
 Before/after and audit detail use safe source-approved representations, not full ID/credential/raw list leakage. Audit read scope is department/current-purpose bounded; Management's authorized cross-department view is not unrestricted raw/export access. Business history and existing durable Server Log/Error Report remain different evidence, neither substitutes owner truth.
 
@@ -379,6 +388,7 @@ The bounded privacy-request execution meaning above is accepted; remaining exact
 ## 28. Revision History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.0.0 | 2026-12-09 | Specified direct authorized Bill Category publication and scoped staff review of the submitted Rent receiving arrangement without re-entry. |
 | 4.0.0 | 2026-12-06 | Recorded Founder-adopted staff/field/action split, original-evidence Finance and cheque workflows, controlled promotion and frozen-audience notification operations plus qualified Analytics; preserved other owner gates, history and unselected implementation details. |
 | 3.1.0 | 2026-12-03 | Added owner-permitted G-C10/GR-29 editor/settings/publication, code import/generation/handover and history/capacity operations, aligned Referral issue-time quota and protected activation/discount/refund reporting without new roles, policy or financial authority. |
 | 3.0.0 | 2026-11-27 | Replace active privacy assignment/transfer with same-purpose shared list and current per-action enforcement. |

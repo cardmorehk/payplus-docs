@@ -158,6 +158,8 @@ The following domains already have human-readable status requirements or explici
 
 DOC-06C Section 5.15.1 uses 租約列表、租約／租約編號、租約及證明文件 and 交租紀錄 in the applicable Rent contexts, and 帳單／帳單編號、帳單文件 and 交費紀錄 in the applicable Bill contexts. Keep 租約編號 separate from 合約原有編號, and keep rent amount, term, payment principal and full date-field names tied to their source meanings.
 
+On an existing Rent receiving-change case, 提供資料, 處理中 and 補交資料 describe that case and its permitted next step (DOC-06C §5.7.1; DOC-07 §10). They are not Rental Doc or Payment statuses. An approved receiving update activates the submitted arrangement; 可付款 is shown only if ordinary independent current payment conditions permit it, not because the case ended.
+
 For staff, DOC-07 Section 13.1 maps 核對 and 已核對 to document/Evidence checks, 付款已確認 to owner-confirmed Payment, 已收款 to actual company-bank receipt, 已出賬 to actual bank execution, 業主已到賬 to authoritative recipient arrival, and 交易已完結 to its applicable owner-confirmed outcome. DOC-11 Section 16 uses 需退款跟進 as an independently reversible work mark with retained history. Staff Analytics consumes DOC-02 Section 17.1 and shows grain, period, source coverage and freshness with the applicable provisional, missing or N/A explanation. Continue using the existing domain statuses and separate Consumer Statistics mapping.
 
 ---

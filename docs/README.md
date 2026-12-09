@@ -63,7 +63,7 @@ The recent AI/data-engine strategy update is traceable through:
 
 ## Current Product Baseline
 
-CardMore is a controlled, payer-authorized payment service for the twelve accepted controlled Bill Categories plus separate Rent. Bills use the accepted Tier 1/2/3 Evidence model; Rent retains mandatory attached Evidence accepted before Payment.
+CardMore is a controlled, payer-authorized payment service for eligible bills in the DOC-05 controlled catalogue (initially twelve Categories) plus separate Rent. Bills use the accepted Tier 1/2/3 Evidence model; Rent retains mandatory attached Evidence accepted before Payment.
 
 CardMore is not a wallet, stored-value account, unrestricted P2P transfer app, cashout product, remittance product, lending product, or open money-request marketplace.
 

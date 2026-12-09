@@ -1,7 +1,7 @@
 ---
 document_id: DOC-14
 title: AML, Anti-Cashout, Fraud & Dynamic Auth Risk Control Specification
-version: 3.0.0
+version: 3.0.1
 status: Founder Working Baseline
 owner: Risk / Compliance
 reviewers:
@@ -17,7 +17,7 @@ approvers:
   - Project Owner
   - Compliance Lead
   - Risk Lead
-last_updated: 2026-11-24
+last_updated: 2026-12-09
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-14` |
 | **Title** | AML, Anti-Cashout, Fraud & Dynamic Auth Risk Control Specification |
-| **Version** | `3.0.0` |
+| **Version** | `3.0.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Risk / Compliance |
 | **Reviewers** | Product Lead<br>Compliance Lead<br>Risk Lead<br>Payments Lead<br>Operations Lead<br>Engineering Lead<br>Data Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Compliance Lead<br>Risk Lead |
-| **Last Updated** | `2026-11-24` |
+| **Last Updated** | `2026-12-09` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -120,7 +120,7 @@ Request, Linking, To Receive, Receiving Info, Payee-user and production legacy d
 | --- | --- |
 | Launch market | Hong Kong. |
 | Product model | Bills use the approved C1/G1/G2 tiered Evidence, Declaration, Payment and Payout policy. Rent remains separate and always requires attached Evidence accepted before Payment. |
-| MVP scope | The accepted twelve Bill Categories are the only launch Bill inventory; Rent is a separate journey. Examples such as invoices or domestic services create neither a Category nor eligibility. |
+| MVP scope | DOC-05 §3.1.1 governs the controlled catalogue, initially twelve Bill Categories; publication does not satisfy risk or payment gates; Rent is a separate journey. Examples such as invoices or domestic services create neither a Category nor eligibility. |
 | Prohibited model | CardMore must not operate as a wallet, stored-value account, cashout product, remittance product, lending product, or unrestricted P2P transfer app. |
 | Risk priority | AML/legal risk, obvious fraud, chargeback risk, credit card fraud, payout loss, and cashout risk are first-priority controls. |
 | Risk strictness | Not every red flag should block a transaction. Risk signals must map to proportionate actions. |
@@ -365,7 +365,7 @@ For Tier 2/3, risk consumes only owner-approved official Bill Evidence qualifica
 
 ## 13. Rent, Bill, Fee, and Invoice Risk Treatment
 
-Risk consumes the accepted twelve Bill Categories and the separate Rent journey. Category-specific risk criteria remain owner-governed and are not inferred from examples.
+Risk consumes the applicable controlled Bill Category from DOC-05 (initially twelve Categories) and the separate Rent journey. Category-specific risk criteria remain owner-governed and are not inferred from examples.
 
 | Scope context | Risk Treatment |
 | --- | --- |
@@ -571,6 +571,7 @@ It should not become:
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.0.1 | 2026-12-09 | Canonical Writer | Aligned risk consumption to the controlled catalogue while preserving independent risk and payment qualification. |
 | 3.0.0 | 2026-11-24 | Canonical Writer | Aligned Pay-only C1/G1/G2 consumption and non-double-counted proposed G2 principal without Add/Save limit admission or reservation; preserved all independent risk, Tier, Evidence and Rent controls. |
 | 2.0.0 | 2026-11-16 | Product Documentation Team | Corrected C1 consumption, retired Instruction-specific risk context and clarified normal Payout versus specified exception, per-transaction human approval and distinct-person funds controls without granting Ops/Admin policy authority. |
 | 1.1.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
