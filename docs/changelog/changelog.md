@@ -2663,3 +2663,30 @@ Package checks retained 30 source pins, all 88 original type identities/channels
 HK09:00; REM-001/003 channel reduction; new Rent-ready/Payout-complete Push; Payment-success/receipt merge; new ACCT-003/eKYC timed triggers; template/field/locale/fallback and TA-21 inputs; physical representation/provider/background mechanisms; actual native/old-client/operating evidence remain with their existing owners. Current channels, dates, source/financial/security controls and G-C12 remain effective. Publication does not promote a formal document to Approved.
 
 The Publisher does not change or claim to have changed the implementation source-lock. The existing Coding Manager is authorized to verify and carry out the documentary intake after publication is confirmed; code-repository commit/push and product implementation are outside this documentation-publication authority. Original R11, its history and the previous source-lock are preserved. Actual remote publication and intake outcomes are reported separately, not inferred from this record.
+
+### `2026-12-11` - Concise English, readable localization keys and bounded documentary alignment
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `08d51c201c3a11940f093a60cade9a672c051a49` |
+| Primary owner | [DOC-07 §§5.4–5.5](../01-product/doc-07-content-disclosure-user-authorization-spec.md#54-copy-and-localization-quality) |
+| Decision records | [DEC-2026-087](../decision-log/decisionlog.md#dec-2026-087---concise-english-and-readable-localization-keys), [DEC-2026-088](../decision-log/decisionlog.md#dec-2026-088---confirmed-i18n-documentary-alignment-and-r13-derivative) |
+| Founder approval | Direct message `01a2612c-d88a-7cd2-900f-01e3ab6cae05`, turn `01a2612c-d7ae-7423-a0f0-c8ae084cfcbb`, manager chat `019fc168-240e-7111-a014-87dd83e4a7ce`, on 2026-12-11 HKT: confirmed the delivered scoped documents and authorized commit, push, normal merge and existing Coding Manager alignment. The earlier requirement instruction is `01a2610d-140f-7a10-8c86-18d7162a6524`. |
+
+**Files Changed**
+
+The substantive commit changes only [DOC-07 — Content, Disclosure & User Authorization Specification](../01-product/doc-07-content-disclosure-user-authorization-spec.md), version 5.3.0 → 5.4.0, retaining Founder Working Baseline status and identity. This immediate records-only follow-up changes only the two registers.
+
+**Material Changes**
+
+- Added concise, clear and meaning-preserving English; preference for short English that keeps previously single-line buttons within existing bounds and overall layout; and plain functional localization keys understandable from a copy map without opening screens. Three distinct checks preserve necessary meaning and identify unresolved fit exceptions rather than silently passing them.
+- The normal R13 derivative inherits exact R12 members except the two reviewed shared/App-guide overlays and necessary entry/source metadata. `CardMore-Rewrite-Handoff-2026-12-11-r13.zip`, 448132 bytes / 41 members, SHA-256 `53df60e51017862c6cfc366a759cf4528e25d6e4d3f559b00346fc323373d858`, binds the actual source commit. All 559 original formal acceptance payloads/classes/homes/order remain; only SEM-AC11–13 are added (562 total: 553 active, two provider-deferred, seven non-current). Other 37 members, all 27 SVGs, other Engineering guides, supplementary cases and Design/Make references remain exact R12 bytes.
+- App-guide placement distinguishes fixed UI resources read by presentation using the assembly-supplied effective language from the existing published-Copy reader → assembly → presentation path. It adds no functional rule/AC. The complete reviewed plan input remains a separate immutable handoff, SHA-256 `6f0781ff49629af7e1aa6143da52667060844d38eba4733cc2397914a6dd3fb4`; pilot scheduling is not copied into the Handoff and the Publisher does not edit the active implementation plan/lock/index.
+
+**Checks Performed**
+
+Fresh independent Primary Review and named-finding Verification Review closed I18N-PR-01; scoped Stage 11–13 document validation passed before publication. Exact staging/filtered-blob/patch/tree checks verified the sole DOC-07 source commit; its raw postimage is `189b60e251e6ce36a09ad8902f67e97f3e017676b2a1f94d35052779bed6ff4b`, Git-blob SHA-256 `0112578387279b5320f659c828ec1f460aacf735598325791d2095c12b155d6c`. Package verification recomputed member/CRC/AC line bindings and all 30 source pins, retaining the other 29 pin objects and qualifying their historical capture labels. Targeted package/records verification, records commit, remote push, PR checks and main merge are subsequent evidence; none is invented here.
+
+**Remaining Open Items**
+
+Actual translation acceptance, narrow-phone button execution, real-key blind review and App/native/runtime evidence remain unperformed. Language options, precedence/default/fallback, persistence, additional-language activation and unapproved final Copy/publication details retain their owners. No source is promoted to Approved. R12 ZIP/history and active lock remain intact until the existing Coding Manager records documentary alignment after verified publication. This task does not start key extraction or implementation; actual publication and intake results are recorded separately.

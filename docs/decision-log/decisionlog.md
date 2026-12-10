@@ -107,6 +107,8 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-084` | `2026-12-10` | System Notification Feedback And Existing Architecture | Accepted | `DOC-08` / `DOC-16` | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
 | `DEC-2026-085` | `2026-12-10` | Scoped System-Content Actions And Sent History | Accepted | `DOC-22` / `DOC-08` | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
 | `DEC-2026-086` | `2026-12-10` | R12 Adoption And Verification-Only Coding Intake | Accepted | `DOC-08` / `DOC-16` / `DOC-22` source handoff | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
+| `DEC-2026-087` | `2026-12-11` | Concise English And Readable Localization Keys | Accepted | `DOC-07` | `08d51c201c3a11940f093a60cade9a672c051a49` |
+| `DEC-2026-088` | `2026-12-11` | Confirmed i18n Documentary Alignment And R13 Derivative | Accepted | `DOC-07` source handoff / Founder documentary authority | `08d51c201c3a11940f093a60cade9a672c051a49` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3780,3 +3782,71 @@ The package's preparation-time pending-adoption qualification is superseded only
 **Remaining Open Items**
 
 Verified documentary intake and the controlled implementation-source binding remain work for the existing Coding Manager. All explicitly pending product/channel/template/technical choices and unperformed native/provider/old-client/operating tests remain as recorded in the adopted package. Publication/adoption does not promote any formal document to Approved, start implementation or establish production readiness.
+
+### `DEC-2026-087` - Concise English And Readable Localization Keys
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-11` |
+| Status | Accepted within the exact copy-quality scope; no language policy or implementation activation. |
+| Primary owner | [DOC-07 §§5.4–5.5](../01-product/doc-07-content-disclosure-user-authorization-spec.md#54-copy-and-localization-quality) |
+| Affected documents | DOC-07 5.4.0; R12-derived `data-security.md` §5.4/SEM-AC11–13 and the App guide's necessary placement/reference row. |
+| Substantive commit | `08d51c201c3a11940f093a60cade9a672c051a49` |
+| Founder approval | Requirement message `01a2610d-140f-7a10-8c86-18d7162a6524`; document confirmation/publication message `01a2612c-d88a-7cd2-900f-01e3ab6cae05`, turn `01a2612c-d7ae-7423-a0f0-c8ae084cfcbb`, manager chat `019fc168-240e-7111-a014-87dd83e4a7ce`. |
+
+**Decision**
+
+English must be concise and clear without losing required meaning, conditions, disclosure, actions or truthful known/unknown results. Prefer short English that remains single-line within existing button bounds and preserves the overall layout. If the shortest clear wording still does not fit, preserve necessary meaning and record the exact screen/button for review; an unresolved exception is not a pass or redesign permission.
+
+Localization keys use short, plain-English descriptions of user-visible function, screen/step and text purpose, avoiding internal component/route names, excessive jargon and meaningless numbers. The three corresponding checks compare original owner meaning, exercise previously single-line buttons on a narrow supported phone and blind-review sampled copy-map keys without opening screens.
+
+**Rationale And Alternatives Considered**
+
+Readable wording and keys support maintenance without altering the existing interface or domain meaning. Long literal expression, shortening away disclosure, silently changing layout and names requiring internal code knowledge do not satisfy the accepted quality requirements. No library, syntax or language-selection alternative is selected from the supporting draft.
+
+**Consequences And Handoffs**
+
+DOC-07 retains quality ownership and ordinary copy retains its existing owner. Handoff shared requirements/acceptance carry the three checks. Engineering states only fixed-resource versus published-reader placement/responsibility and references the functional owner; no new Flow, architecture, role or functional AC is introduced there. Existing notification, publication and source-owned meaning remain unchanged.
+
+**Supersedes / Superseded By**
+
+None. This is a bounded addition, not a replacement of prior product, language, publication or acceptance policy.
+
+**Remaining Open Items**
+
+Final translations/Copy, actual narrow-phone and blind-key evidence, language options, default/precedence/fallback, persistence, additional languages and actual App/native/runtime evidence remain owned and unperformed/unselected as applicable. Document confirmation does not start extraction or implementation in this task.
+
+### `DEC-2026-088` - Confirmed i18n Documentary Alignment And R13 Derivative
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-11` |
+| Status | Accepted document delta/publication and existing Coding Manager alignment; exact derivative targeted verification and publication outcomes recorded separately. |
+| Primary owners | DOC-07 retains copy-quality authority; Founder reserves documentary confirmation/publication under DOC-00 and the canonical Workflow. |
+| Affected documents | One-source Canonical commit; the R13 four-member derivative/562-row companion and separate immutable confirmed plan input. No implementation-repository file is changed by this Publisher. |
+| Substantive commit | `08d51c201c3a11940f093a60cade9a672c051a49` |
+| Founder approval | Direct message `01a2612c-d88a-7cd2-900f-01e3ab6cae05`, turn `01a2612c-d7ae-7423-a0f0-c8ae084cfcbb`, manager chat `019fc168-240e-7111-a014-87dd83e4a7ce`: commit, push, merge and have the existing Coding Manager align the delivered scoped documents. |
+
+**Decision**
+
+Confirm the reviewed one-Canonical/two-Handoff-overlay/plan input and authorize its Canonical substantive plus immediate records-only publication through a normal non-force branch/PR/main merge. The existing Coding Manager performs documentary alignment after actual publication is verified. This Publisher does not change the code-repository plan, lock, index or code and does not start key extraction or new-language/fallback implementation.
+
+The normal R13 derivative is `CardMore-Rewrite-Handoff-2026-12-11-r13.zip`, **448132 bytes / 41 members**, SHA-256 **`53df60e51017862c6cfc366a759cf4528e25d6e4d3f559b00346fc323373d858`**, bound to actual DOC-07 source commit `08d51c201c3a11940f093a60cade9a672c051a49`, its raw postimage and Git-blob hash. Its other 29 of 30 owner pins retain exact R12 objects and qualify prior capture-time labels against the published R12 source binding. Only the two reviewed overlays and necessary entry/source metadata differ; the other 37 members, 27 SVGs, other guides, fixed Design/Make and all supplementary cases remain exact. Preserve all original 559 formal payloads/classes/homes/order and add only SEM-AC11–13, totaling 562.
+
+The complete confirmed plan input is handed over unchanged, SHA-256 `6f0781ff49629af7e1aa6143da52667060844d38eba4733cc2397914a6dd3fb4`. Its preparation-time pending wording is qualified by this later document confirmation; the Coding Manager aligns that status without adding scope, gates or dates. Pilot scope/sequence stays in that plan, not Canonical or Handoff functionality. M0–M8 scope/order/priorities and the original R12 archive/history remain.
+
+**Rationale And Alternatives Considered**
+
+One traceable successor and an external actual-publication binding preserve accepted content and ancestry. Rewriting R12, pretending the sealed capture already contains a future records/main SHA, changing the active lock from this documentation task, or importing the complete unapproved language draft would confuse documentary confirmation with intake or implementation; none is used.
+
+**Consequences And Handoffs**
+
+The R13 capture truthfully records local source commit, targeted verification/publication pending and R12 still active. Later real records/push/PR/merge and Coding Manager intake evidence supply the actual status externally without rewriting a sealed archive. The Documentation Manager coordinates the existing Coding Manager; no new chat, worktree or product implementation is created here. Source statuses remain Founder Working Baseline/Draft, not Approved.
+
+**Supersedes / Superseded By**
+
+The earlier scoped review-entry's pending document-confirmation state is superseded by the direct Founder instruction only for this document delta. R12/DEC-2026-086 remain valid historical/current-lock evidence until separately recorded intake; no prior ID, rule or test history is deleted or reused.
+
+**Remaining Open Items**
+
+Targeted package/records verification, actual records commit, push/PR checks/main merge and documentary intake must be evidenced, not inferred. Existing language/Copy/publication questions and unperformed native/runtime/translation/key-sample tests retain their owners. This decision does not itself complete active-lock alignment, begin extraction or establish readiness.
