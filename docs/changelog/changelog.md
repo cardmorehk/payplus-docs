@@ -2627,3 +2627,39 @@ The reviewed 18 Canonical postimages matched the publication worktree. Staged Gi
 **Remaining Open Items**
 
 M3 file upload/OCR and the outstanding business inputs remain deferred. Payment, payout and reconciliation remain with their owners. M8 Home work is scheduled separately. This PR records documentation.
+
+### `2026-12-10` - System notification feedback, scoped content authority and R12 adoption
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
+| Primary owners | [DOC-08 §§7.3/9.2/16/18/20](../01-product/doc-08-notification-receipt-communication-spec.md#73-operation-feedback-and-formal-communication); [DOC-16 §4.8](../06-engineering/doc-16-technical-architecture-spec.md#48-notification-and-app-feedback-responsibilities); [DOC-22 §18.9](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md#189-notification-configuration-and-operations). |
+| Decision records | [DEC-2026-084](../decision-log/decisionlog.md#dec-2026-084---system-notification-feedback-and-existing-architecture), [DEC-2026-085](../decision-log/decisionlog.md#dec-2026-085---scoped-system-content-actions-and-sent-history), [DEC-2026-086](../decision-log/decisionlog.md#dec-2026-086---r12-adoption-and-verification-only-coding-intake). |
+| Founder approval | Direct Founder message `01a25f84-f016-70d0-b68c-3927288e9bd1`, turn `01a25f84-ef69-70c1-92aa-638da7e7f7ae`, manager chat `019fc168-240e-7111-a014-87dd83e4a7ce`, on 2026-12-10 HKT. Approved the verified three-source publication, substantive plus immediate records-only commits and non-force pushes to publication branch and canonical main, stopping on divergence; adopted exact R12 and authorized Coding Manager to verify documentary intake, not implement product changes. |
+
+**Files Changed**
+
+| Formal YAML title | Version delivered | Status retained |
+| --- | --- | --- |
+| [DOC-08 — Notification, Receipt & Communication Rules](../01-product/doc-08-notification-receipt-communication-spec.md) | 5.0.0 → 5.1.0 | Founder Working Baseline |
+| [DOC-16 — Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md) | 0.5.0 → 0.6.0 | Draft |
+| [DOC-22 — Admin Management Dashboard & Operations Workflow](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) | 5.0.0 → 5.1.0 | Founder Working Baseline |
+
+**Material Changes**
+
+- The same particular authoritative original-operation result has one App feedback. Original-page or success-popup feedback takes priority; an undisplayed result may use the shared brief top hint only after page change, in foreground, for the original account and same still-valid login. Field errors remain local, a later different result is not swallowed, and the hint creates no formal message/Read/task/business effect or channel reduction.
+- Keep type, occurrence, original operation/result, approved expression/version/language, formal recipient message and per-channel attempts distinct. An external-only formal message need not create Inbox. Preserve original-result recovery, required durable communication handoff, issued history, old-App compatibility and current direct-request access without selecting a service, schema or provider.
+- Only currently and explicitly authorized Management/IT may perform owner-approved eligible system-content draft, preview and publication, with independent action checks. Customer Service/Operations read only permitted specified-user/case actual-sent history and necessary fields, not global recipient/template lists, bulk export, editing or publication. Editing content grants no read-all; G-C12 Marketing authority stays separate.
+- Founder adopted immutable `CardMore-Rewrite-Handoff-2026-12-10-r12-review.zip`, 442981 bytes / 41 members, SHA-256 `39f8326c0ccc64e9253a37c07f31cac52053dcc80574b725d000eac82d07493b`. Its pending-review wording is preparation-time provenance, not its current Founder adoption state; no ZIP/member/DCR rewrite is made. Preserve all 541 original acceptance payloads/classes/homes/order and 18 additional scoped S26 definitions, totaling 559. Domain material owns functionality/AC; three Engineering role guides add responsibility/reference only, and common Engineering remains unchanged.
+
+**Checks Performed**
+
+Three selected Specialist reviews and affected closures, independent whole-Draft/final-byte inspection, fresh independent Stage 9 Primary Review and Stage 10–13 integration checks passed. The exact three-path cached patch matched the reviewed 46082-byte patch, SHA-256 `40cb5d7bb8a0b83a3b1ba117517f60e8a13001ba9f25077c0b2dc89e5867d9e6`; all 128 index entries matched the intended tree. Committed filtered Git blobs match the reviewed working content with CRLF-to-LF normalization only; source raw bytes and metadata are unchanged.
+
+Package checks retained 30 source pins, all 88 original type identities/channels/classes, four exact G-C12 spans with 22 conditions/64 source cases, all original acceptance payloads and supplementary cases, 27 SVGs and unchanged Design/Make references. Every ZIP member/CRC and read-back byte matched the reviewed corpus. G20's six text/description changes preserve its ID/geometry/styles and were locally rendered; no new App/Figma/native/runtime/provider/UAT result is claimed.
+
+**Remaining Open Items**
+
+HK09:00; REM-001/003 channel reduction; new Rent-ready/Payout-complete Push; Payment-success/receipt merge; new ACCT-003/eKYC timed triggers; template/field/locale/fallback and TA-21 inputs; physical representation/provider/background mechanisms; actual native/old-client/operating evidence remain with their existing owners. Current channels, dates, source/financial/security controls and G-C12 remain effective. Publication does not promote a formal document to Approved.
+
+The Publisher does not change or claim to have changed the implementation source-lock. The existing Coding Manager is authorized to verify and carry out the documentary intake after publication is confirmed; code-repository commit/push and product implementation are outside this documentation-publication authority. Original R11, its history and the previous source-lock are preserved. Actual remote publication and intake outcomes are reported separately, not inferred from this record.

@@ -104,6 +104,9 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-081` | `2026-12-06` | Staff Analytics Measures And Read-Only Sources | Accepted | `DOC-02` / `DOC-22` | `e3a20ae15fc055fca5f97fd96b64e3d2edb17877` |
 | `DEC-2026-082` | `2026-12-07` | Rent setup and changes to an existing tenancy | Accepted | `DOC-05` / `DOC-12` by concern | `4bc871d9e719b1fdceaa88f6bde4e2d4e5f4f957` |
 | `DEC-2026-083` | `2026-12-09` | Bill Category publication and Rent receiving-data review | Accepted | `DOC-05` / `DOC-12` / `DOC-06C` / `DOC-22` | `8f3ea0420ef2aaa6a8c974cff5f873743e6a804a` |
+| `DEC-2026-084` | `2026-12-10` | System Notification Feedback And Existing Architecture | Accepted | `DOC-08` / `DOC-16` | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
+| `DEC-2026-085` | `2026-12-10` | Scoped System-Content Actions And Sent History | Accepted | `DOC-22` / `DOC-08` | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
+| `DEC-2026-086` | `2026-12-10` | R12 Adoption And Verification-Only Coding Intake | Accepted | `DOC-08` / `DOC-16` / `DOC-22` source handoff | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3664,3 +3667,116 @@ One confirmed catalogue version records the effective change and supports recove
 **Scope and remaining inputs**
 
 Qualifies the corresponding Bill Category and Rent receiving sections only. Earlier decisions remain available at their historical bases. Real bank verification, production evidence criteria, file/OCR work, payout and reconciliation remain outside this documentation delivery. The M3 pause and M8 Home priority are tracked in the CardMore delivery plan.
+
+### `DEC-2026-084` - System Notification Feedback And Existing Architecture
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-10` |
+| Status | Accepted within the bounded notification-documentation scope; no document-status promotion or runtime assurance. |
+| Primary owners | [DOC-08 §§7.3/9.2/16/18/20](../01-product/doc-08-notification-receipt-communication-spec.md#73-operation-feedback-and-formal-communication); [DOC-16 §4.8](../06-engineering/doc-16-technical-architecture-spec.md#48-notification-and-app-feedback-responsibilities). |
+| Affected documents | DOC-08 5.1.0, DOC-16 0.6.0; DOC-22's scoped operations consume the policy. R12 S26 owns the central derived contract/AC, with S13 and role-guide references. [Delivered scope](../changelog/changelog.md#2026-12-10---system-notification-feedback-scoped-content-authority-and-r12-adoption). |
+| Substantive commit | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
+| Founder approval | Publication/adoption confirmed by direct message `01a25f84-f016-70d0-b68c-3927288e9bd1`, turn `01a25f84-ef69-70c1-92aa-638da7e7f7ae`, manager chat `019fc168-240e-7111-a014-87dd83e4a7ce`, on 2026-12-10 HKT; earlier notification scope and sequencing remain recorded in the reviewed task evidence. |
+
+**Decision**
+
+Present the same particular authoritative result of the original operation once in the App feedback layer. The original page/success popup wins. Only an undisplayed result after page change, in foreground, for the original account and same still-valid login may use the shared brief top hint. Field errors remain local; another genuinely later result is not suppressed by operation-only identity. Stale, background, locked/public, revoked, expired, foreign or replacement-login callbacks cannot revive the prior context.
+
+UI feedback alone creates no formal recipient-message ID, Inbox/Read/task/business effect or delivery proof and removes no required communication. Keep stable type, actual occurrence, original operation/result, approved language/template/version, formal recipient message and per-channel attempts distinct; external-only communication does not require a fabricated Inbox. Preserve original business inquiry versus original-notification/channel retry, unknown/in-flight evidence, then-issued expression, current authority and supported old-App behavior.
+
+The existing source backend owns the authoritative result, common notification capability owns qualified formal communication, App owns presentation and Flow owns progression/resume/actual return. A required later communication obligation remains reliable with the source effect under existing local-authority/durable-handoff rules; no outbox, table, service, worker or provider is selected. DOC-07/DOC-08/TA-21, DOC-15 and DOC-19 retain their respective meanings and boundaries.
+
+**Rationale**
+
+Avoid duplicate or stale UI feedback without losing formal communication, later real results, source truth or historical explanation. Preserve current scope and owner boundaries during asynchronous work.
+
+**Alternatives Considered**
+
+No new design selection was made during publication. Duplicate page-plus-hint feedback, operation-only suppression of later outcomes, treating a hint as delivery/Read, or requiring Inbox for every external message are incompatible readings of the accepted contract, not authorized alternatives.
+
+**Consequences And Handoffs**
+
+DOC-08 remains notification-policy owner and DOC-16 records only the existing architecture interface. S26-AC44–61 adds scoped future verification while all 541 original payloads remain. S13 source dates/stops, actual financial/Evidence/Promotion results and original recipient eligibility are unchanged. Three Engineering role guides reference the domain contract rather than duplicate functionality or acceptance.
+
+**Supersedes / Superseded By**
+
+Qualifies earlier message/Inbox and original-result shorthand only where the changed primary clauses expressly do so. No previous decision ID, G-C12 mode/audience rule, channel obligation, source status or historical fact is superseded in full.
+
+**Remaining Open Items**
+
+HK09:00; REM feedback-only/channel removal; extra Rent/Payout Push; Payment/receipt communication consolidation; new ACCT-003/eKYC scheduled triggers; approved expression/locales/fallback/TA-21; physical/provider/background realization and native/old-client/operating evidence remain owner-backed Open inputs. Existing policy applies meanwhile.
+
+### `DEC-2026-085` - Scoped System-Content Actions And Sent History
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-10` |
+| Status | Accepted within the existing role families and owner-approved system-content scope. |
+| Primary owners | [DOC-22 §18.9](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md#189-notification-configuration-and-operations) for actors/actions; [DOC-08 §9.2](../01-product/doc-08-notification-receipt-communication-spec.md#92-notification-parameter-and-operational-configuration-boundary) for notification policy and permitted expression fields. |
+| Affected documents | DOC-22 5.1.0 and DOC-08 5.1.0; the DOC-16 interface and R12 Admin/S26 references consume these exact owners. |
+| Substantive commit | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
+| Founder approval | Direct publication/adoption message `01a25f84-f016-70d0-b68c-3927288e9bd1` on 2026-12-10 HKT. The earlier explicit role correction was accepted in message `01a25f12-9fce-7812-935c-851d7cb8999e`. |
+
+**Decision**
+
+Only currently and explicitly authorized Management and IT may edit an owner-approved system-push template's permitted expression fields. Management means the existing family, not all Admin accounts. Draft, preview and publish each check current actor, purpose, object, fields and applicable action independently and retain immutable version, actor/time/basis and actual original result. Membership alone grants neither every template nor policy, recipient, channel, consent, CTA, security or financial changes.
+
+Customer Service and Operations may inspect actual sent history only through an already authorized specified user/case and necessary field projection. They receive no global recipient/template-management list, bulk export, edit or publish right. Content editing grants no all-recipient history. Direct URL/API and combined-role requests retain the same purpose/field/action limits. Existing other-purpose work, six staff families and G-C12 Marketing Junior/Senior capabilities remain.
+
+**Rationale**
+
+Separate approved expression maintenance from recipient data and case support. A previously opened editor or another staff purpose must not carry stale or broader authority into a later action.
+
+**Alternatives Considered**
+
+The earlier suggestion that Operations could publish system copy is replaced. It was a proposal, not a former formal grant. Universal Admin editing, edit-implies-read-all and hidden-menu-only protection are not the accepted scope; no new role, factor or universal two-person approval is introduced.
+
+**Consequences And Handoffs**
+
+DOC-22 is the role/action source, DOC-08 owns policy/content-field constraints, and existing DOC-15/DOC-19 controls govern data and enforcement. General App-Copy actors under DOC-22 §18.10 and the TA-21 relationship remain Open. R12 S26-AC57–59 supplies separate allowed, revoked, wrong-purpose/field and direct-request cases without adding a second role matrix to Engineering.
+
+**Supersedes / Superseded By**
+
+Supersedes only the older Operations-editor proposal. DEC-2026-077 role/purpose controls and DEC-2026-079 G-C12 campaign/list/send meanings remain; their historical text and authority are not rewritten.
+
+**Remaining Open Items**
+
+Exact permission identifiers, eligible per-template/field allowlists, approved content/locales/fallback, general App-Copy operational actors and actual implementation/provider/security evidence remain with their existing owners. This decision does not enable every sensitive template or new channel.
+
+### `DEC-2026-086` - R12 Adoption And Verification-Only Coding Intake
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-10` |
+| Status | Accepted — exact R12 documentary adoption; not product implementation or source-lock completion. |
+| Primary owners | DOC-08, DOC-16 and DOC-22 retain their source responsibilities; Founder reserves Handoff adoption under DOC-00 and the canonical Documentation Development Workflow. |
+| Affected documents | Exact R12 derivative and its external adoption/publication binding; the substantive source commit contains only DOC-08, DOC-16 and DOC-22. No implementation repository or lock is changed by this Publisher. |
+| Substantive commit | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
+| Founder approval | Direct message `01a25f84-f016-70d0-b68c-3927288e9bd1`, turn `01a25f84-ef69-70c1-92aa-638da7e7f7ae`, manager chat `019fc168-240e-7111-a014-87dd83e4a7ce`, on 2026-12-10 HKT: adopt R12 and hand it to the existing Coding Manager to verify intake, without starting implementation. |
+
+**Decision**
+
+Adopt the immutable `CardMore-Rewrite-Handoff-2026-12-10-r12-review.zip`, **442981 bytes / 41 members**, SHA-256 **`39f8326c0ccc64e9253a37c07f31cac52053dcc80574b725d000eac82d07493b`**, bound to the exact reviewed three-source postimages and this actual substantive commit. Its internal pending-review wording and reviewed unpublished-postimage fields describe package preparation time; the later Founder adoption and actual publication binding are external records. Do not rewrite the reviewed ZIP/members/DCR to manufacture a new status snapshot.
+
+Retain all 541 original AC payloads/classes/homes/order, 18 additional scoped S26-AC44–61 (559 total: 550 active, two provider-deferred and seven non-current), original supplementary cases, G-C12's 22 conditions/64 source cases, current 88-type policy, common Engineering and role-guide prefixes. Retain the fixed Design key `qR5IgCkoCRER3AQEyGGpH8`, version `2430830448777642987`, and unchanged Make. G20's reviewed text qualification/static render is not new native App/Figma proof.
+
+**Rationale**
+
+One exact adopted source package and its preserved ancestry provide a verifiable documentary intake while keeping publication, adoption, active lock ingestion and product implementation distinct.
+
+**Alternatives Considered**
+
+Mutating the approved archive to remove historical pending labels would create a different unreviewed identity. Treating its old preparation labels as current non-adoption would ignore the later direct Founder decision. Neither is used; preserve bytes and record the new authority externally.
+
+**Consequences And Handoffs**
+
+The Documentation Manager coordinates the authorized handoff after publication is verified. The existing Coding Manager is authorized to verify and perform the documentary intake, comparing Canonical versions, the exact ZIP/hash, existing source-lock and acceptance bindings. This Publisher neither changes nor claims to have changed the implementation source-lock. No Code-repository commit/push or product implementation is authorized by this documentation-publication task, and no Figma, roadmap, provider or native capability is changed. Do not report intake or implementation complete before its own evidence exists.
+
+**Supersedes / Superseded By**
+
+The package's preparation-time pending-adoption qualification is superseded only as a current delivery-state claim by the later Founder adoption. Original R11/package/lock history and all prior decision bases remain preserved; this Publisher does not switch the lock or retire historical evidence.
+
+**Remaining Open Items**
+
+Verified documentary intake and the controlled implementation-source binding remain work for the existing Coding Manager. All explicitly pending product/channel/template/technical choices and unperformed native/provider/old-client/operating tests remain as recorded in the adopted package. Publication/adoption does not promote any formal document to Approved, start implementation or establish production readiness.
