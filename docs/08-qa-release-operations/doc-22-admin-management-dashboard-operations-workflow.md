@@ -1,7 +1,7 @@
 ---
 document_id: DOC-22
 title: Admin Management Dashboard & Operations Workflow
-version: 5.0.0
+version: 5.1.0
 status: Founder Working Baseline
 owner: Operations / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Operations Lead
   - Compliance Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-22` |
 | **Title** | Admin Management Dashboard & Operations Workflow |
-| **Version** | `5.0.0` |
+| **Version** | `5.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Product |
 | **Reviewers** | Product Lead<br>Operations Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Security Lead<br>Engineering Lead<br>Data Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Operations Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-10` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -82,8 +82,8 @@ Use six basic staff groups with named staff identities. A staff member may hold 
 | Finance | Read permitted Gateway settlements, actual bank receipt, payment, fees, refunds, discrepancies, Payout batches and bank results. Confirm evidenced receipts and authorized corrections. Perform ordinary bank and cheque work under F-C02. Manual company-receipt status changes and specified funds exceptions follow their distinct DOC-10 controls. |
 | Marketing/Business Junior | Inspect permitted campaign work, create/edit drafts, preview and test. Upload and download authorized push target lists. |
 | Marketing/Business Senior | Junior capabilities plus owner-permitted formal Offer publication, live push and bulk coupon issuance. |
-| Management | Read authorized cross-department summaries, records and audit details under approved purpose/field rules. One currently authorized named Management staff member may grant or revoke allowed staff access and record the decision. |
-| IT | Inspect masked errors, protected technical diagnostics and approved connection/update/import results for authorized environments. Maintain approved connections and recover approved sources and periods. Management executes staff grants and revocations. |
+| Management | Read authorized cross-department summaries, records and audit details under approved purpose/field rules. One currently authorized named Management staff member may grant or revoke allowed staff access and record the decision. The separately granted eligible system-content operations are bounded by Section 18.9, not a general recipient-history right. |
+| IT | Inspect masked errors, protected technical diagnostics and approved connection/update/import results for authorized environments. Maintain approved connections and recover approved sources and periods. Management executes staff grants and revocations. The separately granted eligible system-content operations follow Section 18.9 and grant no general production recipient-data access. |
 
 These are six basic role families; Marketing's two levels are one family, not another policy hierarchy. Role grants do not create broader Product/Risk/Compliance policy authority. Multiple roles belong to the same named person and never substitute for a second human in an explicit dual control.
 
@@ -303,6 +303,23 @@ All reads and publication/import/handover/reveal/export/correction requests enfo
 
 ### 18.9 Notification Configuration and Operations
 
+#### System Content and Actual-Sent History
+
+Only a currently and explicitly authorized **Management** staff member or **IT** staff member may edit the owner-approved system-push content permitted by DOC-08 Section 9.2. Management is the existing staff family corresponding to the Founder's 管理員, not every Admin account and not a new super-role. Membership alone does not grant every template or action. This accepted split replaces the earlier suggestion that Operations could publish system copy; it does not rewrite the separate G-C12 Marketing capabilities below or decide the still-open general App-Copy roles in Section 18.10.
+
+| Operation | Permitted scope and required control | Not conferred |
+| --- | --- | --- |
+| Draft eligible system content | Explicitly granted Management/IT action for the approved template, expression fields, language and purpose; validate current actor/object/field/action authority and preserve the draft's version/basis. | New policy, trigger, recipient, required-channel, consent, CTA intent, sensitive disclosure or arbitrary-template editing. |
+| Preview | Independently recheck the preview action and use permitted synthetic variables/approved expression; deny after revocation or loss of applicable scope even if the draft remains open. | Real delivery, publication, raw customer-data preview or authority inherited solely from opening the editor. |
+| Publish | Independently recheck the current publication action and approved content/compatibility; create the permitted immutable published version and retain actor, time, prior/new version and actual result. Reconcile an unknown result through the original operation before a new effect. | A second-human gate, new factor, universal approval screen, policy change or permission to overwrite issued history. |
+| Read actual issued/sent history | Customer Service or Operations may inspect relevant history through an already authorized specified user/case and its permitted necessary fields, including then-used content/version and known delivery results. Other staff use only their separately approved history purpose and fields. | Global recipient lists, system template-management lists, bulk export, template edit or publication. Case read is not arbitrary send/retry authority. |
+
+Content-edit permission does not grant all-recipient or unrestricted audit/history access. Conversely, Customer Service/Operations case-history access grants no system-content editing or global list access, whether requested from a visible menu, direct URL or API. Combined roles retain each request's distinct purpose and projection; they do not combine fields into a broader payload/export. Existing authorized identity/privacy/financial cases and Marketing's exact target-list capability retain their own owners and are not removed by this notification-specific restriction.
+
+Draft, preview, publish and history lookup each enforce the current named actor, effective capability, purpose, object and permitted fields on the backend. Preserve then-effective expression and actual sent language/template version after later editing/rollback; current action availability and Read remain separate. Apply Section 19's safe actor/time/authority/version/result audit and DOC-15/DOC-19 restrictions without choosing permission enum IDs, tables, a provider or an additional authentication factor. This is a bounded authorized capability; the per-template/field production allowlist and exact content/locale approvals remain source-owner inputs, not permission to enable all system templates.
+
+#### G-C12 Staff Messaging — Existing Independent Capability
+
 Execute DOC-08's G-C12 contract in the existing notification workspace: choose approved template/channel and condition or uploaded source; maintain six menus/22 conditions and their fixed first-version mode/data limits. Current option/read/query completeness and W11/17/20/21/22 gates are not assumed enabled.
 
 For conditional immediate send, Apply completes the formal audience; count/detail/download/send use THAT exact result. Changed definition/purpose/target/authority invalidates the current send binding and requires new Apply; late old results cannot overwrite a new draft or reopen a closed work. No second human audience-confirmation/reapproval step is added. For criteria schedules, Apply is preview only: evaluate once at due time over the full lawful scope, finish/persist formal result before dispatch, then resume the same audience. Upload uses only the valid deduplicated supplied accounts, no filter expansion/new accounts. Dispatch safety checks current authority/consent/preference/channel/dedupe, NOT the original audience predicates.
@@ -385,9 +402,12 @@ The adopted six staff families/Marketing levels, named multi-role identity, scop
 
 The bounded privacy-request execution meaning above is accepted; remaining exact roles, procedures, UI, technical representation and operating evidence are not new unresolved product votes or permission grants.
 
+Section 18.9 settles the bounded Management/IT eligible system-content versus Customer Service/Operations specified-user/case-history split. Exact permission identifiers, per-template/field eligibility, approved expression/locales, provider/installed-App evidence and technical representation remain with their existing owners. It does not settle general App-Copy actors under Section 18.10, add global recipient access or adopt pending notification channel/timing proposals.
+
 ## 28. Revision History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.1.0 | 2026-12-10 | Added the accepted Management/IT eligible system-content and independently checked draft/preview/publication scope, separated Customer Service/Operations purpose-bound actual-sent-history access from global lists/editing, and preserved G-C12 Marketing authority and open generic App-Copy roles. |
 | 5.0.0 | 2026-12-09 | Specified direct authorized Bill Category publication and scoped staff review of the submitted Rent receiving arrangement without re-entry. |
 | 4.0.0 | 2026-12-06 | Recorded Founder-adopted staff/field/action split, original-evidence Finance and cheque workflows, controlled promotion and frozen-audience notification operations plus qualified Analytics; preserved other owner gates, history and unselected implementation details. |
 | 3.1.0 | 2026-12-03 | Added owner-permitted G-C10/GR-29 editor/settings/publication, code import/generation/handover and history/capacity operations, aligned Referral issue-time quota and protected activation/discount/refund reporting without new roles, policy or financial authority. |

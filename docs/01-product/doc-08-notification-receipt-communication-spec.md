@@ -1,7 +1,7 @@
 ---
 document_id: DOC-08
 title: Notification, Receipt & Communication Rules
-version: 5.0.0
+version: 5.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-10
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-08` |
 | **Title** | Notification, Receipt & Communication Rules |
-| **Version** | `5.0.0` |
+| **Version** | `5.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-10` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -165,8 +165,11 @@ DOC-08 should reference these documents instead of duplicating their detailed ru
 | Term | Meaning |
 | --- | --- |
 | System event | Internal event or state change that must be recorded. |
-| Notification event | Configurable message trigger linked to a system event. |
-| Notification ID | Stable identifier for a notification event. |
+| Notification event type | Approved notification family associated with eligible source occurrences; one type may cover several separately understood business situations. |
+| Notification ID | Stable identifier for a notification event type, not one occurrence, operation, recipient message, template or UI component. |
+| Trigger occurrence | The particular owner-qualified business occurrence that may require communication; its trigger conditions and recipient eligibility remain source-owned. |
+| Original operation and result | The source operation and its particular authoritative result. Submission, later approval, completion and an unconfirmed result are not interchangeable; a later different result must not be suppressed merely because they share an operation. |
+| Operation feedback | In-context App presentation of an authoritative result, including the permitted shared feedback described in Section 7.3. Rendering that feedback alone creates no formal recipient-message identity. |
 | Notification message | One recipient-specific communication record created from a notification event. |
 | Notification category | Approved Inbox presentation grouping: `System`, `Service`, `Transaction`, or `Promotion`. It is not a domain status. |
 | Inbox presentation state | Recipient-specific `Unread`, `Read`, or `Archived` state. It does not change the owning domain object. |
@@ -201,14 +204,15 @@ Where notifications, receipts, statements, proof messages, or in-app communicati
 
 ## 7. Notification Architecture
 
-CardMore should use a four-layer notification model.
+CardMore separates the following notification business responsibilities. These are conceptual relationships, not a prescribed table count, schema, event taxonomy or service topology.
 
 | Layer | Description | Example |
 | --- | --- | --- |
-| System event | Internal state change. Always logged. | `payment_completed` |
-| Notification event | Message trigger linked to the system event. | `NOTIF-PAY-003` |
-| Channel delivery | Enabled channels for the event. | App, email, WhatsApp |
-| Template version | Approved wording used for that channel. | `TPL-PAY-COMPLETE-EMAIL-v1` |
+| Source operation, result and occurrence | Authoritative business fact and the actual eligible trigger; notification does not decide the fact. | Owner-confirmed Payment completion |
+| Notification event type | Stable family used by the approved communication mapping. | `NOTIF-PAY-003` |
+| Template version | Approved channel/language expression and permitted variables used for the actual communication. | The then-approved payment-completion expression |
+| Recipient message | One eligible recipient's actual formal communication, with its own identity and source/result relationship. Inbox exists only where the approved channel policy requires it. | One Payer's formal completion communication |
+| Channel delivery attempts | Separately recorded attempts/results for the permitted channels of that original communication. | Original email attempt and a permitted retry |
 
 This avoids forcing every status change to send a message.
 
@@ -273,6 +277,16 @@ Every Inbox record must keep these concepts separate:
 
 Opening a notification must revalidate the target, permission, domain status, and action availability. The message may retain status/action-at-send snapshots for audit, while the current UI uses the latest authorized state. Mark a message read only after its necessary permitted detail content loads successfully, not on card tap, failed retrieval or unavailable content. Reading changes only the recipient's Inbox presentation; it does not resolve an action or domain state. Cards and approved external entries open Detail before material actions, which revalidate the current owning state.
 
+### 7.3 Operation Feedback and Formal Communication
+
+Present the same particular authoritative result of the original operation once in the App operation-feedback layer. If its original page or success popup has already presented that result, use that feedback and do not add a second shared hint. Only when the user has changed page, the App is in the foreground, the original account and the same still-valid login remain current, and that result has not been presented may the shared host in the existing logged-in area present it as a brief top hint. Field-specific validation and input errors remain with the corresponding field and owning flow. DOC-16 owns the existing App/session/Flow responsibility boundary; this policy creates no route or new business result.
+
+Feedback is correlated to the original operation **and that result**, not the operation alone. Repeated or reordered delivery of the same result must not repeat its feedback; a genuinely different later owner-confirmed result, such as approval after submission, remains separately eligible under its own policy. Revalidate the current account, login and permitted context before presentation. Background, locked/public, logged-out, foreign-account, expired/revoked or replacement-login context must not receive a late hint from the earlier context. No new background replay, time-to-live, cross-device display ledger or security timer is selected here.
+
+A UI-only hint does not create an S26/formal notification message ID merely because it was displayed. It does not mark an Inbox message Read, complete a task, change source state or prove delivery. This presentation rule does **not** suppress an independently required formal App/Inbox, email, SMS or other communication. Existing REM-001 and REM-003 App defaults, for example, remain until their owner accepts a channel change; displaying reminder-save feedback is not authority to remove that formal obligation.
+
+Use Inbox when the approved communication must remain available for later lookup. Important delayed results or actual pending work may use only the Push already approved for that type and recipient; this is not a new Push grant. Formal email/SMS and other existing requirements remain. Delayed review, electronic Payout and cheque communications consume the actual owning business result and original recipient eligibility, not submission, mailing, staff action or a transport acknowledgement. The explicit Tier 3 Bill-approval no-notification rule in Section 7.1 remains unchanged.
+
 ---
 
 ## 8. Notification ID Standard
@@ -311,10 +325,11 @@ IDs should remain stable once used in production.
 | Identifier / Reference | Requirement |
 | --- | --- |
 | `notification_event_id` | Stable event type, such as `NOTIF-PAY-003`. |
-| `notification_message_id` | Unique recipient-specific Inbox/message record. |
+| `notification_message_id` | Unique recipient-specific formal communication record; an Inbox record exists only where required by its approved channel policy. A formal email-only communication still has its own message and attempt identity. |
 | `notification_batch_id` | Optional batch, campaign, manual-send, scheduled-job, or support-send grouping. |
 | Source event | Source type plus source event ID. |
 | Source object | Source object type and ID, such as source, payment, Payout, reward or support case. |
+| Original operation and result | Trace the actual source operation and particular authoritative result without treating the notification type, UI rendering or a retry as a new occurrence. |
 | Recipient | Owner-governed eligible recipient reference; it does not create a role projection. |
 | Template | Template ID and version. |
 | Destination | Registered route and permitted target object. |
@@ -339,11 +354,15 @@ System-triggered, scheduled, campaign, manual, and support messages should use t
 | WhatsApp | Short service alert, receipt prompt, or fallback where consented. | Avoid sensitive details; link back to app where practical. |
 | Dashboard task | Admin or user task requiring action. | Show role-permitted operational details. |
 
+Original-page, success-popup and Section 7.3 shared feedback are App presentation, not another formal delivery channel. Do not infer Inbox eligibility from an App component or infer that every formal message must be Inbox-backed.
+
 ### 9.2 Notification Parameter and Operational-Configuration Boundary
 
 DOC-08 owns the notification policy semantics and requirements for event and channel eligibility, mandatory/important/optional/disabled classification, recipient role, template and version, fallback, retry, preference overrides, quiet-hour treatment where applicable, and approval requirements for legally sensitive communication. These requirements remain normative even when an owner permits selected parameters to be operationally configured.
 
 Where DOC-08 or another applicable formal owner expressly permits a parameter to be configured, DOC-22 may execute the owner-permitted Admin workflow using the approved policy and facts. DOC-08 does not prescribe an Admin dashboard, Admin UI, queue, permission model, configuration screen, approval workflow, or other DOC-22 mechanism. DOC-22 may not invent, broaden, or change notification policy independently of DOC-08 or the applicable formal owner.
+
+For system-push content, only an expressly owner-approved template and its permitted expression fields may be editable: approved title/body expression, meaning-preserving language variants and approved variable use within that template's existing purpose. Editing must not change Semantic or Disclosure, recipients, eligibility/trigger, required channels, classification/consent, CTA intent/destination/action, security/financial rules or required delivery behavior. Sensitive content retains its applicable Product/Legal/Compliance/domain approval. This is not approval to edit every security, payment or privacy template; the per-template/field production allowlist and exact approved locales/fallback remain owner inputs. DOC-22 Section 18.9 is the source for current actors, separate draft/preview/publication actions and scoped sent-history access. General App-Copy publication and the base-Copy/channel-template relationship retain DOC-07's open boundary.
 
 ---
 
@@ -750,6 +769,8 @@ Notification delivery should support:
 
 For ordinary source-triggered/system notifications, apply their owner-defined repeat/suppression rule when the underlying action is already complete. This does NOT authorize G-C12 dispatch to re-evaluate the original audience predicates after a formal audience is frozen. Section 11.11's original Apply/ready membership remains; only independently applicable current authority, recipient eligibility, consent/preference/channel and duplicate-safety controls may use an owner-permitted fallback or skip. Do not rename 'still unclaimed/not logged in/used A card' as a delivery-safety check.
 
+Recover an uncertain business outcome through its original operation before presenting success or submitting another business command. Notification retry is separate: continue only the original established recipient message and its permitted channel work, preserving the source/result, template/version, recipient and each actual attempt. Lost response, UI departure, channel failure or not-found alone does not authorize a new business effect, replacement message or blind resend. In-flight/unknown external work retains original references and evidence until the owner establishes a safe continuation; a delivered hint or provider acknowledgement is not proof of sent, delivered, Read or the underlying business result. Stop/suppression preserves known and uncertain history and must not pretend to recall work already in flight.
+
 ---
 
 ## 17. Operational Configuration Handoff
@@ -757,6 +778,8 @@ For ordinary source-triggered/system notifications, apply their owner-defined re
 DOC-08 remains the owner of notification identity, event and channel requirements, recipient and template semantics, classification, preference, fallback, retry, delivery, delivery evidence, and communication approval requirements. The policy may identify parameters that are expressly permitted to be operationally configured, but it does not define the Admin dashboard, Admin UI, queue, permissions, configuration workflow, approval workflow, preview mechanism, provider mechanism, or other DOC-22 implementation behavior.
 
 DOC-22 may execute only a workflow expressly authorized by DOC-08 or another applicable formal owner, using approved policy and source facts. DOC-22 must not invent or change notification policy, recipient eligibility, channel semantics, template meaning, fallback/retry requirements, preference rules, delivery requirements, approval requirements, or audit meaning. Source-preserving Important Notice and independently approved Offer communication remain owner-governed notification relationships; DOC-08 does not own their source truth or route presentation.
+
+System-content editing and actual-sent-history reading are separate capabilities under DOC-22 Section 18.9. Content access grants no all-recipient history, and scoped case-history access grants no template-management or publication authority. Every direct URL/API request must receive the same current purpose/object/field/action checks as the corresponding visible operation. G-C12 Marketing list/test/formal-send authority remains separate and unchanged.
 
 ---
 
@@ -772,6 +795,7 @@ CardMore should log:
 - recipient user or role;
 - channel;
 - template ID and version;
+- actual approved language and the permitted substituted source basis needed to reconstruct the issued expression;
 - approved category;
 - recipient-specific read/archive state;
 - status/action-at-send snapshot where applicable;
@@ -789,6 +813,8 @@ CardMore should log:
 Receipt, payment, account, tax, and audit records follow the accepted indefinite-retention direction subject to DOC-15 and Legal/Privacy confirmation of lawful scope, required exceptions, restricted data classes and prohibited sensitive-data boundaries. DOC-08 consumes DOC-15 access, masking and lawful handling requirements; notification delivery or account closure does not erase the underlying record within that lawful scope.
 
 DOC-18 owns the current business-recording, explainability and lineage obligations; detailed schema remains separately authorized future work without transferring DOC-18's assigned future representation responsibilities. DOC-08 retains notification policy and delivery ownership.
+
+Later template, language or publication changes must not rewrite what was actually issued. Authorized historical lookup must distinguish the then-used expression/version/language and delivery facts from the current available action and today's template. This does not select how old messages switch display locale, a missing-translation fallback, or a physical snapshot/table design. Preserve supported old-App types, targets, variables and safe unavailable handling before enabling new content; malformed/unsupported data must not become an empty successful Inbox, fabricated account notice or unauthorized action.
 
 ---
 
@@ -810,6 +836,8 @@ DOC-18 owns the current business-recording, explainability and lineage obligatio
 | OQ-08-012 | Retired: dedicated deferred Instruction changed-quote/promotion notification wording/channel question. Current Checkout changed-term disclosure remains with DOC-07/DOC-09/DOC-13; no replacement notification is selected. | Product / Growth / Payments | Superseded; dedicated Instruction notification retired |
 | OQ-08-013 | Which eligible Inbox-backed Important Notice notification families also use push, email, SMS, or WhatsApp? | Product / Operations / Legal | Open for channels; Home requires an existing eligible Inbox record |
 | OQ-08-014 | Which Hot Offer communications, independently of Home placement, require notification consent, marketing consent, or Inbox delivery? | Product / Growth / Privacy | Open for communication; Home placement creates no notification or Inbox record |
+
+The current task does not adopt a Hong Kong 09:00 default; make REM-001/003 feedback-only; add Push for Rent-ready/approval or Payout completion; combine Payment-success and receipt communications; add ACCT-003 uses or periodic eKYC triggers; approve new trigger/template identifiers, locale fallback or physical tables/provider mechanisms. These remain with their existing notification, source, content, technical and operational owners. Existing channels, classifications and source rules remain effective meanwhile; Section 11.11's G-C12 source/mode/enablement gates are unchanged.
 
 ---
 
@@ -840,12 +868,20 @@ DOC-08 is acceptable when:
 - optional preferences take immediate independent effect with prior-value restoration on failure and no later effect from an expired/superseded operation; required communications, account delivery preferences, device permission and Privacy-owned consent remain distinct;
 - delivery logging and retention expectations are defined;
 - detailed payment, payout, refund, dispute, and data-model logic is left to owning documents.
+- original-page/modal feedback and permitted foreground cross-page feedback present the same original-operation result once, without hiding a genuinely different later result or field-local errors;
+- late old-account, invalid/replaced-login, background or public/locked-context feedback cannot disclose or restore the earlier context, while authoritative history and required formal communication remain intact;
+- UI feedback creates no formal message or Read/task/business effect, and cannot remove existing Inbox/email/SMS obligations;
+- notification type, trigger occurrence, original operation/result, approved template/version/language, formal recipient message and channel attempts remain distinct, including formal communication without Inbox;
+- owner-approved system expression fields, non-editable policy/meaning, DOC-22's current per-action authority and scoped sent-history access are explicit without altering G-C12 Marketing permissions;
+- original business recovery and original-notification/channel retry preserve unknown/in-flight evidence, truthful stop and safe continuation rather than duplicate effects or blind resends;
+- actual issued expression/history and supported old-App behavior remain verifiable without selecting a new locale fallback or data representation.
 
 ---
 
 ## 21. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.1.0 | 2026-12-10 | Added same-result App-feedback versus formal-communication policy, distinct source/type/message/attempt and issued-expression history contracts, owner-approved system-content fields and bounded DOC-22 authority handoff; preserved existing catalogue channels, G-C12 and pending policy/technical choices. |
 | 5.0.0 | 2026-12-06 | Added accepted G-C12 22-condition/mode and formal audience contracts, evaluation-time semantics, same-operation recovery, stable reminder protection and qualified App/channel handoffs; retained independent system notifications and technical/provider choices. |
 | 4.2.0 | 2026-12-03 | Added selected approved Offer-template preview/version and actual issuance/application facts for G-C10, preserving existing event/channel policy, protected credentials and original-operation delivery deduplication without invented redemption or financial confirmation. |
 | 4.1.0 | 2026-11-23 | Qualified cancelled customer identity-update routing and deferred provider notice subcases while preserving existing IDs/history, current mandatory communications, pending-source separation and protected privacy Copy handoffs. |
