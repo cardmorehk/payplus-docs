@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 5.3.0
+version: 5.4.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-11
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `5.3.0` |
+| **Version** | `5.4.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-11` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -296,6 +296,28 @@ CardMore must not use language that positions the product as:
 ### 5.3 Legal Review Required
 
 Public website copy, app-store copy, onboarding terms, checkout disclosures, privacy notices, and payment authorization language must be reviewed before launch.
+
+### 5.4 Copy and Localization Quality
+
+Apply these shared quality rules to App interface copy without transferring ordinary-copy ownership under Section 2.1 or changing a source-owned rule, action or disclosure.
+
+| Concern | Requirement |
+| --- | --- |
+| Concise, complete English | Use short, clear English that preserves the original required meaning, conditions, disclosures, actions and truthful known or unknown result. Shortening must not remove necessary meaning. |
+| Existing button layout | Prefer short English that fits on one line within the existing button bounds and preserves the overall layout. If the shortest clear wording still does not fit, retain necessary meaning and record the exact screen/button for review; do not silently accept the exception or redesign the layout. |
+| Readable localization keys | Use short, plain-English descriptions of the user-visible function, screen or step, and text purpose. Avoid internal component/route names, excessive technical jargon and meaningless numbers. A reader of the copy map should identify the function and text purpose from the key alone. |
+
+These rules do not select key syntax, a library, language options, default/selection precedence or fallback policy. They do not approve a translation or change the publication authority in Section 17.
+
+### 5.5 Copy and Localization Acceptance Checks
+
+| Concern | Check and pass condition |
+| --- | --- |
+| Concise, complete English | Compare the English in scope with its original owner-approved meaning. It is concise and clear, with no lost condition, disclosure, action or required fact and no false certainty about an unknown result. |
+| Existing button layout | On a narrow supported phone, check the previously single-line buttons in scope using their existing bounds. They remain single-line and preserve the overall layout and necessary meaning. Record any unresolved fit/meaning exception by screen/button; it is not a pass. |
+| Readable localization keys | Blind-review sampled keys in the copy map without opening screens. The reviewer can identify the user-visible function, screen or step, and text purpose; internal naming or meaningless numbering does not have to be decoded first. |
+
+These are requirements for later implementation evidence, not evidence that translation, key extraction or device checks have been performed.
 
 ---
 
@@ -983,6 +1005,7 @@ DOC-07 is acceptable when:
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.4.0 | 2026-12-11 | Added concise meaning-preserving English, existing single-line button fit and readable localization-key requirements with three acceptance checks; language policy, layout, architecture and publication authority are unchanged. |
 | 5.3.0 | 2026-12-09 | Mapped the same-Rent receiving-change prompts, waiting, supplement and approved presentation without new message or action identifiers. |
 | 5.2.0 | 2026-12-07 | Specified Rent setup and edit disclosure/CTA meanings without inventing approved literals, new notifications or staff authority. |
 | 5.1.0 | 2026-12-06 | Aligned December 6 cheque, promotion, notification and staff-purpose semantic/disclosure requirements without inventing Copy IDs, statuses or locale policy. |
