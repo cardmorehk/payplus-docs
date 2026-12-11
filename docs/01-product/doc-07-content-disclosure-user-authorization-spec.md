@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 5.4.0
+version: 6.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -43,7 +43,7 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `5.4.0` |
+| **Version** | `6.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
@@ -318,6 +318,22 @@ These rules do not select key syntax, a library, language options, default/selec
 | Readable localization keys | Blind-review sampled keys in the copy map without opening screens. The reviewer can identify the user-visible function, screen or step, and text purpose; internal naming or meaningless numbering does not have to be decoded first. |
 
 These are requirements for later implementation evidence, not evidence that translation, key extraction or device checks have been performed.
+
+### 5.6 Fixed Interface Text and Configurable Business Content
+
+Use the source appropriate to the text, without transferring its existing approval authority:
+
+| Text kind | Authoritative expression source |
+| --- | --- |
+| Fixed interface text, such as the Bill Category field label | App locales supplied with the App. Do not maintain an editable business value as a per-value translation in those resources. |
+| Admin-maintained configurable content displayed to users, such as a Category display name | The owning business version, maintained in Traditional Chinese, Simplified Chinese and English through the authorized Admin capability. The App's effective language selects the corresponding variant from that same version. |
+| User-entered data or a legal/original name | Its existing data and original-name rules. A language selection does not authorize translation or alteration of the recorded value. |
+
+For the first business example, DOC-05 §3.1.1 owns the Category display names and bound Bill history; DOC-22 §17.1 owns authorized three-language preparation and one Confirm Publish for new or edited display-name content, including preservation of staff-edited Simplified Chinese. An otherwise authorized retirement-only action does not force translation or backfill of unchanged legacy names. Adding or renaming a Category must not require a new App-maintained Category translation table. The approved example is `會計費用 / 会计费用 / Accounting fees`; this does not approve translations of the other initial Categories.
+
+An old Bill uses only a confirmed translation belonging to its bound Category version and retains its original recorded name. A historical single-language version with no confirmed translation remains `Open` with Product / category owner and Content unless specifically evidenced original handling applies. Do not invent a global fallback, silently translate/backfill history or substitute a later version's name. Category acceptance is recorded under DOC-05 §19(2) and the existing S08/S11/S27 Handoff cases; the quality checks in §5.5 continue to apply.
+
+This source split does not broaden ordinary-copy ownership, formal notification/channel authority, Admin permissions or the eligible already-approved App-copy publication capability in §17.1. It selects no new language/default/fallback policy, route, library, schema or publication mechanism.
 
 ---
 
@@ -857,6 +873,8 @@ The publication requirements in Section 17.1 are accepted; exact Admin roles, pe
 
 ### 17.1 Eligible versioned App-copy publication
 
+Apply the source split in §5.6 first. Fixed interface text uses App locales, and Admin-configurable business values use their owning business versions. This section retains only its separately eligible already owner-approved App-Copy publication scope; it is not a competing editor for either source or permission to publish every fixed interface string remotely.
+
 Versioned backend-managed App-copy publication is bounded to eligible keys and languages whose Copy or meaning-preserving Locale Variant is already approved by its existing owner and permitted for this publication use. Eligibility is not a universal grant over all App text. Ordinary navigation, helper, marketing or presentation-only text retains its existing owner under Section 2.1; notification-channel expression remains subject to the separate DOC-08/TA-21 boundary. An unresolved or `TBD` expression is not made approved by publication.
 
 | Concern | Required communication contract |
@@ -1005,6 +1023,7 @@ DOC-07 is acceptable when:
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.0.0 | 2026-12-11 | Recorded the Founder-confirmed fixed-App-locales versus business-owned three-language content split, Category example and bound-history translation boundary; retained ordinary Copy, notification and eligible-publication authority. |
 | 5.4.0 | 2026-12-11 | Added concise meaning-preserving English, existing single-line button fit and readable localization-key requirements with three acceptance checks; language policy, layout, architecture and publication authority are unchanged. |
 | 5.3.0 | 2026-12-09 | Mapped the same-Rent receiving-change prompts, waiting, supplement and approved presentation without new message or action identifiers. |
 | 5.2.0 | 2026-12-07 | Specified Rent setup and edit disclosure/CTA meanings without inventing approved literals, new notifications or staff authority. |

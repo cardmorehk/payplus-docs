@@ -1,7 +1,7 @@
 ---
 document_id: DOC-05
 title: Master PRD & Feature Requirement Index
-version: 8.0.0
+version: 9.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-11
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -51,12 +51,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-05` |
 | **Title** | Master PRD & Feature Requirement Index |
-| **Version** | `8.0.0` |
+| **Version** | `9.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-11` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -120,7 +120,7 @@ The MVP includes:
 
 #### 3.1.1 Accepted Launch Bill Category Inventory
 
-The twelve names below form the initial MVP controlled Bill Category catalogue, not a limit on its size. An authorized Admin may add, edit or retire an offering under DOC-22 §17.1. A new Bill takes its choices from the effective published catalogue: an added offering is selectable, a rename changes the current choice, and a retired offering is not selectable for new Bills. Publication does not approve payment eligibility, institutions in the Directory, per-Category Evidence or Declaration details, or final Copy.
+The twelve names below form the initial MVP controlled Bill Category catalogue, not a limit on its size. An authorized Admin may add, edit or retire an offering under DOC-22 §17.1. A new Bill takes its choices from the effective published catalogue: an added offering is selectable, a rename changes the current choice, and a retired offering is not selectable for new Bills. This authorized publication includes the Category display-name variants specified below; it does not approve payment eligibility, institutions in the Directory, per-Category Evidence or Declaration details, other user labels or formal Copy outside that scope.
 
 | Order | Initial controlled Bill Category name |
 |---|---|
@@ -139,7 +139,14 @@ The twelve names below form the initial MVP controlled Bill Category catalogue, 
 
 Rent is not a Bill Category in this inventory. It remains the separate tenancy/relationship journey.
 
-A saved Bill keeps the same Bill identity and the category version and label recorded for it. A catalogue edit or retirement is not a Payer amendment and does not of itself trigger a fresh Declaration. A deliberate material change by the Payer remains subject to §7.6 and retains the prior facts.
+Category display names are configurable business content under DOC-07 §5.6, not fixed App interface text:
+
+- When adding or editing Category display-name content, prepare Traditional Chinese, Simplified Chinese and English in the same business version. Traditional Chinese seeds an editable Simplified Chinese value; staff supplies English. The approved example is `會計費用 / 会计费用 / Accounting fees`, not approval of translations for the other eleven names.
+- For that new or edited display-name content, three complete variants publish together through the existing one Confirm Publish. Publish the staff's final Simplified Chinese edit; automatic conversion must not silently replace it. The App shows the corresponding variant for its effective language from that same published version, without an App-maintained per-Category translation table. An otherwise authorized retirement-only action on a legacy single-language Category does not require translation or historical backfill when its display-name content is unchanged.
+- A saved Bill keeps its Category ID, bound Category version and original recorded name, as well as the same Bill identity. After rename or retirement, cross-language display may use only a confirmed variant belonging to that bound version, never the latest catalogue name. Do not rewrite the original recorded name or historical version.
+- For a historical single-language version without a confirmed translation, Product / category owner and Content retain an explicit `Open` handling decision unless specifically evidenced original handling applies. No silent translation, backfill or global fallback is authorized.
+
+A catalogue edit, language change or retirement is not a Payer amendment and does not of itself trigger a fresh Declaration. A deliberate material change by the Payer remains subject to §7.6 and retains the prior facts. C1/G1/G2, Evidence, risk and all other current Payment gates remain unchanged; a display name is not eligibility.
 
 ### 3.1.2 MVP Gating and Configuration
 
@@ -806,7 +813,7 @@ CardMore must not:
 The Wave 1 product-policy baseline is acceptable when:
 
 1. Consumer Users are Payers only, while a Payee is an individual or institution/company economic recipient that need not be a CardMore User.
-2. The MVP starts with the twelve Categories in §3.1.1 and maintains the effective offered catalogue separately from Rent. Adding an offering does not settle Category-specific eligibility, formal Directory contents, Evidence/Declaration details, labels or Copy.
+2. The MVP starts with the twelve Categories in §3.1.1 and maintains the effective offered catalogue separately from Rent. For new or edited display-name content, test complete three-language publication, refusal when a language is missing, preservation of staff-edited Simplified Chinese, and effective-language display without a per-Category App translation table. Separately verify an authorized retirement-only action on a legacy single-language Category without forcing translation or backfill of unchanged names. After rename or retirement, an old Bill retains its Category ID, bound version and original name; cross-language display uses only confirmed variants of that bound version. A missing historical translation stays owner-backed Open or follows specifically evidenced original handling, not the latest name, invented translation or global fallback. Adding an offering and publishing its authorized display names do not settle Category-specific eligibility, formal Directory contents, Evidence/Declaration details, other user labels or formal Copy outside that scope. Declaration, C1 and other Payment controls remain unchanged.
 3. Category-scoped Directory and `Provide Payee myself` are the only Bill Payee-acquisition methods and both remain governed by the already selected supported Category.
 4. Rent remains a separate tenancy/relationship journey and does not use the controlled-Bill Directory.
 5. DOC-05 owns bounded Institutional Payee Programme and Directory policy; DOC-12 owns Category, Evidence, OCR/extraction, Evidence verification and Evidence-to-Payee matching; DOC-09 owns Payment Obligation, Checkout, payer authorization and Payment invariants; DOC-10 owns destination readiness, Payout and reconciliation; DOC-14 owns applicable sanctions, fraud and anti-cashout controls; DOC-15 owns privacy and retention governance; and DOC-22 owns only the permitted Admin execution under those owners.
@@ -968,6 +975,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 
 | Version | Date | Summary |
 |---|---|---|
+| 9.0.0 | 2026-12-11 | Added the Founder-confirmed business-versioned three-language Category names, one complete publication and bound historical display requirements; preserved other labels/Copy, qualification and Payment controls and explicit legacy-translation deferral. |
 | 8.0.0 | 2026-12-09 | Established the initial versus effective Bill catalogue and same-tenancy human review of saved receiving details, preserving C1 and historical sources. |
 | 7.0.0 | 2026-12-07 | Replaced blanket Rent expiry/material-change reuse with scoped tenancy setup, edit, renewal and current-payment requirements; ordinary Bill policy unchanged. |
 | 6.0.0 | 2026-12-06 | Adopted the December 6 scoped Finance, staff, promotion, notification and staff-Analytics requirements; retained existing MVP order, domain ownership and unverified implementation boundaries. |
