@@ -1,7 +1,7 @@
 ---
 document_id: DOC-22
 title: Admin Management Dashboard & Operations Workflow
-version: 5.1.0
+version: 6.0.0
 status: Founder Working Baseline
 owner: Operations / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Operations Lead
   - Compliance Lead
-last_updated: 2026-12-10
+last_updated: 2026-12-11
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-22` |
 | **Title** | Admin Management Dashboard & Operations Workflow |
-| **Version** | `5.1.0` |
+| **Version** | `6.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Product |
 | **Reviewers** | Product Lead<br>Operations Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Security Lead<br>Engineering Lead<br>Data Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Operations Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-10` |
+| **Last Updated** | `2026-12-11` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -226,7 +226,15 @@ Apply DOC-16 Section 4.5 to a setting only within the capability and effective s
 
 This is execution of an existing owner-permitted capability, not a new role, permission, generic configuration catalogue, override, queue or approval gate. DOC-18 retains historical-basis/explainability meaning; DOC-15 and DOC-19 retain approved-purpose access and security enforcement. Exact settings, code paths, APIs, schema, technical locks, timers and operating procedures remain with their existing owners and implementation guidance.
 
-**Bill Category catalogue.** An authorized Admin adds, edits or retires a Category with one Confirm Publish. There is no separate Save Draft step and no publication-reason field in this routine editor. Unconfirmed edits are not effective. A successful publication applies one complete version with its original receipt: readers see the prior or the new effective version, never a partial update. Replaying that same operation returns its original result, not another publication. Record the actual operator, time, prior and published versions, operation result and version history; preserve any reasons and drafts genuinely recorded by earlier workflows. Denied, invalid or stale actions do not publish. If the result is unknown, establish the original outcome before retrying. The App reads the effective offering; an old Bill retains its recorded category version and label. This exception does not remove an approval basis or reason elsewhere, including Rent review, or grant authority to alter C1 policy.
+**Bill Category catalogue.** Under DOC-05 §3.1.1 and DOC-07 §5.6, an authorized Admin adds, edits or retires a Category through the existing capability:
+
+1. For an addition or edit of Category display-name content, prepare Traditional Chinese, Simplified Chinese and English in the same business version. Generate editable Simplified Chinese from Traditional Chinese; staff sets English. Use `會計費用 / 会计费用 / Accounting fees` as the approved example, not translations of every initial Category.
+2. Publish that new or edited display-name content in all three complete language variants together with one Confirm Publish. A missing variant prevents that content publication. Publish the staff-edited Simplified Chinese value as edited; later automatic conversion must not silently overwrite it. An otherwise authorized retirement-only action may retain unchanged legacy single-language names without new translation or historical backfill. There is no separate Save Draft step, publication-reason field or extra approval in this routine editor. Unconfirmed edits are not effective.
+3. Apply one complete version with its original receipt: readers see the prior or new effective version, never a partial update. Replaying that same operation returns its original result, not another publication. Denied, invalid or stale actions do not publish; if the result is unknown, establish the original outcome before retrying.
+4. Record the actual operator, time, prior and published versions, operation result and version history; preserve reasons and drafts genuinely recorded by earlier workflows. Enforce current existing authorization throughout; three-language content grants no new role or permission.
+5. The App reads the effective offering in its effective language from that same business version; no per-Category App translation table needs editing for an addition or rename. An old Bill retains its Category ID, bound version and original recorded name. Confirmed translations may come only from that bound version, not a later rename or retirement. Missing historical translations retain the owner-backed Open or specifically evidenced original handling in DOC-05; do not silently rewrite history.
+
+For new or edited display-name content, verify missing-language refusal, manual Simplified preservation, one complete publication and App readback. Separately verify authorized retirement-only of a legacy single-language Category without translation/backfill, and cross-language old-Bill display after rename/retirement, alongside the existing replay, denied/stale/failure/unknown checks. This exception does not remove an approval basis or reason elsewhere, including Rent review, or grant authority to alter C1 policy. Notification and eligible App-Copy publication permissions remain separate.
 
 ## 18. Campaign, Promotion, Coupon, Voucher, Reward, and Referral Operations
 
@@ -407,6 +415,7 @@ Section 18.9 settles the bounded Management/IT eligible system-content versus Cu
 ## 28. Revision History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.0.0 | 2026-12-11 | Extended the existing authorized Category editor to one complete three-language business publication, preserved manual Simplified edits and original-result protection, and required version-bound App/history readback without new permissions or approval steps. |
 | 5.1.0 | 2026-12-10 | Added the accepted Management/IT eligible system-content and independently checked draft/preview/publication scope, separated Customer Service/Operations purpose-bound actual-sent-history access from global lists/editing, and preserved G-C12 Marketing authority and open generic App-Copy roles. |
 | 5.0.0 | 2026-12-09 | Specified direct authorized Bill Category publication and scoped staff review of the submitted Rent receiving arrangement without re-entry. |
 | 4.0.0 | 2026-12-06 | Recorded Founder-adopted staff/field/action split, original-evidence Finance and cheque workflows, controlled promotion and frozen-audience notification operations plus qualified Analytics; preserved other owner gates, history and unselected implementation details. |

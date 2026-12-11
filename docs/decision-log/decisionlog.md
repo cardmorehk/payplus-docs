@@ -109,6 +109,7 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-086` | `2026-12-10` | R12 Adoption And Verification-Only Coding Intake | Accepted | `DOC-08` / `DOC-16` / `DOC-22` source handoff | `d21fa9299bd3ba71b05a46f4ae7daacc97e485bb` |
 | `DEC-2026-087` | `2026-12-11` | Concise English And Readable Localization Keys | Accepted | `DOC-07` | `08d51c201c3a11940f093a60cade9a672c051a49` |
 | `DEC-2026-088` | `2026-12-11` | Confirmed i18n Documentary Alignment And R13 Derivative | Accepted | `DOC-07` source handoff / Founder documentary authority | `08d51c201c3a11940f093a60cade9a672c051a49` |
+| `DEC-2026-089` | `2026-12-11` | Fixed UI Locales And Business-Versioned Category Names | Accepted | `DOC-07` / `DOC-05` / `DOC-22` | `c5837376e83a0853fd79a7013d89f663a01d45c0` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3850,3 +3851,42 @@ The earlier scoped review-entry's pending document-confirmation state is superse
 **Remaining Open Items**
 
 Targeted package/records verification, actual records commit, push/PR checks/main merge and documentary intake must be evidenced, not inferred. Existing language/Copy/publication questions and unperformed native/runtime/translation/key-sample tests retain their owners. This decision does not itself complete active-lock alignment, begin extraction or establish readiness.
+
+### `DEC-2026-089` - Fixed UI Locales And Business-Versioned Category Names
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-11` |
+| Status | Accepted within the fixed-UI/business-content and Category scope; documentary publication and verification/intake authorized, not implementation. |
+| Primary owners | [DOC-07 §5.6](../01-product/doc-07-content-disclosure-user-authorization-spec.md#56-fixed-interface-text-and-configurable-business-content); [DOC-05 §3.1.1](../01-product/doc-05-master-prd-feature-requirement-index.md#311-accepted-launch-bill-category-inventory); [DOC-22 §17.1](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md#171-execution-boundary-for-an-owner-authorized-setting). |
+| Affected documents | DOC-05 9.0.0 §§3.1.1/19(2), DOC-07 6.0.0 §§5.6/17.1, DOC-22 6.0.0 §17.1; R14 `data-security.md`, `bills-rent.md`, `admin.md` and necessary existing entry/source metadata. |
+| Substantive commit | `c5837376e83a0853fd79a7013d89f663a01d45c0` |
+| Founder approval | Accepted A instruction in Coding Manager turn `01a263b9-5603-7063-a2f8-e6de96185142`, message `01a263b9-65d6-7332-82dd-240f5702a3e5`; exact three-source publication, substantive plus necessary records-only commit, non-force push/normal main merge and successor Handoff delivery in Documentation Manager turn `01a263fa-43c6-73c2-a941-467510bfcc40`, message `01a263fa-454e-7800-93c9-8d6d0bcfd0f7`, chat `019fc168-240e-7111-a014-87dd83e4a7ce`. |
+
+**Decision**
+
+Fixed interface text uses App locales. Admin-maintained configurable user-facing content uses its owner's three-language business version. User input and legal/original names retain their data rules. For new or edited Category display-name content, Traditional Chinese seeds editable Simplified Chinese, staff supplies English and all three complete variants publish together through the existing one Confirm Publish. Publish staff-edited Simplified as edited; later conversion cannot silently overwrite it. The approved example is `會計費用 / 会计费用 / Accounting fees`, not approval of translations for all initial Categories.
+
+The App selects the corresponding variant from the same effective business version without a per-Category App translation-table update for an addition or rename. Old Bills retain Category ID, bound version and original recorded name; cross-language display uses only confirmed variants of that bound version, never the latest name. Otherwise authorized retirement-only of unchanged legacy single-language names does not require translation/backfill.
+
+One publication still has current authorization, complete atomic effect, original receipt, audit/version history, exact replay and unknown-result recovery, with no extra Save Draft, publication-reason field or approval gate. Catalogue/language changes alone do not create a Declaration, payment eligibility or source Archive. C1/G1/G2, Evidence, risk, financial authorization and other labels/formal-Copy/notification permissions retain their owners.
+
+**Rationale And Alternatives Considered**
+
+Use one source for fixed interface text and one business-owned version for configurable names, rather than a second independently maintained per-Category App mapping. This permits effective business publication without a new App update for each name while preserving historical identity. Substituting today's name, silently translating/backfilling old records, forcing translation before a legacy retirement-only action, or treating this scope as a universal CMS/global fallback decision is not accepted. No library, schema, broad language-policy or implementation alternative is selected here.
+
+**Consequences And Handoffs**
+
+The actual substantive commit changes only the three formal owners above; statuses, owners, reviewers and approvers remain unchanged. Three selected Specialist reviews, one consolidated correction batch and affected closure, independent Whole-Draft/final-byte review, fresh independent Stage 9 and scoped Stage 10–13 validation passed before this commit. S08-AC01, S11-AC01 and S27-AC06–08 extend the agreed cases; all 562 IDs/classes/homes/order and the other 557 complete payloads remain. S27-AC09–11 and SEM-AC11–13 remain exact.
+
+The assembled successor `CardMore-Rewrite-Handoff-2026-12-11-r14.zip` is **458250 bytes / 41 members**, SHA-256 **`89b5bc4b4c3f3e6137b3d8edb76de4c08991760c34288a58080165aad09a4c88`**. Its 562-definition companion index is SHA-256 `daf127aad16987c263a14bcd01adf2c99ac2382c023fcc5f1d3d79151f484e08`. It replaces only the three reviewed domain members and necessary `start-here.md` / `canonical-review-source.json` metadata; all other 36 members, four Engineering guides, 27 SVGs, supplemental cases and fixed Design/Make references retain exact R13 bytes. All 30 raw/Git source pins are verified, three advance and 27 pin objects retain original capture provenance. The ZIP binds only the known local source commit at seal; later actual verification, records/push/PR/main and intake outcomes are supplied externally, not invented or written back into sealed bytes.
+
+The original adopted R13 ZIP (`53df60e51017862c6cfc366a759cf4528e25d6e4d3f559b00346fc323373d858`) and implementation lock remain intact. After verified Canonical publication, the Documentation Manager sends R14 to the existing Coding Manager for documentary verification/intake only. The Publisher changes no implementation-repository archive, lock, index, plan or code. Necessary intake must be independently recorded; implementation-repository commit/push, extraction and product implementation are not conferred by this Canonical publication instruction.
+
+**Supersedes / Superseded By**
+
+Qualifies the Category display-name exclusions in prior DOC-05 §§3.1.1/19(2) and extends DEC-2026-083's catalogue contract only within this scope. DOC-07 §17.1's eligible already-approved App-Copy capability remains separately bounded, not a competing editor for fixed UI or business values. DEC-2026-087 copy-quality requirements and DEC-2026-088 / immutable R13 ancestry remain intact. Earlier review-only/publication-pending authority is superseded only by the direct Founder publication instruction; capture-time package status is historical, not a claim that later publication/intake already occurred.
+
+**Remaining Open Items**
+
+Historical single-language versions without confirmed translations remain Open with Product / category owner and Content unless specifically evidenced original handling applies. No new global default/precedence/fallback, persistence or additional-language activation is selected. Other initial translations, real translation/narrow-phone/blind-key/runtime/enforcement/operating evidence and unrelated existing professional/technical inputs remain owned and unperformed or unconfirmed. Targeted independent package/records verification, records commit, remote publication and documentary intake are subsequent outcomes to evidence. No document is promoted to Approved; no Figma or implementation work begins.
