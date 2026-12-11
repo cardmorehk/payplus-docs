@@ -2690,3 +2690,41 @@ Fresh independent Primary Review and named-finding Verification Review closed I1
 **Remaining Open Items**
 
 Actual translation acceptance, narrow-phone button execution, real-key blind review and App/native/runtime evidence remain unperformed. Language options, precedence/default/fallback, persistence, additional-language activation and unapproved final Copy/publication details retain their owners. No source is promoted to Approved. R12 ZIP/history and active lock remain intact until the existing Coding Manager records documentary alignment after verified publication. This task does not start key extraction or implementation; actual publication and intake results are recorded separately.
+
+### `2026-12-11` - Fixed UI locales and business-versioned Category names
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `c5837376e83a0853fd79a7013d89f663a01d45c0` |
+| Primary owners | [DOC-07 §§5.6/17.1](../01-product/doc-07-content-disclosure-user-authorization-spec.md#56-fixed-interface-text-and-configurable-business-content), [DOC-05 §§3.1.1/19(2)](../01-product/doc-05-master-prd-feature-requirement-index.md#311-accepted-launch-bill-category-inventory), [DOC-22 §17.1](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md#171-execution-boundary-for-an-owner-authorized-setting). |
+| Decision record | [DEC-2026-089](../decision-log/decisionlog.md#dec-2026-089---fixed-ui-locales-and-business-versioned-category-names) |
+| Founder approval | Direct publication message `01a263fa-454e-7800-93c9-8d6d0bcfd0f7`, turn `01a263fa-43c6-73c2-a941-467510bfcc40`, Documentation Manager chat `019fc168-240e-7111-a014-87dd83e4a7ce`: publish the exact three sources with substantive plus necessary records-only commit, non-force push/normal main merge and a successor Handoff for existing Coding Manager documentary verification/intake; retain Open items, no scope expansion, Figma change or implementation. |
+
+**Files Changed**
+
+| Formal YAML title | Version delivered | Status retained |
+| --- | --- | --- |
+| [DOC-05 — Master PRD & Feature Requirement Index](../01-product/doc-05-master-prd-feature-requirement-index.md) | 8.0.0 → 9.0.0 | Founder Working Baseline |
+| [DOC-07 — Content, Disclosure & User Authorization Specification](../01-product/doc-07-content-disclosure-user-authorization-spec.md) | 5.4.0 → 6.0.0 | Founder Working Baseline |
+| [DOC-22 — Admin Management Dashboard & Operations Workflow](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) | 5.1.0 → 6.0.0 | Founder Working Baseline |
+
+Only these three source files are in the substantive commit; this records-only follow-up is limited to the existing changelog and decision log.
+
+**Material Changes**
+
+- Fixed interface text uses App locales; Admin-configurable user-facing content uses its owning three-language business version. User input/legal names, other labels/formal Copy, notification restrictions and existing eligible App-Copy publication remain separately owned.
+- New/edited Category display names prepare Traditional Chinese, editable generated Simplified Chinese and staff-set English, then publish all three complete variants once. Staff edits to Simplified cannot be silently reconverted. Effective App language reads the same business version without a per-Category App mapping update. Existing one-confirm/no-draft/no-reason, authorization, atomicity, audit, replay and original-operation recovery remain.
+- Old Bills retain Category ID, bound version and original recorded name; confirmed cross-language names belong to that bound version, not today's rename. Preserve authorized retirement-only of unchanged legacy single-language names without forced translation/backfill. Declaration, C1/G1/G2, Evidence, risk and payment controls remain unchanged.
+- Normal successor `CardMore-Rewrite-Handoff-2026-12-11-r14.zip`, **458250 bytes / 41 members**, SHA-256 **`89b5bc4b4c3f3e6137b3d8edb76de4c08991760c34288a58080165aad09a4c88`**, binds the actual source commit. Five existing AC rows extend coverage (S08-AC01, S11-AC01, S27-AC06–08); all 562 IDs/classes/homes/order, the other 557 payloads and all supplemental cases remain. Companion index SHA `daf127aad16987c263a14bcd01adf2c99ac2382c023fcc5f1d3d79151f484e08` recomputes actual line bindings. Only three domain members and two necessary metadata members change; other 36 members, four Engineering guides, 27 SVGs and fixed Figma/Make remain exact R13 bytes. Three of 30 source pins advance; the other 27 objects retain their capture provenance.
+
+**Checks Performed**
+
+Three complete selected Specialist reviews, one frozen correction batch and all affected closures, independent Whole-Draft/final-byte review, fresh independent Stage 9 Primary Review and bounded Stage 10–13 integrated validation passed. Exact three-path staged diff equalled the reviewed frozen patch; committed LF-filtered Git blobs equal the approved raw CRLF postimages. Raw source hashes remain DOC-05 `41c176cbe1da331b5ef9708da70cd16008eac882813fd8d65f2e8825e497179a`, DOC-07 `d54ffd2644a227b0ef0f85a1c0a2f2ba9d222e1b7e9a239cff16b1ff35c8fa9d`, DOC-22 `97402f86ab7e9018471891b04fee4ed99643278aaf73d83ae537152635fd2278`. Metadata/control mirrors, history, UTF-8/line endings, tables, new links, diff/reverse-patch checks and preservation of 125 unrelated tracked files plus the existing untracked ZIP were verified before the source commit.
+
+Writer package checks read back every ZIP member/CRC, all 562 AC line/home/order/class bindings, exact five revised payloads, 557 preserved payloads, unchanged visual references and all 30 raw/Git source pins. Targeted independent package/records verification, records commit, remote push/PR checks/main merge and intake are later evidence; none is invented here.
+
+**Remaining Open Items**
+
+Historical single-language versions without confirmed translations remain Open with Product / category owner and Content unless specifically evidenced original handling applies. No silent translation/backfill, latest-name replacement or new global fallback/default/precedence/persistence/additional-language activation is selected. Other initial Category translations and runtime/device/translation-quality/enforcement/operating evidence remain unapproved or unperformed as applicable. Source statuses remain unchanged, not Approved.
+
+The adopted original R13 ZIP/history and active implementation lock remain intact until separately evidenced Coding Manager documentary intake after verified publication. This Publisher does not edit the implementation repository; no Figma, schedule, key extraction or product implementation is started. Actual publication and intake results are bound externally without rewriting the sealed R14 archive.
