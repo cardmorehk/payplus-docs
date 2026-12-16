@@ -1,7 +1,7 @@
 ---
 document_id: DOC-05
 title: Master PRD & Feature Requirement Index
-version: 9.0.0
+version: 10.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-11
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -51,12 +51,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-05` |
 | **Title** | Master PRD & Feature Requirement Index |
-| **Version** | `9.0.0` |
+| **Version** | `10.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-11` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -589,10 +589,10 @@ The Founder-authorized M0–M8 change register dated December 5, applied Decembe
 | Adopted concern | Product requirement and controlling owner |
 | --- | --- |
 | Ordinary Finance work and exceptional system correction | Ordinary eligible bank/Payout work may be performed by one authorized Finance person. Only the specified manual money/real-receipt SYSTEM-status exception requires two different named people; multiple roles/accounts do not create a second person. Every item rechecks its ORIGINAL applicable receipt/funds basis and current gates at effective file issue AND final CardMore-controlled handoff/execution: actual card-funded receipt confirmation where applicable; original evidenced company funds/readiness for the CardMore-supported component. An own-zero Leg needs no fictional incoming card receipt; required actual funds/gates must still pass. DOC-10 owns these boundaries; existing separately specified funds/identity-reset dual controls remain. |
-| Current bank and cheque MVP | One operating bank uses actual files/online banking and cheques, with multiple Gateway settlement files. Mapping, immutable preview/confirmation, originals/corrections and item outcomes retain evidence lineage. A cheque's actual payee differs from its mailing recipient; the authorized snapshot and actual clearing/debit govern completion. DOC-09/DOC-10 own the facts; DOC-17 owns external evidence. Bank feeds/automatic bank-report or payout APIs are deferred, not claims of availability. |
+| Current bank and cheque MVP | Multiple enabled CardMore Processing Banks (distinct from recipient Receiving Banks) use actual files/online banking and cheques, with multiple Gateway settlement files. Mapping, immutable preview/confirmation, originals/corrections and item outcomes retain evidence lineage. A cheque's actual payee differs from its mailing recipient; the authorized snapshot and actual clearing/debit govern completion. DOC-09/DOC-10 own the facts; DOC-17 owns external evidence. Bank feeds/automatic bank-report or payout APIs are deferred, not claims of availability. |
 | Staff and purpose-scoped visibility | Six staff families with Junior/Senior Marketing levels, named multi-role staff and bounded single-authorized-Management grant/revoke follow DOC-22. DOC-15 owns full permitted CS contacts/ID-copy viewing, masked structured ID-number eye reveal/audit and other approved-purpose access; consumer masks and protected data remain. Marketing list exports contain only user ID/email/phone. A second role is not a cross-purpose field grant. |
 | Promotion and communication | Preserve published G-C10 routes/claim-time quota/own-company actual discount/one Leg–one Payment. DOC-13 additionally owns the three non-coupon trigger dimensions and four calculation methods; DOC-08 owns all 22 G-C12 conditions, three audience modes and complete frozen-audience dispatch safety. DOC-22 executes the three existing Promotion entries/two shared draft tabs and scoped staff operations. |
-| Staff Analytics | DOC-02 Section 17.1 owns staff metric definitions, three adopted rates, grain/period/currency/coverage/denominator and source limitations. DOC-22 owns permitted views. This does not redefine Payer Statistics, approve Analytics CSV/CAC/CRM, or create missing source facts. |
+| Staff Analytics | DOC-02 Sections 17.1–17.2 own staff metric definitions, adopted rates, grain/period/currency/coverage/denominator and source limitations. DOC-22 owns permitted views. Authorized aggregate/approved deidentified Analytics CSV is permitted under DOC-15/22; named cohort export, CAC and CRM remain deferred. This does not redefine Payer Statistics or create missing source facts. |
 | Proof and pending work | DOC-20 preserves original acceptance and maps every new source condition, example and numeric oracle. Exact bank formats/T+ origin, provider reference echo, G-C12 W11/W17/W20/W21/W22/App compatibility and external Analytics data require actual evidence. CF-0035 Section 8 unresolved production choices remain pending. |
 
 The four Engineering guides own reusable architecture, repository placement, coding contracts, collaboration and short pattern examples—not a second functional rulebook. Canonical owners and the domain Handoff carry full functional requirements and acceptance.
@@ -653,7 +653,7 @@ The MVP must preserve product-level identity, lineage and provenance for the fol
 - tokenized card and payment-profile records;
 - Bill/Rent reminders where enabled;
 - campaign, offer, promotion, entitlement, reward and fulfilment records where enabled;
-- dashboard and shortcut configuration and Payer preference records where enabled;
+- current approved dashboard placement and non-retired Payer preference records; former Home shortcut configuration/order/visibility/default/restore records are retained as history only;
 - dispute, clarification, support, notification, audit and Admin-review records.
 
 Each material object remains subject to DOC-15 classification, masking, approved-purpose access and retention governance. Material user, system and Admin actions require auditable source lineage. Acquisition provenance and projection state must not become substitute payment eligibility, destination truth, risk clearance or authorization.
@@ -670,7 +670,7 @@ DOC-06 is the parent UX family map. DOC-06A owns core service journeys, DOC-06B 
 
 For split UX topics, use one primary owner. DOC-06A owns core Payer journeys, DOC-06B owns global navigation, Activity/Payment History/Receipt separation and active Request/Linking route retirement, DOC-06C owns Bills/Rent acquisition, visibility, Save and Archive presentation, and DOC-06D owns testability mapping. The current Wave 2 DOC-06 baseline addresses the accepted route retirement and Save/Archive meaning; related owner work remains with the applicable formal owners, and no downstream document may override the product policy in this document.
 
-Stable global destination IDs are mandatory for traceability even where detailed UI remains incomplete. `ENTRANCE-ROOT` is the unauthenticated app root; `AUTH-LOGIN` resolves to `AUTH-LOGIN-FAST` or `AUTH-LOGIN-FULL`; `AUTH-RECOVERY` owns password recovery; and `AUTH-REGISTRATION` owns restricted-account creation. `ACCOUNT-ACTIVATION` completes phone, identity, and payment-passcode requirements through their reusable child flows. Normal successful login proceeds to `HOME-ROOT`, subject to approved contextual deeplink return. `PAYPLUS-ACTION-SHEET` and `MORE-ROOT` identify the CardMore and More destinations. `NOTIFICATION-ROOT` groups Inbox, Detail, and Settings, with `NOTIFICATION-INBOX` as its default child. `PAYMENT-CHECKOUT` identifies the existing payment checkout flow/screen group; DOC-06B owns its route-level UI/UX, adaptive Workspace presentation, entry, return, and handoff behavior, while DOC-09 owns its Payment Domain architecture and authoritative payment meaning.
+Stable global destination IDs are mandatory for traceability even where detailed UI remains incomplete. `ENTRANCE-ROOT` is the unauthenticated app root; `AUTH-LOGIN` resolves to `AUTH-LOGIN-FAST` or `AUTH-LOGIN-FULL`; `AUTH-RECOVERY` owns password recovery; and `AUTH-REGISTRATION` owns restricted-account creation. `ACCOUNT-ACTIVATION` completes phone, identity, and payment-passcode requirements through their reusable child flows. Normal successful login proceeds to `HOME-ROOT`, subject to approved contextual deeplink return. PAYPLUS-ACTION-SHEET identifies CardMore; MORE-ROOT is a retired historical identifier only. `NOTIFICATION-ROOT` groups Inbox, Detail, and Settings, with `NOTIFICATION-INBOX` as its default child. `PAYMENT-CHECKOUT` identifies the existing payment checkout flow/screen group; DOC-06B owns its route-level UI/UX, adaptive Workspace presentation, entry, return, and handoff behavior, while DOC-09 owns its Payment Domain architecture and authoritative payment meaning.
 
 Material AUTH handling must separate the operation Outcome from its permitted Resolution Strategy, user-facing Message/CTA, Notification, and persistent status. Capability-aware resolution may continue, restart, redirect, wait, invoke controlled Support, or stop according to the current permitted authentication and recovery context. It must not reveal unproven login methods, create a security bypass, silently authorize a protected action, or imply that every account can be recovered. DOC-06B owns route-level Outcomes and Resolution Strategies; DOC-07 owns presentation; DOC-08 owns notifications; and DOC-18 to DOC-22 own their respective technical, security, testing, operational, and admin details.
 
@@ -678,7 +678,7 @@ CardMore uses one account with unique verified identifiers. Current Full Login u
 
 The current Wave 2 DOC-06 baseline retires active Request and Payee-user actions in the `PAYPLUS-ACTION-SHEET` and Bills-route surfaces. `PAYPLUS-ACTION-SHEET` retains, in the accepted order and material meaning, `Pay a Bill`, `Pay Rent`, `Add Bill / Rent`, and `Continue Payment`; Request Payment is retired and no replacement action or route is created. That composition, order, material labels and destinations are not open. Exact visual treatment, responsive and accessibility behavior, Copy detail, technical implementation and acceptance evidence remain with their applicable formal owners.
 
-`MORE-ROOT` is one route with Normal and Manage Shortcuts modes. Home has a default and maximum of 8 shortcuts: up to 7 user-configurable entries plus protected `More`, which remains visible as the final shortcut. Users may keep fewer configurable shortcuts, reorder or remove eligible entries, add approved entries, save account-level preferences, and restore the current eligible owner-approved default. More may also open approved secondary services but does not own them or replace `ME-ROOT`.
+MORE-ROOT remains a retired stable identifier: Home eight-shortcut/More management, reorder/visibility/default/restore and preference requirements no longer apply. Independent destination features and bottom CardMore actions remain; no replacement entry/layout or new Me row is inferred.
 
 For growth UX, `OFFERS-ROOT` owns promotion discovery; its child screens `OFFERS-CARD-LIST`, `OFFERS-PAYPLUS-LIST`, and `OFFERS-PARTNER-LIST` own the respective View More collections; `REWARDS-ROOT` owns issued-reward management through Active and History views; and the `REFERRAL-ROOT`, `REFERRAL-REWARDS-LIST`, `REFERRAL-ENTITLEMENT-DETAIL`, and `REFERRAL-REWARD-CLAIM` route family owns referral sharing, attributed-referee qualification progress, and role-sensitive referrer/referee reward claiming. `REWARD-DETAIL` owns full reward information and terms but is not a second checkout route; checkout reward selection remains in DOC-09 after card/profile selection. The Referral Rewards list uses `Available to Claim` and `History` route-local tabs; claimed reward use remains in canonical Rewards. One offer may belong to multiple discovery collections, while unintended repeated display of the same Offer ID is suppressed on `OFFERS-ROOT`. Direct checkout discounts are not issued rewards. Referral campaigns may appear in Offers, but referral actions remain in the Referral route; an issued referral reward uses the canonical `REWARD-DETAIL`. Detailed commercial, qualification, entitlement, lifecycle, fulfilment, and calculation logic remains owned by DOC-13.
 
@@ -703,9 +703,9 @@ Save records Payer persistence, visibility and reuse intent for one authoritativ
 - dashboard through `HOME-ROOT`;
 - logged-in `HOME-ROOT` baseline with `Home`, `Bills`, `CardMore`, `Offers`, and `Me` navigation where enabled by DOC-06B;
 - CardMore center action entry point opening `PAYPLUS-ACTION-SHEET` where enabled by DOC-06B;
-- dashboard shortcut grid aligned by DOC-06B to the Payer-only target; the Requests entry is retired, and retained shortcuts remain entry points into owning routes or management areas rather than independent feature owners;
-- `Cards` shortcut opens DOC-06B `PAYMENT-PROFILE-ROOT` for tokenized card management and saved split-card profile management; it is not checkout and does not authorize payment;
-- user shortcut display order, visibility preference, and restore-default behavior;
+- Home eight-shortcut grid/More management retired by 4B without replacement; independent bottom/service/notification/Offer behavior remains;
+- existing Payment Profile access through Me, Checkout and other already permitted contexts, without the retired Home Cards shortcut;
+- no active Home shortcut order/visibility/default/restore or More-management requirement; preserve historical preferences and independent services;
 - permanent `ME-ROOT` access with fixed account-control sections, masked Account Information, security/privacy entry, established-route handoffs, preferences, support, About/Terms, and a bottom Log Out button;
 - Greeting, Important Notice, Home Hot Offer, Upcoming Bills / Rent, Recent Activity, section-level resilience, accessibility, and presentation-governance dashboard baselines where enabled by DOC-06B; source-owned notification, obligation, outcome, Offer, privacy, and Admin meanings remain with their applicable formal owners;
 - source-bound Bill reminder preferences through the shared inline detail/result controls in DOC-06C; separate Rent reminders retain their permitted `BILLS-REMINDER-LIST` / `BILLS-REMINDER-DETAIL` consumers, defaults, custom overrides and non-destructive disable/deactivation, with notification ownership unchanged;
@@ -745,9 +745,9 @@ The MVP should support:
 - configurable promotion engine rules where enabled;
 - fee display before payer authorization;
 - promotion quote, discount, coupon, voucher, reward, and final total display before payer authorization where applicable;
-- owner-approved dashboard shortcut defaults, dashboard placements and carousel display rules where enabled, with DOC-22 limited to permitted configuration execution;
+- dashboard placements and carousel display rules where enabled, with DOC-22 limited to permitted configuration execution;
 - DOC-06C/DOC-08 and applicable owner-approved bill/rent reminder defaults, reminder eligibility and feature gating where enabled, with DOC-22 limited to permitted configuration execution;
-- user-managed shortcut ordering and restore-default behavior where enabled;
+- retained historic Home shortcut preferences only, without active management;
 - transaction-level revenue tracking;
 - payment status reporting;
 - governed product, risk, evidence, payment, promotion, support, and operations analytics where enabled;
@@ -863,7 +863,7 @@ The Wave 1 product-policy baseline is acceptable when:
 | OQ-05-012 | What maximum number of credit cards per payment/profile should be allowed at launch? | Product / Payments | Answered: 6 |
 | OQ-05-013 | Which OCR/document AI provider, confidence thresholds and Category-specific OCR capabilities should apply to the accepted launch inventory and separate Rent journey? | DOC-12 / Engineering / Risk | Open; the initial twelve-category inventory is settled |
 | OQ-05-014 | Which extracted fields are displayable, masked, or restricted by role and evidence category? | Product / Privacy / Security | Open |
-| OQ-05-015 | What final styling and optional post-replacement Undo behavior should apply to `MORE-ROOT`? The 8-slot maximum, protected More entry, user reorder/remove/add behavior, account-level preference, current-default restore, availability precedence, and secondary-service boundary are defined. | Product / Design / Operations | Partially open |
+| OQ-05-015 | Prior More styling/Undo/management scope retired by 4B. Stable ID/history retained; no replacement layout decided. | Product / Design / Operations | Retired |
 | OQ-05-016 | Retired under the Payer-only target: the former five-action visual/composition question no longer governs. Residual exact visual, responsive and accessibility treatment for the confirmed four-action baseline is tracked by DOC-06B without reopening composition, order, material meaning or destinations. | Product / Design / Payments | Retired/superseded; any replacement-composition question requires handling under the canonical CardMore Documentation Development Workflow and a DOC-06-owned ID |
 | OQ-05-017 | What remaining implementation detail and evidence are required for the decided Admin controls supporting Home Hot Offer publication and other approved Home configuration? DOC-06B owns Home presentation; source owners retain canonical business truth; DOC-22 owns Admin publication and configuration controls; technical mechanics and later detailed evidence remain with their formal owners. | Product / Growth / Operations | Partially open; presentation-governance and ownership boundaries decided |
 | OQ-05-018 | Which MVP events and data objects must be captured for product analytics, risk analytics, commercial reporting, and future approved AI/model improvement? | Product / Data / Engineering | Open |
@@ -961,7 +961,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 | One account retains unique verified identifiers and explicitly enabled methods with no email-based merging. Full Phone/Email OTP and provider login, verified-phone/provider registration, mandatory Login PIN before Terms/confirmed creation, direct Done/Home identity callers and separately gated financial actions follow DOC-06B; optional password/recovery controls are not mandatory password-first entry. | Founder-approved R1 UX / owner-integrated |
 | The current DOC-06 baseline implements the Founder-approved `PAYPLUS-ACTION-SHEET` composition: the retained four actions remain in their accepted order and material meaning, Request Payment is retired, and related owner work remains with the applicable formal owners. | Founder-approved composition |
 | DOC-06B defines the reviewed `HOME-ROOT` route-level baseline for Greeting, Important Notice, Home Hot Offer, Upcoming Bills / Rent, Recent Activity, section-level resilience, accessibility, and presentation governance. `HOME-ROOT` remains Partially defined while final visual design, exact DOC-07 Copy and identifiers, technical mechanics, and later DOC-20 evidence remain pending with their formal owners. | Working Baseline / Route Behavior Defined |
-| Dashboard shortcut grid, account-level user shortcut preferences, protected `More`, current-default restore, CardMore entry point, and admin-controlled dashboard placements must be supported where enabled. | Confirmed |
+| Home eight-shortcut/More management/preferences/default/restore are retired by 4B; preserve histories, valid bottom CardMore actions, independent services/notices/Offers/placements. | Current scoped retirement |
 | Request, mixed-role Bills, Payee-user and related route behavior is retired from the current Payer-only product baseline. Retired stable IDs and prior meanings remain append-only non-active documentation evidence only; they create no active route, runtime, reader, adapter, or fallback. Related owner work remains with the applicable formal owners. | Founder-approved target |
 | DOC-06B `PAYMENT-PROFILE-ROOT` is accepted as the current route shell for tokenized card and saved split-card profile management; checkout authorization and funding remain governed by DOC-09. | Working Baseline / Not Final |
 | Existing unaffected authentication, payment profile, retained Instructions-route Checkout continuation, promotion, reward, referral, data-governance and Home baselines remain in force subject to their formal owners; Payee-user Receiving Info and mixed-role Archive treatment are re-scoped by the current DOC-06 baseline, with related owner work retained by the applicable formal owners. | Retained |
@@ -975,6 +975,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 
 | Version | Date | Summary |
 |---|---|---|
+| 10.0.0 | 2026-12-16 | 4C candidate: retire Home eight-shortcut/More management, retain independent services; multi-bank and purpose-qualified Analytics owner references. |
 | 9.0.0 | 2026-12-11 | Added the Founder-confirmed business-versioned three-language Category names, one complete publication and bound historical display requirements; preserved other labels/Copy, qualification and Payment controls and explicit legacy-translation deferral. |
 | 8.0.0 | 2026-12-09 | Established the initial versus effective Bill catalogue and same-tenancy human review of saved receiving details, preserving C1 and historical sources. |
 | 7.0.0 | 2026-12-07 | Replaced blanket Rent expiry/material-change reuse with scoped tenancy setup, edit, renewal and current-payment requirements; ordinary Bill policy unchanged. |

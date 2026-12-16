@@ -1,7 +1,7 @@
 ---
 document_id: DOC-19
 title: Security, Tokenization, Authentication & Admin Control Specification
-version: 0.4.0
+version: 0.5.0
 status: Draft
 owner: Security Architecture Owner
 reviewers:
@@ -10,7 +10,7 @@ reviewers:
   - Operations/Acceptance
 approvers:
   - Founder
-last_updated: 2026-12-06
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -39,12 +39,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | DOC-19 |
 | **Title** | Security, Tokenization, Authentication & Admin Control Specification |
-| **Version** | `0.4.0` |
+| **Version** | `0.5.0` |
 | **Status** | Draft |
 | **Owner** | Security Architecture Owner |
 | **Reviewers** | Security Architecture<br>Risk/Privacy<br>Operations/Acceptance |
 | **Approvers** | Founder |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Auth Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -141,6 +141,8 @@ Each card lists one or more applicable consequence classifications below. A clas
 
 ### CTRL-19-004 - Access enforcement and privileged-operation protection
 
+Apply the 4B current approved purpose/object/field/action scope in DOC-15 §9.4 and DOC-22 §§19/21–22, including named operational read versus Analytics/deidentified/CS/Marketing/bank exports, read-only360, ID-not-searchable/last4-combined and operation-audit restricted to authorized IT/existing administrator, not all Management. Direct URLs/API/candidates/counts/downloads and revoked/stale contexts cannot bypass it. DOC-16 owns operation-level program/actual DB authority and stale-dispatch enforcement evidence; exact security mechanisms remain open. Notification-content and G-C12 permissions stay unchanged.
+
 | Field | Requirement |
 | --- | --- |
 | **Source owner/rule** | Affected domain owners decide whether action exists and its truth. DOC-15 owns approved-purpose access/masking. DOC-16 requires least privilege, segregation, current-state revalidation, and audit. DOC-22 is owner-permitted execution only. |
@@ -230,9 +232,9 @@ These do not block documentation expression. They block the affected scope from 
 | SEC19-AC-002 | Every material control has an ID, source owner/rule, invariant, prohibited behaviour, business risk, non-sensitive verification evidence, applicable handoffs, and justified N/A. |
 | SEC19-AC-003 | Every Control Card uses one or more applicable consequence classifications, omits or gives a reasoned N/A for inapplicable classifications, and avoids blanket blocking, unsafe permissiveness, or manufactured control paths. |
 | SEC19-AC-004 | Bills/Rent source and Evidence meaning, authentication/session, payer authorization, risk decision, provider challenge/observation, Provider Confirmation, Payment, Payment Application, Settlement/Payout/reconciliation, and Payout release remain separate and with their named owners. |
-| SEC19-AC-005 | Privileged controls enforce current owner/Privacy authority, purpose/object/field/action, proportionate existing assurance and audit. Test revoked/stale permissions, single authorized Management grant/revoke, two distinct named humans for explicit dual controls, same-person multi-role denial and ordinary one-Finance work without a new blanket approval or factor. |
+| SEC19-AC-005 | Privileged controls enforce current owner/Privacy authority, purpose/object/field/action, proportionate existing assurance and audit. Test revoked/stale permissions, single authorized Management grant/revoke, two distinct named humans for explicit dual controls, same-person multi-role denial and ordinary one-Finance work, authorized IT/administrator audit versus ordinary Management denial, read-only360 and revoked URL/API/download without a new blanket approval or factor. |
 | SEC19-AC-006 | Provider-controlled capture/tokenization and no raw PAN/card-verification values are preserved across normal, failure, retry, support, reconciliation, audit, telemetry, analytics, test, and handoff paths. |
-| SEC19-AC-007 | Protected values are minimised/redacted while permitted safe evidence remains. Test DOC-15's scoped CS full contact/ID-copy and masked-number eye access without ordinary log/analytics disclosure; Marketing target-list three fields cannot expand from combined roles. Consumer and credential protections remain. |
+| SEC19-AC-007 | Protected values are minimised/redacted while permitted safe evidence remains. Test DOC-15's scoped CS full contact/ID-copy and masked-number eye access without ordinary log/analytics disclosure; Marketing target-list three fields cannot expand from combined roles. Verify ID search denial, last4 with additional filter (not identity), named operational read versus deidentified Analytics CSV and no named cohort export. Consumer and credential protections remain. |
 | SEC19-AC-008 | Operational expiry/revocation remains distinct from record retention and DOC-15 ownership. |
 | SEC19-AC-009 | PCI, provider, privacy, data, acceptance, operations, Admin, and ISMS dependencies remain enablement gates without assurance claims. |
 | SEC19-AC-010 | Provider mechanics, schemas/events, parameters, thresholds, protocols, algorithms/keys, session values, factors, timeouts, and rate limits remain deferred to the proper owner. |
@@ -253,6 +255,7 @@ These do not block documentation expression. They block the affected scope from 
 
 | Version | Date | Owner | Change Summary |
 | --- | --- | --- | --- |
+| 0.5.0 | 2026-12-16 | Security / Engineering | 4C candidate: enforce current adopted purpose/object/action/field and audit scopes including direct API/revocation, no new mechanism. |
 | 0.4.0 | 2026-12-06 | Canonical Writer | Added enforcement handoffs for accepted named multi-role staff/current purpose-field authority, distinct-human versus ordinary single-Finance controls and scoped identity/export privacy without selecting mechanisms, factors or permission identifiers. |
 | 0.3.0 | 2026-12-03 | Canonical Writer | Applied existing protected-value, privileged-access and safe-telemetry controls to owner-permitted Coupon/Voucher handling and original one-window operations, preserving mechanism neutrality, non-financial authority and enablement gates. |
 | 0.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |

@@ -22,7 +22,7 @@ flowchart TD
   NAV --> OFFERS["OFFERS-ROOT"]
   NAV --> ME["ME-ROOT"]
 
-  HOME -. "See Home route map" .-> HOMEFAMILY["Home and shortcuts"]
+  HOME -. "See Home route map" .-> HOMEFAMILY["Home (old shortcut grid retired)"]
   BILLS -. "See Bills route map" .-> BILLSFAMILY["Bills route family"]
   PAYPLUS -. "See CardMore route map" .-> PAYPLUSHANDOFFS["CardMore action handoffs"]
   OFFERS -. "See Offers route map" .-> OFFERSFAMILY["Offers, Rewards, Referral"]

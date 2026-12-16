@@ -1,7 +1,7 @@
 ---
 document_id: DOC-13
 title: Promotion Engine, Coupon, Voucher, Referral & Membership Specification
-version: 4.0.0
+version: 4.1.0
 status: Founder Working Baseline
 owner: Growth / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Commercial Lead
   - Finance Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -52,12 +52,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-13` |
 | **Title** | Promotion Engine, Coupon, Voucher, Referral & Membership Specification |
-| **Version** | `4.0.0` |
+| **Version** | `4.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Growth / Product |
 | **Reviewers** | Product Lead<br>Commercial Lead<br>Finance Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Engineering Lead<br>Data Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Commercial Lead<br>Finance Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -968,7 +968,7 @@ Promotion treatment must be traceable. The following G-C10 Coupon/Voucher rules 
 
 | Case | Required promotion consequence |
 | --- | --- |
-| Refund one confirmed card Payment | Under DOC-11 each selected G-C10 card Payment is either not refunded or fully refunded at its actual charged amount; a multi-card Checkout may fully refund only selected card Payments. Preserve original Payment and quote. |
+| Refund one confirmed card Payment | Under DOC-11 §§10–11, select the transaction for partial or full refund with its principal/fee choice. Partial refund does not restore coupon/code use. Qualifying full refund of the original benefit-using transaction retains the original restoration conditions below; unselected cards keep their result. |
 | Fully refund the designated coupon-using card | After DOC-11/Payment verifies the effective refund, correct the original actual discount and restore the original route-2 coupon once with its original expiry. If already expired, preserve restoration history but present current expiry truth. |
 | Refund only another card | Correct that card's applicable facts; do not restore the coupon used by the unrefunded card. |
 | Fully refund the route-3 code-using charge | Correct the original actual discount and restore one finite code use once against the original operation, retaining original expiry. Count-0/unlimited codes retain correction history without inventing finite capacity or an issued coupon. |
@@ -1021,7 +1021,7 @@ Promotion data must not be used as a back door for unrestricted profiling, raw u
 
 ## 12.1 Dashboard and Placement Boundaries
 
-DOC-06B defines the designated Home Dashboard flow and places the Hot Offer carousel directly under the shortcut grid.
+DOC-06B owns current Home presentation. Its eight-shortcut grid/More management is retired; the former grid-relative Hot Offer position is obsolete, not a new placement/order/targeting/eligibility rule. Independent Offer and Home controls remain unchanged; no replacement layout is selected.
 
 For promotion-related dashboard placement:
 
@@ -1155,6 +1155,7 @@ This document should remain a compact promotion engine specification. It should 
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 4.1.0 | 2026-12-16 | 4C candidate: D4 partial/full consequences only; remove obsolete Home grid-relative positioning reference without changing Promotion policy. |
 | 4.0.0 | 2026-12-06 | Added accepted non-coupon trigger/calculation and exact stage-aware monetary contracts, source-qualified publication/history and explicit remaining choices; retained published G-C10 own-cost, issue/activation, zero-one-Payment and refund boundaries without adopting prototype defaults or technical candidates. |
 | 3.0.0 | 2026-12-03 | Implemented the Founder-authorized three routes, formal-issue quota, original external opening, designated-Leg actual discounts and specified refunds; latest Founder instruction fixes CardMore-own actual-discount responsibility and same-Leg supported Payment basis while retaining actual funds/provider/bank and mechanism/accounting controls. |
 | 2.1.0 | 2026-11-17 | Qualified the independently retained public-promotion/detail and placement-control contract as having no adopted current Splash caller or coding-handoff obligation; preserved source truth, existing controls and histories without global retirement, relocation or a replacement entry. |

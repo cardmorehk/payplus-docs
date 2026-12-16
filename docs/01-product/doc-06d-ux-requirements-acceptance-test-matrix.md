@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06D
 title: UX Requirements, Acceptance Criteria & Test Matrix
-version: 6.3.0
+version: 6.4.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -32,12 +32,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06D` |
 | **Title** | UX Requirements, Acceptance Criteria & Test Matrix |
-| **Version** | `6.3.0` |
+| **Version** | `6.4.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>QA Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -94,9 +94,9 @@ Example pattern:
 | --- | --- | --- | --- |
 | Prohibited wallet/stored-value/cashout journeys | DOC-06 / DOC-06A | Ready for high-level blocked-flow criteria | Detailed tests later in DOC-20. |
 | Entrance and authentication routes | DOC-06B / DOC-07 / DOC-15 / DOC-19 | Partial to strong | Adopted Splash/Start, eligible remembered-session PIN and safe return remain human-testable. Phone/Email Full Login additionally maps independent ordinary-tab codes/resend times, view-only switching, one-account proof locking and fresh other-registered-contact new-device verification to Section 8. Registration, distinct PIN purposes, identity callers, financial gates and other proof purposes retain their owners. Responsive/accessibility/platform evidence, exact messages and security mechanisms remain open; retained public-promotion/detail is not a current Splash build dependency. |
-| Home dashboard layout | DOC-06B / DOC-06C / DOC-07 / DOC-08 / DOC-09 / DOC-10 / DOC-11 / DOC-13 / DOC-15 / DOC-22 | Strong human-readable baseline / detailed evidence pending | Greeting, Important Notice, shortcuts, Hot Offer, Upcoming Bills / Rent, Recent Activity, resilience, accessibility, and presentation-governance behavior are testable at requirement level. Final visual styling, technical session/cache/schema mechanics, exact locale Copy, implementation evidence, accessibility evidence, and UAT remain with their formal owners and DOC-20. |
+| Home dashboard layout | DOC-06B / DOC-06C / DOC-07 / DOC-08 / DOC-09 / DOC-10 / DOC-11 / DOC-13 / DOC-15 / DOC-22 | Strong human-readable baseline / detailed evidence pending | Greeting, Important Notice, Hot Offer (old shortcuts retired), Upcoming Bills / Rent, Recent Activity, resilience, accessibility, and presentation-governance behavior are testable at requirement level. Final visual styling, technical session/cache/schema mechanics, exact locale Copy, implementation evidence, accessibility evidence, and UAT remain with their formal owners and DOC-20. |
 | CardMore action sheet | DOC-06B / DOC-06C / DOC-09 | Partial to strong | The accepted four-action order (`Pay a Bill`, `Pay Rent`, `Add Bill / Rent`, `Continue Payment`), category-scoped Bills/Rent handoffs, availability, return, configuration limits, and no-side-effect boundary are testable; the retired Request Payment action is not an active path and exact visual specification remains open. |
-| More and shortcut management | DOC-06B / DOC-15 / DOC-18 / DOC-22 | Partial to strong | `MORE-ROOT` Normal/Manage modes, 8-slot maximum, protected More entry, account-level preferences, accessible add/remove/reorder, current-default restore, availability precedence, unsaved-change handling, and secondary-service handoffs are testable; final visual styling and optional replacement Undo remain open. |
+| More and shortcut management | DOC-06B / DOC-15 / DOC-18 / DOC-22 | Retired by 4B | Original IDs/results historical; future 4D retires S14-AC12–14 effective basis, no replacement entry. |
 | Notifications route family | DOC-06B / DOC-08 / DOC-15 | Partial to strong | Shared Inbox/Detail/Settings, independent signals, successful-content read, no Archive/Restore UI, immediate independent preferences, failed restoration/expired-operation invariant and consent/device separation are human-testable; final styling, provider operations, and template wording remain open. |
 | BILLS-PAY / retired receive surface | DOC-06C | Partial to strong | Payer-side BILLS-PAY and separate Rent acquisition are testable; the former BILLS-RECEIVE/Receive surface is a retired non-active identifier only, and visual detail remains open. |
 | Bills evidence sub-flow | DOC-06C / DOC-12 | Partial | UX flow is testable; verification logic depends on DOC-12/DOC-18. |
@@ -246,15 +246,8 @@ The DOC-06 user journey scope is satisfied when:
 - core Me account, security, privacy, support, legal, and logout controls cannot be hidden by ordinary placement configuration, while optional rows follow module and retained-record rules;
 - Me child-route return restores the prior Me position, while contextual entry from checkout, Instructions, notifications, or deeplinks returns to the originating context;
 - Log Out is the final Me action, ends the current session, clears protected route history, and returns to `ENTRANCE-ROOT` without being treated as account closure;
-- `MORE-ROOT` remains separate from Me and uses one root with Normal and Manage Shortcuts modes;
-- Home supports a default and maximum of 8 shortcuts, comprising up to 7 configurable entries plus protected `More`, while users may keep fewer configurable shortcuts;
-- protected `More` remains the final Home shortcut and cannot be removed, disabled, displaced, or user-reordered;
-- users can search More entries, add/remove/reorder eligible shortcuts, use non-drag accessibility controls, save account-level preferences, and restore the current eligible admin default;
-- adding an eighth configurable candidate when 7 configurable positions are full returns the last configurable shortcut to Other Shortcuts & Services without displacing `More`;
-- entries unavailable for Home show an explicit unavailable/locked indicator and cannot be added, while destination-specific access controls remain enforced by the owning route;
-- Back with unsaved shortcut changes offers Save Changes, Discard Changes, or Continue Editing; failed save/restore preserves the pending arrangement for retry;
-- shortcut resolution follows protected product boundaries, eligibility/availability, approved catalog, current admin default, then user preference; user preference cannot expose an unavailable or prohibited route;
-- More may open approved secondary services but does not own them, replace `ME-ROOT`, or bypass their controls;
+- Home eight-shortcut/More management/order/default/visibility/preferences/save/reset is retired. Preserve S14-AC12–14 IDs/results as history, not current acceptance. Future4D changes successor index only; valid bottom/service/notification/Offer entries remain, no new Me/Receipts/replacement layout.
+
 - the Home Inbox icon opens `NOTIFICATION-INBOX`, while its items route to their owning destinations and notification preferences remain in `NOTIFICATION-SETTINGS`;
 - `NOTIFICATION-ROOT` defaults to Inbox; Home enters Inbox, Me enters Settings, Inbox and Settings cross-link without route-stack loops, and external notification entry preserves or safely resolves return context;
 - Inbox category/read/domain/action signals are independent; necessary permitted Detail content must load before individual Read, not card tap or failed load. No Archive/Restore UI appears and retained records remain unchanged; unread badge and owner-supplied Action Required are not domain outcomes;
@@ -313,7 +306,7 @@ The accepted source is the Founder-authorized `CardMore-G-C10-Coupon-Voucher-Han
 | GC10-10 to GC10-13 | Existing detail explains the selected original-code/QR method and one-opening consequence before confirmation. Cancel before activation preserves the opportunity. Successful activation/reopen shows the same deadline bounded by original expiry; ended display is not merchant Used. Wrong-account/stale contexts reveal no credential or replacement window. | DOC-13 Section 8.7; DOC-06B Section 5.16.4; DOC-15 Section 9.3; DOC-19 |
 | GC10-14 to GC10-18, GC10-22 | One issued coupon or direct code in a single self-selected Checkout slot, assigned to one Leg; automatic Card Offers remain independent. Show selected card's eligible minimum, fee-only versus payment-amount calculation, actual capped discount and charge. For CardMore's own benefit, actual discount is borne by CardMore and traced apart from original principal/fee/card charge. Valid support plus the genuine positive-card result or verified own-zero confirmation yields the same Leg's one Payment/original supported principal, never a second subsidy Payment or fee/unused-face-value coverage. Actual Settlement/funds/Payout evidence stays separate. Route 3 creates no My Rewards coupon. Changed inputs require current quote review. | DOC-13 Section 6.1; DOC-09 Section 17.3; DOC-06B Section 5.20 |
 | GC10-19 to GC10-21 | Explicit own-zero confirmation with valid CardMore-supported benefit confirms the same Leg/one Payment and original principal once; no fake provider attempt. Commit Target/allocations/snapshot even without Submission. Unknown/late/duplicate original work causes no second support/Payment and cannot rewrite confirmed funding. Other Legs and actual cash/Settlement/Payout remain distinct. | DOC-09 Section 15/17.3; DOC-13 Sections 6.1–6.3; DOC-10 source-qualified funds/readiness |
-| GC10-23 to GC10-25 | Selected card Payments are not refunded or fully refunded at actual charge; no within-card partial refund in G-C10. Show verified same-coupon/finite-code restoration once at original expiry, no restoration for another card or route-1 activation, and no fictional bank refund for HK$0. | DOC-11 Section 11.1; DOC-13 Section 11 |
+| GC10-23 to GC10-25 | Verify selected-transaction partial/full principal/fee refunds. Partial restores no coupon/code use; qualifying full restores original once/expiry/source, not another card/external activation. Own-zero correction is not bank refund. | DOC-11 §§10–11; DOC-13 §11 |
 | GC10-26 to GC10-28 | Staff/Finance queries preserve separate handover, issue, activation, evidenced redemption and actual discount/correction facts. No user-rate denominator without a complete deduplicated roster. Permission/purpose checks protect publication/import/reveal/export/correction; UI never manufactures source results. | DOC-13 Sections 2 and 8; DOC-18 Section 4.9; DOC-15/19/22 |
 
 Every material view/action preserves its actual Offers, Rewards, Referral or Checkout caller and the same original operation; cold invalid/foreign context uses the existing safe owner destination. App, Admin and backend observations, actual record queries, merchant-format samples and native/platform limitations remain distinct evidence. No new screen, technical state, candidate schema or provider capability is approved by this acceptance mapping.
@@ -450,6 +443,7 @@ DOC-06C owns these journey and return paths, DOC-07 their safe meanings. Rendere
 ## 10. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.4.0 | 2026-12-16 | 4C candidate: retire effective shortcut acceptance basis for future 4D and align partial/full refund coverage without deleting original IDs. |
 | 6.3.0 | 2026-12-09 | Extended existing Bill catalogue and Rent case UX criteria, preserving historical source and independently applicable payment checks. |
 | 6.2.0 | 2026-12-07 | Added traceable Rent UX acceptance for setup, field-specific edits, renewal, manual handling, current-source payment and historical guards. |
 | 6.1.0 | 2026-12-06 | Mapped December 6 source-owned UX, staff-purpose, Finance, notification, promotion and Analytics acceptance without weakening existing criteria. |

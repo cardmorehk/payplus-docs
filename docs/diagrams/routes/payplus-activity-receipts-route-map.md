@@ -20,7 +20,7 @@ flowchart TD
   EXPAND -->|"View Details"| ACTDETAIL
   ACTDETAIL --> BILLDETAIL["BILLS-DETAIL-BILL / BILLS-DETAIL-RENT"]
   ACTDETAIL --> FILES["Existing permitted document actions"]
-  SHORTCUT["Dashboard Receipts shortcut"] --> RECEIPTS["RECEIPTS-ROOT"]
+  RECEIPTS["RECEIPTS-ROOT<br/>permitted document contexts, not old Home shortcut"]
   RECEIPTS --> RECEIPT["RECEIPT-DETAIL<br/>actual private Single / Combined PDF"]
   RECEIPTS --> STATEMENT["STATEMENT-DETAIL<br/>actual period PDF"]
   RECEIPTS --> DIRECT["Download actual permitted PDF"]

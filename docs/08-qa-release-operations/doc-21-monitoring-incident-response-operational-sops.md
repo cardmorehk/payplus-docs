@@ -1,7 +1,7 @@
 ---
 document_id: DOC-21
 title: Monitoring, Incident Response & Operational SOPs
-version: 1.2.0
+version: 1.3.0
 status: Founder Working Baseline
 owner: Operations / Support
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Operations Lead
-last_updated: 2026-12-06
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -40,12 +40,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-21` |
 | **Title** | Monitoring, Incident Response & Operational SOPs |
-| **Version** | `1.2.0` |
+| **Version** | `1.3.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Support |
 | **Reviewers** | Operations Lead<br>Product Lead<br>QA Lead<br>Risk / Compliance Lead<br>Privacy Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Operations Lead |
-| **Last Updated** | `2026-12-06` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation, Chargeback & Case<br>DOC-12 Bill Category, Document AI, OCR & Payee Verification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Risk Control<br>DOC-15 Privacy, Data Protection, Record & Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-22 Admin Management & Operations Workflow |
 
@@ -90,7 +90,7 @@ Triage routes the report to the primary formal owner and identifies dependent ow
 
 Support and incident handling should show intake, owner acknowledgement, facts checked, permitted action taken, unresolved dependency, user-safe communication handoff, and closure rationale. Record who acted, when, why, the responsible owner and required follow-up. There is no automatic internal case-resolution or Refund-completion deadline: elapsed time alone does not close a case, execute a Refund or release funds. Actual partner, card-network, legal and chargeback deadlines remain applicable, and DOC-14 `OQ-14-006` remains the separate risk-review SLA/escalation question.
 
-Fee applicability, amount/currency and CardMore/user responsibility are business-recording facts under DOC-11/DOC-18, with actor/time/reason; they are not evidence of an actual fee charge, Refund or bank outcome. No fee rate, refundability, pro-rata, allocation or liquidity model is selected. `OQ-10-015` remains unresolved for financial/Refund/fee/liquidity/support treatment and operational enablement.
+Fee applicability, amount/currency and CardMore/user responsibility are business-recording facts under DOC-11/DOC-18, with actor/time/reason; they are not evidence of an actual fee charge, Refund or bank outcome. DOC-11's 4B selected-transaction partial/full and principal/fee choices are settled, including proportional fee default/bounded adjustment and ordinary reason-input waiver only. Other fee/liquidity/Finance/provider policies remain unselected. `OQ-10-015` remains only for its genuinely unprovided financial/liquidity/support/provider and operating evidence, not reopening those settled choices.
 
 Closure does not erase the underlying record or convert an operational observation into a product status or domain event. DOC-20 consumes operational evidence for UAT/go-live decisions; DOC-22 executes only expressly permitted workflows. A DOC-10 manual Evidence-hold exception preserves non-accepted Evidence truth and all other gates; Ops/Admin execution does not acquire policy authority or satisfy designated dual-person approval through role switching.
 
@@ -131,6 +131,7 @@ These questions do not authorize a severity taxonomy, numerical threshold, SLA, 
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 1.3.0 | 2026-12-16 | 4C candidate: narrow old blanket fee/refund deferral around settled4B scope, retain actual operational/external evidence gaps. |
 | 1.2.0 | 2026-12-06 | Added source-qualified staff Analytics freshness/last-success/backfill monitoring and original-operation notification/bank concern handoffs without creating access, outcome, SLA or implementation authority. |
 | 1.1.0 | 2026-11-16 | Clarified accountable CS follow-up without automatic internal completion/Refund deadline, retained external deadlines and risk SLA, and consumed distinct Payout exception/manual-bank-evidence owner facts without granting access or policy authority. |
 | 1.0.3 | 2026-08-27 | Made DOC-21 consume-only for already permitted operational history and removed any access, presentation, retrieval, or current technical-representation implication. |

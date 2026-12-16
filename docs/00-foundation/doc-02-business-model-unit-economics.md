@@ -1,7 +1,7 @@
 ---
 document_id: DOC-02
 title: Business Model & Unit Economics
-version: 1.4.1
+version: 1.5.0
 status: Founder Working Baseline
 owner: Commercial / Finance Owner
 reviewers:
@@ -15,7 +15,7 @@ approvers:
   - Project Owner
   - Finance Lead
   - Commercial Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -37,12 +37,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-02` |
 | **Title** | Business Model & Unit Economics |
-| **Version** | `1.4.1` |
+| **Version** | `1.5.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Commercial / Finance Owner |
 | **Reviewers** | Product Lead<br>Finance Lead<br>Commercial Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Finance Lead<br>Commercial Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification |
 
@@ -385,7 +385,21 @@ First/returning classification and rent/registration/payment conversion require 
 
 The Management overview has four source-qualified figures: TPV, confirmed Payment ROW count, service-fee revenue and evidenced advertising spend. Trends show TPV/count/fee. Service-fee revenue consumes the approved commercial/Finance source; displaying it does not invent revenue recognition or tax policy. Adopted views include Campaign overview/use-and-issued detail; the three rate tabs; Management KPI/trends (daily point and monthly view)/payer composition/card products; Marketing source pages and Sales/rent-payment stage totals. Approved CardMore facts come first, then individually authorized read-only Sheet/Meta/GA4/App Store/Google Play sources. Meta hierarchy is Campaign/Ad Set/Ad; GA4 configured button/event facts are not installs/registration/payment; platform install metrics stay separately defined. Source-specific filters, granularity/currency/timezone/coverage/freshness cannot be guessed or silently summed. Link source identities only where a verified mapping exists.
 
-Each supplied source updates independently on its daily source-supported basis, without inventing a fixed update time. Each source exposes source-as-of, last check, last successful update, coverage and result; failed refresh retains last successful data with its date and coverage. Authorized IT may backfill approved source/period using traceable version/replacement rules under DOC-17/21 without changing original financial facts. Access/drilldown/exports remain purpose/field bounded under DOC-15/19/22. CAC/attribution, CRM and Analytics CSV are not adopted; no lead/stage/source match or new tracking consent is invented. G-T03d wording remains pending; source Campaign meanings remain distinct. This contract selects no connector/SDK/schema, ordinary price/rounding or accounting/tax policy.
+Each supplied source updates independently on its daily source-supported basis, without inventing a fixed update time. Each source exposes source-as-of, last check, last successful update, coverage and result; failed refresh retains last successful data with its date and coverage. Authorized IT may backfill approved source/period using traceable version/replacement rules under DOC-17/21 without changing original financial facts. Access/drilldown/exports remain purpose/field bounded under DOC-15/19/22. CAC/attribution and CRM remain unadopted. Analytics CSV permits authorized aggregates/approved deidentified detail only under DOC-15/22; named cohort export remains deferred; no lead/stage/source match or new tracking consent is invented. G-T03d wording remains pending; source Campaign meanings remain distinct. This contract selects no connector/SDK/schema, ordinary price/rounding or accounting/tax policy.
+
+### 17.2 Transaction Volume, averages and lifecycle cohorts
+
+Use Transaction Volume (交易額), retaining TPV, for applicable original principal counted once at each formal confirmation time, including independently qualified partial/cross-month and eligible own-zero confirmations. Whole-application completion, later discrepancy, refund or bank return does not erase confirmed principal. Attempts/unknown/failed/cancelled/replay add none; refunds/adjustments use their effective period separately. Confirmation count, complete-application count, unique payer and active day are different units. Repeat consumption requires distinct applications, not two Legs of one.
+
+| Average | Numerator / denominator |
+| --- | --- |
+| Per confirmed transaction | Applicable confirmed principal / distinct confirmed transactions in the same scope |
+| Per fully completed application | Principal of fully completed application cohort / applications in that SAME cohort; incomplete applications enter neither side |
+| Per paying user | Applicable confirmed principal / distinct qualifying payers re-deduplicated over the whole applied period |
+
+Accepted example: one application confirms HK$6,000 in August and HK$3,600 in September, then refunds HK$960 principal in October. Monthly gross TPV is 6,000/3,600/0; total HK$9,600, two confirmations, one completed application, one payer, adjusted principal 8,640. The respective averages are HK$4,800 / HK$9,600 / HK$9,600 for that complete cohort. Never sum monthly unique payers. Full-month churn means previous-month qualified payers absent the next COMPLETE month; unfinished months are provisional. Later qualified return preserves original churn month. Keep historical coverage and original/latest use/eKYC/account facts; the three existing rates, including registration-instant-based 30-day interval, remain. Same-day separate confirmations can be two transactions/one active day/one person.
+
+Finance separately shows final quoted expected charge after benefits, actual charge, customer fee, expected/actual MDR, platform net, actual bank allocation, instruction, actual outflow/arrival, outstanding and source-qualified retention. Principal+fee is not universal expected charge; original net already deducted MDR is not deducted again. Unknown is not zero; supported negative retention stays. Comparisons disclose actual periods/comparable coverage. Daily bank cash and all-period balances differ. Source-backed fee/ad figures do not establish accounting recognition.
 
 ## 18. Data and Ledger Expectations
 
@@ -597,6 +611,7 @@ This document remains a commercial framework, not a pricing sheet, accounting po
 ## 27. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 1.5.0 | 2026-12-16 | Canonical Writer | 4C candidate: confirmation-grain Transaction Volume, three averages and complete-month cohorts; qualified Analytics CSV, no new accounting policy. |
 | 1.4.1 | 2026-12-09 | Canonical Writer | Qualified the initial commercial inventory reference without changing commercial readiness or viability. |
 | 1.4.0 | 2026-12-06 | Canonical Writer | Added accepted staff Analytics grain/count/principal/usage-rate contracts and source/coverage/freshness qualifications while retaining actual own-discount cost, commercial/privacy owners and pending pricing/accounting/CAC/CRM/export choices. |
 | 1.3.0 | 2026-12-03 | Canonical Writer | Recorded Founder-set actual CardMore-own coupon/discount cost responsibility and separate payer charge/company support/principal history, preserving other sponsors and existing funds/accounting/tax controls without a schema or rail choice. |

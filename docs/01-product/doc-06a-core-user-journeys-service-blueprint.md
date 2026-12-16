@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06A
 title: Core User Journeys & Service Blueprint
-version: 5.4.0
+version: 5.5.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06A` |
 | **Title** | Core User Journeys & Service Blueprint |
-| **Version** | `5.4.0` |
+| **Version** | `5.5.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -313,7 +313,7 @@ DOC-13 Sections 4.5 to 4.7, 5.5, 6 and 11 own the three routes and their busines
 | Route 1 deliberate activation | Existing reward detail first explains method, original expiry and one-opening consequence. Confirm displays only the configured original code or QR and its original countdown. Reopen/retry returns the same activation; display-ended history does not claim merchant redemption. | Current ownership/authority and original operation are checked. Preserve first activation/deadline without a new window. Merchant use needs authorized verifiable evidence; Payment refund does not restore external opening. |
 | Route 2 or 3 Checkout choice | After card/split selection, select one issued coupon or enter one direct code in the same self-selected slot. Show designated card, its minimum, original fee, automatic Card Offer, actual proposed discount and final charge; changing material facts triggers updated review. | DOC-09 owns quote/confirmation and each financial result; DOC-13 owns benefit, selected-Leg minimum and actual effect. Route 3 creates no entitlement/issued coupon or My Rewards item. No leftover cash/balance or transfer to another card. |
 | CardMore-own discount, zero charge or split interruption | Show original principal/fee, actual discount, payer charge and that CardMore bears its own actual benefit; preserve each Leg's known/unknown result and original caller. Confirm the current zero quote explicitly and query original work before retry. | Valid company-supported benefit plus genuine positive-card result or the verified own-zero confirmation confirms the SAME Leg and one Payment for original supported principal, not another subsidy Payment. Commit zero Target/allocations/snapshot; applicable Applications and bank Payout remain separate, with real funds/readiness checked by DOC-10. Other Legs and every admission/assurance gate remain independent. |
-| Refund/correction and history | Show only verified original refund/coupon/code corrections; My Rewards reflects actual restored coupon/expiry, while direct-code discount stays in the original Checkout/payment history. | DOC-11 verifies G-C10 whole-card actual-charge refund/correction; DOC-13 determines one restoration or external non-restoration. Original results, periods, terms and corrections remain retrievable under DOC-15/18. |
+| Refund/correction and history | Show verified selected-transaction partial/full principal/fee refund and remaining amount; partial restores no coupon/code use, qualifying full follows original expiry/once/source. My Rewards reads actual restoration; direct-code correction remains original payment history. | DOC-11 §§10–11 owns refund; DOC-13 original scoped restoration/external non-restoration. Original results/terms/history remain under DOC-15/18, not a new App refund entry. |
 
 Notifications use DOC-08's eligible event and selected approved template; delivery/retry never issues or consumes another coupon. Staff queries/reveal/export remain purpose- and permission-bound under DOC-15/19/22. DOC-20 `GC10-01` to `GC10-28` and DOC-06D map later evidence; other campaign/merchant capabilities and actual company/provider/bank funds or execution evidence are not inferred from a quote. CardMore bearing its own actual discount is settled, not a continuing who-funds question.
 
@@ -706,8 +706,8 @@ Core journey open questions should remain here when they affect Payer journeys, 
 | OQ-06-019 | What exact masking, reveal, and role-based display rules should apply to each sensitive field by screen and category? | Product / Privacy / Security | Open |
 | OQ-06-020 | Deliberate Instruction-specific wording is retired. What exact retained Checkout-continuation labels, CTA and partial-funding visual treatment remain required under DOC-06B/DOC-09? | Product / Design / Legal | Partially superseded; retained presentation Open |
 | OQ-06-021 | What exact CardMore iconography, measurements, spacing, blur strength, motion timing/easing, responsive treatment and accessibility implementation should be used within the confirmed four-action Payer-only order and behavior? | Product / Design / Payments | Partially open; composition, order, material meaning and Request Payment retirement are settled in DOC-06B |
-| OQ-06-022 | What route-level IA remains to be defined in DOC-06B for Support and other incomplete secondary routes? Me, More, Offers, Rewards, and Referral route boundaries are defined. | Product / Design | Open |
-| OQ-06-023 | What final styling and optional post-replacement Undo should apply to the defined `MORE-ROOT` behavior? The shortcut maximum, protected More entry, reorder/remove/add behavior, account-level preference, current-default restore, owner-approved default and permitted Admin-configuration mechanism are decided. | Product / Design / Operations | Partially open |
+| OQ-06-022 | What remaining Support/secondary IA is needed? Established Me/Offers/Rewards/Referral remain; More/shortcut scope retired by 4B. | Product / Design | Remaining scope Open |
+| OQ-06-023 | Prior More styling/Undo/management question retired by 4B. Stable ID/history retained; no replacement layout decided. | Product / Design / Operations | Retired |
 | OQ-06-024 | What final visual design, exact DOC-07 Copy and identifiers, technical session mechanics, adopted-platform accessibility implementation, and DOC-20 evidence should apply to the decided HOME-ROOT Important Notice baseline? Its Home consumption of source-provided ordering, session dismissal, Detail and source-action routing, return, and zero-state behavior are defined in DOC-06B; DOC-08 and source owners retain notification and business meaning. | Product / Operations / Compliance | Partially open; Home behavior decided, residual owner dependencies pending |
 | OQ-06-025 | What final visual design, exact DOC-07 Copy and identifiers, technical carousel mechanics, adopted-platform accessibility implementation, and DOC-20 evidence should apply to the decided Home Hot Offer baseline? Its Home cap, Admin selection and ordering, rotation and interaction, canonical restrictions, and `OFFER-DETAIL` handoff are defined through DOC-06B and its formal source-owner handoffs. | Product / Growth / Operations | Partially open; Home behavior decided, residual owner dependencies pending |
 | OQ-06-026 | If a future participant Linking or invitation capability is proposed after MVP, what separately governed domain and privacy/security review should define it? | Product / Privacy / Engineering | Deferred; no active Linking or invitation behavior |
@@ -719,6 +719,7 @@ Core journey open questions should remain here when they affect Payer journeys, 
 ## 7. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.5.0 | 2026-12-16 | 4C candidate: selected partial/full refund journey handoff and retirement of More-specific open styling question. |
 | 5.4.0 | 2026-12-09 | Aligned the original Rent receiving-case and scoped staff handoffs to the existing product, proof and operations owners. |
 | 5.3.0 | 2026-12-07 | Aligned the Rent setup, renewal and staff handoff journey with the owning evidence and edit rules. |
 | 5.2.0 | 2026-12-06 | Aligned cheque authorization, current non-coupon and notification journeys, and scoped staff handoffs without new routes or financial truth. |
