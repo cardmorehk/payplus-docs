@@ -2728,3 +2728,63 @@ Writer package checks read back every ZIP member/CRC, all 562 AC line/home/order
 Historical single-language versions without confirmed translations remain Open with Product / category owner and Content unless specifically evidenced original handling applies. No silent translation/backfill, latest-name replacement or new global fallback/default/precedence/persistence/additional-language activation is selected. Other initial Category translations and runtime/device/translation-quality/enforcement/operating evidence remain unapproved or unperformed as applicable. Source statuses remain unchanged, not Approved.
 
 The adopted original R13 ZIP/history and active implementation lock remain intact until separately evidenced Coding Manager documentary intake after verified publication. This Publisher does not edit the implementation repository; no Figma, schedule, key extraction or product implementation is started. Actual publication and intake results are bound externally without rewriting the sealed R14 archive.
+
+
+### `2026-12-16` - Adopted4C Admin decisions and reusable engineering contracts
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Primary owners | DOC-09/10/11/02 financial meaning; DOC-15/19 purpose/enforcement; DOC-16 architecture; DOC-22 staff execution. Formal domain/UX/acceptance ownership remains separate. |
+| Decision records | [DEC-2026-090](../decision-log/decisionlog.md#dec-2026-090---created-transaction-identity-and-independent-confirmation), [DEC-2026-091](../decision-log/decisionlog.md#dec-2026-091---confirmed-principal-volume-and-cohort-analysis), [DEC-2026-092](../decision-log/decisionlog.md#dec-2026-092---authorized-payout-arrangement-and-cheque-handling), [DEC-2026-093](../decision-log/decisionlog.md#dec-2026-093---selected-transaction-refunds-and-linked-payout-retry), [DEC-2026-094](../decision-log/decisionlog.md#dec-2026-094---original-funds-controls-and-no-advance), [DEC-2026-095](../decision-log/decisionlog.md#dec-2026-095---multiple-processing-banks-and-independent-payout-facts), [DEC-2026-096](../decision-log/decisionlog.md#dec-2026-096---independent-batch-ids-and-safe-regeneration), [DEC-2026-097](../decision-log/decisionlog.md#dec-2026-097---purpose-bound-staff-work-exports-and-operation-audit), [DEC-2026-098](../decision-log/decisionlog.md#dec-2026-098---declarative-clients-and-reusable-engineering-contracts), [DEC-2026-099](../decision-log/decisionlog.md#dec-2026-099---retired-home-shortcuts-and-more-management) |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Files Changed**
+
+Exactly 34 source files: 21 formal owners/consumers and 13 references/maps. This immediate records-only follow-up is limited to the existing two registers.
+
+| Exact formal YAML title | Version delivered | Status retained |
+| --- | --- | --- |
+| [Business Model & Unit Economics](../00-foundation/doc-02-business-model-unit-economics.md) | 1.4.1 → 1.5.0 | Founder Working Baseline |
+| [Master PRD & Feature Requirement Index](../01-product/doc-05-master-prd-feature-requirement-index.md) | 9.0.0 → 10.0.0 | Founder Working Baseline |
+| [User Journey, UX Flow & Service Blueprint](../01-product/doc-06-user-journey-ux-flow-service-blueprint.md) | 1.6.1 → 2.0.0 | Founder Working Baseline |
+| [Core User Journeys & Service Blueprint](../01-product/doc-06a-core-user-journeys-service-blueprint.md) | 5.4.0 → 5.5.0 | Founder Working Baseline |
+| [Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md) | 7.2.1 → 8.0.0 | Founder Working Baseline |
+| [Bills, Rent & Tenancy UX Module](../01-product/doc-06c-bills-rent-tenancy-ux-module.md) | 6.0.0 → 6.1.0 | Founder Working Baseline |
+| [UX Requirements, Acceptance Criteria & Test Matrix](../01-product/doc-06d-ux-requirements-acceptance-test-matrix.md) | 6.3.0 → 6.4.0 | Founder Working Baseline |
+| [Content, Disclosure & User Authorization Specification](../01-product/doc-07-content-disclosure-user-authorization-spec.md) | 6.0.0 → 6.1.0 | Founder Working Baseline |
+| [Notification, Receipt & Communication Rules](../01-product/doc-08-notification-receipt-communication-spec.md) | 5.1.0 → 5.2.0 | Founder Working Baseline |
+| [Payment Domain Architecture](../02-payment-domain/doc-09-payment-domain-architecture.md) | 4.3.0 → 5.0.0 | Founder Working Baseline |
+| [Payout & Reconciliation](../02-payment-domain/doc-10-payout-reconciliation.md) | 3.0.0 → 4.0.0 | Founder Working Baseline |
+| [Refund, Cancellation & Chargeback](../02-payment-domain/doc-11-refund-cancellation-chargeback.md) | 3.1.0 → 4.0.0 | Founder Working Baseline |
+| [Promotion Engine, Coupon, Voucher, Referral & Membership Specification](../04-growth-ecosystem/doc-13-promotion-engine-coupon-voucher-referral-membership-spec.md) | 4.0.0 → 4.1.0 | Founder Working Baseline |
+| [Privacy, Data Protection & Record Retention Specification](../05-risk-compliance-privacy/doc-15-privacy-data-protection-record-retention-spec.md) | 5.0.0 → 6.0.0 | Founder Working Baseline |
+| [Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md) | 0.6.0 → 0.7.0 | Draft |
+| [API & Third-party Integration Specification](../06-engineering/doc-17-api-third-party-integration-spec.md) | 0.3.0 → 0.4.0 | Draft |
+| [Data Model, Transaction State, Audit Event & Reporting Specification](../06-engineering/doc-18-data-model-transaction-state-audit-event-spec.md) | 3.4.0 → 3.5.0 | Draft |
+| [Security, Tokenization, Authentication & Admin Control Specification](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md) | 0.4.0 → 0.5.0 | Draft |
+| [Testing, UAT & Go-Live Checklist](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) | 2.4.0 → 2.5.0 | Founder Working Baseline |
+| [Monitoring, Incident Response & Operational SOPs](../08-qa-release-operations/doc-21-monitoring-incident-response-operational-sops.md) | 1.2.0 → 1.3.0 | Founder Working Baseline |
+| [Admin Management Dashboard & Operations Workflow](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) | 6.0.0 → 7.0.0 | Founder Working Baseline |
+
+Reference/map files: [README.md](../diagrams/README.md); [payplus-activity-receipts-route-map.md](../diagrams/routes/payplus-activity-receipts-route-map.md); [payplus-app-route-map.md](../diagrams/routes/payplus-app-route-map.md); [payplus-home-route-map.md](../diagrams/routes/payplus-home-route-map.md); [payplus-instructions-route-map.md](../diagrams/routes/payplus-instructions-route-map.md); [payplus-more-route-map.md](../diagrams/routes/payplus-more-route-map.md); [payplus-offers-rewards-referral-route-map.md](../diagrams/routes/payplus-offers-rewards-referral-route-map.md); [payplus-payment-profile-route-map.md](../diagrams/routes/payplus-payment-profile-route-map.md); [glossary.md](../glossary/glossary.md); [open-questions-register.md](../traceability/open-questions-register.md); [requirements-traceability-matrix.md](../traceability/requirements-traceability-matrix.md); [route-register.md](../traceability/route-register.md); [status-display-reference-matrix.md](../traceability/status-display-reference-matrix.md).
+
+**Material Changes**
+
+- D1–D2 preserve created-time transaction/Checkout/provider/confirmation identity and accepted aliases, original principal/fee/benefit/charge, and confirmed-principal Volume/cohort/average/time meaning. No second Payment ID or fictional provider action for qualified own-zero.
+- D3–D7 preserve authorization/read-only 360, cheque/bank evidence, selected partial/full principal/fee refunds and original Promotion consequences, original-payable retry, F-C01/02/03/no advance, multiple qualified Processing Banks and issued-versus-arrived facts. Latest Generate Batch creates independent IDs with safe named atomic replacement/incremental work, not Batch Version/upload attestation/fictitious bank control.
+- DOC-22 now has 32 actual staff work groups, retained operational defaults/validation and purpose-bound exports/audit. All 129 original UAT rows/dispositions are traced, not automatically new formal criteria or executed tests. Existing account/rent/Evidence/Category-language, CS/multi-role/Marketing/system-content/G-C12 boundaries remain.
+- DOC-16 carries all four finalized 14-Dec reusable guide responsibilities: declarative per-end definitions/local Schema, unique shared Runtime, Tabler, Rust public/private write boundaries, justified data/actual DB authority, original operations/query/private input/replay and actual-dispatch evidence. Functional requirements stay in their domain owners; external guides are not changed.
+- Retire only active Home eight-shortcut/More management/preferences and old effective acceptance basis; preserve independent bottom/services, stable history and original SVG/Design/R14/562 index/lock. Notification/G-C12 and Promotion/G-C10/CF0035/MGM/rewards stay except approved D4 consequences and obsolete Home-grid reference. No replacement layout/API/table/role/bank enablement/channel is invented.
+
+**Checks Performed**
+
+Complete selected Specialist reviews/closures, independent complete Whole-Draft/final-byte review, fresh independent Stage9 PASS and Stage10–13 candidate integration passed with no documentation blocker. A fresh full 23-check source validation passed before staging. Exact 34 cached patch: **486349 bytes**, SHA-256 `2d4103277fb8c4f3a8ad5150de2c9427d5483d3e5294ab3d19ef2685419c55a8`; all 128 index entries/every filtered source blob matched before commit. Source parent is `accdc1f6dfccb3c64384837f3058f9fbcbbef776`. Committed Git content equals approved raw postimages with only verified original CRLF/LF filtering; physical raw 34 remain exact, including the three original-LF maps.
+
+Approved freeze6 manifest SHA-256 `ba44d0838a8a28e7ec74f37b6966044e10c3c5f95d7cc2cbf128c023e21f4020`. Metadata/control/version history, introduced links, relevant table rendering, diff/reverse/scope and protection were verified. The original 94 non-source tracked files/17 external inputs, foundationZIP/HomeSVG and R14/all 41 members/30 baseline pins/562 original ID-home-order-class-payload records/supplements are preserved. With two allowed records drafts, the other 92 tracked raw files remain protected. These are documentation checks, not runtime/DB/UAT/bank/provider/security-effectiveness/certification tests.
+
+**Remaining Open Items**
+
+DOC-17/10/Finance retain real bank/provider format/reference/calendar/date/sign/tolerance/safe-old-file evidence. Engineering/Data/DOC-19 retain physical representation/security mechanisms; DOC-18 supplies business meaning only. Original DOC-07/08/13 language/content/channel/non-coupon choices, DOC-02/15/22 CAC/CRM/named export/source coverage and DOC-20 native/runtime/DB/UAT/operating evidence remain owned. No source becomes Approved.
+
+Founder adopted 4C and authorized normal non-force source-plus-records publication. This entry records the actual local source commit; independent records verification/records commit/push/PR/final-head CI/normal merge/Documents-main FF must be evidenced separately. Only after verified publication may separate 4D assemble an R15 candidate for Founder review. No R15 package/adoption, lock switch, implementation, Figma or roadmap change is claimed.
