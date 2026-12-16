@@ -1,7 +1,7 @@
 ---
 document_id: DOC-18
 title: Data Model, Transaction State, Audit Event & Reporting Specification
-version: 3.4.0
+version: 3.5.0
 status: Draft
 owner: Engineering / Data
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Engineering Lead
   - Data Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-18` |
 | **Title** | Data Model, Transaction State, Audit Event & Reporting Specification |
-| **Version** | `3.4.0` |
+| **Version** | `3.5.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Data |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Data Lead<br>Privacy Lead<br>Security Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Data Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-23 Engineering Core<br>DOC-24 Payment Confirmation & Financial-Effect Integrity Engineering Spec<br>DOC-25 Settlement, Payout & Reconciliation Integrity Engineering Spec |
 
@@ -355,6 +355,8 @@ MVP bank evidence need not arrive through an automatic feed. Preserve actual por
 
 ### 4.9 Coupon, Voucher, Code and Actual-Benefit History
 
+The 4B business-recording refinement preserves created transaction identity, independent confirmation/accepted evidence and original historical ID mapping, even though confirmed Payment uses the successful transaction's number. Independent Payment, actual bank receipt, effective issued instruction and actual arrival remain traceable; historical labels retain then-meaning. Preserve original Batch ID/file, atomic replacement links and retry→specific failure/return lineage without new Payment/TPV. Selected partial/full refunds retain amounts/fee option/remaining/prior/pending and original facts separately from bank return and company loss/recovery. These are explainability obligations only: DOC-16 owns technical responsibility/migration evidence; no table, field, event enum, carrier or physical split is selected here.
+
 DOC-13 Sections 4.5 to 4.7, 5.5, 6, 8.7 to 8.8, 10 and 11 supply the accepted G-C10/GR-29 meanings. DOC-09 Section 17.3 supplies the bounded zero-charge confirmation; DOC-11 Section 11.1 supplies effective refund/correction. Apply the Minimum Explainability Lens below. These are business questions and handoffs, not tables, fields, identifiers, cardinalities, event/status taxonomies, locks or persistence choices.
 
 | History / relationship | Minimum explainable business meaning and owner boundary |
@@ -366,7 +368,7 @@ DOC-13 Sections 4.5 to 4.7, 5.5, 6, 8.7 to 8.8, 10 and 11 supply the accepted G-
 | External activation and merchant redemption | Preserve first confirmed activation, selected method, original display deadline bounded by original coupon expiry, repeated/reopened access and display-end fact. None proves merchant redemption. Preserve authorized merchant observation/evaluation and its limitations where supplied. Retry/external return does not create a window or success. |
 | Quote and actual discount | Distinguish original/revised Promotion and final Payment quote basis, designated card/Leg, eligible minimum, automatic Card Offer, fee-only/payment-amount offset, capped actual amount/currency and effective time. Relate actual benefit to original operation and verified Payment or permitted zero-charge result. Quote is not use or Payment Application. |
 | CardMore-own support, zero-charge and partial/unknown results | Preserve original principal/fee, actual applied company-borne benefit, actual card charge and then-effective Offer/quote, original Leg/confirmation and its ONE Payment. Positive charge has only its real provider evidence; valid own-zero confirmation needs no fake provider. Same-Leg support is not another Payment or all fee/non-obligation value added to principal. Preserve actual original Target/allocations/destination commitment, duplicate/unknown recovery and linked support correction without rewriting Payment/Applications. Actual provider Settlement/company available funds/bank execution remain separate evidence; cost bearer is settled, no R-01 who-pays Open. |
-| Refund, restoration and expiry | Relate verified selected whole-card actual-charge refund/correction to original code/coupon, actual discount and operation. Preserve one restoration, original expiry, another-card non-restoration and external activation non-restoration. HK$0 correction is not bank refund. Earning-payment clawback and coupon-using Payment refund are different relationships. |
+| Refund, restoration and expiry | Relate DOC-11 selected-transaction partial/full refund and fee choice to original actual charge/discount/operation; partial restores no coupon/code use, qualifying full refund restores once under original scoped conditions/expiry. Keep another-card/external-activation non-restoration, own-zero correction versus actual bank refund and distinct earning relationship. |
 | Notification delivery | Preserve eligible source result, recipient/purpose, exact selected approved template/version, actual permitted variables and delivery results. Delivery retry creates no issuance, quota, activation or discount effect. DOC-08 owns policy and delivery. |
 | Reporting and retrieval | Reconstruct import/generation, merchant handover, actual account issue, activation, evidenced merchant redemption, actual Checkout discount and corrections separately. User-usage rate needs a complete verifiable deduplicated issuance roster and owner-approved formula; otherwise show known recipients, event counts, amounts and missing-denominator limitation. Trace coupon to entitlement/code/publication/batch and discount to original Checkout/Leg/result/correction under current permitted access. |
 
@@ -589,7 +591,7 @@ Reporting and analytics must remain traceable to owner-defined facts and preserv
 
 An aggregate, dashboard, report, metric, or analytic inference is not automatically an authoritative domain fact and must not silently drive an owner consequence.
 
-DOC-02 Section 17.1 now supplies the adopted staff Analytics definitions and three rates; DOC-22 owns the scoped staff views and DOC-17/21 consume source/freshness evidence. Their requirements do not redefine Payer Statistics or approve CAC/CRM/Analytics CSV. Preserve original confirmed financial facts, effective-period adjustments, source-specific coverage and missing-denominator limitations; read-only external sources cannot become authority over Payment or bank truth.
+DOC-02 Section 17.1 now supplies the adopted staff Analytics definitions and three rates; DOC-22 owns the scoped staff views and DOC-17/21 consume source/freshness evidence. Their requirements do not redefine Payer Statistics or approve CAC/CRM/named cohort export; authorized aggregate/approved deidentified Analytics CSV follows DOC-15/22. Preserve original confirmed financial facts, effective-period adjustments, source-specific coverage and missing-denominator limitations; read-only external sources cannot become authority over Payment or bank truth.
 
 ### 9.3 AI and model-use boundaries
 
@@ -738,6 +740,7 @@ No open dependency authorizes DOC-18 to infer missing owner truth or technical d
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 3.5.0 | 2026-12-16 | Canonical Writer | 4C candidate: business-only transaction/confirmation/issued-arrival/refund/retry lineage and qualified Analytics, no physical representation selection. |
 | 3.4.0 | 2026-12-07 | Canonical Writer | Qualified Rent historical-basis recording for renewal, documentary monthly comparisons and pending versus effective source changes. |
 | 3.3.0 | 2026-12-06 | Canonical Writer | Added December 6 owner-backed Finance, staff, audience, promotion and Analytics explainability without selecting technical representation. |
 | 3.2.0 | 2026-12-03 | Canonical Writer | Added business-only Coupon/Voucher publication/settings, code-stock/handover, issue-time quota/date, activation/redemption, actual-benefit, zero-charge and refund/reporting lineage, preserving source authority, protected values and separately gated technical representation. |

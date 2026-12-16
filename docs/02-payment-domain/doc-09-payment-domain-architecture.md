@@ -1,7 +1,7 @@
 ---
 document_id: DOC-09
 title: Payment Domain Architecture
-version: 4.3.0
+version: 5.0.0
 status: Founder Working Baseline
 owner: Payments / Product
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Product Lead
   - Payments Lead
-last_updated: 2026-12-07
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-09` |
 | **Title** | Payment Domain Architecture |
-| **Version** | `4.3.0` |
+| **Version** | `5.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Payments / Product |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Payments Lead |
-| **Last Updated** | `2026-12-07` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow |
 
@@ -862,7 +862,7 @@ These reservations provide current payable-capacity protection only. They do not
 - Initiating first Provider Submission or accepting the first effective CardMore-covered zero-charge Leg confirmation locks Checkout Target and Obligation Allocations under Section 15.
 - Applicable fees, benefits and provider eligibility must be revalidated before each Provider Submission.
 
-CardMore assigns one stable application reference to the original Checkout Workspace. Use 交租申請號 for Rent and 交費申請號 for Bill. Split, Continue, retry and late results retain that Checkout reference. CardMore separately assigns a 交易編號 to each actual Provider Submission. Transport retries or replays of that Submission retain its transaction reference. A genuinely new Submission receives a separate transaction reference and requires the applicable fresh Payer authorization. Each Submission remains traceable to its Checkout, Funding Leg and original operation.
+CardMore assigns one stable application reference to the original Checkout Workspace: 交租申請編號 for Rent and 交費申請編號 for Bill (existing aliases 交租申請號 and 交費申請號). Split, Continue, original-result queries and late results retain that reference. Each concrete execution receives its stable CardMore 交易編號 when the transaction is created, before any external submission. A positive-charge submission uses that same number as its merchant reference under the qualified provider contract. An eligible internally confirmed zero-charge execution also has this internal transaction number, but no fictional external submission or provider reference. A genuinely new charge requires applicable fresh Payer authorization and a new transaction number; an authorized replay/query of the original retains the original number and unchanged scope/content/basis.
 
 ### 17.2 Accepted Provider Confirmation
 
@@ -881,7 +881,9 @@ Repeated, duplicated or replayed confirmation evidence must not produce duplicat
 
 DOC-17 owns provider-specific authorization, browser return, callback, webhook, capture, query and confirmation mechanics.
 
-Use the per-Submission CardMore transaction reference as the merchant reference under the verified Gateway contract and correlate against the actual echoed value. Preserve the Gateway's native transaction identifier separately with the originating Gateway and observation. An unverified required echo or unresolved correlation follows the existing provider reconciliation and authoritative confirmation policy. The Checkout application reference, CardMore transaction reference, Gateway-native identifier and Payment identity each retain their own lineage.
+Preserve separately the merchant reference actually sent (商戶參考), the merchant reference actually returned (回傳的商戶參考), and the Gateway's own native transaction identifier (平台參考編號), qualified by provider/environment/merchant scope. Do not copy a missing observed field from the current transaction to manufacture matching evidence. A reliable match may establish a verified provider reference before confirmation; contradiction retains both observations and the original verified value for reconciliation. Neither an identifier nor the latest response proves success.
+
+The formally confirmed Payment uses the successful transaction's CardMore transaction number; do not issue another Payment ID or generic receipt number for that same fact. Confirmation remains independently identifiable, immutable and traceable by result, amount, time, accepted evidence and Applications. Preserve historical identifier mappings rather than merging separate attempts. Each Leg has at most one formal successful Payment. Repeated/older observations cannot regress it; two different external charges claiming success remain visible for discrepancy handling. Integration supplies decoded observations and source-verification material; the named Payment operation evaluates the original quote, authorization, amount/currency, reference and existing Leg success. Required observation, accepted basis, local result, receipt/history and necessary handoff commit together where they must co-exist under DOC-16 §6.1. Unmatched or insufficient evidence remains safely recorded for later owner evaluation, without inventing a transaction or successful Payment.
 
 ---
 
@@ -893,7 +895,7 @@ If final payer charge for the designated Leg is HK$0, require explicit final-quo
 
 For a wholly zero-card-charge Checkout the same explicit confirmation, original result and no-fictional-submission rule applies. For example, where DOC-13 permits HK$250 to offset an otherwise eligible HK$212, actual discount is HK$212, charge is HK$0 and HK$38 is not change. Original obligation-funded principal, fee, discount, payer charge and actual incoming/outgoing value remain separate. A timeout/disconnection queries the original confirmation result; it does not authorize a second benefit or Gateway submission. Preserve confirmed zero-charge/benefit history without rewriting it when another Leg later resolves.
 
-A verified, eligible HK$0 confirmation remains on the original Checkout, Funding Leg, quote and operation. It has no Provider Submission transaction reference, merchant-reference echo or Gateway-native transaction identifier. Preserve the existing authoritative same-Leg, one-Payment rule and all applicable quote, authorization, admission, assurance, allocation, promotion and replay conditions in this section. DOC-10 continues to require independent source-qualified Settlement and actual available-funds evidence.
+A verified, eligible HK$0 confirmation remains on the original Checkout, Funding Leg, quote, internal CardMore transaction number and operation. It has no actual Provider Submission, sent/returned merchant reference or Gateway-native identifier. Preserve the same-Leg one-Payment rule and all applicable quote, authorization, admission, assurance, allocation, promotion and replay conditions. DOC-10 independently requires source-qualified Settlement and actual funds/readiness evidence.
 
 The Founder has settled CardMore's responsibility for the actual applied amount of its own accepted coupon/discount. Consume DOC-13 benefit and DOC-02 cost meaning, identified by the accepted Offer/terms, not merely code-generation origin. In the same original Leg retain original obligation principal, fee, actual CardMore-borne discount and actual payer charge. For principal HK$200 + fee HK$12 − actual discount HK$50, provider charge is HK$162, company-borne benefit HK$50 and original principal HK$200. Fees/non-obligation value are not extra principal Applications; unused coupon face value is not cash, a balance or additional company benefit.
 
@@ -1404,6 +1406,7 @@ DOC-09 is satisfied when implementation and downstream specifications demonstrat
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 5.0.0 | 2026-12-16 | Canonical Writer | 4C candidate: created-time transaction number and same-number immutable Payment confirmation, separate actual provider references/observations and own-zero internal identity. |
 | 4.3.0 | 2026-12-07 | Canonical Writer | Consumed qualified Rent facts and pending-change boundaries on Pay/Resume without changing authorization, destination locks or financial history. |
 | 4.2.0 | 2026-12-06 | Canonical Writer | Added source-qualified Checkout/per-Submission business references, cheque pre-authorization snapshot and stage-aware quote handoff, preserving same-Leg zero/one-Payment, original results, immutability and actual provider/funds evidence gates. |
 | 4.1.0 | 2026-12-03 | Canonical Writer | Added designated-Leg coupon/code and CardMore-borne actual-discount basis, same-Leg positive/zero confirmation-to-one-Payment, committed-zero Target/snapshot integrity and separate actual funds/Payout evidence; closed who-pays ambiguity without fake provider/bank facts or selected mechanisms/accounting. |

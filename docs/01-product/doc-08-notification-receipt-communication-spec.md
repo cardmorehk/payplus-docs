@@ -1,7 +1,7 @@
 ---
 document_id: DOC-08
 title: Notification, Receipt & Communication Rules
-version: 5.1.0
+version: 5.2.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-10
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-08` |
 | **Title** | Notification, Receipt & Communication Rules |
-| **Version** | `5.1.0` |
+| **Version** | `5.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-10` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -592,7 +592,7 @@ G-C12 is an accepted notification capability, not a second Inbox or permission t
 | Payment experience | 10 latest confirmed payment | Latest within the SAME selected set, elapsed/range; historical-window latest is not 'no later payment until now'. Automatic/one-off; specified card one-off/W11. |
 | Payment experience | 11 actual specified issuer/product use | Trusted THEN-applicable card classification on the SAME successful positive card charge; nickname/current settings/unverified BIN are insufficient. One-off only/W11, inherited by 07–10 when selected. |
 | Payment experience | 12 payment purpose/category scope | Shared approved Bill/Rent/category scope of the selected payment predicate; preserve positive/negative SAME-set meaning and its principal/card mode restriction, not a duplicate required entry. |
-| Payment experience | 13 effective refund situation | Effective refund/full-refunded/not-fully-refunded linked to ORIGINAL Payment, with payment and refund dates separately limited. Not-full includes never refunded; unknown is neither result. One-off only; no new G-C10 within-card partial refund. |
+| Payment experience | 13 effective refund situation | Effective refund/full-refunded/not-fully-refunded linked to ORIGINAL Payment, with payment and refund dates separately limited. Not-full includes never refunded; unknown is neither result. One-off only; DOC-11 4B permits selected-transaction partial/full refund; this predicate consumes that fact without adding or changing channels/audience. |
 | Offer / Reward | 14 entitlement/claim progress | Same beneficiary/Offer/qualification period: earned unclaimed / currently claimable unclaimed / claimed, with claim deadline. Earned entitlement can remain unclaimed despite full quota or hold; current claimability is the narrower subset requiring current quota/deadline/hold/terms. Automatic only at the defined follow-up time; one-off allowed. |
 | Offer / Reward | 15 current issued-coupon condition | Owner-defined usable/used/expired etc on SAME coupon; automatic only as same-coupon filter for16, one-off allowed. |
 | Offer / Reward | 16 actual issued-coupon expiry | Future N days/date range against actual issued-coupon expiry, not claim deadline. Automatic and one-off; current usability/state/activation is an OPTIONAL selected same-coupon filter, not mandatory for every expiry query. |
@@ -881,6 +881,7 @@ DOC-08 is acceptable when:
 ## 21. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 5.2.0 | 2026-12-16 | 4C candidate: D4-only condition13 qualifier consumes effective partial/full refund facts; all G-C12 audience/channel rules retained. |
 | 5.1.0 | 2026-12-10 | Added same-result App-feedback versus formal-communication policy, distinct source/type/message/attempt and issued-expression history contracts, owner-approved system-content fields and bounded DOC-22 authority handoff; preserved existing catalogue channels, G-C12 and pending policy/technical choices. |
 | 5.0.0 | 2026-12-06 | Added accepted G-C12 22-condition/mode and formal audience contracts, evaluation-time semantics, same-operation recovery, stable reminder protection and qualified App/channel handoffs; retained independent system notifications and technical/provider choices. |
 | 4.2.0 | 2026-12-03 | Added selected approved Offer-template preview/version and actual issuance/application facts for G-C10, preserving existing event/channel policy, protected credentials and original-operation delivery deduplication without invented redemption or financial confirmation. |

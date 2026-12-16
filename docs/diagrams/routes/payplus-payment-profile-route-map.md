@@ -7,7 +7,7 @@ Last updated: 2026-11-16
 
 ```mermaid
 flowchart TD
-  SHORTCUT["Dashboard Cards shortcut"] --> ROOT["PAYMENT-PROFILE-ROOT"]
+  ROOT["PAYMENT-PROFILE-ROOT"]
   ME["ME-ROOT<br/>Payments & Bills / Payment Methods"] --> ROOT
   CHECKOUT["PAYMENT-CHECKOUT"] -->|"Add / change card or profile"| ROOT
   INSTRUCTION["INSTRUCTIONS-DETAIL"] -->|"Permitted existing-Checkout funding support"| ROOT

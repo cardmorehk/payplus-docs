@@ -1,7 +1,7 @@
 <a id="payplus-more-route-and-mode-map"></a>
 # CardMore More Route and Mode Map
 
-Status: Current discussion reference
+Status: Superseded historical reference — Home eight-shortcut/More management retired by 4B; no active route/current instruction.
 Owner: DOC-06B
 Last updated: 2026-07-27
 

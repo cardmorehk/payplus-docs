@@ -110,6 +110,16 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-087` | `2026-12-11` | Concise English And Readable Localization Keys | Accepted | `DOC-07` | `08d51c201c3a11940f093a60cade9a672c051a49` |
 | `DEC-2026-088` | `2026-12-11` | Confirmed i18n Documentary Alignment And R13 Derivative | Accepted | `DOC-07` source handoff / Founder documentary authority | `08d51c201c3a11940f093a60cade9a672c051a49` |
 | `DEC-2026-089` | `2026-12-11` | Fixed UI Locales And Business-Versioned Category Names | Accepted | `DOC-07` / `DOC-05` / `DOC-22` | `c5837376e83a0853fd79a7013d89f663a01d45c0` |
+| `DEC-2026-090` | `2026-12-16` | Created Transaction Identity And Independent Confirmation | Accepted | `DOC-09 §§17.1–17.3` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-091` | `2026-12-16` | Confirmed Principal Volume And Cohort Analysis | Accepted | `DOC-02 §§17.1–17.2` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-092` | `2026-12-16` | Authorized Payout Arrangement And Cheque Handling | Accepted | `DOC-10 §§6–7.2` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-093` | `2026-12-16` | Selected Transaction Refunds And Linked Payout Retry | Accepted | `DOC-11 §§10–12` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-094` | `2026-12-16` | Original Funds Controls And No Advance | Accepted | `DOC-10 §§5/10.1/13/16.1` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-095` | `2026-12-16` | Multiple Processing Banks And Independent Payout Facts | Accepted | `DOC-10 §§7/10–13` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-096` | `2026-12-16` | Independent Batch IDs And Safe Regeneration | Accepted | `DOC-10 §10.1.1` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-097` | `2026-12-16` | Purpose-Bound Staff Work Exports And Operation Audit | Accepted | `DOC-22 §§4–6/19/21–22` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-098` | `2026-12-16` | Declarative Clients And Reusable Engineering Contracts | Accepted | `DOC-16 §§4.3–4.8/6–9/15` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-099` | `2026-12-16` | Retired Home Shortcuts And More Management | Accepted | `DOC-06B` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -3890,3 +3900,304 @@ Qualifies the Category display-name exclusions in prior DOC-05 §§3.1.1/19(2) a
 **Remaining Open Items**
 
 Historical single-language versions without confirmed translations remain Open with Product / category owner and Content unless specifically evidenced original handling applies. No new global default/precedence/fallback, persistence or additional-language activation is selected. Other initial translations, real translation/narrow-phone/blind-key/runtime/enforcement/operating evidence and unrelated existing professional/technical inputs remain owned and unperformed or unconfirmed. Targeted independent package/records verification, records commit, remote publication and documentary intake are subsequent outcomes to evidence. No document is promoted to Approved; no Figma or implementation work begins.
+
+
+### `DEC-2026-090` - Created Transaction Identity And Independent Confirmation
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-09 §§17.1–17.3; DOC-17/18 handoffs |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+Create CardMore 交易編號 with the concrete transaction, including eligible own-zero. Preserve Checkout 交費／交租申請編號, sent 商戶參考, returned echo and provider-native 平台參考編號 separately. Confirmed Payment uses the successful transaction number without another Payment ID, but its accepted evidence/result/amount/time/Applications remain immutable independent facts. Original query/replay retains identity; a genuine new charge needs applicable new identity and authorization. Duplicated/late/conflicting observations cannot create a second same-Leg success.
+
+**Rationale And Alternatives Considered**
+
+Separating identity from confirmation avoids treating the latest reference/response as success or inventing a provider submission for internal zero.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Earlier active per-actual-Submission numbering/second-identity premise only; historical attempts, mappings and other confirmation/late/capacity controls remain.
+
+**Remaining Open Items**
+
+DOC-17/Engineering/Security retain provider/environment correlation, actual API/verification and execution evidence.
+
+### `DEC-2026-091` - Confirmed Principal Volume And Cohort Analysis
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-02 §§17.1–17.2; DOC-22; DOC-20 §4.8 |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+Transaction Volume/TPV counts each applicable formally confirmed original-principal portion once by confirmation time, including qualified partial/cross-month/own-zero. Effective refunds/adjustments/bank returns remain separate. Distinguish per-confirmed-transaction, fully-completed-application-cohort and whole-period unique-payer averages; never sum monthly unique users. Retain the three adopted rates, registration-instant-based 30 days, complete-month churn and later return without rewriting old cohorts. Fees/benefits/actual charge/MDR/net/bank facts and unknown versus zero remain distinct.
+
+**Rationale And Alternatives Considered**
+
+One source-qualified confirmation grain supports consistent chart/table/detail and avoids excluding confirmed partial principal or substituting bank-arrival/full-application counts.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Conflicting staff-demo full-application-only Sales expectations and average/cohort ambiguity, not Payer Statistics or accounting recognition.
+
+**Remaining Open Items**
+
+DOC-02/17/18/21/22 retain actual temporal eligibility/source mapping/coverage and accounting evidence; CAC/CRM and named exports remain unenabled.
+
+### `DEC-2026-092` - Authorized Payout Arrangement And Cheque Handling
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-10 §§6–7.2; DOC-09 snapshot; DOC-22 §§11/21.3 |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+Change a permitted payout arrangement in the authorized transaction workplace after current checks and explicit Payer confirmation for specified old unpaid work. Transaction360 is read-only. Preserve original authorization and one effective arrangement per principal. Qualified partial principal may proceed independently. Actual cheque number/leading zeroes/date, sign/dispatch/pause/resume/controlled void and clearance/debit remain separate. Manual/import recognition uses the same original bank fact with qualified XLS/CSV and preserved qualified XLSX; unknown/unmatched work investigates the original rather than creating a payment.
+
+**Rationale And Alternatives Considered**
+
+Protect immutable destination authority without a direct 360/Add-Cheque conversion bypass or blanket rejection of independently eligible principal.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Conflicting full-application-only and direct 360/Add-Cheque conversion expectations only; prior rent/Evidence/payment/destination rules remain.
+
+**Remaining Open Items**
+
+DOC-17/10/Finance retain actual bank/book/number/format/date/sign/clearance and original-cheque-ineffectiveness evidence; no bank setup or schema is invented.
+
+### `DEC-2026-093` - Selected Transaction Refunds And Linked Payout Retry
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-11 §§10–12; DOC-10 §16.1; DOC-13 §11 |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+Authorized Finance selects the original transaction for partial/full principal-only or principal-plus-fee refund, without forced across-card pro-rata. Fee defaults proportionally with authorized adjustment bounded by remaining refundable fee. Ordinary refund waives only a separate reason input, not exceptional evidence/audit. Partial restores no coupon/code use; qualifying full retains original same-transaction/expiry/once/source conditions, other-card/external non-restoration and actual-only zero correction. Separate initial failure, post-success bank return and actual user refund. Authorized revalidated original payable may return Ready in a normal new batch, linked to its exact prior result, never another Payment/TPV or competing use of principal.
+
+**Rationale And Alternatives Considered**
+
+Permit the accepted selected-transaction scope while retaining actual-money limits and immutable confirmation; approval/return/unknown cannot stand in for money returned or safe retry.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Earlier whole-card/no-within-card-partial/default-all-card-allocation qualifiers only; original text/IDs/results remain historical. No new reward/channel/restoration policy.
+
+**Remaining Open Items**
+
+DOC-11/10/17/Finance retain actual permitted rail/batch/manual/reconciliation evidence and other window/liquidity/accounting/chargeback/earning-clawback policy; company discount/unused face value is not cash.
+
+### `DEC-2026-094` - Original Funds Controls And No Advance
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-10 §§5/10.1/13/16.1; DOC-22 |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+F-C01 governs manual formal money/company-receipt system-status exceptions with all affected items and two different authorized people. F-C02 permits ordinary eligible one-Finance evidence-backed work, without another bank-reviewed checkbox. F-C03 requeries each original applicable receipt or actual company-funds/readiness basis at effective-file issue and the last real CardMore-controlled relevant action. No advance: missing/conflicting funds need investigation/new evidence or a specifically authorized exception then revalidation. Qualified small platform-fee differences may use a human reason/example such as 平台差異, not a compulsory new enum or arbitrary short-receipt override.
+
+**Rationale And Alternatives Considered**
+
+Keep ordinary work, exceptional formal correction and original-basis checks separate; approval, discount responsibility/download or a fictional bank-site check is not cash.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Additional ordinary bank-review tick and inferred discretionary advance/general release only. Valid independently funded own discounts and explicit distinct-human exceptions remain.
+
+**Remaining Open Items**
+
+DOC-10/17/Finance retain actual receipt/allocation/bank/provider and controlled-handoff/old-file evidence. Manual follow-up cannot invent bank effectiveness.
+
+### `DEC-2026-095` - Multiple Processing Banks And Independent Payout Facts
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-10 §§7/10–13; DOC-07; status-display/glossary |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+Permit multiple enabled Processing Banks/company accounts with independently qualified formats, distinct from Receiving Banks, retaining manual files/portals. Keep confirmed Payment, applicable company receipt, issued/已出賬 at effective formal file or formal cheque issue, and arrived/已到賬 independent. Electronic arrival needs Processing Report AND company-bank evidence; cheque completion needs clearance AND debit. Issue/mail does not discharge outstanding or establish actual outflow. Preserve dates, partial/unknown/failure/return facts and original historical label meaning; normal full arrival needs no extra completion switch.
+
+**Rationale And Alternatives Considered**
+
+Replace a single-bank assumption and conflated issue/execution/arrival without claiming a bank/API enabled or forcing every case through one status field.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Active single-company-bank, one-source-completion and extra-completion premises only. Historical completed Home outcomes remain actual arrival.
+
+**Remaining Open Items**
+
+DOC-17/10/Finance retain actual bank/account/format/reference/calendar/T-origin/cutoff/sign/tolerance/date proof; no new API/rail/SLA or App Copy.
+
+### `DEC-2026-096` - Independent Batch IDs And Safe Regeneration
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-10 §10.1.1; DOC-22 §21.3; latest Generate Batch supplement |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+Each new batch has an independent Batch ID, not Batch Version; bank-format/rule/source versions remain. 重新生成整批 atomically activates the safely specified replacement and internally invalidates named old batches; failure preserves originals. 只生成新增交易 selects only currently Ready unoccupied items, including qualified authorized retries, preserving other batches. Preview retained/added/removed/changed scope and totals; no silent reselection, empty batch or duplicate principal. Unselected Ready stays Ready and cutoff does not release occupancy. Unknown/cannot-exclude-upload originals are queried, not replaced/resubmitted. Redownload/lost reply retrieves the original; no upload attestation/manual Submitted marker or fictional recall.
+
+**Rationale And Alternatives Considered**
+
+The later supplement supersedes void-first and mutable-batch proposals while preserving one effective arrangement and honest external-file limits.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Conflicting earlier D1 payout §§2–4 void-first/same-batch-version mutation only; independent safe void, original files and legitimate source versions remain.
+
+**Remaining Open Items**
+
+DOC-17/Finance require real format/reference/cutoff and downloaded-old-file non-use evidence. No automatic bank API, uploaded-amount total or bank proof from download.
+
+### `DEC-2026-097` - Purpose-Bound Staff Work Exports And Operation Audit
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-22 §§4–6/19/21–22; DOC-15 §9.4; DOC-19 `CTRL-19-004` |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+Carry all 32 PRD work groups/129 original UAT dispositions and actual operational defaults, distinct from illustrative bank/sample data. Check current actor/purpose/object/field/action, direct URL/API/count/download and actual caller return. 360 is read-only. Named operational Operations/Management reads, specified-user CS, relevant-transaction Finance and aggregate/approved-deidentified Analytics CSV are separate purposes; named cohort export/CAC/CRM remain deferred. ID is not searchable; combined last4 is not identity proof. Operation audit is expressly authorized IT/existing administrator only, not all Management/departments. Preserve six families/multi-role/Management grants, lawful CS reveal/copy, exact-three-field Marketing lists, bank files, system-content and G-C12 permissions.
+
+**Rationale And Alternatives Considered**
+
+Provide actual usable staff work without role combinations, summaries/360/exports/technical access expanding authority. One multi-role person is not two humans or a generic assignment system.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Old broad department/Management audit access, blanket Analytics-CSV deferral and conflicting staff-demo write/permission expectations only. Lawful case history and existing roles/purposes remain.
+
+**Remaining Open Items**
+
+DOC-15/19/22 and technical owners retain exact mechanisms and actual enforcement/update/source evidence; no new role, named export, notification recipient or raw-data authority.
+
+### `DEC-2026-098` - Declarative Clients And Reusable Engineering Contracts
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-16 §§4.3–4.8/6–9/15; DOC-20 §4.9; four finalized 14-Dec guides |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+App/Admin separately define declarative transitions and bundled local UI Schema. One shared pure TypeScript Runtime writes each independent run/visit/child/return. Composition binds; host/Renderer/components present; Module owns Query/draft/original operation/private API; Session identity and Workspace browse context stay separate. Rebuilt Admin uses Tabler only. Rust named public operations/owner-private writes govern effects; one coordinator may use bounded public participants in a necessary shared-local transaction, not private cross-owner SQL/external atomicity. Preserve Access/Staff, justified data/attribution, actual DB/function/trigger authority, correlated Queries/private transient input, safe replay versus new command and durable original work/actual-dispatch fencing. Positive/negative/reverse-writer/consumer proof is distinct from documentation CI.
+
+**Rationale And Alternatives Considered**
+
+Carry all four reusable guides and remove competing UI-first/Astryx/parallel-step responsibilities, retaining the cohesive modular core rather than inventing schemas/services/security constants.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Earlier active UI-first/module-next-step/Astryx and categorical shared-local-transaction ban only. Historical provenance, old R14 guides, external handoffs and valid compatibility/product controls remain.
+
+**Remaining Open Items**
+
+Engineering/Data/Security/QA retain actual implementation/tool versions/DB/grants/dispatch/native/provider evidence. External guides stay unchanged; later4D is a candidate conversion, not runtime acceptance.
+
+### `DEC-2026-099` - Retired Home Shortcuts And More Management
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-16` |
+| Status | Accepted within adopted 4C; actual local source commit verified, remote publication not yet asserted. |
+| Primary owner and handoffs | DOC-06B; DOC-05/06 family; DOC-15; DOC-22 §18.1; route register/maps |
+| Substantive commit | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| Founder approval | Founder adoption/publication: Coding Manager chat `01a1e3e1-1abf-7852-8026-d2ebd7fefefe`, turn `01a27c6c-3b77-7883-9b5d-8963b44c199c`, user `01a27c6c-4918-7970-b010-03ed398f82f6`. Date below is source-commit/record date, not an invented underlying decision date. |
+
+**Decision**
+
+Retire active Home eight-shortcut grid/final More entry and More order/visibility/default/save/restore/preference management. Preserve MORE-ROOT, prior text/records/map tree and exact SVG/Design as historical/qualified references. Independent bottom CardMore actions, Me/Checkout/services, Home utilities/Notice/Hot Offer/Upcoming/Recent and destination gates remain, with no replacement layout or new Me Receipts row. Preserve original R14 S14-AC12–14 IDs/payload/class/history; their old effective basis is retired for the later source-qualified successor, not erased or silently adopted through the lock.
+
+**Rationale And Alternatives Considered**
+
+Apply the exact retirement without keeping obsolete entries, deleting destination features or inventing replacement navigation.
+
+**Consequences And Handoffs**
+
+The actual local source commit implements the reviewed 34-file scope, without formal Approved-status promotion. Domain, DOC-20 and traceability ownership and original history remain. R14/index/lock, code/Figma/roadmap and external guides are unchanged. Records verification/commit and remote push/PR/CI/normal merge/main sync remain subsequent evidence; separate 4D is neither performed nor adopted here.
+
+**Supersedes / Superseded By**
+
+Prior active Home/More part of DEC-2026-017 and identified DOC-05/06/15/22/register/map rules. Earlier records remain append-only history; other placements/targeting/services are unchanged.
+
+**Remaining Open Items**
+
+No replacement visual/layout is selected. Code/R14/562 index/lock/fixed Design stay unchanged; separate 4D may prepare R15 only after verified publication, not adoption or implementation.

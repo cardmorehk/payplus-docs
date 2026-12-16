@@ -22,7 +22,7 @@ flowchart TD
   CHECKOUT["PAYMENT-CHECKOUT"] -->|"View reward details"| REWARDDETAIL
   REWARDDETAIL -. "Return without changing checkout selection" .-> CHECKOUT
 
-  SHORTCUT["Dashboard Referral shortcut"] --> REFERRAL["REFERRAL-ROOT"]
+  REFERRAL["REFERRAL-ROOT"]
   ME["ME-ROOT"] --> REFERRAL
   OFFERDETAIL -. "Referral-program action" .-> REFERRAL
   REFERRAL --> REFLIST["REFERRAL-REWARDS-LIST"]

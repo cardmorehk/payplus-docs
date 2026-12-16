@@ -77,7 +77,7 @@ For G-C12, DOC-08 Section 11.11 distinguishes preview, complete formal audience,
 | Payment Lifecycle | Reversal completed | `Reversal Completed` | DOC-11 | `Reversed` | `Reversed` | Activity, statement | Must link to original transaction. |
 | Payment Lifecycle | Case under review | `Under Review` | DOC-11 / DOC-14 / DOC-22 | `Under Review` | `Under Review` | Activity detail, action-required surfaces | Do not expose hidden risk, fraud, AML, or internal review reasons unless approved. |
 
-For authorized cheque Payout, use the existing DOC-10 Payout mapping. Preparation, issue and mailing each preserve their dates and leave the item awaiting bank evidence. Payout Completed requires actual clearance/debit against the company account and the original cheque item. The displayed recipient-arrival fact requires its own authoritative evidence. DOC-09 Section 13 owns the authorized snapshot, DOC-10 Section 7.1 owns cheque completion, and DOC-07 Section 13.1 owns semantic expression.
+For authorized cheque Payout, use the existing DOC-10 Payout mapping. Preparation, issue and mailing each preserve their dates and leave the item awaiting bank evidence. Payout Completed requires actual clearance/debit against the company account and the original cheque item. The displayed recipient-arrival fact requires its own authoritative evidence. DOC-09 Section 13 owns the authorized snapshot, DOC-10 Section 7.1 owns cheque completion, and DOC-07 Section 13.1 owns semantic expression. The new4B issued label is independent of Completed/actual arrival; originals retain their then-effective meanings. Initial bank failure is not a post-success return, and neither is actual refund to Payer. No new machine taxonomy or App label is selected.
 
 ---
 
@@ -160,7 +160,7 @@ DOC-06C Section 5.15.1 uses 租約列表、租約／租約編號、租約及證�
 
 On an existing Rent receiving-change case, 提供資料, 處理中 and 補交資料 describe that case and its permitted next step (DOC-06C §5.7.1; DOC-07 §10). They are not Rental Doc or Payment statuses. An approved receiving update activates the submitted arrangement; 可付款 is shown only if ordinary independent current payment conditions permit it, not because the case ended.
 
-For staff, DOC-07 Section 13.1 maps 核對 and 已核對 to document/Evidence checks, 付款已確認 to owner-confirmed Payment, 已收款 to actual company-bank receipt, 已出賬 to actual bank execution, 業主已到賬 to authoritative recipient arrival, and 交易已完結 to its applicable owner-confirmed outcome. DOC-11 Section 16 uses 需退款跟進 as an independently reversible work mark with retained history. Staff Analytics consumes DOC-02 Section 17.1 and shows grain, period, source coverage and freshness with the applicable provisional, missing or N/A explanation. Continue using the existing domain statuses and separate Consumer Statistics mapping.
+For staff, DOC-07 Section 13.1 maps 核對 and 已核對 to document/Evidence checks, 付款已確認 to owner-confirmed Payment, 已收款 to actual company-bank receipt, 已出賬 to formal effective bank-file generation or formally issued cheque (not actual debit/arrival), 已到賬 to authoritative bank-evidenced arrival, with normal full arrival ending transfer without another 交易已完結 switch. DOC-11 Section 16 uses 需退款跟進 as an independently reversible work mark with retained history. Staff Analytics consumes DOC-02 Section 17.1 and shows grain, period, source coverage and freshness with the applicable provisional, missing or N/A explanation. Continue using the existing domain statuses and separate Consumer Statistics mapping.
 
 ---
 

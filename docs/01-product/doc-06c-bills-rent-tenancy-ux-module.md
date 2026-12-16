@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06C
 title: Bills, Rent & Tenancy UX Module
-version: 6.0.0
+version: 6.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -42,12 +42,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06C` |
 | **Title** | Bills, Rent & Tenancy UX Module |
-| **Version** | `6.0.0` |
+| **Version** | `6.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -145,6 +145,8 @@ The product destination IDs in the first column are stable references for human 
 ---
 
 ## 5. Bills, Rent & Tenancy UX Module Working Baseline
+
+For the 4B authorized staff source overview, DOC-22 §21.2 consumes this owner's same Bill/Rent/source/evidence/authorization facts. Bill lists/overview do not display Tier or acquisition-source fields; original lineage/evaluation remains protected. Add/Save does not evaluate C1/G1/G2 admission/reserve amount/count. No new App screen or change to accepted Rent proof/renewal/material-receiving-case behavior is implied. Linked transaction/application/Leg and independent funds results/actual-caller return follow DOC-09/10 and DOC-22, not inferred readiness from a document label.
 
 This section defines the working baseline for the `Bills` bottom-navigation route. It is a route-level UX and behavior specification, not a final visual UI design.
 
@@ -933,6 +935,7 @@ DOC-06C defines the following user-journey boundaries:
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.1.0 | 2026-12-16 | 4C candidate: bounded staff source overview handoff, no displayed Tier or Save admission, no new App behavior. |
 | 6.0.0 | 2026-12-09 | Aligned category selection and historical Bill display; defined the same-Rent receiving-change interaction, return and completed-case presentation. |
 | 5.0.0 | 2026-12-07 | Separated Rent Save from Pay and specified field-specific edit, renewal, supplementation, manual and immediate due-day interactions. |
 | 4.1.0 | 2026-12-06 | Aligned Bill/Rent wording, source and payment-reference display, and cheque snapshot handoff without changing source identity or Archive policy. |

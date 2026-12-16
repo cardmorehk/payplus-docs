@@ -5,14 +5,14 @@ Status: Current discussion reference
 Owner: DOC-06B
 Last updated: 2026-11-13
 
-This map projects the DOC-06B Home presentation and navigation baseline against the route register; it does not independently own behavior. Home has a default and maximum of 8 shortcuts, with up to 7 configurable entries plus protected `More`; the effective set may contain fewer configurable entries. Greeting is presentation-only and has no navigation action. CardMore and destination internals belong to their route-family maps.
+This map projects the DOC-06B Home presentation and navigation baseline against the route register; it does not independently own behavior. Home eight-shortcut/More management is retired; valid independent section/bottom/utility handoffs remain, no replacement layout. Greeting is presentation-only and has no navigation action. CardMore and destination internals belong to their route-family maps.
 
 ```mermaid
 flowchart TD
   HOME["HOME-ROOT"] -->|"Inbox utility"| INBOX["NOTIFICATION-INBOX"]
   HOME -->|"Rewards utility"| REWARDS["REWARDS-ROOT"]
   HOME --> NOTICE["Important Notice"]
-  HOME --> SHORTCUTS["Shortcut grid<br/>1-8 effective entries; More protected/final"]
+
   HOME --> HOTOFFER["Home Hot Offer"]
   HOME --> UPCOMING["Upcoming Bills / Rent<br/>source-derived calendar / manual-label view"]
   HOME --> RECENT["Recent Activity"]
@@ -26,13 +26,13 @@ flowchart TD
   NOTICEDETAIL -->|"No other eligible notice"| HOME
   INBOX -. "Actual Home return" .-> HOME
   REWARDS -. "Return" .-> HOME
-  SHORTCUTS --> INSTRUCTIONS["INSTRUCTIONS-ROOT"]
-  SHORTCUTS --> BILLS["BILLS-ROOT"]
-  SHORTCUTS --> RECEIPTS["RECEIPTS-ROOT"]
-  SHORTCUTS -->|"Retained Rent consumer only"| REMINDERS["BILLS-REMINDER-LIST"]
-  SHORTCUTS --> PROFILE["PAYMENT-PROFILE-ROOT"]
-  SHORTCUTS --> REFERRAL["REFERRAL-ROOT"]
-  SHORTCUTS --> MORE["MORE-ROOT"]
+
+
+
+
+
+
+
   HOTOFFER -->|"Card / CTA"| OFFER["OFFER-DETAIL"]
   OFFER -. "Home / prior carousel position" .-> HOME
   UPCOMING --> FILTERS["Internal date / label selection<br/>max-three / Show All; independent disclosure"]

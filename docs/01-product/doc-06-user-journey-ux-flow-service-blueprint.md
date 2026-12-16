@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06
 title: User Journey, UX Flow & Service Blueprint
-version: 1.6.1
+version: 2.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -46,12 +46,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06` |
 | **Title** | User Journey, UX Flow & Service Blueprint |
-| **Version** | `1.6.1` |
+| **Version** | `2.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -175,7 +175,7 @@ The DOC-06 family covers Payer UX, Payee-as-recipient handoffs, Admin touchpoint
 | --- | --- | --- | --- |
 | DOC-06 | Parent UX/service-blueprint overview, family map, scope boundaries, prohibited journey controls, family decision summary, dependencies, and split governance. | Detailed route specs, detailed component behavior, full acceptance matrix. | Active parent baseline. |
 | DOC-06A | Core Payer, economic-Payee handoff, Admin/system, Evidence, review, authorization, visibility, notification, receipt, failure and exception service journeys. | Global app navigation taxonomy, detailed Bills route UI, specialist policy or Admin execution design. | Working baseline; service-blueprint refinement still needed. |
-| DOC-06B | Navigation IA, dashboard structure, bottom navigation, CardMore action sheet, route/screen/component/action standards, route registry, and route completion status. | Deep Bills/rent/tenancy behavior or payment checkout logic. | Working baseline; Instructions, Payment Profile, Activity, Receipts & Statements, Offers, Rewards, Referral, Me core child routes, active `ARCHIVED-ROOT` and active `ARCHIVED-BILLS-LIST`, More and Notifications are defined at human-readable route level. `ARCHIVED-DOCS-LIST` is provisional and unreachable through active UI. Requests, BILLS-LINKING and Consumer Receiving Info remain retired stable IDs in append-only documentation history only. Several secondary routes remain incomplete. |
+| DOC-06B | Navigation IA, dashboard structure, bottom navigation, CardMore action sheet, route/screen/component/action standards, route registry, and route completion status. | Deep Bills/rent/tenancy behavior or payment checkout logic. | Working baseline; Instructions, Payment Profile, Activity, Receipts & Statements, Offers, Rewards, Referral, Me core child routes, active `ARCHIVED-ROOT` and active `ARCHIVED-BILLS-LIST`, Notifications are defined; More is retired (history only) at human-readable route level. `ARCHIVED-DOCS-LIST` is provisional and unreachable through active UI. Requests, BILLS-LINKING and Consumer Receiving Info remain retired stable IDs in append-only documentation history only. Several secondary routes remain incomplete. |
 | DOC-06C | Bills, fees, rent, tenancy, cards, detail pages, activity, reminders, evidence UX, Payer actions, and Bills-route handoffs. | Checkout processing, full evidence verification logic, final data model, or admin queue design. | Partially defined; Bills module has strong baseline but not final UI. |
 | DOC-06D | UX requirement IDs, acceptance criteria, route/action/state/event/test mapping, and UX test-readiness tracking. | Business policy decisions or implementation tickets. | Working acceptance and test-readiness baseline; route-family coverage exists, while detailed executable test cases remain for DOC-20 and the AI execution layer. |
 
@@ -221,7 +221,7 @@ This matrix prevents the split from creating a false impression that all routes 
 | Payment Profile / Cards | DOC-06B for route UX | DOC-09/DOC-15/DOC-19 for payment-domain, privacy, and security detail | Core Route Behavior Defined / Not Final Visual Design | `PAYMENT-PROFILE-ROOT` and its Cards/Profiles child screens manage tokenized cards and saved split-card profiles with a confirmed maximum of 6 cards; DOC-06B owns Checkout route-level UI/UX and DOC-09 owns authoritative payment meaning. |
 | Referral | DOC-06B for route UX and registration handoff | DOC-13 for referral, qualification, entitlement, and reward logic | Child-Screen Behavior Defined / Not Final Visual Design | `REFERRAL-ROOT`, role-sensitive referrer/referee entitlement list/detail/claim screens, reusable sharing, registration attribution handoff, qualification display, and issued-reward handoff are defined. |
 | Notifications | DOC-06B / DOC-08 | Notification and domain destination owners | Defined Behavior / Not Final Visual Design | `NOTIFICATION-ROOT` groups Inbox, Detail, and Settings. Home opens Inbox, Me opens Settings, and notification actions hand off to the owning domain after current-state checks. |
-| More | DOC-06B | DOC-15 for preference/privacy; DOC-18 for data/events; DOC-22 for permitted configuration execution; destination owners for launched-route outcomes | Defined Baseline / Not Final Visual Design | `MORE-ROOT` uses Normal and Manage modes, supports up to 7 configurable shortcuts plus protected More, account-level preference override, current-default restore, accessible management controls, and approved secondary-service handoffs without replacing Me or owning destination behavior. DOC-06B owns shortcut/default/availability product policy. |
+| More (MORE-ROOT) | DOC-06B | Original owner links retained | Retired by 4B | No active Home/More management/preferences/entry; independent services remain. |
 
 ---
 
@@ -361,8 +361,8 @@ This parent summary preserves the DOC-06 family decisions. Detailed decisions al
 | `Add Bill / Rent` includes scan QR, upload evidence, and manual entry inside the setup flow; QR/upload is not a standalone instant-payment action. | Working Baseline |
 | CardMore `Request Payment` is retired from active MVP. No replacement Request or Linking action is created. | Retired active behavior |
 | CardMore `Continue Payment` counts active continuable incomplete Checkouts globally: zero disables, exactly one opens `INSTRUCTIONS-DETAIL`, more than one opens `INSTRUCTIONS-ROOT`; owner-review-blocked items remain visible but cannot continue. Retired Instructions are not counted. | Confirmed |
-| Requests shortcut is retired without a replacement; remaining Home shortcuts and More retain their existing owner-controlled configuration boundaries. | Re-scoped Wave 2 baseline |
-| Dashboard shortcuts use a DOC-06B owner-approved catalog/default and may be configured through permitted DOC-22 execution; users may reorder eligible entries, override the default and restore the current owner-approved default. | Confirmed |
+| Home eight-shortcut/More management, preferences/order/default/restore retire under 4B; preserve stable IDs/history and valid bottom/service/notification/Offer behavior without replacement. | Retired |
+| Home placement/Hot Offer/Notice and bottom actions keep current owner rules; old shortcut-catalog/default/user management is not active. | 4B retirement |
 | Important Notice presents one eligible Inbox-backed notification at a time. DOC-06B owns its Home session dismissal and body, source-action, Detail-close, and zero-state route behavior; DOC-08 and source owners retain notification and business meaning. | Defined Behavior / Not Final Visual Design |
 | Home Hot Offer is the Offer-only Home placement selected through DOC-22 Admin controls. DOC-06B owns Home layout, interaction, and `OFFER-DETAIL` handoff; DOC-13 retains canonical Offer truth, while final visual and technical treatment remain pending. | Defined Behavior / Not Final Visual Design |
 | Upcoming consumes source facts through the adopted DOC-06B seven-day/label-21-day/selected-date intersection, independent selections/All and month/Today view rules, max-three/Show All and independent card disclosure; source gates/ranking remain owned and reminder predictions create no obligations. | Defined Behavior / Not Final Visual Design |
@@ -401,7 +401,7 @@ The DOC-06 parent is acceptable when:
 - authentication acceptance includes `ENTRANCE-ROOT`, the `AUTH-LOGIN` family, capability-aware `AUTH-RECOVERY`, `AUTH-REGISTRATION`, `ACCOUNT-ACTIVATION`, `PHONE-VERIFICATION`, `IDENTITY-VERIFICATION`, and `PAYMENT-PASSCODE-SETTINGS`, with Outcome-to-Resolution handling, defined child-flow behavior, normal successful entry to `HOME-ROOT`, and approved contextual return;
 - all currently identified global product areas have stable destination IDs, including `PAYPLUS-ACTION-SHEET`, `MORE-ROOT`, the `NOTIFICATION-ROOT` family, and DOC-06B/DOC-09 `PAYMENT-CHECKOUT` under their route-UX/domain ownership split;
 - `PAYPLUS-ACTION-SHEET` acceptance covers the retained four-action order, Category-first Bills/separate Rent handoff, global 0/1/many incomplete-Checkout routing, completion/return, current availability and no-side-effect boundary while final visual design remains open;
-- `MORE-ROOT` acceptance covers one root with Normal and Manage modes, a default and maximum of 8 Home shortcuts including protected More, account-level preference override, accessible add/remove/reorder behavior, current-default restore, unsaved-change handling, availability precedence, and secondary-service handoffs;
+- MORE-ROOT/Home shortcut acceptance is historical only; future 4D retires effective S14-AC12–14 basis, never old IDs/results or independent services;
 - the Notifications family identifies `NOTIFICATION-ROOT`, `NOTIFICATION-INBOX`, `NOTIFICATION-DETAIL`, and `NOTIFICATION-SETTINGS`, with Home/Me entry, source-aware return, successful-content reading with no Archive/Restore UI, owning-domain status/action separation, and preference handoffs;
 - the archive family keeps `ARCHIVED-ROOT` and `ARCHIVED-BILLS-LIST` active and Payer-accessible with ordinary parent-route return, while provisionally retained `ARCHIVED-DOCS-LIST` has no active entry, action or return contract and retired mixed-role Archive/Restore identifiers remain non-active documentation lineage only; Archive is a same-source visibility projection, DOC-10 payout/reconciliation blockers and DOC-11 refund/dispute/chargeback/case blockers remain effective, and detailed Restore/prior-version/Evidence-version behavior remains deferred to DOC-06B/DOC-06C with DOC-12/DOC-15/DOC-18 handoffs;
 - immediate pay-now retains owner-governed source identity before Checkout and actual optional Save truth after Payment: unknown Retry reconciles, Skip does not cancel or fabricate history-only, and only independently permitted confirmed-result artifacts use the DOC-05 §10.1 narrow pre-Save exception;
@@ -430,6 +430,7 @@ The DOC-06 parent is acceptable when:
 ## 12. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 2.0.0 | 2026-12-16 | 4C candidate: align parent with Home shortcut/More retirement, preserving independent routes and original history. |
 | 1.6.1 | 2026-12-09 | Aligned the family catalogue references to the initial twelve and current offerings, retaining all independent gates. |
 | 1.6.0 | 2026-11-24 | Qualified the reminder-only family summary without source or payment-limit effects; retained child-owner scope and all independent requirements. |
 | 1.5.0 | 2026-11-23 | Indexed the current account/privacy Payer and staff journeys, scoped cancellations and provider deferral through existing child/domain owners without duplicating flows, changing identities or claiming implementation readiness. |

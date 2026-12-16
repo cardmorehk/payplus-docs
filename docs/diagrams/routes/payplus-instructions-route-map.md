@@ -9,7 +9,7 @@ This projects the retained Instructions route identities in DOC-06B Section 5.12
 
 ```mermaid
 flowchart TD
-  SHORTCUT["Dashboard Instructions shortcut"] --> ROOT["INSTRUCTIONS-ROOT"]
+  ROOT["INSTRUCTIONS-ROOT"]
   PAYPLUS["PAYPLUS-ACTION-SHEET<br/>see CardMore map"] -. "More than one active continuable Checkout" .-> ROOT
   PAYPLUS -. "Exactly one active continuable Checkout" .-> DETAIL["INSTRUCTIONS-DETAIL"]
   ROOT --> DETAIL

@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 7.2.1
+version: 8.0.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-09
+last_updated: 2026-12-16
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `7.2.1` |
+| **Version** | `8.0.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-09` |
+| **Last Updated** | `2026-12-16` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -118,7 +118,7 @@ When drafting global non-Bills routes, DOC-06B should define the human-readable 
 | Bottom navigation | Working baseline | `HOME-ROOT`, Bills, `PAYPLUS-ACTION-SHEET`, Offers, and Me baseline exists; final visual design remains open. |
 | Home dashboard | Partially defined | `HOME-ROOT` and section order exist; final card and visual details remain open. |
 | CardMore action sheet | Defined baseline | `PAYPLUS-ACTION-SHEET`, its four retained Payer-only actions, destination handoffs, availability behavior, and motion principles are defined; Request Payment is retired and exact visual specification remains open. |
-| Shortcut grid and More | Defined baseline | Home supports a default and maximum of 8 shortcuts including protected `More`; `MORE-ROOT` manages account-level shortcut preferences and approved secondary-service entry. Final visual design remains open. |
+| Shortcut grid and More | Retired 4B | Prior eight-shortcut/More management/preferences are historical only; independent destinations/actions remain. |
 | Route taxonomy and ID standard | Working baseline | Stable product destination rules are defined; the canonical destination inventory is maintained in `docs/traceability/route-register.md`. |
 | Non-Bills route registry | Working baseline | Instructions, Payment Profile, Activity, Receipts & Statements, Offers, Rewards, Referral and Me core child routes have route-level baselines. `ARCHIVED-ROOT` and `ARCHIVED-BILLS-LIST` retain active Payer-only route baselines; `ARCHIVED-DOCS-LIST` remains a provisional taxonomy identity with behavior deferred. Requests, BILLS-LINKING and Consumer Receiving Info remain retired stable IDs as non-active documentation evidence only; undefined destinations remain visible in the route register. |
 | Notifications | Defined baseline | `NOTIFICATION-ROOT`, Inbox, Detail and Settings behavior, entry/return rules, independent category/reading signals and owning-domain handoffs are defined, with no Inbox Archive/Restore action or Archived filter and no change to retained historical records. Final visual styling remains open. |
@@ -493,7 +493,7 @@ This section defines the designated dashboard flow and layout baseline for MVP d
 
 Visual references:
 
-- `docs/diagrams/payplus-home-dashboard-mvp-wireframe.svg` remains a layout-hierarchy companion, not source authority. Its deliberate Payment Instruction-specific rendered examples, including `Instruction saved` / `Pending` and pay-later Instruction meanings, are non-active and excluded from the current canonical baseline. The retained Instructions shortcut/destination means only Checkout continuation in Section 5.12. SVG bytes/layout and adjacent unrelated legacy examples are not replaced or redrawn by this qualification; the whole companion is not designated historical.
+- `docs/diagrams/payplus-home-dashboard-mvp-wireframe.svg` remains a layout-hierarchy companion, not source authority. Its deliberate Payment Instruction-specific rendered examples, including `Instruction saved` / `Pending` and pay-later Instruction meanings, are non-active and excluded from the current canonical baseline. The eight-shortcut region and More management are also obsolete/excluded from current guidance; independent Instructions retains Checkout continuation only in Section 5.12. SVG bytes/layout and adjacent unrelated legacy examples are not replaced or redrawn by this qualification; the whole companion is not designated historical.
 - `docs/diagrams/routes/payplus-app-route-map.md` is the Level 0 Mermaid navigation map. Detailed Home, Bills, Instructions, Payment Profile, Activity/Receipts, Offers/Rewards/Referral, Me, and Archive route families are maintained in separate maps listed in `docs/diagrams/README.md`; retired Request identifiers may remain only as historical alignment evidence. These diagrams are discussion and alignment aids, not final UI design.
 
 ---
@@ -505,7 +505,7 @@ MVP bottom navigation should use five primary destinations.
 | Nav Item | Definition | Route Relationship | Current Status |
 | --- | --- | --- | --- |
 | Home | Default task-first dashboard. | Opens `HOME-ROOT`. | Discussion baseline |
-| Bills | Saved Bill/Rent source and tenancy-context management area, with contextual handoffs to owner-governed obligation and payment actions. | Opens Bills area covering saved Bill/Rent sources and their DOC-06C sub-routes. Instructions, receipts, cards, referral, and More remain separate management routes or shortcut destinations unless explicitly embedded as contextual handoffs; retired Request identifiers are non-active documentation lineage only. | Discussion baseline |
+| Bills | Saved Bill/Rent source and tenancy-context management area, with contextual handoffs to owner-governed obligation and payment actions. | Opens Bills area covering saved Bill/Rent sources and their DOC-06C sub-routes. Instructions, receipts, cards and referral remain independently owned destinations where their existing contextual entries permit; Home shortcut/More management is retired; retired Request identifiers are non-active documentation lineage only. | Discussion baseline |
 | CardMore | Central Payer action-sheet entry. | Opens `PAYPLUS-ACTION-SHEET` for the four retained Payer-only actions defined in Section 5.3.2: `Pay a Bill`, `Pay Rent`, `Add Bill / Rent`, and `Continue Payment`, preserving their accepted order and material meaning. Request Payment is retired; no replacement Request or Linking action is introduced. | Defined behavior / final visual design open |
 | Offers | Promotion and partner-offer discovery area. | Opens `OFFERS-ROOT`. Issued rewards and referral participation remain separate routes reached through contextual handoffs. | Working baseline |
 | Me | Permanent account and user-control area. | Opens `ME-ROOT` for account information, security and privacy, Bills access, payments and records, rewards, Referral, preferences, support, About CardMore, terms, and logout. | Core account child routes defined / other details pending |
@@ -578,12 +578,12 @@ The Home Dashboard should use the following MVP section order.
 | ---: | --- | --- | --- | --- |
 | 1 | Header | Presents the contextual Greeting and quick access to high-priority utilities. | Always shown. | Greeting has no navigation action. Inbox and coupon/rewards icons route to their respective screens. |
 | 2 | Important Notice | Presents one eligible Inbox-backed important notification without creating a duplicate Home notification record. | Zero eligible candidates hides the section. Dismiss is canonical-session-scoped and changes no notification or business state. | Body opens `NOTIFICATION-DETAIL`; Action Button opens the source-provided destination. |
-| 3 | Shortcut Grid | Operational shortcuts for common management tasks. Must not duplicate CardMore direct payment-start actions. | MVP default and maximum is 8 shortcuts including protected `More`. Users may keep fewer than 7 configurable shortcuts, but `More` remains present. | Each shortcut routes to its related management area. |
+| 3 | Retired shortcut grid | Historical slot, not current layout guidance. | Eight-shortcut/More management retired by 4B. | No replacement layout/entry chosen. |
 | 4 | Hot Offer | Offer-only carousel of canonical Offers selected by Admin for Home presentation. | Maximum five; zero candidates hides the section. | Every card and CTA opens canonical `OFFER-DETAIL`. |
 | 5 | Upcoming Bills / Rent | Presents filtered active payer-role Bill/Rent candidates from DOC-06C with the §5.8 calendar/label controls. | HKD-only MVP; initially up to three matches, explicit Show All and deterministic canonical ordering. | `Pay Now` and `View Details` enter the source-owning route. |
 | 6 | Recent Activity | Presents up to five completed payment-related outcomes supplied by DOC-09, DOC-10, and DOC-11. | Excludes technical events, intermediate states, failures, instructions, requests, and general Bill/Rent changes. | Item opens `ACTIVITY-DETAIL`; `View More` opens `ACTIVITY-ROOT`. |
 
-Dashboard section order may be refined later only through explicit design review. This baseline intentionally places Hot Offer below shortcuts and above Upcoming Bills / Rent.
+Old grid-relative Hot Offer positioning is superseded with the retired grid. Other accepted Home sections/behavior remain; no replacement layout or automatic reordering is selected.
 
 ---
 
@@ -635,6 +635,11 @@ Rent-reminder eligibility uses the source-provided canonical due timestamp: the 
 
 ### 5.6 Shortcut Grid
 
+**Retired by 4B (2026-12-16).** Home shortcut grid has no active entry/order/default/visibility/preference/save/reset requirement. Stable IDs and prior text below are historical only, not current instructions. No replacement layout/entry is inferred; independent services, bottom CardMore actions and other Home sections retain their own rules.
+
+<details>
+<summary>Historical superseded wording — not current behavior</summary>
+
 The shortcut grid provides quick access to common non-payment-start tasks.
 
 Shortcut grid items are entry points, not independent feature owners. Each shortcut should open or deep-link to the relevant owning route, screen, sheet, or management area. The owning document for the destination continues to govern detailed behavior.
@@ -663,6 +668,10 @@ Shortcut display must support:
 - restore to the current eligible owner-approved default.
 
 Detailed user behavior is defined in Section 5.18. DOC-22 may execute only DOC-06B-owner-approved shortcut configuration. User preference, visibility, and privacy/data handling belong in DOC-15 and DOC-18.
+
+---
+
+</details>
 
 ---
 
@@ -751,7 +760,7 @@ The DOC-06 family must next define what users see, what buttons exist, what each
 | Bills Tab IA | Define bill, fee, rent, tenancy, evidence, reminder, payment history, and setup sections under the Bills route. | Working baseline / not finalized |
 | Offers and Rewards IA | Define `OFFERS-ROOT` discovery, category collection routes, `OFFER-DETAIL`, separate issued-reward management, referral handoff, and placement behavior. | Offers child-list baseline defined / not final visual design |
 | Me Area IA | `ME-ROOT` is the permanent account-control route. Its section order, established-route handoffs, core account child-route behavior, masking, reveal, state, and return boundaries are defined in Section 5.17. | Core account child routes defined / other details pending |
-| More Shortcuts IA | Maintain `MORE-ROOT` shortcut management, reorder/arrangement, restore-default behavior, approved secondary-service entry, and protected access to More. | Defined baseline / final visual design open |
+| More Shortcuts IA | MORE-ROOT stable ID/history only, not active entry/management. | Retired by 4B |
 | Requests Route | Preserve stable IDs as non-active documentation lineage only; no active route shell, runtime reader, deep-link adapter, creation flow, party-linking, request lifecycle or replacement action. | Retired active MVP / mandatory Wave 6 artifact alignment |
 | Instructions Route | Retain existing payment instruction / 付款指示 route shell for incomplete Checkout Continue/Close/Expiry and exact-Checkout handoff; deliberate setup/actions are retired. | Working baseline / not finalized |
 | Bills & Tenancies Route | Define saved Bill/Rent source projections, tenancy detail, Evidence-status handoff, Payee/landlord detail, due dates and linked payment actions without collapsing a source into one Payment Obligation. | Title preserved / not finalized |
@@ -762,7 +771,7 @@ The DOC-06 family must next define what users see, what buttons exist, what each
 | Referral Route | Define `REFERRAL-ROOT`, referral attribution and progress presentation, role-sensitive entitlement list/detail/claim screens, registration handoff, and issued-reward handoff. Referral campaigns may be discovered through Offers, but Referral remains a separate route. | Child-screen behavior defined / not final visual design |
 | Admin-Configurable UI Marker List | Mark app UI elements that require permitted Admin execution later without drafting Admin UI in DOC-06. | Title preserved / DOC-22 owns only the permitted execution UI under the applicable product and specialist owners |
 
-App UI elements that currently require Admin execution markers include owner-approved CardMore action availability, shortcut visibility/order/defaults, Hot Offer Home presentation, feature/module enablement and route-level application of owner-controlled user-type, Category, launch-phase, risk or compliance availability outcomes. Important Notice is source-driven: Admin may support approved inspection and audit but must not alter, suppress, or replace its canonical ordering, lifecycle, audience/permission, due-time or destination values.
+App UI elements that currently require Admin execution markers include owner-approved CardMore action availability, Hot Offer Home presentation, feature/module enablement and route-level application of owner-controlled user-type, Category, launch-phase, risk or compliance availability outcomes. Important Notice is source-driven: Admin may support approved inspection and audit but must not alter, suppress, or replace its canonical ordering, lifecycle, audience/permission, due-time or destination values.
 
 ---
 
@@ -817,7 +826,7 @@ There is no active Pending Payment Instruction type, pay-later setup or Instruct
 
 | Entry point | Route behavior |
 | --- | --- |
-| Dashboard shortcut `Instructions` | Opens existing `INSTRUCTIONS-ROOT` for retained Checkout management. |
+| Retired Dashboard Instructions shortcut | Historical entry only; current independent Instructions callers remain. |
 | CardMore `Continue Payment` | Count active continuable incomplete Checkouts globally. Zero disables the action; exactly one opens `INSTRUCTIONS-DETAIL`; more than one opens `INSTRUCTIONS-ROOT`. An applicable owner-review blocker keeps the item visible but prevents continuation; label-only Company/Individual review is not a blocker when concrete gates pass. |
 | Important Notice / Action Required | Body opens `NOTIFICATION-DETAIL`. Only an already owner-permitted current action may open the relevant retained Checkout context after revalidation; no new notification trigger or dedicated pay-later caller is introduced. |
 | Incomplete Checkout flow | Returns to its existing context without creating a deliberate Instruction. |
@@ -886,7 +895,7 @@ DOC-18 preserves the owned history and explainability obligations without inferr
 
 ### 5.13 Payment Profile Route
 
-The final user-facing route label is `Payment Profile`. The dashboard shortcut may remain `Cards`.
+The final user-facing route label is `Payment Profile`. The old Home Cards shortcut is retired; existing Me/Checkout callers remain.
 
 The route manages reusable payment setup objects. It is not checkout, not a wallet, not a stored-value account, and not a way to move money without an eligible controlled Bill/Rent obligation under the applicable owner Evidence treatment.
 
@@ -913,7 +922,7 @@ Payment profiles belong to the payer user account. Payees must not see payer car
 
 | Entry Point | Route Behavior |
 | --- | --- |
-| Dashboard shortcut `Cards` | Opens `PAYMENT-PROFILE-ROOT`. |
+| Retired Dashboard Cards shortcut | No active Home entry; permitted Me/Checkout callers retain PAYMENT-PROFILE-ROOT. |
 | `ME-ROOT` / Payments & Bills / Payment Methods | Opens `PAYMENT-PROFILE-ROOT` or the relevant card/profile screen; returns to that actual Me caller. |
 | Checkout add/change card | Opens card add or selection flow and returns to DOC-09 checkout. |
 | Checkout choose/edit split profile | Opens profile selection or edit flow and returns to DOC-09 checkout. |
@@ -931,7 +940,7 @@ The route preserves actual return context from Checkout, retained Instructions-r
 - clear empty states for no saved cards and no saved profiles;
 - no balance, wallet, cashout, transfer, or payment authorization content.
 
-When opened from the dashboard shortcut or `ME-ROOT`, the route behaves as a normal management area.
+When opened from `ME-ROOT`, the route behaves as a normal management area.
 
 When opened from Checkout or retained `INSTRUCTIONS-DETAIL`, this is temporary management/selection support. Return to the actual existing Checkout or Checkout-management caller with refreshed card/profile facts; no deliberate Instruction draft or automatic financial action is created.
 
@@ -1223,7 +1232,7 @@ Material route signals include:
 
 ### 5.15 Receipts & Statements Route
 
-`Receipts & Statements` is the route for transaction confirmation records and periodic/account summary files. The dashboard shortcut may remain `Receipts`.
+`Receipts & Statements` is the route for transaction confirmation records and periodic/account summary files. The old Home Receipts shortcut is retired; permitted document/transaction contexts remain, no new Me entry.
 
 Receipt is a transaction confirmation record for a completed transaction. Statement is a periodic or account-level summary record. Activity is the event/lifecycle view and remains separate.
 
@@ -1232,7 +1241,7 @@ DOC-06B owns the route, list, search, preview handoff, and entry points. DOC-08 
 | Field | Requirement |
 | --- | --- |
 | Full route label | `Receipts & Statements` |
-| Dashboard shortcut label | `Receipts` |
+| Historical Dashboard shortcut label | Retired Receipts entry, not current access |
 | Product destinations | `RECEIPTS-ROOT`, `RECEIPT-DETAIL`, `STATEMENT-DETAIL` |
 | Purpose | Let users find, preview, and download transaction receipts and account statements. |
 | Boundary | This route is a file/document hub. It should not replace Activity, checkout, bill/rent activity, or internal audit history. |
@@ -1241,7 +1250,7 @@ DOC-06B owns the route, list, search, preview handoff, and entry points. DOC-08 
 
 | Entry Point | Destination |
 | --- | --- |
-| Dashboard shortcut `Receipts` | `RECEIPTS-ROOT` |
+| Retired Dashboard Receipts shortcut | No active Home entry; permitted document/transaction contexts remain. |
 | Receipt notification | `RECEIPT-DETAIL` |
 | Statement notification | `STATEMENT-DETAIL` |
 | `ACTIVITY-DETAIL` receipt action | Direct file download or `RECEIPT-DETAIL` where an in-app PDF preview is needed |
@@ -1375,7 +1384,7 @@ Navigation is defined by transition rather than by assigning an ID to every entr
 | Home rewards icon | Tap | `REWARDS-ROOT` | Return to Home. |
 | `REWARDS-ROOT` | Tap a reward | `REWARD-DETAIL` | Return with the prior view and scroll state preserved. |
 | DOC-09 checkout reward selector | Tap `View Details` for an eligible reward | `REWARD-DETAIL` | Close returns to the same checkout context without consuming, reserving, or selecting the reward. |
-| Dashboard Referral shortcut or `Me` | Tap Referral | `REFERRAL-ROOT` | Return to the originating context. |
+| `Me` or existing Offers context | Tap Referral | `REFERRAL-ROOT` | Return to actual caller; old Home shortcut retired. |
 | `OFFER-DETAIL` | Take a referral-program action | `REFERRAL-ROOT` | Return to the originating offer where supported. |
 | `REFERRAL-ROOT` | Tap `View Referral Rewards` | `REFERRAL-REWARDS-LIST` | Return to the selected campaign and prior Referral position. |
 | `REFERRAL-REWARDS-LIST` | Tap a referral reward card or `View Details` | `REFERRAL-ENTITLEMENT-DETAIL` | Return with the selected tab and list position preserved. |
@@ -1689,7 +1698,7 @@ Domain rules and content remain with the reference owners named in Sections 5.17
 | About CardMore | Tap Terms | `TERMS-ROOT` | Return to the same Me position. |
 | Log Out | Tap and confirm | End the current session and return to `ENTRANCE-ROOT` | Protected route history must not remain accessible after logout. |
 
-Dashboard shortcuts and `ME-ROOT` may both link to an established route. The shortcut is a fast entry point; Me provides permanent account-level discoverability. The destination owner continues to govern its behavior.
+Home shortcut collection is retired. Me and separately established contextual entries retain their own discoverability/gates; no new Me row or replacement Receipts entry is implied.
 
 #### 5.17.4 Account Information, Security, and Privacy
 
@@ -1882,7 +1891,7 @@ Consumer Receiving Info is retired from active MVP. Payer-entered destination fa
 - Offline behavior may show approved cached masked summaries but must block sensitive reveal, export, material changes, or other actions requiring current validation.
 - Child routes opened from Me return to Me with position preserved. The same routes opened from checkout, Instructions, notification, deeplink, or another contextual flow return to that originating context instead.
 
-`More` remains separate from Me. Me governs account information, records, settings, preferences, and support. More governs dashboard shortcut management, reorder/arrangement, restore-default behavior, approved secondary-service entry, and protected access to shortcut management. Detailed behavior is defined in Section 5.18.
+MORE-ROOT and Home shortcut management are retired, not merged into Me. Me retains existing account/records/settings/support scope; no replacement service/row is created.
 
 #### 5.17.8 Notification, Data, and Admin Handoffs
 
@@ -1908,6 +1917,11 @@ DOC-22 may execute only DOC-06B-owner-approved optional module visibility config
 | Final visual styling, icons, density, action copy, and confirmation copy | Product / Design | Open |
 
 ### 5.18 More Route
+
+**Retired by 4B (2026-12-16).** More management has no active entry/order/default/visibility/preference/save/reset requirement. Stable IDs and prior text below are historical only, not current instructions. No replacement layout/entry is inferred; independent services, bottom CardMore actions and other Home sections retain their own rules.
+
+<details>
+<summary>Historical superseded wording — not current behavior</summary>
 
 #### 5.18.1 Route Definition and Boundary
 
@@ -1996,6 +2010,10 @@ User preferences cannot expose a disabled, unlaunched, ineligible, or prohibited
 Material privacy-safe signals for later DOC-18 specification include More opened, search used, manage mode entered, shortcut added/removed/reordered, save attempted/completed/failed, default restored, unavailable entry encountered, and destination opened. Events must not include sensitive destination data or internal risk reasons.
 
 DOC-06B owns the approved shortcut catalog, current default and product availability rules for `More`. DOC-22 may execute only permitted configuration, versioning, rollback and audit under that policy; it does not set product policy. DOC-15 owns preference-data classification, approved-purpose use, and cross-device privacy. DOC-06D owns acceptance coverage. Exact layout measurements, iconography, animation, density, and styling remain open.
+
+</details>
+
+---
 
 ### 5.19 Notifications Route
 
@@ -2559,15 +2577,15 @@ An issued coupon, direct discount code, automatic Card Offer and business-invite
 | Payment Profile / Cards | Two-Tab Route Baseline Defined / Not Final Visual Design | Confirm final card styling, field density, empty-state copy, PSP tokenization return behavior, and permitted card metadata. |
 | Referral | Child-Screen Behavior Defined / Not Final Visual Design | `REFERRAL-ROOT`, role-sensitive entitlement list/detail/claim screens, registration attribution handoff, reusable sharing, qualification display, privacy boundary, two-tab reward list, exceptional admin hold presentation, and canonical issued-reward handoff are defined. Confirm final styling and open campaign parameters. |
 | Notifications | Defined Baseline / Not Final Visual Design | `NOTIFICATION-ROOT`, Inbox, Detail and Settings retain separate signals, successful-content read, no Archive/Restore UI and immediate independent preference effects with late-operation protection. Confirm final styling/search, provider operations, exact effect mechanisms and templates; notification records follow the accepted indefinite-retention direction subject to DOC-15 and Legal/Privacy lawful-scope, exception, restricted-class and prohibited-sensitive-data controls. |
-| More | Defined Baseline / Not Final Visual Design | `MORE-ROOT` Normal and Manage modes, 8-slot maximum, protected More entry, account-level preferences, current-default restore, availability precedence, secondary-service handoffs, accessibility, and save/return behavior are defined. Confirm final styling and optional replacement Undo. |
+| More | Retired by 4B; historical only | MORE-ROOT and prior Normal/Manage, eight-slot/preference/default/restore/styling/Undo requirements remain stable history, not active behavior. No replacement layout or entry is selected; independent destinations remain. |
 
 ## 7. Local Open Questions
 
 | ID | Question | Owner | Status |
 | --- | --- | --- | --- |
 | OQ-06B-001 | What exact CardMore iconography, measurements, spacing, blur strength, motion timing/easing, responsive treatment and accessibility implementation should be used within the confirmed four-action Payer-only baseline? | Product / Design / Payments | Partially open; composition, order, material meaning and Request Payment retirement are settled |
-| OQ-06B-002 | What final visual design and remaining child-route UI should apply to Me, the active `ARCHIVED-ROOT` and `ARCHIVED-BILLS-LIST` route chain, any later-authorized `ARCHIVED-DOCS-LIST` presentation, More shortcut management, and Support, while preserving the retired Consumer Receiving Info boundary? More behavior, Account Information, Identity Verification, Login & Security, Payment Passcode Settings, Privacy & Data, and active Archive root/list access are defined; detailed Archive/Restore and version presentation remain deferred and Receiving Info remains non-active documentation lineage only. | Product / Design / Privacy / Security / Operations | Partially open |
-| OQ-06B-003 | What final styling and optional post-replacement Undo behavior should apply to the defined `MORE-ROOT` shortcut-management experience? | Product / Design / Operations | Partially open; capacity, protected More, reorder, save, restore, owner-approved default and permitted Admin-configuration behavior defined |
+| OQ-06B-002 | What final visual design and remaining child-route UI should apply to Me, the active `ARCHIVED-ROOT` and `ARCHIVED-BILLS-LIST` route chain, any later-authorized `ARCHIVED-DOCS-LIST` presentation, Support, while preserving the retired Consumer Receiving Info boundary? Account Information, Identity Verification, Login & Security, Payment Passcode Settings, Privacy & Data, and active Archive root/list access are defined; detailed Archive/Restore and version presentation remain deferred and Receiving Info remains non-active documentation lineage only. | Product / Design / Privacy / Security / Operations | Partially open for the retained subjects; More-management part retired by 4B |
+| OQ-06B-003 | Prior MORE-ROOT styling/optional Undo question is superseded by the 4B Home shortcut/More-management retirement. Preserve this ID and its earlier wording in history; no replacement layout is decided. | Product / Design / Operations | Retired |
 | OQ-06B-004 | What priority, collapse, expiry, and routing rules should apply to Important Notice / Action Required cards? | Product / Operations / Compliance | Resolved for Home: one Inbox-backed item, source-provided ordering, session-scoped dismiss, canonical Detail/action routing, and zero-state behavior defined; final visual design and DOC-20 evidence pending |
 | OQ-06B-005 | What final visual styling, implementation treatment, and DOC-20 evidence should apply to the defined Home Hot Offer placement? | Product / Design / Growth / Operations | Partially open; Offer-only scope, maximum five, Admin-selected fixed/random order, five-second configurable rotation, interaction stops, canonical restrictions, and `OFFER-DETAIL` handoff are defined |
 | OQ-06B-006 | Retired: Founder confirmed there is no production Request runtime or legacy Request deep-link data requiring a reader, adapter or fallback. | Product / Design / Operations | Answered/retired |
@@ -2583,6 +2601,7 @@ An issued coupon, direct discount code, automatic Card Offer and business-invite
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 8.0.0 | 2026-12-16 | 4C candidate: retire grid/More active requirements and callers, retain stable historical text/IDs and valid independent entries; qualify obsolete SVG region. |
 | 7.2.1 | 2026-12-09 | Qualified the existing Bill picker catalogue reference; destinations and return behavior are unchanged. |
 | 7.2.0 | 2026-12-07 | Aligned the existing Add Rent entry with same-tenancy Save and later proof supplementation, retaining accepted proof before Payment and the existing route and return rules. |
 | 7.1.0 | 2026-12-06 | Aligned existing Checkout cheque inputs, source-qualified promotions and G-C12 Detail/current-action entry while preserving all destination IDs and return rules. |
