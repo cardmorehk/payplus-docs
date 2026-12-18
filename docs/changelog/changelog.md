@@ -2788,3 +2788,31 @@ Approved freeze6 manifest SHA-256 `ba44d0838a8a28e7ec74f37b6966044e10c3c5f95d7cc
 DOC-17/10/Finance retain real bank/provider format/reference/calendar/date/sign/tolerance/safe-old-file evidence. Engineering/Data/DOC-19 retain physical representation/security mechanisms; DOC-18 supplies business meaning only. Original DOC-07/08/13 language/content/channel/non-coupon choices, DOC-02/15/22 CAC/CRM/named export/source coverage and DOC-20 native/runtime/DB/UAT/operating evidence remain owned. No source becomes Approved.
 
 Founder adopted 4C and authorized normal non-force source-plus-records publication. This entry records the actual local source commit; independent records verification/records commit/push/PR/final-head CI/normal merge/Documents-main FF must be evidenced separately. Only after verified publication may separate 4D assemble an R15 candidate for Founder review. No R15 package/adoption, lock switch, implementation, Figma or roadmap change is claimed.
+
+### `2026-12-18` - CardMore Documentation Development Workflow
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `bbaee6386362f97b22253311e91e3294641068ac` |
+| Primary owner | [CardMore Documentation Development Workflow](../documentation-system/payplus-documentation-development-workflow.md), §§3.1, 6.1–6.3 |
+| Affected document | [CardMore Parallel-Agent Documentation Procedure](../documentation-system/payplus-parallel-agent-documentation-procedure.md), §§5, 5.1, 6.4 |
+| Decision record | [DEC-2026-100](../decision-log/decisionlog.md#dec-2026-100---cardmore-documentation-development-workflow) |
+| Founder approval | Founder accepted A+B+C and authorized publication of the exact reviewed source pair and necessary immediate records-only follow-up on `2026-12-18`. |
+
+**Files Changed**
+
+Exactly the two linked operating documents. Workflow version 2.0→2.1/date maintenance preserves its Production Ready status and historical v2.0 baseline sentence; no new Procedure version/header is invented. This follow-up is limited to the existing changelog and decision log, not another substantive source change.
+
+**Material Changes**
+
+- W1/P1 permit lean role-specific supplied narrative while retaining complete originals, accepted decisions, necessary history and continuity. They grant no inherited-context/cache purge, actor replacement or settings authority.
+- P2/P3 preserve complete bounded reading, actual middle-gap recovery and attributable evidence. Same-actor prior coverage is not a current verdict; hashes, visible endings, summaries and peer PASS are not personal reading or independent judgment. No permanent register is created.
+- W2–W4 reconcile decisive applicable originals at existing DoR, before first freeze and against actual final content. Applicability/version/decision evidence, not arrival time alone, controls late-source classification. Existing source precedence, material-gap treatment, valid unrelated Open/TBD handling and correction/closure routes remain; no extra engineering sign-off or lifecycle gate is introduced.
+
+**Checks Performed**
+
+Three complete selected Specialist reviews, additional independent whole-Draft/actual-final-byte inspection, fresh independent Stage9 and scoped integrated validation passed with no finding. All seven accepted expressions and the remaining control corpus, metadata, UTF-8/no-BOM/CRLF, owner links/anchors and protected files were checked. Actual source staging was independently verified: exactly two paths, full 88-line patch SHA-256 `c5bcce3725048ed9122fb0b11af980b40807c6248afbf45a414f7d49c0db0fb0`, committed LF-filtered blobs equal the approved raw CRLF text. The real substantive commit has parent `404a23fbfaa1f56604546f6a3f9de52067a136e1` and includes only those two files.
+
+**Remaining Open Items**
+
+No documentation blocker remains. The omitted-decision, missing-middle and late-source cases received documentary assessments, not operational savings/cache/truncation trials or usage-log recomputation. No efficiency quota or rollback authority is claimed. Records verification/commit, non-force publication push, draft-to-ready PR, actual final-head Documentation validation CI, normal merge and safe local-main fast-forward remain separately evidenced subsequent actions, not completed results in this capture. Original DOC-16/DOC-20 WIP, untracked foundation ZIP, R16/Handoff, source locks, product and settings remain excluded and unchanged.

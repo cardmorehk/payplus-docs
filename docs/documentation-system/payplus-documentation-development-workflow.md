@@ -1,8 +1,8 @@
 <a id="payplus-documentation-development-workflow"></a>
 # CardMore Documentation Development Workflow
 
-Last updated: 2026-07-29
-Version: 2.0
+Last updated: 2026-12-18
+Version: 2.1
 Status: Production Ready
 
 ## 1. Purpose
@@ -155,6 +155,8 @@ canonical Writer produces one complete Draft
 ```
 
 Every selected Specialist inspects the complete Draft and complete diff through the assigned professional lens. Deep source verification may remain limited to assigned sources, accepted decisions, owners, and interfaces. Every material cross-domain interface requires at least two distinct recorded Specialist lenses. Specialists verify faithful expression of accepted meaning; they do not approve the Draft or reopen Proposal alternatives.
+
+Role-specific packets, bounded reading and source preparation may reduce duplicated supplied material only. They must not reduce mandatory sources, complete assigned Draft and diff inspection, actor continuity, independent judgment or existing exit evidence. Apply the Parallel Procedure's packet and reading mechanics without substituting them for any mandatory personal inspection or lifecycle gate.
 
 Within each respective Specialist or Whole-Draft Completeness Reviewer phase, the entire assigned review universe must be completed before correction is requested and that phase's findings must be frozen in one consolidated pack before writing resumes. An invalid review input blocks and restarts affected review rather than authorizing partial correction. The Parallel Procedure owns the supporting review and consolidation mechanics.
 
@@ -830,7 +832,7 @@ Drafting is ready when:
 - an approved Proposal exists, or an explicit Founder instruction supplies equivalent design authority and exact scope;
 - the task mode and edit boundary are clear;
 - the primary owner is identified;
-- authoritative inputs have been reviewed;
+- authoritative inputs have been reviewed, including decisive owner sources, applicable versions and verifiable locations, and engineering capabilities, formats, producer-consumer constraints and legacy exceptions where they determine this Draft's meaning, examples or acceptance. Interpret observations under DOC-00 precedence and current Founder authority; this creates no additional engineering sign-off;
 - required product decisions are accepted or explicitly left open without authorizing Draft to resolve them;
 - affected concepts and dependencies are classified;
 - unrelated files and working-tree changes are identified;
@@ -856,6 +858,8 @@ Draft the primary owning document before its dependants.
 - Do not silently expand the approved scope.
 - Do not introduce architecture, redefine ownership or terminology, select alternatives, redesign requirements, or invent a decision to complete the draft.
 
+Before the first review freeze, the Writer reconciles material prose, examples and acceptance with the decisive originals and the existing Draft Control Record. Record source identity, applicability and decision basis. Material gaps cannot be reported complete; unrelated valid owner-backed Open/TBD items retain existing treatment and do not stop otherwise authorized independent work. For later sources, establish from source/version/applicability and decision evidence—not arrival time alone—whether this is a previously applicable fact or a genuinely new decision, then follow Section 3.1's existing routing, correction and closure requirements.
+
 If drafting reveals a material design decision not covered by the approval, stop that part of the edit, preserve completed in-scope work, and return the discovery to Proposal. If additional understanding is required before a recommendation can be prepared, return it to Explore first.
 
 ### 6.3 Draft Review Gate
@@ -869,7 +873,7 @@ Before handing the Draft to Stage 9 Review, confirm:
 5. the draft has not introduced undocumented routes, statuses, signals, capabilities, controls, implementation assumptions, architecture, terminology, ownership, lifecycle, or object definitions;
 6. each material definition remains traceable to the approved Proposal or equivalent Founder instruction;
 7. the review covers correctness, completeness, ambiguity, inconsistency, documentation quality, and implementation fidelity.
-8. the Draft Control Record has been checked against prose, tables, trees and Mermaid diagrams, cardinality, formulas and monetary relationships, lifecycle and status terminology, Acceptance Criteria, assigned coverage, and downstream handoffs, with justified `N/A` where applicable;
+8. the Draft Control Record has been checked against prose, tables, trees and Mermaid diagrams, cardinality, formulas and monetary relationships, lifecycle and status terminology, Acceptance Criteria, assigned coverage, and downstream handoffs, with justified `N/A` where applicable. Confirm that Section 6.2's source reconciliation and treatment of changed or later sources remain applicable to the actual final Draft.
 9. Primary, Verification, and Final Verification work follows the convergence limits in Section 4.5.4;
 10. the Draft Control Record self-proves substantive completeness within the accepted boundary, rather than merely asserting that the Draft is complete;
 11. the affected scope has been semantically assessed, including assessed-but-unmutated references, cross-document impact, residuals, dependencies, and qualifications;
