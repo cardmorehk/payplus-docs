@@ -125,6 +125,8 @@ Before an agent begins, the Orchestrator must provide a task-scoped work packet 
 
 The minimum reading package normally includes `AGENTS.md`, relevant `DOC-00` governance, relevant `DOC-05` requirements, the parent `DOC-06` ownership map where UX is involved, the primary owning document, applicable traceability registers, and each material handoff owner.
 
+Provide concise role-specific instructions and stable, version-qualified pointers to complete originals, accepted decisions, assigned scope, expected outputs and existing task records. Remove only duplicated non-required narrative; necessary historical evidence and continuity handover remain. A shorter packet does not establish control over inherited context or cache, or prove history was purged. Do not clear or replace retained actors for savings. Use supported new-task start methods only where already authorized; no continuity exception or settings-change authority is inferred.
+
 For material Stage 5, the work packet must also provide one common evidence reference to the Lead and every selected Specialist, the complete decision universe, the profile-specific review assignments, and the Round 1, triggered Round 2, and Lead consolidation return points defined by the canonical Workflow.
 
 For material Stage 8, the work packet must also identify the canonical Writer; the same selected Stage 5 Specialists or the recorded continuity exception and replacement onboarding; each Specialist's complete-Draft lens and assigned deep-source universe; two distinct lenses for every material cross-domain interface; the separately independent Whole-Draft Completeness Reviewer; the writable and broader read-only assessment scopes; and the exact snapshot and stopping conditions.
@@ -133,7 +135,11 @@ For material Stage 8, the work packet must also identify the canonical Writer; t
 
 For material Stage 8, maintain one logically separable task-context Draft Control Record. It may combine the Draft Plan, Decision Coverage, finding and disposition, correction and closure, Acceptance Criteria and traceability, residual, and final-identity evidence required by the canonical Workflow. It is not a repository artifact, permanent Evidence Pack, new documentation layer, or source of lifecycle authority.
 
-Keep the record compact by using stable IDs and pointers. It must make these obligations separately inspectable:
+Keep the record compact by using stable IDs and pointers.
+
+Use existing task records or reading/review receipts to distinguish the named actor, source identity/version, required units or ranges, actual personal reading, specifically attributed qualified prior evidence, and unread or missing scope. No permanent reading register or additional carrier is required.
+
+It must make these obligations separately inspectable:
 
 1. approved decisions and authoritative evidence identity;
 2. assessment scope, mutation scope, and Draft representation;
@@ -249,6 +255,10 @@ When the canonical lifecycle requests parallel review, reviewers may check the a
 - contradictions, duplication, terminology, route IDs, and references;
 - missing affected-document alignment;
 - testability and acceptance coverage where applicable.
+
+Read the complete assigned universe in bounded segments with necessary context. Recover actual missing ranges, including middle omissions, before claiming completion; the last visible line is not completeness proof. If source identity, missing extent or evidence is uncertain, reread the affected complete unit and necessary context. Source changes require reassessment and reading of affected context, references and interfaces.
+
+Reuse of personal prior reading requires identifiable same-actor, scope and qualified source-version evidence with applicable comparison. Label it attributable prior coverage, not an automatic current verdict. Current judgment, changed-interface assessment and mandatory personal/final-byte/fresh-Primary duties remain. Another actor's reading or PASS, a Manager summary or identity hash establishes neither this actor's reading nor independent judgment. Attribute third-party material as supporting evidence only.
 
 For material Stage 8, use these mechanics:
 
