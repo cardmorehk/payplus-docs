@@ -120,6 +120,7 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-097` | `2026-12-16` | Purpose-Bound Staff Work Exports And Operation Audit | Accepted | `DOC-22 §§4–6/19/21–22` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
 | `DEC-2026-098` | `2026-12-16` | Declarative Clients And Reusable Engineering Contracts | Accepted | `DOC-16 §§4.3–4.8/6–9/15` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
 | `DEC-2026-099` | `2026-12-16` | Retired Home Shortcuts And More Management | Accepted | `DOC-06B` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
+| `DEC-2026-100` | `2026-12-18` | CardMore Documentation Development Workflow | Accepted | CardMore Documentation Development Workflow | `bbaee6386362f97b22253311e91e3294641068ac` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -4201,3 +4202,36 @@ Prior active Home/More part of DEC-2026-017 and identified DOC-05/06/15/22/regis
 **Remaining Open Items**
 
 No replacement visual/layout is selected. Code/R14/562 index/lock/fixed Design stay unchanged; separate 4D may prepare R15 only after verified publication, not adoption or implementation.
+
+### `DEC-2026-100` - CardMore Documentation Development Workflow
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-18` |
+| Status | Accepted; actual local substantive commit verified. Remote publication remains separately evidenced. |
+| Primary owner | [CardMore Documentation Development Workflow](../documentation-system/payplus-documentation-development-workflow.md), §§3.1, 6.1–6.3 |
+| Affected document | [CardMore Parallel-Agent Documentation Procedure](../documentation-system/payplus-parallel-agent-documentation-procedure.md), §§5, 5.1, 6.4 |
+| Substantive commit | `bbaee6386362f97b22253311e91e3294641068ac` |
+| Founder approval | Founder accepted A+B+C and explicitly authorized publication of the reviewed source pair with its necessary records-only follow-up on `2026-12-18`. This records the actual source commit, not a future records or merge SHA. |
+
+**Decision**
+
+- Concise role-specific supplied packets retain complete original sources, accepted decisions, necessary history and actor continuity. Removing duplicated non-required narrative does not establish inherited-context/cache control, purge history, permit retained-actor replacement or authorize settings changes.
+- Complete assigned reading may use bounded segments, but actual missing ranges and necessary context must be recovered. Existing receipts distinguish personal reading, qualified same-actor prior coverage, third-party support and unread scope. Prior coverage is not an automatic current verdict; a visible tail, hash, Manager summary or peer PASS cannot establish personal reading or independent judgment. No permanent reading register is introduced.
+- Existing DoR and first-freeze reconciliation cover decisive owner/version/location and applicable engineering capability, format, producer-consumer and legacy-exception facts where they determine meaning, examples or acceptance. Applicability/version/decision evidence, not arrival time alone, distinguishes a previously applicable fact from a genuinely new decision. The actual final Draft must retain that reconciliation. DOC-00 precedence, current Founder authority and existing correction/closure or earlier-stage routing remain; no engineering sign-off is added. Unrelated valid owner-backed Open/TBD does not block independent authorized work, while material completeness gaps cannot be reported complete.
+
+**Rationale And Alternatives Considered**
+
+Reduce avoidable duplicate supplied material and late source-fidelity corrections without weakening mandatory sources, complete Draft/diff inspection, actor continuity, dual lenses, independent judgment, batched findings/corrections, affected closure, additional independent whole-Draft/final-byte review or fresh Primary Review. Unconditional duplicate packets, actor clearing/replacement for savings, a permanent reading register and an extra engineering approval gate were not adopted.
+
+**Consequences And Handoffs**
+
+The actual two-file source commit implements W1–W4 and P1–P3. Workflow version advances from 2.0 to 2.1 with the date updated; its Production Ready status and historical v2.0 baseline sentence remain. Procedure receives no invented metadata framework. Source titles, paths and ownership remain unchanged. Three complete selected Specialist reviews, independent whole-Draft/final-byte review, fresh Stage9 and integrated validation passed with no finding. The actual staged two-path diff and Git blobs matched the approved frozen text before commit; raw CRLF and committed LF are distinguished.
+
+**Supersedes / Superseded By**
+
+Expands the previous generic authoritative-input readiness bullet and clarifies packet/reading/source-reconciliation mechanics at their existing owners. No lifecycle role, gate or domain rule is retired. All earlier decision records and their historical index state remain unchanged.
+
+**Remaining Open Items**
+
+No accepted-scope documentation blocker remains. Operational savings, cache/truncation experiments and usage-log recomputation were not performed; no savings quota, rollback or settings authority is created. Independent records verification, the immediate records-only commit, non-force branch push, draft-to-ready PR, actual final-head Documentation validation CI, normal merge and safe local-main fast-forward remain subsequent publication evidence. Original DOC-16/DOC-20 WIP, foundation ZIP, R16/Handoff, source locks, product and settings are excluded and preserved.
