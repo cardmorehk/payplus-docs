@@ -121,6 +121,7 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-098` | `2026-12-16` | Declarative Clients And Reusable Engineering Contracts | Accepted | `DOC-16 §§4.3–4.8/6–9/15` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
 | `DEC-2026-099` | `2026-12-16` | Retired Home Shortcuts And More Management | Accepted | `DOC-06B` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
 | `DEC-2026-100` | `2026-12-18` | CardMore Documentation Development Workflow | Accepted | CardMore Documentation Development Workflow | `bbaee6386362f97b22253311e91e3294641068ac` |
+| `DEC-2026-101` | `2026-12-21` | DOC-19 - Security, Tokenization, Authentication & Admin Control Specification | Accepted | `DOC-19` | `91e474bb1c2dbe73e821b6169c5069bae743e647` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -4235,3 +4236,43 @@ Expands the previous generic authoritative-input readiness bullet and clarifies 
 **Remaining Open Items**
 
 No accepted-scope documentation blocker remains. Operational savings, cache/truncation experiments and usage-log recomputation were not performed; no savings quota, rollback or settings authority is created. Independent records verification, the immediate records-only commit, non-force branch push, draft-to-ready PR, actual final-head Documentation validation CI, normal merge and safe local-main fast-forward remain subsequent publication evidence. Original DOC-16/DOC-20 WIP, foundation ZIP, R16/Handoff, source locks, product and settings are excluded and preserved.
+
+### `DEC-2026-101` - DOC-19 - Security, Tokenization, Authentication & Admin Control Specification
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-21` |
+| Status | Accepted bounded CF-0054 requirements; actual local source commit verified. Formal Draft/Founder Working Baseline statuses remain unchanged. |
+| Primary owner | [DOC-19 - Security, Tokenization, Authentication & Admin Control Specification](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md), §§1–2, 5.1, 7–9 |
+| Affected owners | DOC-05/06/06B/06D/07/09/15/16/20/22/23; AGENTS, docs README, Open Questions Register and DOC-07 Specialist Guide. Exact16 paths/versions are in the [corresponding changelog](../changelog/changelog.md#2026-12-21---doc-19---security-tokenization-authentication--admin-control-specification). |
+| Substantive commit | `91e474bb1c2dbe73e821b6169c5069bae743e647` |
+| Founder approval | CF-0054 execution/publication, coordinating thread `01a28a79-c504-7710-819f-ba971e1bf591`, turn `01a294ea-67be-7310-8d99-a1e31522c0a8`, user `01a294ea-683d-7463-a00b-ff338bb13c3f`; current December21 selections and later same-scope clarifications control older suggestions. |
+| Publication capture | This entry follows real local C1, not a future records/merge SHA. Independent records check/commit and remote PR/CI/merge/main-transition results remain separately evidenced subsequent actions. |
+
+**Decision**
+
+Adopt only DOC-19 Section 5.1's recorded controls and conditions: actual protected-key use tied to current native human verification; device-key possession rather than a copied identifier; attestation required for the particular hardware/per-use property actually relied upon; all-staff new interactive password+Authenticator TOTP; short-lived device-bound mobile credentials and rotation on each successful renewal if Refresh Tokens are used; envelope encryption through a replaceable backend KMS interface with unchanged authorized query capability and zero encryption-added human actions; OIDC/equivalent short-lived identity before the first cloud deployment, including test cloud; and actual AI-tool authority isolation. Platform-integrity services and RLS remain later/conditional. No unselected provider, algorithm, numeric lifetime, physical representation or recovery entitlement is inferred.
+
+PIN and enabled eligible biometrics are alternatives, not cumulative prompts. Ordinary eligible renewal/authority checking is silent; device possession, per-operation human proof, actual attested property, App integrity and payer consent remain distinct. Preserve current account/device/login generation, original-operation recovery, conditional successor issuance, concurrency/lost-reply versus abnormal reuse and both revocation orders. Staff authentication does not grant Staff/business permission, impose TOTP on every ordinary action or turn a one-person operation into dual control. Original privacy reveal/Copy proofs, Payment Passcode/current policy choice/applicable challenge/explicit consent and true different-human exceptions remain under their owners. No biometric payment or lost-channel self-service shortcut is created.
+
+Common Engineering uniquely holds complete daily seven protections and R01–R06; ordinary development and ordinary independent review do not routinely read the protection appendix. Mechanism changes read the affected appendix and a full rebuild owner reads four mains plus appendix. Canonical architecture/acceptance assign responsibilities and distinguish Security Verification, Protection Verification, document-reading evidence and actual implementation/platform results; this does not replace the Documentation Development Workflow or install product check names into the documentation repository.
+
+**Rationale And Alternatives Considered**
+
+Replace the old unqualified security-mechanism deferral only where current Founder selections now exist, without losing neutral invariants or proper source ownership. The earlier MVP WebAuthn suggestion is replaced by adopted all-staff TOTP with post-MVP Passkey/actual external-prerequisite qualification. Conditional Refresh Token use requires binding and rotation, not an inferred either/or choice. Query narrowing, plaintext convenience copies, new decrypt workflows, extra routine prompts and an additional daily manual are not adopted. Preserve the legitimate positive, required rejection/recovery and independently observable proof/effect distinctions rather than treating a callback, signature, final page or successful report as authority.
+
+**Consequences And Handoffs**
+
+The actual C1 contains exactly16 reviewed source paths; all committed blobs equal the reviewed CRLF postimages after only Git-LF filtering. DOC-16 0.9.0 and DOC-20 2.7.0 publication bodies derive from published0.7/2.5 plus CF-0054 only. Prior unadopted0.8/2.6 raw work and pending semantic projection remain separately preserved, not published by this commit. All existing status/owner/reviewer/approver values and historical version rows remain.
+
+Three same-purpose Canonical acceptance statements have explicit before/after trace: SEC19-AC-010 and the two DOC-06D Fast Login/Reset bullets. They do not authorize rewriting R16's566 original formal rows. The initial joint-review correction batch closed two findings through DOC-16's two operative scope clauses and the OQ freshness date. Separate WDR evidence-carrier and Primary history-count defects were corrected without changing those reviewed bodies or old seals. The valid314-line Domain carrier and corrected74-row evidence are external QA, not additional committed source files or test executions.
+
+After actual normal publication, provide the registry all43 published source pins from the original40/current16 union, with actual commits/Git blobs/versions/status and separate reviewed-raw/logical-equivalence evidence. Never use physical WIP or a pending projection as published authority. Domain bodies/registry, four Engineering mains plus Protection, entry/index and the single R17 package retain their assigned disjoint ownership; no final R17 adoption/package/implementation is asserted here.
+
+**Supersedes / Superseded By**
+
+Partially answers OQ-19-001 and replaces the old blanket deferral only for expressly selected controls. Narrows the dependent cumulative Fast Login/current-looking deferred-provider Reset expressions without changing their original purposes. Earlier authorizations, source versions, decision records and all remaining Open boundaries stay preserved; this is not a global legacy terminology or history rewrite.
+
+**Remaining Open Items**
+
+HK$3000 whole/per-card and principal/actual-charge basis; unchanged Split-policy checkbox repetition; expanded no-password/lost-channel recovery; actual external anti-phishing prerequisites; DPoP/KMS/provider/protocol/parameters and real native/backend/DB/cloud/operating evidence; prior Finance/Promotion choices. No ISO/PCI/compliance, security-effectiveness, readiness, protection rebuild, cold-reader experiment, operational test or savings claim follows from this source commit. Subsequent records-only commit, non-force branch push, draft/ready PR, exact final-head Documentation validation, normal merge and guarded local-main/WIP transition need their actual evidence. Registry/index/source-lock, product/v3/code/Figma, settings, R16 and final R17 ZIP are not changed by this record.

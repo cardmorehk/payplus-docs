@@ -1,7 +1,7 @@
 ---
 document_id: DOC-23
 title: Engineering Core
-version: 0.2.0
+version: 0.2.1
 status: Draft
 owner: Engineering / Architecture
 reviewers:
@@ -16,7 +16,7 @@ reviewers:
 approvers:
   - Project Owner
   - Engineering Lead
-last_updated: 2026-11-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -40,12 +40,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-23` |
 | **Title** | Engineering Core |
-| **Version** | `0.2.0` |
+| **Version** | `0.2.1` |
 | **Status** | Draft |
 | **Owner** | Engineering / Architecture |
 | **Reviewers** | Architecture Lead<br>Payments Lead<br>Integration Lead<br>Data Lead<br>Security Lead<br>Privacy Lead<br>QA/Acceptance Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Engineering Lead |
-| **Last Updated** | `2026-11-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow |
 
@@ -130,7 +130,7 @@ Every rule is applied only where accepted sources require it. No rule may silent
 | `R2` External observation | Preserve the separation between an external observation and the owner result it may inform. Duplicate, late, missing, unknown, stale, contradictory, or malformed observations remain source-routed inputs. | An observation cannot create domain truth, payer authorization, Payment, Payout, risk outcome, security assurance, or acceptance by itself. Provider detail remains with [DOC-17](doc-17-api-third-party-integration-spec.md) §7 “External observations, uncertainty, and owner evaluation”. |
 | `R3` Financial-effect integrity | Preserve source-owned cardinality, conservation, lineage, and duplicate-effect prohibitions across the bounded responsibility. | Does not define Payment, Payment Application, Settlement, Payout, adjustment, case, accounting, or reconciliation policy. |
 | `R4` Record and historical integrity | Preserve required business meaning, action basis, lineage, uncertainty, and non-rewrite obligations through named owner handoffs. | Does not choose a schema, field, identifier, event/status taxonomy, persistence, retention rule, or reporting design. [DOC-18](doc-18-data-model-transaction-state-audit-event-spec.md) §§1 “Purpose, mission, authority, ownership, and non-decisions”, 3 “Common business-recording and minimum-explainability contract”, 5 “Relationships, business time, current effectiveness, material change, supersession, and non-rewrite”, 7 “External Observations and cross-boundary handoff representation”, and 10.3 “Two-horizon boundary” own the reviewed business-recording contract and direct representation deferral; technical representation remains separately authorized. |
-| `R5` Security enforcement | Carry applicable source-owned security invariants, revalidation conditions, non-exposure constraints, and verification handoffs without weakening them. | Does not create purpose, access, permission, authentication policy, protected-value policy, provider fact, or security mechanism. [DOC-19](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md) §1 “Purpose, scope, and ownership” and §5 `CTRL-19-001` to `CTRL-19-007`, as applicable, retain the mechanism-neutral security-control contract; exact mechanisms remain separately gated. |
+| `R5` Security enforcement | Carry applicable source-owned security invariants, revalidation conditions, non-exposure constraints, and verification handoffs without weakening them. | Does not create purpose, access, permission, authentication policy, protected-value policy, provider fact, or security mechanism. [DOC-19](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md) §1 “Purpose, scope, and ownership”, §5 `CTRL-19-001` to `CTRL-19-007` and its expressly adopted scoped selections in §5.1 remain the security source; unselected exact mechanisms remain separately gated. The Family consumes those selections rather than selecting a mechanism itself. |
 | `R6` Failure and recovery | Preserve committed owner facts, uncertainty, safe duplicate-effect protection, and escalation across failure and recovery paths. | Does not select retry, compensation, refund, hold, release, reconciliation, or operational outcomes. Those remain with their owners. |
 | `R7` Evidence handoff | Identify the source requirement, verification obligation, permitted evidence class, receiving evidence owner, and unresolved gap. | Evidence does not prove acceptance, operating effectiveness, readiness, enablement, compliance, certification, or launch. [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) §§2–6 and [DOC-21](../08-qa-release-operations/doc-21-monitoring-incident-response-operational-sops.md) §§2–6 retain their evidence decisions. |
 | `R8` Delegation and exception | Record a delegated choice's source boundary, owner, scope, affected consumers, compatibility obligation, verification obligation, and escalation trigger. | Delegation cannot waive a source rule, amend owner meaning, approve an exception, or become an approval path. |
@@ -215,7 +215,7 @@ DOC-23 does not define that future workflow, prompt, Context Manifest, resolver,
 | DOC-16 | Architecture posture, trust boundaries, local authority, durable handoffs, reliability, recovery, reconciliation, observability, and architecture evidence. Exact sources: [DOC-16](doc-16-technical-architecture-spec.md) §§1 “Purpose, scope, and ownership”, 6 “Authoritative transactions and durable handoffs”, 7 “Reliability, failure recovery, and reconciliation”, 8 “Observability, auditability, and evidence”, and 12 “Cross-document owner contracts”. | The Family does not select topology or replace DOC-16. |
 | DOC-17 | Provider-neutral external interaction and evidence contract. Exact sources: [DOC-17](doc-17-api-third-party-integration-spec.md) §§1 “Purpose, scope, and ownership”, 6 “Functional-Surface Coverage and Extension Rule”, 7 “External observations, uncertainty, and owner evaluation”, and 8 “Bill/Rent, Evidence, Payment, and Payout consumption boundary”. | The Family selects no provider, API, callback, query, file, credential, environment, or mechanism. |
 | DOC-18 | Business recording, explainability, history, lineage, and owner handoffs. Exact sources: [DOC-18](doc-18-data-model-transaction-state-audit-event-spec.md) §§1 “Purpose, mission, authority, ownership, and non-decisions”, 3 “Common business-recording and minimum-explainability contract”, 5 “Relationships, business time, current effectiveness, material change, supersession, and non-rewrite”, 7 “External Observations and cross-boundary handoff representation”, 10.1 “Owner-handoff rule”, and 10.3 “Two-horizon boundary”. | Technical representation remains separately authorized; the Family selects no schema, field, event, status, persistence, or reporting design. |
-| DOC-19 | Mechanism-neutral security-control contract. Exact sources: [DOC-19](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md) §1 “Purpose, scope, and ownership” and §5 `CTRL-19-001` to `CTRL-19-007`, as applicable. | The Family selects no security mechanism or assurance result. |
+| DOC-19 | Security-control contract and only its expressly adopted scoped selections. Exact sources: [DOC-19](../07-security-access-control/doc-19-security-tokenization-authentication-admin-control-spec.md) §1 “Purpose, scope, and ownership”, §5 `CTRL-19-001` to `CTRL-19-007` and §5.1, as applicable. | The Family selects no security mechanism or assurance result; unselected detail remains with its proper owner. |
 | DOC-20 | Test, UAT, release, and acceptance evidence. Exact sources: [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) §§2 “Ownership and evidence boundaries”, 3 “Test and acceptance evidence families”, 5 “UAT readiness and completion”, and 6 “Go-live readiness evidence”. | Family evidence requirements are inputs only; they do not assert acceptance or readiness. |
 | DOC-21 | Monitoring, incident, support, escalation, and closure evidence. Exact sources: [DOC-21](../08-qa-release-operations/doc-21-monitoring-incident-response-operational-sops.md) §§2 “Ownership and non-erasure boundaries”, 3 “Observable concern families”, 4 “Intake, triage and escalation”, and 5 “Incident, support and closure evidence”. | The Family creates no operational procedure, service level, or owner outcome. |
 | DOC-22 | Specifically owner-permitted Admin/operational execution. Exact sources: [DOC-22](../08-qa-release-operations/doc-22-admin-management-dashboard-operations-workflow.md) §§2 “Scope”, 7.10 “Payout-Exception Workflow Handoff”, 11 “Payment Operations Workflows”, and 25 “Monitoring and Incident Response Linkage”. | The Family creates no queue, permission, search, export, maker-checker, configuration, or workflow mechanic. |
@@ -243,5 +243,6 @@ Specialist and Whole-Draft Completeness review under Stage 8 support drafting co
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 0.2.1 | 2026-12-21 | Engineering / Architecture | CF-0054: qualified R5 and DOC-19 source references for express scoped selections while preserving the Family's non-selection and assurance boundaries. |
 | 0.2.0 | 2026-11-16 | Product Documentation Team | Aligned current product branding and applicable current document-title references without changing product or control meaning. |
 | 0.1.0 | 2026-08-29 | Engineering / Architecture | Initial Draft of the Engineering Core source-discipline, qualified-rule, Scenario, artefact, deferred-scope, and downstream handoff contract. |

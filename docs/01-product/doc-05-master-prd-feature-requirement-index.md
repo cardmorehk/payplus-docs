@@ -1,7 +1,7 @@
 ---
 document_id: DOC-05
 title: Master PRD & Feature Requirement Index
-version: 10.0.0
+version: 10.0.1
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -51,12 +51,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-05` |
 | **Title** | Master PRD & Feature Requirement Index |
-| **Version** | `10.0.0` |
+| **Version** | `10.0.1` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-02 Business Model & Unit Economics<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -164,7 +164,7 @@ The MVP must support independent enablement or disablement of major modules, inc
 | Fees and promotions | Enable only when DOC-13 promotion quote, entitlement, discount, coupon, voucher, reward, disclosure, accounting, tax, commercial, and reporting treatment is confirmed. |
 | OCR or document AI | Enable by category, payee type, risk tier, document type, and provider readiness; manual or assisted review may be used until automation is approved. |
 | Multi-card funding | MVP scope; support up to 6 credit cards per payment/profile, with related controls configurable where applicable. |
-| Tokenized cards and saved payment profiles | MVP scope; DOC-06B defines the user route shell, DOC-09 defines checkout use, DOC-16 defines the provider-controlled card-data boundary, DOC-17 owns provider/tokenization mechanics, and DOC-19 defines mechanism-neutral security controls. |
+| Tokenized cards and saved payment profiles | MVP scope; DOC-06B defines the user route shell, DOC-09 defines checkout use, DOC-16 defines the provider-controlled card-data boundary, DOC-17 owns provider/tokenization mechanics, and DOC-19 defines security controls including only its expressly adopted scoped selections. |
 | Incomplete Checkout continuation | MVP scope under DOC-09. The existing DOC-06B `INSTRUCTIONS-ROOT` and `INSTRUCTIONS-DETAIL` routes retain incomplete Checkout management only. Deliberate user-created pay-later Payment Instructions, including creation, update, cancellation and their dedicated `Pay Now` caller, are retired; no replacement object or route is introduced. DOC-10 retains Payout ownership. |
 | CardMore and Bills entry | The accepted Wave 2 route/action baseline is implemented by DOC-06B: CardMore retains `Pay a Bill`, `Pay Rent`, `Add Bill / Rent`, and `Continue Payment` in that order and material meaning. `Request Payment` is retired, no replacement action is introduced, and no active Request or BILLS-LINKING capability is part of the target MVP. Exact visual, responsive, accessibility, Copy and implementation evidence remains with its applicable owners. |
 | Data and AI readiness | Require business-recording, classification, lineage, auditability, consent/preference, approved-purpose and model-use eligibility obligations where relevant; structured events, fields, persistence, advanced model automation and external activation remain future-gated. |
@@ -902,7 +902,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 | DOC-15 | Privacy, data protection, masking, retention, lawful data use, consent, personalization, model-improvement, and partner-sharing boundaries |
 | DOC-17 | Third-party APIs including OCR/document AI, PSP, bank, provider, analytics, campaign, and partner-reporting integrations where approved |
 | DOC-18 | Reviewed business recording, explainability, material-fact history, historical action basis, lineage, audit meaning, reporting obligations, and owner handoffs; exact data model, fields, machine states, events, ledger representation, persistence, marts, and implementation remain future separately authorized work |
-| DOC-19 | Mechanism-neutral authentication, protected-value, access-enforcement, secure-boundary, telemetry and verification-handoff controls; payer authorization remains with DOC-09, privacy/pseudonymization with DOC-15, provider mechanics with DOC-17, DOC-18 supplies business-recording inputs, and exact technical representation remains separately gated |
+| DOC-19 | Authentication, protected-value, access-enforcement, secure-boundary, telemetry and verification-handoff controls, including only the expressly adopted selections and conditions in DOC-19 Section 5.1; unselected mechanisms remain open. Payer authorization remains with DOC-09, privacy/pseudonymization with DOC-15, provider mechanics with DOC-17, DOC-18 supplies business-recording inputs, and exact technical representation remains separately gated |
 | DOC-20 | Mandatory Wave 5 detailed testing, UAT and release-readiness evidence; this document defines human Acceptance Criteria only |
 | DOC-21 | Monitoring, incidents, support escalation, and operations runbooks |
 | DOC-22 | Permitted Admin dashboard execution, queues, permissions, controlled overrides and configuration under the applicable product and specialist owners |
@@ -975,6 +975,7 @@ The accepted launch Category inventory is not an Open Question. Category-specifi
 
 | Version | Date | Summary |
 |---|---|---|
+| 10.0.1 | 2026-12-21 | CF-0054: qualified existing DOC-19 source/index references for its expressly adopted scoped security controls; no additional PRD, payment or commercial rule. |
 | 10.0.0 | 2026-12-16 | 4C candidate: retire Home eight-shortcut/More management, retain independent services; multi-bank and purpose-qualified Analytics owner references. |
 | 9.0.0 | 2026-12-11 | Added the Founder-confirmed business-versioned three-language Category names, one complete publication and bound historical display requirements; preserved other labels/Copy, qualification and Payment controls and explicit legacy-translation deferral. |
 | 8.0.0 | 2026-12-09 | Established the initial versus effective Bill catalogue and same-tenancy human review of saved receiving details, preserving C1 and historical sources. |

@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 8.0.0
+version: 8.1.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `8.0.0` |
+| **Version** | `8.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -245,7 +245,7 @@ The current AUTH-family resolution baseline is:
 | Flow | Evaluation focus | Permitted resolution baseline |
 | --- | --- | --- |
 | `AUTH-LOGIN` | Current session, remembered-account eligibility, enabled login method, device and security context. | Resume an approved session, open Fast Login, open Full Login, or require Recovery. |
-| `AUTH-LOGIN-FAST` | Eligible remembered-account Login PIN/previously enabled biometric result, masked account and another-account choice. | Continue login, use eligible Login PIN, Full Login or approved Recovery, cancel, or wait/retry where permitted; no payment effect. |
+| `AUTH-LOGIN-FAST` | Eligible remembered-account Login PIN **or** previously user-enabled eligible biometric result, masked account and another-account choice. | Continue login through the selected eligible alternative, use Full Login or approved Recovery, cancel, or wait/retry where permitted; no payment effect. |
 | `AUTH-LOGIN-FULL` | Selected linked login method, credentials/provider result, account eligibility, and protected return. | Continue login, try another method, open Recovery, offer Registration where appropriate, cancel, or use Support where required. |
 | `AUTH-REGISTRATION` | Attempt validity, phone/email/provider proof, mandatory matching Login PIN, uniqueness, consent and confirmed creation result. | Continue, restart, redirect to Login/Recovery, try another method, cancel, or stop account creation. |
 | `ACCOUNT-ACTIVATION` | Missing phone, identity, and passcode requirements and each child result. | Invoke a missing child, wait for processing, permit retry/help, remain restricted, or complete and return after revalidation. |
@@ -274,6 +274,8 @@ Language selection remains a sheet or modal, not a route. Support and Terms must
 | A previously eligible session is no longer valid or permitted | Use the public/ineligible entry and existing Full Login or approved recovery handling, according to the current authentication evaluation. | Do not restore a revoked/expired session, expose protected content or treat remembered information as proof. |
 
 These cold/warm conditions do not require Full Login on every launch and do not replace independently mandatory reauthentication. A remembered account/device alone, missing configured PIN, expired/revoked/logged-out session or foreign account/device context cannot use the qualifying continuation branches; use the existing currently permitted authentication handling. Existing Login/Registration Back and cancel behavior retains its actual caller. A locked/PIN Back action remains in a safe locked/public context and never unlocks by navigation. Another Account confirmation retains its existing revocation/clearing before Full Login; cancellation retains the safe Entrance return and is not itself logout or authentication. Logout returns to public Splash, clears protected continuation/history as already required, and Back cannot restore protected access. Successful authentication and protected deeplink return remain subject to Section 5.0.6; no payment automatically submits.
+
+Opening the existing Fast Login/PIN route and actually requiring PIN input are different observations. If the user has enabled eligible device biometrics and that current biometric alternative succeeds once with the DOC-19 Section 5.1.1 protected-key proof, no follow-on Login PIN, OTP or second native prompt is required. Retaining the configured PIN alternative and cold-entry eligibility is not cumulative PIN input after biometric success. An independent mandatory owner condition still applies; this does not make every existing App Lock or sensitive-work lock a Fast Login biometric flow.
 
 The retained reference locators are public root `891:1663`, choices `7117:29258`, eligible-session specimen `8861:26876`, direct PIN `8831:26743`, Login `891:1735` and Registration `891:1757`. They are not new destination IDs or approval of adjacent features. Earlier adoption/session/R8.4 evidence remains provenance; its animated implementation obligation is superseded by the current static-Splash decision. No Figma repin, live-file change or production assurance is inferred here.
 
@@ -332,7 +334,9 @@ DOC-13 or the applicable Promotion/Offer owner retains Promotion and Offer valid
 
 Automatic qualifying cold restart and the public sheet's Log In action use the existing `AUTH-LOGIN` evaluation under Section 5.0.1: cold restart opens existing `AUTH-LOGIN-FAST` Login PIN after bootstrap/authority checks without Start or a chooser, while public/ineligible Log In uses `AUTH-LOGIN-FULL`. A still-running process's under-three-minute safe return and at/over-three-minute existing lock treatment follow that same owner contract; neither creates a new route or authentication authority. Other approved authentication callers remain unchanged. Existing one-month Fast Login eligibility renews on successful login and may be revoked earlier by risk, device, credential, account or security changes; the cold/warm distinction does not select a new session lifetime, factor or security mechanism.
 
-Eligible remembered-account login uses its separate six-digit Login PIN and previously enabled device biometric behavior. It is not Full Login OTP, Payment Passcode, App Lock or payment authorization. Remembered account information remains masked and no plaintext password is remembered. Only user-enabled operating-system biometric behavior may run; cancellation, failure or unavailability permits the eligible remembered PIN or Full Login/recovery path rather than pretending authentication succeeded. Login PIN/PIN-group presentation retains six slots.
+Eligible remembered-account login uses its separate six-digit Login PIN **or** previously user-enabled eligible device biometrics, not both cumulatively. It is not Full Login OTP, Payment Passcode, App Lock or payment authorization. Remembered account information remains masked and no plaintext password is remembered. A normal first-success biometric login has one native prompt and no follow-on PIN or OTP; the actual protected operation and current proof must satisfy DOC-19 Section 5.1.1, not an unrelated success callback. Cancellation, failure or unavailability does not log in or automatically reprompt; it permits only the eligible remembered PIN or existing Full Login/recovery alternative. Login PIN/PIN-group presentation retains six slots.
+
+Short-lived access-credential expiry is not itself complete login expiry or device distrust. When the original login, device binding and renewal eligibility remain valid, authority checks and renewal occur in the background with zero fingerprint/face, Login PIN or OTP prompts. Network switching, IP change or one temporary disconnection alone does not remove trust. Unknown renewal resolves its original attempt without a second valid successor or replaying an uncertain business operation; stale, revoked, foreign-device or replacement-login results cannot restore a former context. DOC-19 Section 5.1.1 owns the selected binding/renewal requirements and still-open exact parameters. Silent renewal does not renew the one-month Fast Login eligibility or substitute for the original cold/warm, trusted-device one-OTP or new/untrusted-device other-contact rules.
 
 `Log In With Another Account` retains its confirmation, current-device session/refresh-token revocation and clearing of remembered/fast-login/protected context before Full Login; it does not unlink server-side methods. Cancel returns safely to Entrance without a login or payment effect.
 
@@ -1823,15 +1827,17 @@ One Payment Passcode owner serves Account, Security, Payment, activation/contact
 
 The passcode is a masked six-digit numeric secret. Entries clear when the app backgrounds, the session expires, or the route closes. A mismatch saves neither entry. Cancel Set leaves activation incomplete; Cancel Change or Reset preserves the current passcode. Existing passcodes are never displayed or recoverable. Unknown save results must be reconciled before another attempt.
 
-Email OTP alone is insufficient to reset a payment-authorizing passcode. If the registered phone is unavailable, the user enters controlled support-assisted recovery. DOC-06B owns the recovery route/capability; exact proof, factors, waiting-period, and security mechanisms remain open with the applicable Product/Security/Operations owners and `OQ-19-001`/`OQ-19-005`; DOC-19 enforces approved security conditions, DOC-21 owns support/operations, DOC-15 owns approved-purpose privacy/access requirements, and DOC-22 executes only the permitted Support/Admin workflow under those owner decisions. An administrator cannot read, select, retrieve or reset a user's passcode.
+Email OTP alone is insufficient to reset a payment-authorizing passcode. If the registered phone is unavailable, the user enters controlled support-assisted recovery. DOC-06B owns the recovery route/capability; unselected exact recovery proofs, factors, waiting-period and implementation details remain open with the applicable Product/Security/Operations owners and `OQ-19-001`/`OQ-19-005`, subject to DOC-19's expressly selected controls. DOC-19 enforces approved security conditions, DOC-21 owns support/operations, DOC-15 owns approved-purpose privacy/access requirements, and DOC-22 executes only the permitted Support/Admin workflow under those owner decisions. An administrator cannot read, select, retrieve or reset a user's passcode.
 
-The card/payment-profile passcode preference defaults to ordinary confirmation. Enabling it may use ordinary confirmation; disabling it requires the current passcode or approved reauthentication. Setting a passcode does not authorize payment. DOC-09 still requires a fresh payment passcode before payment authorization. Successful Change and Reset generate mandatory security notifications under DOC-08. Weak-code rules, retries, lockout, hashing, storage, recovery factors, and session-revocation mechanisms remain open under `OQ-19-001` with Security/Engineering and applicable provider contracts under DOC-17.
+If no usable local password or registered channel is available, use only an already approved applicable self-service capability; where none exists, use controlled Support and stop without adequate proof. This does not enable the deferred Google/Apple Reset alternatives, email-only Reset, staff-selected passcodes or a new recovery method, and does not make an optional account password mandatory at registration.
+
+The card/payment-profile passcode preference defaults to ordinary confirmation. Enabling it may use ordinary confirmation; disabling it requires the current passcode or approved reauthentication. Setting a passcode does not authorize payment. DOC-09 still requires a fresh payment passcode before payment authorization. Successful Change and Reset generate mandatory security notifications under DOC-08. Unselected exact weak-code, retry, lockout, hashing, storage, recovery and session-revocation implementation details remain open under `OQ-19-001` with Security/Engineering and applicable provider contracts under DOC-17; the expressly selected DOC-19 control requirements are not deferred by this statement.
 
 The user-selectable routine Two-Step Verification option is cancelled; it is not a current on/off control. Mandatory new-device, risk, contact-change, closure and other applicable owner-required assurance remains. Historical settings do not recreate the control or waive a mandatory gate. Applicable channel contracts retain their contexts, including Section 5.0.2's fresh other-registered-contact new-device code and ordinary known-device one-OTP login. Biometric/trusted-device/recovery controls remain separate, and old-device removal is not a login prerequisite.
 
-Biometric Unlock applies to the current device only, must be enabled by the user, and does not replace payment passcode or mandatory step-up. Where Fast Login is eligible, the operating-system biometric prompt may be presented automatically under Section 5.0.2. Each Trusted Devices entry provides `Remove`: removing another device revokes its trust and associated session; removing the current device requires confirmation and logs the user out. No separate Active Sessions list is required for MVP.
+Biometric Unlock applies to the current device only, must be enabled by the user, and does not replace payment passcode or mandatory step-up. Where Fast Login is eligible, the operating-system biometric prompt may be presented automatically under Section 5.0.2 as the eligible PIN alternative; successful biometric proof does not cause a second PIN/OTP prompt. Each Trusted Devices entry provides `Remove`: removing another device revokes its trust and associated session/renewal authority; removing the current device requires confirmation and logs the user out. No separate Active Sessions list is required for MVP.
 
-Recovery must not provide an unverified bypass. Forgotten password/passcode, unavailable trusted channels, or suspected compromise routes to the approved recovery or Support process. DOC-19 defines the mechanism-neutral enforcement contract; exact retry limits, lockout periods, recovery factors, session duration, and implementation mechanisms remain open under `OQ-19-001` with Security/Engineering.
+Recovery must not provide an unverified bypass. Forgotten password/passcode, unavailable trusted channels, or suspected compromise routes to the approved recovery or Support process. DOC-19 defines the enforcement contract and the expressly selected controls in Section 5.1; unselected retry limits, lockout periods, recovery proofs, numeric session duration and implementation details remain open under `OQ-19-001` with the proper Product/Security/Engineering owners. Successful login-password recovery under `AUTH-RECOVERY` revokes the related login, renewal, Fast Login, remembered, biometric, device-trust and sensitive pending-authorization context as already required. Payment Passcode Reset retains its separately defined sensitive pending-authorization treatment, not an inferred broader recovery. A recovery request alone does not lock an account.
 
 ##### 5.17.4.4 `PRIVACY-DATA-CONTROLS` - Privacy & Data
 
@@ -2601,6 +2607,7 @@ An issued coupon, direct discount code, automatic Card Offer and business-invite
 ## 8. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 8.1.0 | 2026-12-21 | CF-0054: clarified alternative one-prompt Fast Login, silent eligible renewal versus login/trust expiry and retained recovery limits; no new route, App Lock substitution or payment shortcut. |
 | 8.0.0 | 2026-12-16 | 4C candidate: retire grid/More active requirements and callers, retain stable historical text/IDs and valid independent entries; qualify obsolete SVG region. |
 | 7.2.1 | 2026-12-09 | Qualified the existing Bill picker catalogue reference; destinations and return behavior are unchanged. |
 | 7.2.0 | 2026-12-07 | Aligned the existing Add Rent entry with same-tenancy Save and later proof supplementation, retaining accepted proof before Payment and the existing route and return rules. |

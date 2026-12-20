@@ -1,7 +1,7 @@
 ---
 document_id: DOC-07
 title: Content, Disclosure & User Authorization Specification
-version: 6.1.0
+version: 6.2.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -43,12 +43,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-07` |
 | **Title** | Content, Disclosure & User Authorization Specification |
-| **Version** | `6.1.0` |
+| **Version** | `6.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Compliance Lead<br>Legal Lead<br>Risk Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -381,7 +381,9 @@ The authorization action must be explicit. Adaptive Checkout presentation may co
 
 The authorization action should not be preselected, hidden, implied by source or Evidence viewing, or bundled with unrelated consent.
 
-Payment passcode entry is a separate payer confirmation step before payment authorization proceeds; it is not payer authorization itself. DOC-09 owns payment admission and payer authorization, DOC-14 risk triggers/actions, DOC-15 privacy conditions, DOC-17 provider/cardholder challenge contracts, and DOC-19 mechanism-neutral security enforcement.
+Payment passcode entry is a separate payer confirmation condition before payment authorization proceeds; it is not payer authorization itself. DOC-09 owns payment admission and payer authorization, DOC-14 risk triggers/actions, DOC-15 privacy conditions, DOC-17 provider/cardholder challenge contracts, and DOC-19 security enforcement including only its expressly selected controls.
+
+Under DOC-09 Section 23, the payer explicitly selects the current applicable policy checkbox; opening details or scrolling through them is not mandatory. Closing the details retains the unchanged choice. Single-card holistic review may also be that card's review, without a duplicate review popup. Present Payment Passcode, any applicable extra verification and deliberate payer authorization as distinct conditions; they may share a page, but the last passcode digit cannot silently mean consent. Each new Split submission retains its own fresh Payment Passcode and explicit authorization. A material content change requires applicable renewed review; this does not settle the still-Open repetition of an unchanged policy checkbox or threshold comparison basis.
 
 Deliberate deferred Payment Instruction creation and its dedicated `Pay Now` caller are retired. Retained incomplete Checkout continuation does not imply a new pay-later arrangement or carry forward payer authorization.
 
@@ -420,6 +422,8 @@ CardMore must preserve evidence of what the payer was shown and accepted for eac
 - any applicable Notification template or channel variant without treating notification state as authorization evidence.
 
 DOC-07 defines this user-facing evidence intent. DOC-09 retains payment and authorization-rule ownership. DOC-18 owns the reviewed business occurrence, historical-basis, lineage, audit-meaning and explainability handoff; final fields, schema, machine events, correlation design, storage, and implementation remain separately gated.
+
+For the clarified current-policy choice, preserve the then-presented policy/content basis and explicit selection separately from passcode proof, applicable challenge and payer authorization. Verify that ordinary detail Close does not clear the unchanged selection, no forced open/scroll is introduced, and material change is not accepted on stale presentation. Positive and negative evidence must distinguish actual user prompts/inputs from route entry and backend reauthorization. No new Outcome, Message or Notification ID, exact Copy, fixed final page, recovery right or technical recording schema is selected by this clarification; existing communication mappings and owner-defined unknown/cancel handling remain.
 
 ---
 
@@ -1023,6 +1027,7 @@ DOC-07 is acceptable when:
 ## 22. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.2.0 | 2026-12-21 | CF-0054: aligned current-policy review/choice and distinct passcode/challenge/payer-consent presentation/evidence to DOC-09, with no forced detail scrolling, new Copy/IDs or extra confirmation page. |
 | 6.1.0 | 2026-12-16 | 4C candidate: independent issued/arrival and selected partial/full refund expression, multi-bank owner reference, no new copy IDs/channel. |
 | 6.0.0 | 2026-12-11 | Recorded the Founder-confirmed fixed-App-locales versus business-owned three-language content split, Category example and bound-history translation boundary; retained ordinary Copy, notification and eligible-publication authority. |
 | 5.4.0 | 2026-12-11 | Added concise meaning-preserving English, existing single-line button fit and readable localization-key requirements with three acceptance checks; language policy, layout, architecture and publication authority are unchanged. |
