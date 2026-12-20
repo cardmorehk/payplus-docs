@@ -1,7 +1,7 @@
 ---
 document_id: DOC-09
 title: Payment Domain Architecture
-version: 5.0.0
+version: 5.1.0
 status: Founder Working Baseline
 owner: Payments / Product
 reviewers:
@@ -16,7 +16,7 @@ approvers:
   - Project Owner
   - Product Lead
   - Payments Lead
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -47,12 +47,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-09` |
 | **Title** | Payment Domain Architecture |
-| **Version** | `5.0.0` |
+| **Version** | `5.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Payments / Product |
 | **Reviewers** | Product Lead<br>Engineering Lead<br>Payments Lead<br>Compliance Lead<br>Risk Lead<br>Operations Lead<br>Security Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Payments Lead |
-| **Last Updated** | `2026-12-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow |
 
@@ -1178,7 +1178,11 @@ Payer authorization remains central.
 - Payment must never auto-submit solely because user returned from another route or completed account activation.
 - A prepared Tier 3 Checkout must not accept executable Payment authorization before the required owner approval.
 
-Detailed authentication and security controls remain owned by DOC-19.
+For the applicable current payment context, preserve the payer's explicit current-policy selection and its presented basis. Opening or scrolling through policy details is not a condition of agreement; closing details preserves the unchanged choice. A Single-card holistic review can also satisfy that card's review; do not require an artificial second review. Whether an unchanged policy choice must be checked again on each new Split submission remains an owned Open policy question, not a fixed repetition count inferred here.
+
+Fresh Payment Passcode proof, any applicable additional verification and explicit payer authorization are distinct conditions and may be completed on the same page. The last passcode digit is not payment consent. Each new Split Provider Submission requires its own fresh Payment Passcode and payer authorization; a material unexecuted arrangement change requires renewed review/authorization. An unknown original result permits only its safe original-operation handling, not automatic new authorization or resubmission. The existing HK$3000 additional-verification starting point and applicable lower-value risk/provider requirements remain; whole/per-card and principal/actual-charge comparison bases are not selected here.
+
+DOC-07 owns the presentation and evidence of that review/choice; detailed authentication and security controls remain owned by DOC-19. Biometric Fast Login, device proof or silent renewal does not replace Payment Passcode, a required challenge or payer consent. Qualified HK$0 retains its current explicit final-quote confirmation and applicable gates under Section 17.3 without a fictional card submission.
 
 ---
 
@@ -1406,6 +1410,7 @@ DOC-09 is satisfied when implementation and downstream specifications demonstrat
 
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 5.1.0 | 2026-12-21 | Canonical Writer | CF-0054/CF-0051: made current-policy selection, review, fresh Payment Passcode, applicable challenge and explicit per-new-submission authorization distinct without fixing Open threshold/checkbox granularity or adding a payment step. |
 | 5.0.0 | 2026-12-16 | Canonical Writer | 4C candidate: created-time transaction number and same-number immutable Payment confirmation, separate actual provider references/observations and own-zero internal identity. |
 | 4.3.0 | 2026-12-07 | Canonical Writer | Consumed qualified Rent facts and pending-change boundaries on Pay/Resume without changing authorization, destination locks or financial history. |
 | 4.2.0 | 2026-12-06 | Canonical Writer | Added source-qualified Checkout/per-Submission business references, cheque pre-authorization snapshot and stage-aware quote handoff, preserving same-Leg zero/one-Payment, original results, immutability and actual provider/funds evidence gates. |

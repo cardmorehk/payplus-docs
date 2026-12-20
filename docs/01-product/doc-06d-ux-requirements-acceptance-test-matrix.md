@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06D
 title: UX Requirements, Acceptance Criteria & Test Matrix
-version: 6.4.0
+version: 6.5.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -13,7 +13,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -32,12 +32,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06D` |
 | **Title** | UX Requirements, Acceptance Criteria & Test Matrix |
-| **Version** | `6.4.0` |
+| **Version** | `6.5.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>QA Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -151,7 +151,7 @@ The DOC-06 user journey scope is satisfied when:
 - each material authentication result keeps its business outcome, permitted resolution, persistent account status, user-facing Message/CTA, notification decision, audit occurrence, and acceptance evidence separate;
 - authentication recovery selects only a capability permitted by DOC-06B and the applicable account/route owner, and does not treat a remembered device, phone number, verified identity, or provider email as a standalone recovery method; DOC-19 enforces applicable security controls without creating or permitting the recovery capability;
 - each successful login renews Fast Login eligibility for one month, while approved risk, device, credential, account, or security changes may revoke it earlier;
-- eligible remembered Fast Login uses distinct Login PIN and previously enabled device biometrics, with masked context, Full Login/approved recovery, another-account and cancel paths; no plaintext password is remembered and no payment effect follows;
+- eligible remembered Fast Login uses distinct Login PIN **or** previously user-enabled eligible device biometrics, with masked context, Full Login/approved recovery, another-account and cancel paths. A normal first-success biometric login has one native prompt and no follow-on PIN/OTP; cancellation/failure does not log in or automatically reprompt. Verify the actual protected-key proof under DOC-19 Section 5.1.1, not a detached success flag; no plaintext password is remembered and no payment effect follows;
 - `Log In With Another Account` requires confirmation, revokes the current device session, clears remembered/protected local context, and opens `AUTH-LOGIN-FULL` without unlinking server-side login methods;
 - normal successful login opens Home; confirmed creation shows Done with shared identity/Back-to-Done and Later-confirmation/Home or dismissal-to-Done. Protected/referral return revalidates its current destination;
 - a temporary registration attempt creates no account, reserves no proposed identifier, permits an immediate new attempt after app exit, and performs atomic uniqueness recheck before account creation;
@@ -226,7 +226,7 @@ The DOC-06 user journey scope is satisfied when:
 - changing existing sensitive identity, contact, security, credential, or source-context data requires payment passcode or approved reauthentication before the route-specific OTP, provider, review, or confirmation flow;
 - ordinary permitted evidence, invoice, receipt, statement, and payment-proof viewing/downloading does not require an extra passcode or step-up prompt solely because the document is opened or downloaded;
 - current `ACCOUNT-SECURITY` retains password Set/Change, Payment Passcode, Biometric Unlock, Trusted Devices and Recovery/Support. Provider Link/Unlink remains deferred and the routine user Two-Step control is cancelled; no separate Active Sessions list or new provider hide/disable presentation is required;
-- `PAYMENT-PASSCODE-SETTINGS` requires two matching six-digit entries for Set and Change; Reset requires fresh password/Google/Apple reauthentication plus OTP to the registered verified phone, invalidates sensitive pending authorization state, and sends mandatory security notifications; unavailable phone uses controlled support recovery;
+- `PAYMENT-PASSCODE-SETTINGS` requires two matching six-digit entries for Set and Change; current Reset requires approved fresh password reauthentication plus OTP to the registered verified phone, invalidates sensitive pending authorization state, and sends mandatory security notifications. Google/Apple alternatives remain deferred. Missing local password, unavailable phone and both unavailable are tested separately using only an existing applicable permitted capability or controlled Support; no new recovery entitlement or registration-password requirement is inferred;
 - mandatory new-device, risk, contact-change, account-closure and other owner-required assurance remains despite cancellation of the routine Two-Step option; historical settings cannot waive it;
 - `PRIVACY-DATA-CONTROLS` separates optional direct-marketing, personalization, and approved partner-data-use choices from mandatory processing; provides governed access, correction, export, non-erasing privacy requests and request history; and uses `Submitted`, `In Progress`, `Action Required`, `Completed`, and `Unable to Complete` labels;
 - completed data exports require authenticated, time-limited in-app access and are not attached to ordinary email;
@@ -443,6 +443,7 @@ DOC-06C owns these journey and return paths, DOC-07 their safe meanings. Rendere
 ## 10. Version History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 6.5.0 | 2026-12-21 | CF-0054: corrected Fast Login alternatives/single-prompt proof and current payment-passcode Reset/provider deferral acceptance; stable purposes and all independent gates remain. |
 | 6.4.0 | 2026-12-16 | 4C candidate: retire effective shortcut acceptance basis for future 4D and align partial/full refund coverage without deleting original IDs. |
 | 6.3.0 | 2026-12-09 | Extended existing Bill catalogue and Rent case UX criteria, preserving historical source and independently applicable payment checks. |
 | 6.2.0 | 2026-12-07 | Added traceable Rent UX acceptance for setup, field-specific edits, renewal, manual handling, current-source payment and historical guards. |

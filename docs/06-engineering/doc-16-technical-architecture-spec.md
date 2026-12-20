@@ -1,7 +1,7 @@
 ---
 document_id: DOC-16
 title: Technical Architecture Specification
-version: 0.7.0
+version: 0.9.0
 status: Draft
 owner: Engineering / Architecture
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Engineering Lead
   - Security Lead
   - Compliance Lead
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-16` |
 | **Title** | Technical Architecture Specification |
-| **Version** | `0.7.0` |
+| **Version** | `0.9.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Architecture |
 | **Reviewers** | Engineering Lead<br>Architecture Lead<br>Payments Lead<br>Security Lead<br>Privacy Lead<br>Data Lead<br>Operations Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Security Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -73,7 +73,7 @@ It does not define provider APIs, schemas, event names, persistence mechanisms b
 | --- | --- |
 | Architecture posture, context, trust boundaries, module/deployment principles, handoffs, reliability, recovery, observability, and technical evidence obligations | Product scope and user behavior: DOC-01, DOC-05, DOC-06, DOC-07, DOC-08 |
 | Architecture-level payment-data boundary | Payment semantics and monetary invariants: DOC-09 |
-| Architecture-level provider, recording, representation, and security handoffs | Provider mechanics: DOC-17; reviewed business-recording/explainability contract: DOC-18; exact technical data/event representation: future separately authorized Engineering/Data work; mechanism-neutral security-control contract: DOC-19 |
+| Architecture-level provider, recording, representation, and security handoffs | Provider mechanics: DOC-17; reviewed business-recording/explainability contract: DOC-18; exact technical data/event representation: future separately authorized Engineering/Data work; security-control contract and only expressly adopted scoped selections: DOC-19 |
 | Architecture-level privacy, access, retention, and evidence constraints | Privacy policy: DOC-15; acceptance: DOC-20; operations: DOC-21; Admin execution: DOC-22 |
 
 Engineering / Architecture is the primary owner. A handoff is complete only when the receiving owner can define its detail without DOC-16 silently supplying it.
@@ -121,6 +121,8 @@ The Founder-authorized 2026-11-20 update adopts the stack in Section 11 and the 
 The separately Founder-authorized R7 closeout, reaffirmed on 2026-11-28, also records the bounded Admin and Backend role-guide and operational-evidence handoff in Section 4.7. It requires durable normal/error logging independently of the business database and safe recovery of the original error report basis during database unavailability. These are architecture responsibilities and evidence obligations, not selection of the log carrier, format, schema, deployment, provider or implementation, or permission for generic staff access.
 
 The Founder-authorized 2026-12-10 notification integration makes the existing source-result, common-notification, App-feedback and Flow responsibilities explicit in Section 4.8. DOC-08 remains the communication-policy owner and DOC-22 the source of the bounded system-content and scoped-history operations. This adds no service/deployment, physical table, event taxonomy, outbox, provider or new session/Flow authority.
+
+The Founder-authorized CF-0054 integration of 2026-12-21 additionally carries the bounded security/protection evidence and architecture responsibilities in Sections 8.2, 10.1 and 11, consuming the expressly selected controls and conditions in DOC-19 Section 5.1. Those selections are within this amendment's accepted scope; the preceding limitations describe their respective earlier additions and do not reopen or exclude the CF-0054 owner selections. DOC-16 assigns the corresponding responsibilities and evidence without selecting another security policy, provider, physical representation or implementation mechanism. Unselected detail and actual operating evidence remain with their proper owners.
 
 The implementation repository maintains its actual folder tree, entry points, API contracts, concrete settings, generation inputs, technical locks and timers, patterns and tests. DOC-16 defines the responsibility and integrity contracts, not a second canonical code tree or framework API.
 
@@ -436,6 +438,16 @@ For every material change, independently establish expected behavior from accept
 
 Common source ENTRY-AC03–06 and ENG-AC01–10 retain their original identities and full requirements; Backend I1's 32 positions remain individually traceable in the 4C evidence coverage. DOC-20 consumes this technical contract without weakening any functional AC or substituting six roadmap examples for the whole universe. Architecture failure, functional failure and unverified evidence are reported separately; known bypass cannot be averaged away. Reproduce with exact source/diff/build/environment/commands/test names/counts, safe observations and limitations. Documentation, static/mock, integrated isolated DB, native device and real external evidence are not interchangeable. Only independently authorized work proceeds; ordinary within-boundary technical choices need no new Founder question. Repair the first unauthorized owner/capability, reconnect all callers, remove duplicate decisions and rerun original positive/negative cases—not rename/exclude/relax the check. No implementation or CI-effectiveness claim follows from this candidate.
 
+### 8.2 Security effects, protection verification and daily responsibility
+
+For the accepted CF-0054 controls, distinguish **Security Verification** of the correct protected operation and required human work from **Protection Verification** that the checker/test detects a deliberately incorrect implementation. Keep independently sourced expectations, the legal positive, one-condition violation at the first required rejecting boundary and restoration evidence. A downstream rejection cannot excuse the first wrong permission; a successful signature, final page, API response or unchanged final business count cannot alone establish the required human proof or absence of an extra outbound call.
+
+The Common Engineering guide uniquely holds the complete daily seven-protection execution requirements and R01–R06: scope, actual directory/dependency coverage, capabilities/writes, definitions/Schema, negative/actual-execution evidence, non-author review, and authorized CI/mainline delivery. Per-end guides carry differences; one protection appendix carries creation/rebuild/maintenance mechanisms. Ordinary development and ordinary independent review must be executable from Common and the applicable owner/end contracts without routine appendix reading. A protection-mechanism change/investigation uses affected appendix sections; a full rebuild owner reads four mains plus appendix. This allocates engineering responsibilities, not another documentation lifecycle, user action or manual.
+
+Preserve both isolated and real-wiring R01–R06 evidence, each legitimate→specified violation→restored legitimate, with actual source/target/first rejection and independently observed effects. The six minimum examples do not replace the complete original functional/engineering/security/compatibility universe. Distinguish expected, discovered, actually executed, passed, failed, skipped and unverified named cases, with absent observations never recorded as zero. Record native prompt/input counts, current proof, credential issuance, permitted query, actual dispatch, external receipt and unique business effect separately under each owner's counts. A document-reading experiment, a mock verifier or a static guard does not prove device/backend/cloud or empty-repository protection effectiveness.
+
+For implementation repositories, approved release evidence must bind the actual repository/PR/base/head/report and independent signer/source under their accepted protection contract. The candidate cannot replace its trusted checker or signing authority; reviewers cannot approve their own implementation. The existing documentation repository continues to use its own Documentation Development Workflow/publication CI: product v3 check names are not automatically transplanted here. DOC-20 owns acceptance evidence; the Domain owns product behavior and original AC, Common owns daily methods and the appendix explains rebuilding them.
+
 ## 9. Data, retention, and access
 
 ### 9.1 Data minimization
@@ -476,6 +488,21 @@ Security principles:
 
 DOC-16 must not claim ISO/IEC 27001 certification, PCI DSS compliance, PCI DSS scope elimination, regulatory approval, provider approval, production readiness, implementation completion, or successful control operation from documentation design alone.
 
+### 10.1 Responsibilities for explicitly selected security controls
+
+Consume DOC-19 Section 5.1's adopted requirements without choosing further providers, constants, protocols or product rights. A protected-key/device or renewal credential is not payer authorization, a staff login is not an action grant, and decryption is not a privacy permission.
+
+| Responsibility | Required architecture boundary |
+| --- | --- |
+| Native key use and current proof | Client Platform owns native key protection and the actual authentication-bound operation. The proper Module privately handles request/result contracts; Session alone adopts the matching current login/generation result. Access verifies enrollment, possession, the actually established attestation properties and current proof. Renderer, Runtime or a success flag cannot manufacture any of those facts. |
+| Eligible renewal and revocation | Session coordinates only the same logical device/login's authorized renewal; Access owns one-successor issuance/conditional Refresh Token rotation, reuse classification and current revocation. Separate legitimate concurrency/lost reply from abnormal reuse, preserve original-result recovery and both revocation orders. Ordinary renewal causes zero human prompts and cannot replay a business command or extend Fast Login eligibility. |
+| Staff authentication and action authority | Access handles all-staff password/TOTP, binding, login and invalidation; Staff owns grants/revocations/scopes/history; each business operation checks the current action/object/field purpose. Client Permissions only consumes the result. No role, stale tab, credential or independent-review claim grants another capability. |
+| Envelope/key-management interface | Backend privacy/authority checks precede the smallest authorized decrypt/projection. Keep KMS-specific implementation behind the replaceable CardMore-managed key-management interface; business modules and frontends do not receive a generic vendor client or decryption capability. This requires no new directory, empty wrapper or extra KMS provider. |
+| Query, history and recovery | Preserve the owner-authorized query/matching/filter/sort/page/count/report/reconciliation/export contract under encryption and zero encryption-added human actions. No raw plaintext duplicate, exact-only downgrade, query-error-as-zero, key-loss bypass or blind replay. Protect derived copies and old-version reads through rotation/migration/backup recovery before lawful old-key retirement. |
+| Automation and privileged environments | AI tools receive only authorized task capabilities. Isolate candidate/application execution from independent signing and cloud-deployment authority; limit identity, network, data and external effects by purpose. No passing report or mutable allowlist creates permission. |
+
+Actual platform/provider/DB-role, key-management, user-visible and recovery evidence is still required. DOC-19 controls exact accepted security scope; DOC-15 controls access/retention; DOC-18 controls business-recording meaning without selecting representation; DOC-20 controls the evidence contract. These architecture requirements adopt no physical schema, API, cipher, token lifetime, recovery entitlement or deployment supplier.
+
 ## 11. Deployment and environment principles
 
 The bounded adopted stack for the fresh implementation is:
@@ -490,6 +517,8 @@ The bounded adopted stack for the fresh implementation is:
 These selections do not choose a cloud vendor, deployment/runtime hosting service, dependency or database version, navigation library, message broker, container/orchestration platform, PSP/acquirer, exact service count, or numerical SLO/RTO/RPO value. Remaining choices follow delegated technical ownership unless their material cost, schedule, scope, or residual-risk effect requires Founder acceptance. The selected frameworks and database do not prove implementation, provider connectivity or production readiness.
 
 Later selections must preserve environment separation, controlled promotion, least privilege, secret minimization, traceable configuration, safe recovery or rollback, observability, audit evidence, provider responsibility evidence, classification, masking, retention, and testability.
+
+Before the first cloud deployment, including a cloud test deployment, implement and verify DOC-19 Section 5.1.4's OIDC/equivalent short-lived deployment identity. Local-only work needs no premature cloud credentials. Bind the allowed issuer/audience/repository/branch/workflow/environment and give only the designated job's short-lived permissions; ordinary tests, unmerged PRs and development agents receive no production deployment capability. No long-lived cloud deployment key in source/Secrets is a normal or fallback channel. Deployment authority does not include customer-data decryption, financial execution or trust administration, and a credential is not release permission. Test and production evidence are distinct; no cloud supplier or current deployment is selected or claimed here.
 
 Migration, evolution, backfill, compatibility and recovery must preserve the minimum record, history, query and permitted Admin capabilities required by their owners and preserve financial effects and their explainable history. Evidence must cover applicable change and recovery paths; this does not select a storage, migration, deployment or implementation mechanism.
 
@@ -508,7 +537,7 @@ A code, configuration, provider, infrastructure, or deployment change that affec
 | DOC-15 | Classification, masking, approved-purpose access, retention, deletion/legal hold, and privacy boundaries | Privacy policy or replacement retention duration |
 | DOC-17 | Provider-specific APIs, capture, authorization, callbacks, queries, credentials, data transfer, and environments | Provider names, capabilities, API contracts, or integration schemas |
 | DOC-18 | Reviewed business recording, explainability, history, lineage, audit meaning, reporting obligations, and owner handoffs | Schemas, machine states/events, fields, identifiers, persistence mechanisms, database-product selection beyond the already adopted PostgreSQL direction in Section 11, idempotency representation, or reporting implementation. The PostgreSQL choice approves none of those details; schema, representation, mechanisms and implementation remain future separately authorized work |
-| DOC-19 | Mechanism-neutral authentication, protected-value, token/reference, session/device, access-enforcement, privileged-operation, secure-boundary, telemetry, and verification-handoff controls | Security constants, protocols, credentials, provider mechanics, schemas/events, implementation choices, or final PCI scope determination |
+| DOC-19 | Authentication, protected-value, token/reference, session/device, access-enforcement, privileged-operation, secure-boundary, telemetry and verification-handoff controls, including only its expressly adopted scoped selections | Any additional unselected security constant, protocol, credential/provider mechanism, schema/event, implementation choice or final PCI scope determination |
 | DOC-20 / DOC-21 | Test, UAT, monitoring, incident, support, escalation, and operational evidence | Test cases, release approval, runbooks, or incident policy |
 | DOC-22 | Owner-permitted administrative execution, queues, review, overrides, and access logging | Admin policy, generic disposition authority, or domain truth |
 | DOC-99 | ISMS policy, secure development, supplier, access, cryptography, logging, and incident-policy references | ISMS policy content or certification conclusion |
@@ -535,7 +564,7 @@ If a genuine unresolved technical decision later needs Founder input, record: Bu
 | --- | --- | --- |
 | `ASM16-001` | Accepted product and payment requirements remain the authoritative inputs in Section 2.4. | Product and domain owners; material change returns through the lifecycle. |
 | `ASM16-002` | Provider-controlled card-data capture and tokenization remains the default. | DOC-09, DOC-17, DOC-19, Payments, and Security; exception requires a new Proposal. |
-| `ASM16-003` | DOC-17 defines later provider mechanisms, DOC-18 supplies the reviewed business-recording contract, future separately authorized Engineering/Data work defines exact representation, and DOC-19 defines the mechanism-neutral security-control contract while leaving exact security mechanisms open; DOC-16 invents none of them. | Respective owners. |
+| `ASM16-003` | DOC-17 defines later provider mechanisms, DOC-18 supplies the reviewed business-recording contract, future separately authorized Engineering/Data work defines exact representation, and DOC-19 supplies its security-control contract plus only expressly adopted scoped selections; unselected security detail remains Open. DOC-16 consumes rather than invents these owner requirements. | Respective owners. |
 | `ASM16-004` | Indefinite retention remains the accepted product/governance direction subject to DOC-15 and Legal/Privacy lawful-scope, exception, restricted-class and prohibited-sensitive-data controls, while secret minimization still applies. | DOC-15, DOC-18, and DOC-19. |
 | `OQ-16-001` | What cloud, hosting, deployment/runtime environment strategy implements the adopted stack while satisfying the architecture and evidence requirements? | Engineering / Architecture; DOC-16 and DOC-21; Section 11 settles the stack, not these remaining choices. |
 | `OQ-16-002` | What evidence threshold justifies a separate process, deployment, or security boundary? | Engineering / Architecture / Security / Operations; DOC-16. |
@@ -559,7 +588,7 @@ These items are owner-backed deferred detail, not permission to invent answers i
 | `DOC16-FD-05` Stage 8 Draft authorization provenance, not an architecture requirement | Section 2.2 and Section 16 | DOC-16-only writable boundary; DOC-17 through DOC-19 and all other files protected | `ARC16-AC-007`, `ARC16-AC-009` |
 | Founder Technical Governance Principle | Sections 2.3 and 13 | Sections 12 and 13 | `ARC16-AC-007`, `ARC16-AC-008` |
 | Expiry and retention clarification | Section 9.2 | Sections 8 and 9 | `ARC16-AC-006` |
-| Non-invention boundary | Sections 1, 5.2, 6.2, 10, 11, and 12 | DOC-17 provider/API handoff; DOC-18 business-recording handoff plus separately authorized future schema/event/persistence work; DOC-19 mechanism-neutral security-control handoff | `ARC16-AC-009` |
+| Non-invention boundary | Sections 1, 5.2, 6.2, 10, 11, and 12 | DOC-17 provider/API handoff; DOC-18 business-recording handoff plus separately authorized future schema/event/persistence work; DOC-19 scoped security-control source with unselected details Open | `ARC16-AC-009` |
 | Accepted stack and4C declarative/Schema responsibility replacement | Sections 2.5, 4.3, 11, 13 and 14 | Implementation-repository map and owner contracts, not a second canonical code tree | `ARC16-AC-010` |
 | Flow coordination and single session authority | Sections 4.3 and 4.4 | DOC-06B route/caller rules, DOC-15/DOC-19 controls and DOC-20 evidence | `ARC16-AC-011` |
 | One editable configuration source and effective basis | Section 4.5 | DOC-18 historical basis, DOC-22 permitted execution and DOC-20 evidence | `ARC16-AC-012` |
@@ -587,7 +616,7 @@ These items are owner-backed deferred detail, not permission to invent answers i
 
 This Draft hands off through the canonical Documentation Development Workflow using the applicable current Founder authorization and required independent review evidence. Stage 9 must independently confirm or refute substantive completeness against the accepted decisions, current task-context Draft Control Record and authoritative owner documents. Historical review or authorization does not automatically cover a later revision.
 
-Drafting implements only the accepted additions in Section 2.5, including the 4C carry of all four finalized2026-12-14 guides in §§4.3–4.7 and the refined local-coordinator/dispatch contracts in§6; original R7 handoff remains historical; it introduces no further Founder decision. Provider selection and mechanics, PCI assessment, data/event representation, security mechanisms, infrastructure, numerical availability/recovery targets, and actual operational evidence remain delegated or open with the owners in Section 14. Documentation does not authorize implementation or establish actual App, backend, Admin, native-platform or operational results.
+Drafting implements only the accepted additions in Section 2.5, including the 4C carry of all four finalized2026-12-14 guides in §§4.3–4.7, refined local-coordinator/dispatch contracts in§6, and CF-0054's bounded responsibilities/evidence in Sections 8.2, 10.1 and 11 consuming DOC-19 Section 5.1's expressly selected controls and conditions. Original R7 handoff remains historical; no further Founder decision is introduced. Provider selection and mechanics, PCI assessment, data/event representation, unselected security details, infrastructure, numerical availability/recovery targets and actual operational evidence remain delegated or open with the owners in Section 14. Documentation does not authorize implementation or establish actual App, backend, Admin, native-platform or operational results.
 
 The bounded Section 4.8 notification interface is also within the later accepted additions identified in Section 2.5; it does not broaden those delegated/open technical choices or turn the derived contract into operating evidence.
 
@@ -600,6 +629,7 @@ DOC-16 consumes the accepted Bills Tier 1/2/3, C1/G1/G2 and highest-tier precede
 ## Version History
 | Version | Date | Owner | Change |
 | --- | --- | --- | --- |
+| 0.9.0 | 2026-12-21 | Engineering / Architecture | CF-0054 HEAD-based candidate from published0.7: scoped security/renewal/KMS/deployment/AI responsibilities and separate security/protection evidence. Prior unpublished0.8 Schema/control candidate remains separately preserved, not adopted or included by this amendment. |
 | 0.7.0 | 2026-12-16 | Engineering / Architecture | 4C candidate: complete four finalized engineering-guide responsibility contracts, declarative clients/shared Runtime/local Schema, Tabler, local coordination, real DB authority/evolution and stale-dispatch verification. |
 | 0.6.0 | 2026-12-10 | Engineering / Architecture | Made the existing domain-result/common-notification/App-feedback/Flow responsibilities and required durable communication handoff explicit, with owner, history, compatibility and role-guide boundaries; selected no new service, schema, provider or mechanism. |
 | 0.5.0 | 2026-11-28 | Engineering / Architecture | Recorded the new Section 4.7 R7 role-guide, Admin, Backend and operational-evidence handoff, accepted-input provenance and explicit owner/acceptance coverage; applied the DOC-00 Minor-version rule while preserving Draft status and deferred technical choices. |

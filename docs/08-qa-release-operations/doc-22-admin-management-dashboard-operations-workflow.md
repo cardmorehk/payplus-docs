@@ -1,7 +1,7 @@
 ---
 document_id: DOC-22
 title: Admin Management Dashboard & Operations Workflow
-version: 7.0.0
+version: 7.1.0
 status: Founder Working Baseline
 owner: Operations / Product
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Product Lead
   - Operations Lead
   - Compliance Lead
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-22` |
 | **Title** | Admin Management Dashboard & Operations Workflow |
-| **Version** | `7.0.0` |
+| **Version** | `7.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Operations / Product |
 | **Reviewers** | Product Lead<br>Operations Lead<br>Payments Lead<br>Risk Lead<br>Compliance Lead<br>Privacy Lead<br>Security Lead<br>Engineering Lead<br>Data Lead |
 | **Approvers** | Project Owner<br>Product Lead<br>Operations Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06B Navigation, IA & Route Taxonomy<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs |
 
@@ -86,6 +86,14 @@ Use six basic staff groups with named staff identities. A staff member may hold 
 | IT | Inspect masked errors, protected technical diagnostics and approved connection/update/import results for authorized environments. Maintain approved connections and recover approved sources and periods. Management executes staff grants and revocations. The separately granted eligible system-content operations follow Section 18.9 and grant no general production recipient-data access. |
 
 These are six basic role families; Marketing's two levels are one family, not another policy hierarchy. Role grants do not create broader Product/Risk/Compliance policy authority. Multiple roles belong to the same named person and never substitute for a second human in an explicit dual control.
+
+### 4.1 Staff interactive-login execution boundary
+
+Apply DOC-19 Section 5.1.2 to **every** staff family, including Finance, Management and IT: a new interactive Admin login requires password plus Authenticator TOTP before formal staff credentials or protected data are issued. A normal first-success login enters one password and one TOTP and establishes one staff login; it does not rescan enrollment QR, receive routine SMS or perform Passkey authentication. Passkey/WebAuthn is post-MVP, except that an actual applicable external anti-phishing prerequisite must be satisfied before the affected access is opened. This selects no provider, Authenticator brand, fixed lifetime, desktop biometric or new role.
+
+Enrollment, lost-authenticator handling and rebinding use the existing controlled staff-identity process and DOC-19 protections; a password/open page alone cannot authorize rebinding or bypass the second factor. Access owns authentication/binding/login invalidation; Staff owns effective grants/revocations/scopes/history. Each business operation still checks the current named actor, purpose, object, field and action. Disabled accounts cannot operate or renew. Revoking publication authority blocks old-tab publication while independently retained read authority still works; withdrawing read authority stops further protected data and unauthorized counts.
+
+Interactive-login factors do not add TOTP to every read/action or turn ordinary one-person Finance work into dual control. Existing specified reauthentication and different-human exceptions remain. Internal staff authorization and encryption are not extra customer prompts. Preserve safe enrollment/login/rebinding/revocation history without passwords, setup QR contents, authenticator secrets or codes; actual browser prompts, backend issuance and protected operation outcomes need separate evidence under DOC-20. No general customer credential reset, permission, audit-read or recovery entitlement is created.
 
 ## 5. Admin Permission Model Summary
 
@@ -136,7 +144,7 @@ DOC-10 and specialist owners determine destination/Payout exception meaning. DOC
 ### 7.14 Reward-Entitlement Workflow Handoff
 ### 7.15 Authentication and Account Activation Review
 
-DOC-06B and applicable account/route owners determine authentication/recovery behavior and permitted capabilities; DOC-15 owns approved-purpose access and masking; DOC-18 owns business history, audit meaning and explainability; machine status/audit representation remains separately gated; DOC-19 enforces mechanism-neutral authentication, session/device, protected-value and access security controls; and DOC-21 consumes permitted support/operations evidence only. DOC-22 may execute only an expressly owner-permitted workflow and must not expose secrets, change owner truth, or define a recovery, outcome, message, queue, role, approval, permission, technical, or notification policy.
+For customer-account AUTH, Recovery and activation case work, DOC-06B and the applicable account/route owners determine behavior and permitted capabilities; this is distinct from staff interactive-login execution under Section 4.1 and DOC-19 Section 5.1.2. DOC-15 owns approved-purpose access/masking; DOC-18 owns business history/audit meaning/explainability while technical representation remains separately gated; DOC-19 enforces security controls including only its expressly selected scope; DOC-21 consumes permitted support/operations evidence only. DOC-22 may execute only an expressly owner-permitted workflow and must not expose secrets, change owner truth or define a recovery, outcome, message, queue, role, approval, permission, technical or notification policy. Staff TOTP creates no customer-recovery or staff seed-reset entitlement.
 
 ## 8. Admin Review Workflows
 
@@ -505,6 +513,7 @@ Section 18.9 settles the bounded Management/IT eligible system-content versus Cu
 ## 28. Revision History
 | Version | Date | Summary |
 | --- | --- | --- |
+| 7.1.0 | 2026-12-21 | CF-0054: added all-staff interactive password+Authenticator TOTP execution reference, keeping Access/Staff/business authority, existing role scopes and per-action/dual-control exceptions separate; no new route or recovery right. |
 | 7.0.0 | 2026-12-16 | 4C candidate: all 32 staff work requirements and export matrix, read-only360, current Finance/Batch/refund and restricted operation-audit execution; notifications/Promotion unchanged. |
 | 6.0.0 | 2026-12-11 | Extended the existing authorized Category editor to one complete three-language business publication, preserved manual Simplified edits and original-result protection, and required version-bound App/history readback without new permissions or approval steps. |
 | 5.1.0 | 2026-12-10 | Added the accepted Management/IT eligible system-content and independently checked draft/preview/publication scope, separated Customer Service/Operations purpose-bound actual-sent-history access from global lists/editing, and preserved G-C12 Marketing authority and open generic App-Copy roles. |

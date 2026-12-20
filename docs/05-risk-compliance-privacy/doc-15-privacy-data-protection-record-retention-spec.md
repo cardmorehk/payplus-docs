@@ -1,7 +1,7 @@
 ---
 document_id: DOC-15
 title: Privacy, Data Protection & Record Retention Specification
-version: 6.0.0
+version: 6.1.0
 status: Founder Working Baseline
 owner: Privacy / Compliance
 reviewers:
@@ -19,7 +19,7 @@ approvers:
   - Privacy Lead
   - Compliance Lead
   - Security Lead
-last_updated: 2026-12-16
+last_updated: 2026-12-21
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-15` |
 | **Title** | Privacy, Data Protection & Record Retention Specification |
-| **Version** | `6.0.0` |
+| **Version** | `6.1.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Privacy / Compliance |
 | **Reviewers** | Product Lead<br>Privacy Lead<br>Compliance Lead<br>Risk Lead<br>Security Lead<br>Engineering Lead<br>Data Lead<br>Operations Lead<br>Legal Lead |
 | **Approvers** | Project Owner<br>Privacy Lead<br>Compliance Lead<br>Security Lead |
-| **Last Updated** | `2026-12-16` |
+| **Last Updated** | `2026-12-21` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-03 Regulatory, PSP & Acquirer Assessment<br>DOC-04 Compliance Certification Roadmap & Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-17 API & Third-party Integration<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-21 Monitoring, Incident Response & Operations Runbook<br>DOC-22 Admin Management Dashboard Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -198,13 +198,17 @@ CardMore should support the following account and authentication model:
 | Password reset | Email deeplink must be single-use, short-lived, and logged. User should receive security notification after reset. |
 | Core account changes | Changes to an existing email, phone, password, payment passcode, immutable identifier or KYC/KYB record require payment passcode or approved reauthentication before route-specific owner controls. First-time identity verification during `ACCOUNT-ACTIVATION` does not require a pre-existing payment passcode. Payment-profile changes retain their separately approved optional-passcode rule. |
 
-OTP proofs remain confined to the current purpose, recipient, attempt, data revision and verification step. In ordinary Phone/Email Full Login, each tab has its own recipient/input/code/resend basis; merely switching the visible tab does not invalidate either code or reset its time. Recipient edits and authorized resend affect only the applicable tab under DOC-06B. A code cannot verify another recipient revision or the fresh new-device step. Unknown send/verify/create/update or cancellation reconciles the same operation rather than creating an automatic duplicate effect. DOC-06B owns the route sequence; DOC-19 owns security enforcement and exact mechanisms remain Open.
+OTP proofs remain confined to the current purpose, recipient, attempt, data revision and verification step. In ordinary Phone/Email Full Login, each tab has its own recipient/input/code/resend basis; merely switching the visible tab does not invalidate either code or reset its time. Recipient edits and authorized resend affect only the applicable tab under DOC-06B. A code cannot verify another recipient revision or the fresh new-device step. Unknown send/verify/create/update or cancellation reconciles the same operation rather than creating an automatic duplicate effect. DOC-06B owns the route sequence; DOC-19 owns security enforcement, its expressly adopted Section 5.1 selections and the still-Open unselected details.
 
 Preserve enough permitted, non-secret business history to explain the attempt and proof purposes, applicable recipient revision, issued/resend-time basis, replacement or refusal, first-account lock and other ordinary-code invalidation, separate mandatory new-device proof, and final success, cancellation or unknown result. The first ordinary proof does not record final new-device login success before required assurance completes; late or concurrent replies must not change the locked account or fabricate another result. An explicit exit cancels unfinished login only and does not erase or undo a completed login fact.
 
 These obligations consume DOC-18's existing business-recording, historical-basis and explainability contract, not a new field, table, event or storage design. Retain only owner-permitted references and masked context for the approved purpose; never include plaintext OTPs, PINs, passwords or unnecessary full contact values in ordinary logs, analytics, Admin/support exports or documentation. Code invalidation or expiry is distinct from retention of the permitted record, and indefinite record retention does not require indefinite retention of ephemeral secrets. Resend duration remains system configuration, not permission for an Admin to edit it; an implementation default is not a fixed product number or permission to reset issued bases or abuse counters.
 
-DOC-15 defines data handling and privacy boundaries. DOC-19 owns mechanism-neutral security invariants, enforcement requirements, prohibited exposure, and verification handoffs for authentication, protected values, device/session assurance, and access enforcement. Exact mechanisms remain open technical decisions and provider contracts remain with DOC-17.
+DOC-15 defines data handling and privacy boundaries. DOC-19 owns security invariants, enforcement requirements, prohibited exposure and verification handoffs for authentication, protected values, device/session assurance and access enforcement, including only the expressly adopted scoped controls in its Section 5.1. Unselected exact mechanisms remain open technical decisions and provider contracts remain with DOC-17.
+
+The adopted envelope-encryption and replaceable key-management interface must preserve existing approved-purpose query and retrieval capabilities: authorized matching modes, partial/fuzzy search where already permitted, filters, ordering, pagination, counts, historical versions, reporting, reconciliation and exports. It creates no new search field, named-person export, role or disclosure right. Backend current purpose/object/field authority is checked before decryption/projection; unrevealed original values are not sent to a frontend for masking. Protect the necessary indexes and derivative copies rather than keeping unprotected sensitive originals for convenience. DOC-19 Section 5.1.3 owns the selected protection and recovery requirements; no physical index, cipher, storage schema or supplier is selected here.
+
+Encryption itself adds zero customer or staff actions. Existing CS contact/identity display and audited number reveal, permitted attachment viewing, original Finance batch work and App protected-value/Copy verification retain their own prerequisites and action counts; there is no extra decrypt password, per-field OTP, login, manual file decrypt or repeated folder choice. KMS failure pauses affected work safely, not an empty query result, weaker disclosure rule or request to re-enter data. Recovery reconciles the original operation before permitted continuation. Existing masking, retention, permitted history and access-revocation rules remain, including denial of unauthorized counts/files/indexes across stale or foreign contexts.
 
 Account recovery must be capability-aware and disclosure-safe. CardMore may evaluate whether approved email, linked-provider, authenticated-account, or controlled Support recovery remains available, but public responses must not reveal the existence of an account, password, provider link, phone, identity record, trusted device, or internal risk restriction. A remembered device, verified phone, verified identity, or provider email is not by itself a recovery method unless the applicable route/account owner permits that capability and DOC-19 security enforcement is satisfied. Recovery records and analytics must use opaque attempt, outcome, resolution, and correlation references rather than credentials, recovery secrets, or unrestricted identity/provider payloads.
 
@@ -636,6 +640,7 @@ It should not become:
 ## 20. Version History
 | Version | Date | Author | Change Summary |
 | --- | --- | --- | --- |
+| 6.1.0 | 2026-12-21 | Canonical Writer | CF-0054: scoped DOC-19 selected-control references and privacy-preserving envelope/query parity with zero encryption-added actions; no access, query-field, export or retention expansion. |
 | 6.0.0 | 2026-12-16 | Canonical Writer | 4C candidate: purpose-bound named operational read/CSV and IT-administrator operation audit, protected identifier search, retired shortcut preferences/history. |
 | 5.0.0 | 2026-12-06 | Canonical Writer | Recorded accepted scoped Customer Service full contact/identity-copy and audited masked-number eye access, purpose-separated role/export boundaries and G-C12/Analytics privacy handoffs; preserved consumer masking, original privacy/local-Copy proof and restricted credentials. |
 | 4.1.0 | 2026-12-03 | Canonical Writer | Applied existing purpose/masking/reveal protections to original merchant-code stock, controlled handover/export and one-window external activation, preserving safe audit/report references and current account/authority checks without generic credential access or selected storage. |
