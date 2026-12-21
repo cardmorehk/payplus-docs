@@ -122,6 +122,7 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-099` | `2026-12-16` | Retired Home Shortcuts And More Management | Accepted | `DOC-06B` | `ee556f81dd62f8a845f0fb225c66793464bdd0cf` |
 | `DEC-2026-100` | `2026-12-18` | CardMore Documentation Development Workflow | Accepted | CardMore Documentation Development Workflow | `bbaee6386362f97b22253311e91e3294641068ac` |
 | `DEC-2026-101` | `2026-12-21` | DOC-19 - Security, Tokenization, Authentication & Admin Control Specification | Accepted | `DOC-19` | `91e474bb1c2dbe73e821b6169c5069bae743e647` |
+| `DEC-2026-102` | `2026-12-21` | DOC-16 - Technical Architecture Specification | Accepted | `DOC-16`; affected acceptance owner `DOC-20` | `86bfc3ea7eaa3c9eb6916ba53e05ccde902f8267` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -4276,3 +4277,42 @@ Partially answers OQ-19-001 and replaces the old blanket deferral only for expre
 **Remaining Open Items**
 
 HK$3000 whole/per-card and principal/actual-charge basis; unchanged Split-policy checkbox repetition; expanded no-password/lost-channel recovery; actual external anti-phishing prerequisites; DPoP/KMS/provider/protocol/parameters and real native/backend/DB/cloud/operating evidence; prior Finance/Promotion choices. No ISO/PCI/compliance, security-effectiveness, readiness, protection rebuild, cold-reader experiment, operational test or savings claim follows from this source commit. Subsequent records-only commit, non-force branch push, draft/ready PR, exact final-head Documentation validation, normal merge and guarded local-main/WIP transition need their actual evidence. Registry/index/source-lock, product/v3/code/Figma, settings, R16 and final R17 ZIP are not changed by this record.
+
+### `DEC-2026-102` - DOC-16 - Technical Architecture Specification
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-21` |
+| Status | Accepted bounded Mobile UI architecture and observable acceptance amendment; actual local substantive commit verified. Formal Draft/Founder Working Baseline statuses are unchanged. |
+| Primary owner | [DOC-16 - Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md), §§2.5, 4.3, 15 and 16 |
+| Affected acceptance owner | [DOC-20 - Testing, UAT & Go-Live Checklist](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md), §4.9 |
+| Substantive commit | `86bfc3ea7eaa3c9eb6916ba53e05ccde902f8267` |
+| Founder approval | The Founder directly adopted both complete Canonical candidates and the integrated Handoff and authorized the substantive plus necessary records-only commits, non-force push, PR, successful CI and normal merge, followed by Coding Manager intake only. The Documentation Manager verified and delegated that current authority; no absent native message identifier is invented here. |
+| Publication capture | C1 has parent `ad0642ad0e7997a3c7b964565039b619f4e0a978` and exactly the two owner paths. This entry records the real source SHA, not a future records/merge SHA. Push, PR, hosted CI, merge, final R18 binding/archive and intake have not been performed at this records-writing capture. |
+
+**Decision**
+
+- Keep one governed local Schema/Renderer per end. Mobile has one generic native presentation capability library and pure-description business assembly; Admin retains its separate Tabler, Page/table/form and private presentation responsibilities. Flow, Shared Flow Runtime, Module, Session and Server retain their decision, progression, identity and write authority. Legitimate generic component/shell and Module functions are not prohibited by descriptor purity.
+- Reuse by actual purpose, protection, units/version, inputs/outputs, focus, accessibility, state and allowed/prohibited effects, not design names, counts or appearance. Screen, constrained Group/slots and optional nonempty/nonnested pure-description reuse preserve equivalent expansion, stable object identity, necessary content and real reachable users or evidenced independent maintenance. Four style responsibilities and omitted-only per-property inheritance retain named permission limits and instance isolation. Preview may use production capabilities; formal entries cannot depend on preview/test/generated presentation output or a parallel page shortcut.
+- DOC-20 owns independently sourced recognizable-control to intent and actual effects: lawful baseline, isolated negative, first intended rejection/reason, allowed and forbidden effects and restoration. Equivalent language/legal ordering are positives; omissions, unjustified disablement, misbinding and wrong-object effects are negatives. Source-qualified visual/interaction/cross-instance/responsive evidence remains separate from architecture/function results, unknown Design and unverified execution. Query, command and unique-effect counts remain owner-defined.
+- Concrete placement, names, syntax, numeric examples and the twelve supplemental UI counterexamples remain Engineering, not a new Canonical code tree, fixed Design value or twelve formal product ACs. Original seven protections, R01–R06/two rounds, same-version non-author/signing/four checks and existing business/security boundaries remain.
+
+**Rationale And Alternatives Considered**
+
+Reconcile the applicable previously pending Schema/Renderer, pure-data reuse and recognizable-control principles against the published architecture and the confirmed Mobile direction, rather than automatically adopting old pending work or copying engineering implementation details into Canonical. Reject a competing Mobile business-specific React layer, nested/executable description, screen-specific Renderer policy, parallel Preset/page path, implementation-generated oracle, arbitrary style/tolerance and extra approval/account requirement. Preserve the Admin model and all legitimate positive paths rather than enforcing a blanket component/function ban or treating every unavailable action as a defect.
+
+**Consequences And Handoffs**
+
+The actual C1 delivers DOC-16 **0.10.0 Draft** and DOC-20 **2.8.0 Founder Working Baseline**. Owners, reviewers, approvers, original formal criteria and all previous history rows remain; old unadopted 0.8/2.6 entries are explicitly historical. The applicable prior pending principles are now deliberately integrated under this approval, not swept into the source commit unreviewed. Full original physical-P backups remain exact; current source files are the approved publication postimages, not those old P bytes.
+
+Three complete selected reviews and affected closures, independent whole-Draft/final-byte WDR and fresh Primary passed the substantive amendment. The original four packaging/reference findings and the later evidence-link finding were actually closed. Publication-expression normalization received its own Governance correction closure, final-byte WDR and bounded Primary verification; original failed captures remain preserved. Actual two-path staging independently matched all 128 tree entries and both reviewed source texts after the sole CRLF-to-LF transformation, not raw-byte equality. Documentation review does not prove native, visual, guard, business or hosted CI effectiveness.
+
+Original 566 formal payloads/IDs/status/home/order, supplements, seven protections and exact Common/App guide bodies remain. The integrated Handoff content adopted from the a190 archive is source history for later closeout, not an already generated R18 release. The next existing family revision is R18; final bindings must use actual published Git streams after normal publication, keeping old ad064 and unpublished-postimage identities historical. No final R18 ZIP/hash, active source lock or intake result is asserted. The [corresponding changelog](../changelog/changelog.md#2026-12-21---doc-16---technical-architecture-specification) records the exact two delivered paths and checks.
+
+**Supersedes / Superseded By**
+
+Replaces only the earlier operative Mobile all-business-React-block placement and the pending no-relocation premise where incompatible with the confirmed pure-description boundary. The later explicit two-owner authority supersedes the architecture decision's earlier no-Canonical scope restriction only for this amendment. Earlier versions, records, source hierarchy, Admin responsibilities and unrelated Open matters remain; no historical record is rewritten.
+
+**Remaining Open Items**
+
+Unfixed Revamp/Library and final Design; two responsive arrangement candidates, 200%/support limits; App §5.2 reconfirm/return uncertainty; actual code/checker/project migration, native/visual/accessibility/business/guard/platform evidence; and all existing Finance/Promotion/security/product questions retain their owners. No new rule, permission, operating-effectiveness, certification or readiness claim resolves them. Immediate records verification/commit, non-force push, draft-to-ready PR, actual final-head Documentation validation, normal merge/main sync, real R18 binding/final ZIP and Coding Manager intake remain subsequent evidence. Product code, Figma, roadmap, settings and phase02 are not authorized or started by this record.

@@ -2865,3 +2865,43 @@ Original R16/566 classes and550 Domain-owned formal rows/150 exact supplements r
 **Remaining Open Items**
 
 HK$3000 comparison basis; unchanged Split-checkbox repetition; recovery expansion; actual external anti-phishing prerequisites; DPoP/KMS/provider/protocol/parameters and real device/backend/DB/cloud/operating evidence; prior business opens. No code, new user entitlement, ISO/PCI/certification, protection rebuild, cold-reader, operational test, readiness or savings result is claimed. Actual C2/push/PR/exact-head Documentation validation/normal merge/main-WIP transition and all43 actual published registry pins remain subsequent evidence. Doc Manager owns the eight Domain members and the published Canonical source-map contribution to `canonical-review-source.json`; Other Manager owns Engineering/Protection, entry/v3 AGENTS, index/traceability/evidence and final R17 packaging/v3 integration with the necessary peer joins, while this records capture asserts no final package/adoption, source-lock, v3/Figma/product/settings change.
+
+### `2026-12-21` - DOC-16 - Technical Architecture Specification
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `86bfc3ea7eaa3c9eb6916ba53e05ccde902f8267` |
+| Primary owner | [DOC-16 - Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md), §§2.5, 4.3, 15 and 16 |
+| Affected acceptance owner | [DOC-20 - Testing, UAT & Go-Live Checklist](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md), §4.9 |
+| Decision record | [DEC-2026-102](../decision-log/decisionlog.md#dec-2026-102---doc-16---technical-architecture-specification) |
+| Founder approval | Direct adoption of both Canonical candidates and the integrated Handoff; explicit source-plus-records/non-force PR/CI/normal-merge authority, then Coding Manager intake only. Current authority was verified by the Documentation Manager; no absent native ID is invented. |
+| Capture boundary | Real local C1 exists; records commit, push, PR, hosted CI, merge, final R18 binding/ZIP and intake are not yet performed at record-writing. |
+
+**Files Changed**
+
+Exactly two source paths in C1, parent `ad0642ad0e7997a3c7b964565039b619f4e0a978`, subject `docs: align DOC-16 and DOC-20 Mobile UI contracts`:
+
+| Source | Delivered version | Status retained |
+| --- | --- | --- |
+| [DOC-16](../06-engineering/doc-16-technical-architecture-spec.md) | published 0.9.0 → 0.10.0 | Draft |
+| [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) | published 2.7.0 → 2.8.0 | Founder Working Baseline |
+
+Only these two existing registers form the immediate records-only follow-up. All earlier records/index omissions and version-history rows remain. Original physical-P backups are preserved; their applicable Schema/control semantics were deliberately reconciled in the accepted source, not copied wholesale without review. Current physical sources exactly match approved raw postimages `7a885265af822ef115534ffdfa3d23bc080918e5a6bfdb40a86c0a79cf99a55b` and `3e0d85c037d28f8f6f074bef982bacdb2e069f6d5f99d21bb6441ab150a46ea2`.
+
+**Material Changes**
+
+- DOC-16 holds one Schema/Renderer, semantic source/capability reuse, Mobile generic capability/pure-description assembly, constrained Group/slots/Block, four style responsibilities/omitted-only property inheritance and correct preview dependency principles. Admin and all business/security authorities remain separate. Concrete files, names, values and coding/checker methods stay Engineering.
+- DOC-20 makes independent recognizable-control/intent/effect, legitimate/single-negative/first-boundary/effects/restoration and qualified visual/interaction/cross-instance evidence observable, with owner-specific counts and original responsive/open boundaries. It does not add twelve formal ACs, a second reviewer/account/approval or executed tests.
+- Current authority expressions reflect the actual Founder adoption without formal Approved-status promotion. Original candidate/review-pending history rows are explicitly capture-qualified, not erased. The bounded decision does not adopt unrelated pending work, final Design, project migration, source-lock or phase02.
+
+**Checks Performed**
+
+Three complete selected Specialist reviews and affected closures, additional independent whole-Draft/final-byte WDR and fresh Stage9 Primary passed. The four initial current-index/hash/reference findings and one evidence-link correction were closed; original seals remain. The publication-expression delta received actual Governance closure `bdce74d92b6823f60cf8be810bce4cdfc225a7ff74dbab5d2b893b58936886ea`, WDR `0119c70b284f288b2096f0ccc5e125014f464a1e00e76346cc231410a067eb32` and Primary `ea956c558c250306a88fae6b4aa9c69b85353b35e9c8d2430cea28179efee899`; no old PASS was automatically applied to changed expression bytes. Source application verified exact raw files/metadata/UTF-8-no-BOM/CRLF, original P backups and 126 other raw paths before records.
+
+Actual source staging received independent complete 178-line cached-diff/128-tree/blob verification, receipt SHA `d7cea35dc5f79b9a192f45f27996705bc87edead21729a99d569c1888a38ee87`. Cached patch 38,932 bytes, SHA `a894e5ea450d66fa70ab41e74bf6be2ad05be08210b50c078e47a002da471edf`, passed diff-check. Staged/committed-format Git LF streams equal the reviewed raw CRLF text **only after CRLF→LF**, not raw-byte equality. The real source-only C1 contains exactly the two owner paths; all 124 paths outside source+records, foundation ZIP, original R17 and adopted a190 package remain protected.
+
+Original 566 raw criteria/IDs/status/home/order and all supplements, Common seven/R01–R06/two rounds/non-author/signing/four checks and exact Common/App bytes remain. These are documentary/source/staging checks, not execution of 566 product cases, protection rebuild, cold-reader trial, actual visual/native/business/security-effectiveness or hosted CI.
+
+**Remaining Open Items**
+
+Unfixed Design/Library, 200% and responsive/support choices, App §5.2 unresolved business branches, actual code/checker/migration/native/accessibility/visual/business/guard evidence and all existing owner-backed Open questions remain. No product/Figma/roadmap/settings/phase02 work is started. Actual records verification/commit, non-force push, draft/ready PR, exact final-head Documentation validation, normal merge/main sync, final R18 source binding/archive integrity and authorized Coding Manager intake must be evidenced later. R18 is the next existing Handoff family revision, not a new workstream; its final ZIP/hash does not yet exist at this capture. The a190 adopted integrated content and old ad064/unpublished pins remain source history, not fabricated final publication or intake results.
