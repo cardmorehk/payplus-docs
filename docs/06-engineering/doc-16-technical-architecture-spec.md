@@ -1,7 +1,7 @@
 ---
 document_id: DOC-16
 title: Technical Architecture Specification
-version: 0.10.0
+version: 0.11.0
 status: Draft
 owner: Engineering / Architecture
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Engineering Lead
   - Security Lead
   - Compliance Lead
-last_updated: 2026-12-21
+last_updated: 2026-12-29
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,14 +50,16 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-16` |
 | **Title** | Technical Architecture Specification |
-| **Version** | `0.10.0` |
+| **Version** | `0.11.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Architecture |
 | **Reviewers** | Engineering Lead<br>Architecture Lead<br>Payments Lead<br>Security Lead<br>Privacy Lead<br>Data Lead<br>Operations Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Security Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-21` |
+| **Last Updated** | `2026-12-29` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-99 ISMS Policy Library |
+
+> **Founder-adopted bounded Library Step 4A amendment — 2026-12-29.** This version carries the adopted amendment and remains Draft, not Approved. Actual publication and commit identities are recorded through the governed documentation records. Adoption does not establish implementation, final Design, provider/security effectiveness, production readiness or permission to start phase02.
 
 > This document remains a Draft. Its earlier architecture baseline passed Stage 9; later revisions require their own review under the canonical Documentation Development Workflow. It is not Approved and does not establish production readiness, provider approval, regulatory approval, ISO/IEC 27001 certification, PCI DSS compliance, or PCI DSS scope elimination.
 
@@ -222,7 +224,11 @@ Each end retains one UI Schema entry and one Renderer entry. Design main compone
 
 A Mobile Screen may directly compose components, constrained groups and an optional reusable pure-description Block. Group owns only independent arrangement relationships; alignment cannot silently change spacing or add content, commands or another layout system. Only components with expressly limited content slots can contain children, with allowed kinds/counts, data access and event boundaries. A whole-row command contains read-only content, not a second nested command. Repeated records retain stable object identity and verified data/action bindings.
 
-Extract a Block only for actual same-purpose/protection/unit/version/operation reuse by reachable formal screens, or an evidenced independent maintenance responsibility with a formal user. A single nonempty named pure description may contain one or more components, groups or a mixture; no mandatory outer container or file per description item. Expansion must be equivalent to direct composition: no invented spacing, parent action, missing required amount/disclosure/control or hidden whole-page abstraction. Direct/indirect nested Blocks, functions, Hooks, JSX, executable expressions, private state, business decisions, progression and presentation-proof authority are prohibited in descriptors, not in legitimate generic component/shell implementation or Module functions. Validate every descendant and actual container, not just its outer name.
+A Block is a fixed display definition: its purpose, data-field meaning, arrangement, permitted presentation and content positions are defined, while display values are supplied externally. Component and Group may each be used or omitted; neither is a mandatory shell. It remains one named, nonempty, statically inspectable pure description under the same governed Schema, Composition and Renderer, not JSX or a second presentation system. Expansion must be equivalent to direct composition: no invented spacing, parent action, missing required amount/disclosure/control or hidden whole-page abstraction. Direct/indirect nested Blocks, functions, Hooks, JSX, executable expressions, private state, API calls, business calculations, eligibility/permission/navigation decisions, progression and presentation-proof authority are prohibited in descriptors, not in legitimate generic component/shell implementation or Module functions. Validate every descendant and actual container, not just its outer name.
+
+Retain the existing qualification paths: actual same-purpose/protection/unit/version/operation reuse by reachable formal screens, or evidenced independent maintenance responsibility with a formal user. In addition, an independently traceable explicit Founder designation may name a shared-standard display definition for formal Library construction before a business Screen exists. The designation must identify its bounded identity and purpose, applicable version/source, data slots and units, protection and allowed action meaning, actual permitted containers and required implementation evidence. A design name, author-created registration, future intention or general waiver is not that designation. A non-designated definition cannot use the early path, but may qualify through either existing formal-user path; reject only when no valid qualification path is satisfied. Aliases, renaming, copied composition or Group wrapping cannot evade existing-reuse and qualification checks. Once formally integrated, disconnecting the real business consumer cannot downgrade the definition to early-Library status.
+
+Library acceptance and business-wiring acceptance are separate. The early path requires actual protected production-source capability, isolated invocation through the same governed composition/rendering path, build, lawful positive, specified one-rule rejection, restoration and same-version non-author evidence; import, HTML/preview output or a fabricated Screen alone cannot establish completion. Later business acceptance requires the genuine reachable caller, current data/version, original object and permitted action/effects. Pure display must also be verifiable inside its actual restricted parent: a voucher ticket face does not acquire or conflate the separately owned View, Claim or Redeem actions or their objects. No business or security prerequisite is waived by Library qualification; DOC-20 §4.9 owns the observable evidence.
 
 Style responsibility has four levels: base values, semantic purposes, component defaults with named variant differences, and a permitted named per-instance override. Same numeric value does not merge independent purposes. Resolve each property independently through a lawful instance choice, variant difference, component default and applicable common default; inherit only when omitted. Unknown/incompatible values fail, not silent defaulting. Schema owns permitted names and their validation without reading Theme/components; Theme may consume type-only contracts for complete mappings but cannot grant extra Screen permissions. Renderer only binds validated choices. Free styles/values, weakening accessibility/focus/required content/busy/disabled limits, or overrides leaking into adjacent instances are not permitted. Repeated same-purpose overrides require reconsidering the proper variant responsibility, not duplicating an ordinary command component.
 
@@ -643,10 +649,11 @@ DOC-16 consumes the accepted Bills Tier 1/2/3, C1/G1/G2 and highest-tier precede
 
 ## Version History
 
-Version-history wording records drafting-time status and scope, not the current release state. The bounded 0.10.0 Mobile UI amendment was independently reviewed and Founder-adopted; its original candidate/review-pending row below is retained as capture-time history. The formal document remains Draft; actual commit/publication identities are recorded through the governed records.
+Version-history wording records authoring-time status and scope, not the current adoption/publication state. The bounded 0.10.0 Mobile UI amendment and 0.11.0 Library Step 4A amendment have their respective independent-review and Founder-adoption evidence. Their original candidate/review-pending rows below remain capture-time history. The formal document remains Draft; actual commit/publication identities are recorded through the governed records.
 
 | Version | Date | Owner | Change |
 | --- | --- | --- | --- |
+| 0.11.0 | 2026-12-29 | Engineering / Architecture | Unpublished Library Step 4A candidate: fixed-display Block definition and separately evidenced Founder-designated shared-standard qualification before business Screens; preserves existing formal-user paths, purity/container boundaries and distinct Library/business evidence. No implementation, Design pin, adoption or phase02 authority. |
 | 0.10.0 | 2026-12-21 | Engineering / Architecture | Unpublished review candidate over published0.9 and preserved local pending work: integrates one Schema/Renderer, pure-description reuse, recognizable-control integrity and confirmed Mobile capability/composition/theme/preview principles; keeps Admin and all business/security authorities, no paths, parameters, implementation or Design adoption. Prior0.8 provenance retained; this candidate needs its own review. |
 | 0.9.0 | 2026-12-21 | Engineering / Architecture | CF-0054 HEAD-based candidate from published0.7: scoped security/renewal/KMS/deployment/AI responsibilities and separate security/protection evidence. Prior unpublished0.8 Schema/control candidate remains separately preserved, not adopted or included by this amendment. |
 | 0.8.0 | 2026-12-17 | Engineering / Architecture | Unadopted scoped candidate: clarified one local Schema/Renderer entry, optional pure-data reuse and recognizable-control intent/effect integrity; no directory, product, implementation or Design adoption. |
