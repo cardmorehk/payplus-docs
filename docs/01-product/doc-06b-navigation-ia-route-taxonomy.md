@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 8.1.0
+version: 8.2.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-21
+last_updated: 2026-12-29
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,14 +45,16 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `8.1.0` |
+| **Version** | `8.2.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-21` |
+| **Last Updated** | `2026-12-29` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
+
+> **Founder-adopted bounded Offer/Referral pagination amendment — 2026-12-29.** This version carries the adopted amendment and retains Founder Working Baseline status, not Approved. Actual publication identities are recorded through the governed documentation records. It creates no route, final Design pin, new business gate, implementation completion or phase02 authority.
 
 ---
 
@@ -1407,7 +1409,7 @@ MVP screen order:
 4. full-width root Featured Offers; and
 5. the adopted Card, CardMore and Partner discovery collections with their existing owned child handoffs.
 
-Current Design/UI specification owns exact counts, flat tabs, card measurements and styling unless an explicitly retained product control governs them. Multi-slide Offer/Referral carousels use clickable dots with active pill and updated position/count; one item is static and zero hides that module. This presentation grants no ranking, pricing, eligibility or entitlement.
+Current Design/UI specification owns exact counts, flat tabs, card measurements and styling unless an explicitly retained product control governs them. Multi-slide Offer/Referral carousels support page numbers with arrows and clickable dots with an active pill; use the page-number/arrow presentation in preference where the applicable Figma Design calls for it, without inferring a new fixed Design version. Zero items hides that module, one item remains static, and multiple items expose current position and total with accessible navigation and the original item/context preserved on return. These alternatives do not amend the independently retained Entrance contract or Home/S14 timing, interaction and reduced-motion rules, and grant no ranking, pricing, eligibility or entitlement.
 
 Randomized Card Offers must be selected only from active, approved, eligible-for-display offers after mandatory admin priority, targeting, consent, and compliance gates are applied. Exact refresh frequency and randomization method belong to later technical and admin specifications.
 
@@ -2605,8 +2607,12 @@ An issued coupon, direct discount code, automatic Card Offer and business-invite
 | OQ-06B-014 | What exact Authentication Outcome IDs, Resolution mappings, Message IDs, approved user-facing messages, CTA mappings, disclosure levels, notification treatment, and technical outcome/event mappings should populate the mandatory DOC-07 Authentication slice? | Product / Content / Design / Security / Privacy / Support | Open; route-level Outcomes and Resolution Strategies defined, exact DOC-07/DOC-08/DOC-18 mappings pending |
 
 ## 8. Version History
+
+Version-history rows record authoring-time status and scope. The original 8.2.0 unpublished-candidate row remains capture-time history; the bounded pagination amendment now has its independent-review and Founder-adoption evidence. The formal document remains Founder Working Baseline, not Approved; actual publication identities are recorded through the governed records.
+
 | Version | Date | Summary |
 | --- | --- | --- |
+| 8.2.0 | 2026-12-29 | Unpublished Library Step 4A candidate: Offer/Referral pagination permits page-number/arrows and tappable dots/active pill, preferring applicable Figma Design page-number/arrows while preserving zero/one/multiple, context return and accessibility. Entrance, Home/S14, routes and business rules unchanged; no new Design pin. |
 | 8.1.0 | 2026-12-21 | CF-0054: clarified alternative one-prompt Fast Login, silent eligible renewal versus login/trust expiry and retained recovery limits; no new route, App Lock substitution or payment shortcut. |
 | 8.0.0 | 2026-12-16 | 4C candidate: retire grid/More active requirements and callers, retain stable historical text/IDs and valid independent entries; qualify obsolete SVG region. |
 | 7.2.1 | 2026-12-09 | Qualified the existing Bill picker catalogue reference; destinations and return behavior are unchanged. |

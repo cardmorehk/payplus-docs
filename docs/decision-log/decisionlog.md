@@ -123,6 +123,8 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-100` | `2026-12-18` | CardMore Documentation Development Workflow | Accepted | CardMore Documentation Development Workflow | `bbaee6386362f97b22253311e91e3294641068ac` |
 | `DEC-2026-101` | `2026-12-21` | DOC-19 - Security, Tokenization, Authentication & Admin Control Specification | Accepted | `DOC-19` | `91e474bb1c2dbe73e821b6169c5069bae743e647` |
 | `DEC-2026-102` | `2026-12-21` | DOC-16 - Technical Architecture Specification | Accepted | `DOC-16`; affected acceptance owner `DOC-20` | `86bfc3ea7eaa3c9eb6916ba53e05ccde902f8267` |
+| `DEC-2026-103` | `2026-12-29` | DOC-16 - Technical Architecture Specification | Accepted | `DOC-16`; affected acceptance owner `DOC-20` | `d461e7ebcf11467dae0e761933b6c5bdc43993ca` |
+| `DEC-2026-104` | `2026-12-29` | DOC-06B - Navigation, IA & Route Taxonomy | Accepted | `DOC-06B` | `d461e7ebcf11467dae0e761933b6c5bdc43993ca` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -4316,3 +4318,70 @@ Replaces only the earlier operative Mobile all-business-React-block placement an
 **Remaining Open Items**
 
 Unfixed Revamp/Library and final Design; two responsive arrangement candidates, 200%/support limits; App §5.2 reconfirm/return uncertainty; actual code/checker/project migration, native/visual/accessibility/business/guard/platform evidence; and all existing Finance/Promotion/security/product questions retain their owners. No new rule, permission, operating-effectiveness, certification or readiness claim resolves them. Immediate records verification/commit, non-force push, draft-to-ready PR, actual final-head Documentation validation, normal merge/main sync, real R18 binding/final ZIP and Coding Manager intake remain subsequent evidence. Product code, Figma, roadmap, settings and phase02 are not authorized or started by this record.
+
+### `DEC-2026-103` - DOC-16 - Technical Architecture Specification
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-29` |
+| Status | Accepted bounded Library qualification and acceptance amendment; actual local C1 exists. Formal Draft/Founder Working Baseline statuses are unchanged. |
+| Primary owner | [DOC-16 - Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md), §4.3 |
+| Affected acceptance owner | [DOC-20 - Testing, UAT & Go-Live Checklist](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md), §4.9 |
+| Substantive commit | `d461e7ebcf11467dae0e761933b6c5bdc43993ca` |
+| Founder approval | Coding Manager turn `01a2c01b-08f1-7413-bd5c-4d43de9cefe8`, user `01a2c01b-0985-78a1-8467-e6bd8c2a45a7`: adopted the exact three Canonical sources and latest Assets Handoff, authorized source/necessary-records publication and subsequent formal R19 packaging, not product implementation or phase02. |
+| Publication capture | C1 parent `3245c1657c5c1b0d0d1f3917f5e98c9e1b723386`; exactly three owner paths. Records commit, push, PR, CI, merge/main sync, final R19 and intake remain subsequent actual evidence. |
+
+**Decision**
+
+Block is a fixed display definition with external values and independently optional Component/Group, under one named, nonempty pure Schema/Composition/Renderer description. Preserve both ordinary actual-reuse and independent-maintenance paths with genuine formal users. Add only an independently traceable explicit Founder-designated shared-standard path before business Screens. Author registration, aliases/copies/Group wrapping, fake consumers and post-integration disconnection cannot create or downgrade qualification.
+
+Library acceptance uses actual protected production source, the governed isolated path, build, lawful positive, specified negative, restoration and same-version non-author evidence. Later genuine business caller/data/version/object/action/effects are separate. Pure display is tested in its actual restricted parent without inventing commands or merging voucher-face and View/Claim/Redeem objects. Existing safeguards remain; these requirements are not executed results.
+
+**Rationale And Alternatives Considered**
+
+Permit the expressly designated Library work without opening an author-created prebuilding exception. The former exclusively formal-user prerequisite cannot satisfy the adopted early path; a broad registry waiver, preview/import-only proof or fake business Screen was not accepted. Ordinary qualified extraction remains lawful, and Library evidence cannot stand in for real business wiring.
+
+**Consequences And Handoffs**
+
+C1 delivers DOC-16 **0.11.0 Draft** and DOC-20 **2.9.0 Founder Working Baseline**; the separate pager decision is DEC-2026-104. Their reviewed publication labels/history qualifiers change no accepted rule, owner, status or old history row. Original material-content reviews and fresh publication-status/byte-equivalence review remain separately attributable; actual source staging passed independent three-path/tree/Git-LF verification before C1.
+
+The adopted derivative scope includes Common/App Library and portable zero-private-repo-access delivery requirements and the latest generic Assets §5.4 clarification. Fixed local resources, authorized Server images, restricted private files and examples retain their original rights/binding/evidence boundaries. These guide bodies are not files in C1. Formal R19 must use the latest adopted Assets parent and actual published C1/C2/merge identities after publication; no final ZIP/hash or active v3 lock is asserted here. Original 566 raw criteria, supplemental identities, 2008 trace meanings, UI-01–12, daily seven/R01–R06/two rounds and same-version review/signing/check requirements remain.
+
+**Supersedes / Superseded By**
+
+Partially supersedes DEC-2026-102 only where its exclusive formal-user premise would forbid explicit early designation. Both ordinary paths and all other architecture, security, privacy, operation and evidence rules remain. Earlier records and their original omissions are not rewritten.
+
+**Remaining Open Items**
+
+Unfixed Design, 200%/support limits, actual asset rights/transferability, App §5.2 reconfirmation ambiguity and actual Library/business/native/remote-image/6C/hosted evidence remain with their owners. This record grants no implementation, access, outward distribution, v3 intake or 4C/02 authority. Subsequent C2/PR/CI/merge/R19 results require their real receipts.
+
+### `DEC-2026-104` - DOC-06B - Navigation, IA & Route Taxonomy
+
+| Field | Record |
+| --- | --- |
+| Date | `2026-12-29` |
+| Status | Accepted bounded Offer/Referral pagination amendment; formal Founder Working Baseline status is unchanged. |
+| Primary owner | [DOC-06B - Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §5.16.2 |
+| Substantive commit | `d461e7ebcf11467dae0e761933b6c5bdc43993ca` |
+| Founder approval | Same verified adoption/publication authority recorded in DEC-2026-103. |
+| Publication capture | Real local C1 only; no future records/PR/CI/merge/R19 or Code-intake result is asserted. |
+
+**Decision**
+
+Multi-item Offer/Referral carousels support page numbers/arrows and tappable dots/active pill, preferring page-number/arrows where the applicable Figma Design calls for them without inventing a new fixed Design version. Zero hides, one stays static, and multiple items retain current position/total, accessible navigation and original item/context return. The retained Entrance contract, Home/S14 timing/interaction/reduced-motion and all ranking/pricing/eligibility/entitlement truth remain unchanged.
+
+**Rationale And Alternatives Considered**
+
+Replace the active dots-only constraint with both adopted presentation forms. Do not force the new preference onto independent Entrance/Home contracts or treat presentation as a new business gate, motion architecture, route or benefit.
+
+**Consequences And Handoffs**
+
+C1 delivers DOC-06B **8.2.0 Founder Working Baseline**. Its original candidate history row is capture-qualified, not erased or presented as the current adoption state. DOC-06D K15/M67 already maps compatible zero/one/multiple and return/source boundaries without a pager-shape constraint, so no dependent owner edit is required. The approved S21 derivative adds adjacent coverage under the unchanged S21-AC01 identity; no formal criterion is added or rewritten. Normal R19 source binding follows actual publication under the same boundary as DEC-2026-103.
+
+**Supersedes / Superseded By**
+
+Replaces only the operative Offer/Referral dots-only presentation restriction. No independent Entrance/Home policy, business owner, route, prior historical record or unresolved Design choice is retired.
+
+**Remaining Open Items**
+
+Applicable final Design, actual native/accessibility/presentation evidence and all existing business/implementation limits remain unverified. Neither this record nor the future documentation package starts 4C/02 or performs Code intake.

@@ -2905,3 +2905,40 @@ Original 566 raw criteria/IDs/status/home/order and all supplements, Common seve
 **Remaining Open Items**
 
 Unfixed Design/Library, 200% and responsive/support choices, App §5.2 unresolved business branches, actual code/checker/migration/native/accessibility/visual/business/guard evidence and all existing owner-backed Open questions remain. No product/Figma/roadmap/settings/phase02 work is started. Actual records verification/commit, non-force push, draft/ready PR, exact final-head Documentation validation, normal merge/main sync, final R18 source binding/archive integrity and authorized Coding Manager intake must be evidenced later. R18 is the next existing Handoff family revision, not a new workstream; its final ZIP/hash does not yet exist at this capture. The a190 adopted integrated content and old ad064/unpublished pins remain source history, not fabricated final publication or intake results.
+
+### `2026-12-29` - DOC-16 - Technical Architecture Specification
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `d461e7ebcf11467dae0e761933b6c5bdc43993ca` |
+| Primary owner | [DOC-16 - Technical Architecture Specification](../06-engineering/doc-16-technical-architecture-spec.md), §4.3; [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md), §4.9 acceptance |
+| Separate presentation owner | [DOC-06B - Navigation, IA & Route Taxonomy](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §5.16.2 |
+| Decision records | [DEC-2026-103](../decision-log/decisionlog.md#dec-2026-103---doc-16---technical-architecture-specification); [DEC-2026-104](../decision-log/decisionlog.md#dec-2026-104---doc-06b---navigation-ia--route-taxonomy) |
+| Founder approval | Turn `01a2c01b-08f1-7413-bd5c-4d43de9cefe8`, user `01a2c01b-0985-78a1-8467-e6bd8c2a45a7`: adopted the exact three Canonical sources and latest Assets Handoff; authorized normal source/necessary-records publication then R19 packaging, not product implementation. |
+| Capture boundary | Actual local C1 exists. This is its immediate two-register follow-up; no future C2, PR/CI/merge/main sync, final R19 or Code-intake result is claimed. |
+
+**Files Changed**
+
+Exactly three source paths in C1, parent `3245c1657c5c1b0d0d1f3917f5e98c9e1b723386`:
+
+| Source | Delivered version | Status retained |
+| --- | --- | --- |
+| [DOC-16](../06-engineering/doc-16-technical-architecture-spec.md) | 0.10.0 → 0.11.0 | Draft |
+| [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md) | 2.8.0 → 2.9.0 | Founder Working Baseline |
+| [DOC-06B](../01-product/doc-06b-navigation-ia-route-taxonomy.md) | 8.1.0 → 8.2.0 | Founder Working Baseline |
+
+**Material Changes**
+
+- Fixed-display pure Block qualification preserves ordinary formal-user paths and adds the explicitly designated early shared-standard path, with anti-bypass and actual restricted-parent boundaries. DOC-20 separates Library source/isolation/build/negative/restoration/non-author evidence from later genuine business wiring.
+- Offer/Referral pagination supports both page-number/arrows and dots/active pill with applicable Design preference; zero/one/multiple, context and accessibility remain. Entrance/Home/S14 and business truth are not changed.
+- Publication labels now reflect actual Founder adoption without Approved-status promotion. Earlier candidate/history rows, metadata/owners and all substantive accepted text are preserved through a separately verified status-only normalization.
+
+**Checks Performed**
+
+The adopted material and latest Assets inputs have their actual completed independent reviews. This publication's three independent fidelity angles, separate WDR/counter closure and fresh Primary inspected the actual status difference and whole-body equivalence rather than inheriting old PASS. The three installed raw postimages matched their frozen hashes exactly; other125 tracked raw files and the existing foundation ZIP remained exact before records. Root then independently verified the actual three-path staged diff/tree and sole CRLF→Git-LF conversion and received SOURCE_STAGE_PASS before realC1. C1 tree is `16da63f18aee2e6ba6c70a2280ded810a306cf44`.
+
+Original 566 raw criteria/IDs/class/order/home,150 supplemental identities/seven context corrections,2008 trace meanings, UI-01–12 and seven/R01–R06/two-round/review/signing/check requirements remain. These are documentary checks, not product, Library, native, security-effectiveness, 6C or v3 hosted-test passes. Only the two existing registers form the immediate records scope; prior text and original omissions are preserved.
+
+**Remaining Open Items**
+
+Unfixed Design/200%/support choices, actual asset rights/transferability, original App §5.2 ambiguity and actual Library/business/native/remote-image/6C/hosted evidence retain their owners. R19 is explicitly authorized but can be sealed only after real normal publication, from the latest adopted Assets a458 parent and actual C1/C2/merge Git identities. Original R18/old candidates, active Code lock, Code/Figma/roadmap/settings remain unchanged; 4C/02, access grants and outward distribution are not started. Actual C2/push/PR/exact-head CI/normal merge/main sync and final R19 integrity need their subsequent receipts.

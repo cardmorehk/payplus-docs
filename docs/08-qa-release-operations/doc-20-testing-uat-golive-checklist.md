@@ -1,7 +1,7 @@
 ---
 document_id: DOC-20
 title: Testing, UAT & Go-Live Checklist
-version: 2.8.0
+version: 2.9.0
 status: Founder Working Baseline
 owner: QA / Product / Operations
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-21
+last_updated: 2026-12-29
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -41,14 +41,16 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-20` |
 | **Title** | Testing, UAT & Go-Live Checklist |
-| **Version** | `2.8.0` |
+| **Version** | `2.9.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | QA / Product / Operations |
 | **Reviewers** | Product Lead<br>QA Lead<br>Engineering Lead<br>Compliance Lead<br>Security Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-21` |
+| **Last Updated** | `2026-12-29` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation, Chargeback & Case<br>DOC-12 Bill Category, Document AI, OCR & Payee Verification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Risk Control<br>DOC-15 Privacy, Data Protection, Record & Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management & Operations Workflow<br>DOC-99 ISMS Policy Library |
+
+> **Founder-adopted bounded Library Step 4A acceptance amendment — 2026-12-29.** This version carries the adopted amendment and retains Founder Working Baseline status, not Approved. Actual publication identities belong to the governed documentation records. This acceptance contract is not executed-test evidence, release readiness or permission to start phase02.
 
 ---
 
@@ -546,7 +548,8 @@ Use matching lawful entry, identity, data/version and presentation prerequisites
 | Source principle | Observable positive, single-negative and restoration evidence |
 | --- | --- |
 | Capability/source ownership and end boundary | A lawful Mobile capability and Admin's lawful presentation arrangement remain usable. Independently introduce a parallel unapproved Mobile capability/descriptor bypass, indirect executable-presentation dependency or acquisition of Module/Flow/Session/business API authority; show the first intended boundary rejects it and no prohibited business call, state/progression or route change occurs. Trace actual targets through aliases/platform variants rather than trusting a name. Restore the legal case. Source keys, similar appearance or design instance counts alone cannot establish semantic reuse. |
-| Pure composition, groups, slots and real users | Direct components, groups and their legal mixture render equivalent data/controls/effects with no forced outer container. A reusable description has a reachable formal user and the same purpose/protection/unit/version/action meaning, or evidenced independent maintenance with a formal user. Independently inject a function/Hook/JSX/expression/nested reusable description, misuse a content slot, nest a second command, remove formal use or hide required amount/disclosure/action in a container. It must fail at the relevant definition/use/presentation boundary; an import, preview, outer label or hidden text alone cannot pass. Legitimate generic component/shell functions and Module operations must remain legal. |
+| Pure composition, groups, slots and qualified use | Fixed-purpose display definitions consume externally supplied values; Component and Group can each be present or absent under the permitted Schema, with no forced outer container. Preserve reachable-formal-user actual reuse and evidenced independent maintenance with a formal user. Separately verify an explicit independently traceable Founder-designated shared standard against its identity/purpose/version/source, slots/units/protection/actions and actual permitted containers before business Screens. Independently inject a function/Hook/JSX/expression/nested Block, misuse a slot, nest a second command, omit required content, invent a designation or bypass reuse by renaming/copying/wrapping. The relevant first definition/use/presentation boundary must reject it; lawful generic component/shell functions and Module operations remain legal. |
+| Early Library versus business wiring | Library evidence uses the actual protected production-source capability and governed path in isolation, with build, lawful positive, specified one-rule negative, restoration and same-version non-author review. An import, preview/HTML, author registration or fabricated Screen alone is insufficient. Business acceptance later follows the genuine reachable caller to current data/version, object, action and permitted/forbidden effects; disconnecting that consumer cannot restore early-Library status. For pure display, test the actual restricted parent without inventing a command: a voucher face does not own or merge View, Claim or Redeem actions/objects. Source and display qualification do not establish business permission, completion or native/real-service evidence. |
 | Per-property style authority and isolation | Compare defaults, an existing lawful variant, one permitted instance override and a neighboring instance under the same data/state/container. Change one default or named semantic value and verify only intended consumers/properties change, preserving focus, accessibility, content, current intent/object and effects. Independently pass a free/unknown/misapplied value, omit a required lawful mapping, silently default an invalid value or leak an override across instances; the appropriate contract/evidence must identify the defect. Exact sample numbers do not become a global design value or tolerance. |
 | Same rendering authority and preview isolation | The preview can use formal capabilities under the same description/rendering contract. Independently make a formal entry depend directly/indirectly on preview/test/generated presentation output, introduce a second page shortcut, or make the Renderer alter appearance/action by screen identity under otherwise identical component inputs. Identify the prohibited dependency/branch and verify actual intent, object and effects, then restore the legal case; a similar final screenshot is insufficient. |
 | Qualified visual, interaction and responsive result | A non-author locks the permitted source/version/main component and actual instance/state/override/data, matching available inner space, font/language/scale/content/resource readiness. Record expected and observed complete text/images/status/prompts, control/hit-area geometry, relative alignment/baseline/spacing, typography/color/shape/shadow/image proportions and differences. Use the actual control's visible/a11y meaning and row/object to verify intent, permitted path/return, queries/commands and business effects separately. Lawful language/order/style changes preserve those meanings; omission, false affordance, wrong-row action or a language-only defect must be detectable. |
@@ -617,10 +620,11 @@ These questions do not reopen settled product meaning and do not authorize imple
 
 ## 8. Version History
 
-Version-history wording records drafting-time status and scope, not the current release state. The bounded 2.8.0 Mobile UI acceptance amendment was independently reviewed and Founder-adopted; its original unpublished-candidate row below is retained as capture-time history. The formal document remains Founder Working Baseline; actual commit/publication identities are recorded through the governed records.
+Version-history wording records authoring-time status and scope, not the current adoption/publication state. The bounded 2.8.0 Mobile UI acceptance amendment and 2.9.0 Library Step 4A acceptance amendment have their respective independent-review and Founder-adoption evidence. Their original unpublished-candidate rows below remain capture-time history. The formal document remains Founder Working Baseline; actual commit/publication identities are recorded through the governed records.
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 2.9.0 | 2026-12-29 | Unpublished Library Step 4A candidate: separately observable designated early-Library and later business-wiring acceptance, pure-display restricted-parent evidence and anti-bypass/restoration purposes under DOC-16 §4.3. Existing formal criteria and seven protections preserved; no executed test, Design pin or phase02 claim. |
 | 2.8.0 | 2026-12-21 | Unpublished review candidate over published2.7 and preserved local pending work: integrates recognizable-control/intent/effect and source-independent non-author evidence with observable Mobile composition, theme, preview-isolation and qualified visual/responsive acceptance under DOC-16 Section4.3. Prior2.6 provenance, original IDs/payloads and existing protections preserved; no implementation, test execution, Design adoption or new product AC. |
 | 2.7.0 | 2026-12-21 | CF-0054 HEAD-based candidate from published2.5: selected-control and user-work evidence, security/protection distinction, original566/203 identity preservation and separate no-appendix reading/real-platform limits. Prior unpublished2.6 control-verification candidate remains separately preserved, not included or adopted here. |
 | 2.6.0 | 2026-12-17 | Unadopted scoped candidate: independent recognizable-control/intent/effect verification, legal language/order positives and targeted misbinding/omission/disablement negatives; preserves existing IDs and evidence limits. |
