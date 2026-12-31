@@ -125,6 +125,7 @@ Formal source documents remain authoritative. This log records why and where a d
 | `DEC-2026-102` | `2026-12-21` | DOC-16 - Technical Architecture Specification | Accepted | `DOC-16`; affected acceptance owner `DOC-20` | `86bfc3ea7eaa3c9eb6916ba53e05ccde902f8267` |
 | `DEC-2026-103` | `2026-12-29` | DOC-16 - Technical Architecture Specification | Accepted | `DOC-16`; affected acceptance owner `DOC-20` | `d461e7ebcf11467dae0e761933b6c5bdc43993ca` |
 | `DEC-2026-104` | `2026-12-29` | DOC-06B - Navigation, IA & Route Taxonomy | Accepted | `DOC-06B` | `d461e7ebcf11467dae0e761933b6c5bdc43993ca` |
+| `DEC-2027-001` | `2027-01-01` | Instance Binding Architecture And Cross-Time Acceptance | Accepted | `DOC-16` / `DOC-20` / `DOC-06B` | `095fed9d96e5fe8f5e754b71b5ef17046cbb643b` |
 
 For new records `DEC-2026-059`–`DEC-2026-072`, the index and record Date is the `2026-11-25` source-commit/record date, not a claim that all material decisions were made then. Verified authority chronology is engineering/OTP on `2026-11-20`, the canonical-first received dispatch on `2026-11-23` for F–L, and D1/D2 on `2026-11-24`; individual underlying human/annotation dates are not invented. The dated DEC-2026-054 partial-supersession note is a record/publication annotation, not a backdated material decision.
 
@@ -4385,3 +4386,41 @@ Replaces only the operative Offer/Referral dots-only presentation restriction. N
 **Remaining Open Items**
 
 Applicable final Design, actual native/accessibility/presentation evidence and all existing business/implementation limits remain unverified. Neither this record nor the future documentation package starts 4C/02 or performs Code intake.
+
+### `DEC-2027-001` - Instance Binding Architecture And Cross-Time Acceptance
+
+| Field | Record |
+| --- | --- |
+| Date | `2027-01-01` — Hong Kong publication-record date, not an inferred Founder approval timestamp |
+| Status | Accepted bounded Instance Binding documentation amendment; Draft/Founder Working Baseline statuses are unchanged. |
+| Primary architecture owner | [DOC-16](../06-engineering/doc-16-technical-architecture-spec.md), §4.3 |
+| Observable acceptance owner | [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md), §4.9 |
+| Affected route-presentation owner | [DOC-06B](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §5.7 |
+| Substantive commit | `095fed9d96e5fe8f5e754b71b5ef17046cbb643b` |
+| Source identity | C1 parent `e9c54809500edc1c229def56afa2f62b6c03c28d`; tree `737337f2dcf72480e99e54c42a1adaccfe0eddae`; subject `docs: define scoped instance binding and valid activation`; exactly three Canonical paths, 42 insertions / 15 deletions. |
+| Founder approval | Coding Manager turn `01a2cd96-89f6-7410-a78b-3e714f8c00f5`, user `01a2cd96-8baf-7023-b0c1-f7fd6ac53ce7`: adopted CF-0066 and the two named inherited guide corrections, authorized scoped Canonical publication followed by formal successor Handoff delivery. No product implementation, phase02, Figma or access grant follows. |
+| Capture boundary | The real source C1 contains only the three owner paths. This is its necessary immediate records-only follow-up; later PR, CI, merge/main sync, formal successor package and engineering intake require actual evidence. |
+
+**Decision**
+
+Separate reusable definition, business record and each presentation instance. Bind each valid activation to its original authorized target and relevant visit/work/identity/content basis through the existing single Schema, Composition, host, Renderer and Shared Flow Runtime. Legal repeated records at distinct sites and same-name intents retain one receiver per activation, without parent/other-row guessing, duplicate ambiguous identity, fake display work or a new binding layer. Harmless redraw/language/order preserves local state; invalidated contacts, replies or returns cannot affect replacement work.
+
+Authorized same-target browsing may read the latest lawful state. Original consent/confirmation/history and already-sent uncertain results retain their existing owner-defined content/version and recovery duties; no universal confirmation, background-data freeze, new API/table or authorization policy is added. DOC-20 requires independently expected visible/a11y control→object→intent→actual effects across time, with lawful neighbors, isolated relevant failure, correct first boundary and restoration. Query, command and unique-effect counts remain distinct. DOC-06B clarifies that a fresh complete existing interval starts only after the last applicable carousel pause ends; default/configuration, Offer truth, destinations, manual interaction and motion remain unchanged.
+
+**Rationale And Alternatives Considered**
+
+The existing record/intent and stale-work rules needed an explicit per-use/temporal contract and observable evidence. Reject array-position/global-selected-target substitution, silently transferring confirmation to new values, premature release while another pause remains, all-disabled false positives and unrelated-error interception. Preserve the existing authority and legal neighboring behaviors rather than creating another layer or reopening business decisions.
+
+**Consequences And Handoffs**
+
+C1 delivers DOC-16 **0.12.0 Draft**, DOC-20 **2.10.0 Founder Working Baseline** and DOC-06B **8.3.0 Founder Working Baseline**. Current publication-maintenance dates and adoption qualification are synchronized; every historical candidate row and source date remains. The accepted CF-0066 full reviews/closure/WDR/Primary and the bounded Step7 source/postimage checks retain their own actual evidence and limits. Original 566 formal payloads/IDs/classes/homes/order, 150 supplements/seven contexts, 2,008 trace homes, 27 diagrams and protected Engineering/UI rows remain; these are preservation facts, not product test passes.
+
+The two guide corrections concern only the Admin comparison table's Mobile cell and the App Button example's platform-valid/original-binding activation wording. They are not source files in C1. The formal successor Handoff follows the actual merged Canonical Git streams and corrected guide bytes, preserving R19 and the CF-0066 history. Coding Manager owns merged engineering/Library/asset binding, v3 intake and outer reading/coding editions; unknown engineering identities are explicit pending fields, not reasons to fabricate a release pin or copy a private repo.
+
+**Supersedes / Superseded By**
+
+Clarifies only the affected client binding/cross-time evidence and aggregate-pause expressions. Existing domain/security authorities, formal acceptance identities and earlier decision records are not retired or rewritten. Earlier candidate wording remains capture-time history, not a competing current publication state.
+
+**Remaining Open Items**
+
+App §5.2 Reconfirm/review, final Design/200%/native/read-screen/provider/business evidence and other owner-backed Open remain. Local CF-0065 665/665 across 51 suites (648 old+17 new), B interruption and D's later replay are scoped local evidence, not five final signatures, hosted four-check success, native/product UAT or a merged release. Actual Canonical PR/CI/merge, successor archive integrity, final merged engineering/asset generation and receiver validation require subsequent receipts; no outward transmission or new permission is performed by this record.
