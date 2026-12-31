@@ -1,7 +1,7 @@
 ---
 document_id: DOC-16
 title: Technical Architecture Specification
-version: 0.11.0
+version: 0.12.0
 status: Draft
 owner: Engineering / Architecture
 reviewers:
@@ -18,7 +18,7 @@ approvers:
   - Engineering Lead
   - Security Lead
   - Compliance Lead
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -50,12 +50,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-16` |
 | **Title** | Technical Architecture Specification |
-| **Version** | `0.11.0` |
+| **Version** | `0.12.0` |
 | **Status** | Draft |
 | **Owner** | Engineering / Architecture |
 | **Reviewers** | Engineering Lead<br>Architecture Lead<br>Payments Lead<br>Security Lead<br>Privacy Lead<br>Data Lead<br>Operations Lead<br>Compliance Lead |
 | **Approvers** | Project Owner<br>Engineering Lead<br>Security Lead<br>Compliance Lead |
-| **Last Updated** | `2026-12-29` |
+| **Last Updated** | `2027-01-01` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-01 Product Overview & Positioning<br>DOC-04 Compliance Control Framework<br>DOC-05 Master PRD & Feature Requirement Index<br>DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Specification<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud, Dynamic Auth & Risk Control Specification<br>DOC-15 Privacy, Data Protection & Record Retention Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -127,6 +127,8 @@ The Founder-authorized 2026-12-10 notification integration makes the existing so
 The Founder-authorized CF-0054 integration of 2026-12-21 additionally carries the bounded security/protection evidence and architecture responsibilities in Sections 8.2, 10.1 and 11, consuming the expressly selected controls and conditions in DOC-19 Section 5.1. Those selections are within this amendment's accepted scope; the preceding limitations describe their respective earlier additions and do not reopen or exclude the CF-0054 owner selections. DOC-16 assigns the corresponding responsibilities and evidence without selecting another security policy, provider, physical representation or implementation mechanism. Unselected detail and actual operating evidence remain with their proper owners.
 
 Following substantive independent review, the Founder adopted the bounded 2026-12-21 two-owner amendment integrating the previously pending local Schema/Renderer, pure-description reuse and recognizable-control principles with the confirmed Mobile UI architecture direction. Section 4.3 owns the architecture principles and DOC-20 Section 4.9 the observable acceptance; concrete placement, names, coding examples and UI counterexample definitions remain in Engineering. The earlier architecture-decision text's no-Canonical position is superseded only for this bounded DOC-16/DOC-20 amendment. This adoption does not automatically adopt unrelated earlier candidate content, change a source lock, authorize migration or start implementation.
+
+The Founder-adopted CF-0066 Instance Binding amendment records the bounded per-use/cross-time responsibility clarification in Section 4.3 and DOC-20 Section 4.9 evidence. Adoption and publication concern these documentation contracts only; they do not bind an implementation, add a product decision or authorize phase02.
 
 The implementation repository maintains its actual folder tree, entry points, API contracts, concrete settings, generation inputs, technical locks and timers, patterns and tests. DOC-16 defines the responsibility and integrity contracts, not a second canonical code tree or framework API.
 
@@ -237,6 +239,16 @@ Preview and formal App use the same Schema/Renderer and governed capabilities. P
 Build validation checks duplicate IDs/versions, targets, event provenance, guard resolution, required result coverage and bidirectional Screen/Page/component/data/text/action bindings. A necessary branch with no reachable control and a control with no lawful receiver both fail. Distinguish a known temporarily unavailable action from a missing binding. Unknown schema fields and fabricated operation/identity results from ordinary UI fail; hiding a button is not enforcement. A successful HTTP response is not a formal business result. The actual control recognizable by visible text, accessible name/role and its owning row/object must retain its source-defined intent and allowed/prohibited effects when presentation, equivalent language or lawful ordering changes. Missing controls, unjustified disablement, swapped labels/intents or a wrong target cannot pass merely because event names or final pages match. DOC-20 §4.9 owns the independent verification evidence; this assigns no new product action or permission.
 
 Read the real repository map in both directions: user capability/API/error → definitions/descriptions → named operation → direct/indirect data or external effects → tests, and back from each effect to every caller. Code layout, declared boundaries, actual build/test discovery and maintained patterns must agree. The finalized guide examples illustrate these constraints; they do not adopt example routes, endpoints, state enums, tables or new business permission.
+
+<a id="instance-binding-contract"></a>
+
+#### Per-use identity and cross-time activation
+
+A reusable presentation definition does not own the business record or create a new work. Each use binds only its authorized data and operations through the existing Schema, Composition, host and Renderer. Record identity and presentation-instance identity are distinct: the same record may appear at different lawful positions with independent local focus, expansion and contact state. Stable record identity and parent lineage survive harmless redraw, equivalent language and lawful reordering; ambiguous duplicate identity within one collection, cross-parent substitution and filling a missing child field from another scope are rejected. Group still arranges children; pure display needs no invented action, work or wrapper. Concrete descriptor syntax and supported positions belong to Engineering and its actual governed contract.
+
+An interaction retains its original permitted intent, target and valid identity/visit/work scope when it begins, but beginning contact does not execute the operation. Only a valid activation can reach one current receiver. Cancellation, removal, invalid scope or replaced login generation cannot transfer that contact, return or response to another record or a new visit; the same person logging in again is a new generation. The operation outlet rechecks the original binding. Harmless presentation changes do not themselves remount state, create a command or reset a deadline. Interactions and asynchronous queries retain their own relevant lifetimes rather than borrowing whichever work happens to be current. Existing Section 4.4 execution/recovery, Section 4.4.1 Query and Server authority boundaries remain unchanged.
+
+For a still-authorized read in the same valid browse visit, retain the original target and allow its latest permitted readable state. This does not replace immutable confirmed history, move a choice/consent to another draft or content version, or silently apply changed confirmation/authorization facts. Existing domain contracts determine material-change revalidation and permitted continuation. A failed read is not missing data, a zero amount or an expired record; an already-sent uncertain effect remains original-operation recovery. No extra confirmation or blanket suspension of background updates is introduced. DOC-20 Section 4.9 owns independent cross-time evidence; actual visibility, explicit consent and formal approval remain separate facts.
 
 ### 4.4 Flow execution, scope and recovery
 
@@ -649,10 +661,11 @@ DOC-16 consumes the accepted Bills Tier 1/2/3, C1/G1/G2 and highest-tier precede
 
 ## Version History
 
-Version-history wording records authoring-time status and scope, not the current adoption/publication state. The bounded 0.10.0 Mobile UI amendment and 0.11.0 Library Step 4A amendment have their respective independent-review and Founder-adoption evidence. Their original candidate/review-pending rows below remain capture-time history. The formal document remains Draft; actual commit/publication identities are recorded through the governed records.
+Version-history wording records authoring-time status and scope, not the current adoption/publication state. The bounded 0.10.0 Mobile UI, 0.11.0 Library Step 4A and 0.12.0 Instance Binding amendments have their respective independent-review and Founder-adoption evidence. Their original candidate/review-pending rows and source dates below remain capture-time history. The formal document remains Draft; actual commit/publication identities and the current publication date are recorded through the governed records.
 
 | Version | Date | Owner | Change |
 | --- | --- | --- | --- |
+| 0.12.0 | 2026-12-31 | Engineering / Architecture | Unpublished CF-0066 Step 6 candidate: per-use record/instance binding, original-target activation and cross-time read/confirmation/history responsibilities under the existing client architecture. Status and existing owners remain unchanged; no released implementation, product-policy or phase02 claim. |
 | 0.11.0 | 2026-12-29 | Engineering / Architecture | Unpublished Library Step 4A candidate: fixed-display Block definition and separately evidenced Founder-designated shared-standard qualification before business Screens; preserves existing formal-user paths, purity/container boundaries and distinct Library/business evidence. No implementation, Design pin, adoption or phase02 authority. |
 | 0.10.0 | 2026-12-21 | Engineering / Architecture | Unpublished review candidate over published0.9 and preserved local pending work: integrates one Schema/Renderer, pure-description reuse, recognizable-control integrity and confirmed Mobile capability/composition/theme/preview principles; keeps Admin and all business/security authorities, no paths, parameters, implementation or Design adoption. Prior0.8 provenance retained; this candidate needs its own review. |
 | 0.9.0 | 2026-12-21 | Engineering / Architecture | CF-0054 HEAD-based candidate from published0.7: scoped security/renewal/KMS/deployment/AI responsibilities and separate security/protection evidence. Prior unpublished0.8 Schema/control candidate remains separately preserved, not adopted or included by this amendment. |

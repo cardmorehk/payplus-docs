@@ -1,7 +1,7 @@
 ---
 document_id: DOC-20
 title: Testing, UAT & Go-Live Checklist
-version: 2.9.0
+version: 2.10.0
 status: Founder Working Baseline
 owner: QA / Product / Operations
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 classification: Internal
 related_documents:
   - DOC-00 Documentation Governance
@@ -41,12 +41,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-20` |
 | **Title** | Testing, UAT & Go-Live Checklist |
-| **Version** | `2.9.0` |
+| **Version** | `2.10.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | QA / Product / Operations |
 | **Reviewers** | Product Lead<br>QA Lead<br>Engineering Lead<br>Compliance Lead<br>Security Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-29` |
+| **Last Updated** | `2027-01-01` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-00 Documentation Governance<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation, Chargeback & Case<br>DOC-12 Bill Category, Document AI, OCR & Payee Verification<br>DOC-14 AML, Anti-Cashout, Fraud & Dynamic Risk Control<br>DOC-15 Privacy, Data Protection, Record & Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization, Authentication & Admin Control Specification<br>DOC-20 Testing, UAT & Go-Live Checklist<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management & Operations Workflow<br>DOC-99 ISMS Policy Library |
 
@@ -557,6 +557,16 @@ Use matching lawful entry, identity, data/version and presentation prerequisites
 
 For each applicable purpose retain the lawful baseline, one isolated change, expected first rejection and reason, actual observation, allowed/prohibited effects, restoration, impact and unverified scope. Reuse the same valid evidence where purposes overlap; do not replace the original seven protections, R01–R06/two rounds, same-version non-author review/signing or required checks. Visual independence uses that existing non-author control, not another person/account/manual approval. Architecture violation, functional failure and visual deviation are separate verdicts; none offsets another. No final Design, accessibility/native execution, code/guard/CI effectiveness or product readiness is established by these requirements.
 
+<a id="instance-binding-evidence"></a>
+
+**Cross-time instance and activation evidence — DOC-16 Section 4.3.** Independently establish the original visible/a11y control, record, parent lineage, presentation use and relevant identity/visit/work/content basis before changing the tested output. Exercise repeated same-definition content, equal titles, the same record at different lawful positions, nested records and harmless redraw/language/order changes. Legal neighbors remain usable with separate local state and the correct receiver. Ambiguous duplicate identity, missing required child data, semantic field swapping, cross-parent substitution and a swapped otherwise-lawful intent must be detected at the intended boundary, not by an unrelated missing prerequisite. Build and load must agree on the resolved data/action contract.
+
+Observe contact start separately from valid activation: start alone has no operation; a valid original activation has the owner-permitted effect and count; cancellation, scrolling/dragging, removal or invalidation has no transferred effect. Change work, visit, account, same-account login generation or authority between start and completion, and deliver delayed callbacks/replies. The replacement context receives no old query, draft change, command, prompt or exit. A legal reordering which preserves a valid activation still reaches the original target; a platform-cancelled activation is not artificially replayed. Keyboard/a11y activation follows the same identity/effect contract, with unperformed native/read-screen evidence explicit.
+
+Distinguish latest authorized reading of the same target from immutable historical facts and from version-bound selection, consent, submission and authorization. Verify current, withdrawn/unreadable and failed-query outcomes separately, without inventing zero/missing/success. Material changes follow the existing domain's confirmation rules, not silent new values or a new blanket confirmation. Unknown already-sent results query the original operation; count queries, outbound commands and unique effects separately. Independently interleave ordinary Query and main-work results before/during/after waiting, and verify once-consumed Back/Escape cannot exit a second or replacement visit. A retained waiting presentation has no writable private-input channel; unsupported combinations are rejected before entering the wait. Full visibility is an observed presentation fact, not consent. Carousel release/cancellation and overlapping pause reasons follow DOC-06B's existing interval and non-disruption contract without stopping unrelated background updates.
+
+These are observable purposes under existing acceptance identities, not new product ACs, descriptor syntax, tool names, sample prices or a fixed engineering-case count. Retain lawful positives, isolated single-rule violations, the first intended rejection, restoration and same-version independent evidence. Document/local browser/synthetic/private-input/native/business/provider/hosted results remain separately qualified; no engineering replay, signature, final Design or product-UAT pass is established by this document.
+
 Explicit missing-source branches: for DOC-16 §4.4.1, send ordinary Query A then B under captured identity/generation/purpose/target/conditions/order, deliver A last and prove B stays current while editing baseline/original receipt remain unchanged; lawful matching Query still works without a run. For DOC-16 §4.7 attribution, modify an authorized mutable record and independently read/Log/query its receipt: creator/ownership stay, last-change updates only for real modification, immutable formation does not change, unknown actor is not filled as system. Authorized Staff grant/test provisioning through the permitted capability succeeds; Access login/provisioning, a foreign operation or direct SQL cannot grant, and function-only ownership still denies ordinary direct writes under the actual runtime role. Legitimate transient OTP/PIN authorization-channel capture succeeds, while raw-secret common event/draft/run/history/URL/checkpoint capture or a component stored-credential read is rejected without prohibited-value retention. These complement, not replace, complete original engineering acceptance; no new product AC ID or mechanism is selected.
 
 DOC-16 §§4.3–4.8/6–9/15 is the architecture owner for every normative section of the four finalized 2026-12-14 guides, separate from R14's older members. Preserve original ENTRY-AC03–06 and ENG-AC01–10 text/IDs/order and Backend I1 positions01–32 in source trace. Apply each complete branch to real affected code, not just representative samples or six roadmap counterexamples. The source coverage inventory maps each source heading/rule/acceptance/example to its owner; technical JSON/endpoint/table examples do not grant business scope.
@@ -620,10 +630,11 @@ These questions do not reopen settled product meaning and do not authorize imple
 
 ## 8. Version History
 
-Version-history wording records authoring-time status and scope, not the current adoption/publication state. The bounded 2.8.0 Mobile UI acceptance amendment and 2.9.0 Library Step 4A acceptance amendment have their respective independent-review and Founder-adoption evidence. Their original unpublished-candidate rows below remain capture-time history. The formal document remains Founder Working Baseline; actual commit/publication identities are recorded through the governed records.
+Version-history wording records authoring-time status and scope, not the current adoption/publication state. The bounded 2.8.0 Mobile UI, 2.9.0 Library Step 4A and 2.10.0 Instance Binding acceptance amendments have their respective independent-review and Founder-adoption evidence. Their original unpublished-candidate rows and source dates below remain capture-time history. The formal document remains Founder Working Baseline; actual commit/publication identities and the current publication date are recorded through the governed records.
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 2.10.0 | 2026-12-31 | Unpublished CF-0066 Step 6 candidate: observable per-instance and cross-time activation, query/return/waiting/visibility and build-load purposes under existing criteria. No new product AC, executed test, signature, implementation or readiness claim. |
 | 2.9.0 | 2026-12-29 | Unpublished Library Step 4A candidate: separately observable designated early-Library and later business-wiring acceptance, pure-display restricted-parent evidence and anti-bypass/restoration purposes under DOC-16 §4.3. Existing formal criteria and seven protections preserved; no executed test, Design pin or phase02 claim. |
 | 2.8.0 | 2026-12-21 | Unpublished review candidate over published2.7 and preserved local pending work: integrates recognizable-control/intent/effect and source-independent non-author evidence with observable Mobile composition, theme, preview-isolation and qualified visual/responsive acceptance under DOC-16 Section4.3. Prior2.6 provenance, original IDs/payloads and existing protections preserved; no implementation, test execution, Design adoption or new product AC. |
 | 2.7.0 | 2026-12-21 | CF-0054 HEAD-based candidate from published2.5: selected-control and user-work evidence, security/protection distinction, original566/203 identity preservation and separate no-appendix reading/real-platform limits. Prior unpublished2.6 control-verification candidate remains separately preserved, not included or adopted here. |
