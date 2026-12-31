@@ -2942,3 +2942,42 @@ Original 566 raw criteria/IDs/class/order/home,150 supplemental identities/seven
 **Remaining Open Items**
 
 Unfixed Design/200%/support choices, actual asset rights/transferability, original App §5.2 ambiguity and actual Library/business/native/remote-image/6C/hosted evidence retain their owners. R19 is explicitly authorized but can be sealed only after real normal publication, from the latest adopted Assets a458 parent and actual C1/C2/merge Git identities. Original R18/old candidates, active Code lock, Code/Figma/roadmap/settings remain unchanged; 4C/02, access grants and outward distribution are not started. Actual C2/push/PR/exact-head CI/normal merge/main sync and final R19 integrity need their subsequent receipts.
+
+### `2027-01-01` - Instance Binding Architecture And Cross-Time Acceptance
+
+| Field | Record |
+| --- | --- |
+| Substantive commit | `095fed9d96e5fe8f5e754b71b5ef17046cbb643b` |
+| Source identity | C1 parent `e9c54809500edc1c229def56afa2f62b6c03c28d`; tree `737337f2dcf72480e99e54c42a1adaccfe0eddae`; subject `docs: define scoped instance binding and valid activation`; exactly three Canonical paths, 42 insertions / 15 deletions. |
+| Primary owner | [DOC-16](../06-engineering/doc-16-technical-architecture-spec.md), §4.3 architecture; [DOC-20](../08-qa-release-operations/doc-20-testing-uat-golive-checklist.md), §4.9 evidence |
+| Affected presentation owner | [DOC-06B](../01-product/doc-06b-navigation-ia-route-taxonomy.md), §5.7 carousel pause release |
+| Decision record | [DEC-2027-001](../decision-log/decisionlog.md#dec-2027-001---instance-binding-architecture-and-cross-time-acceptance) |
+| Founder approval | Turn `01a2cd96-89f6-7410-a78b-3e714f8c00f5`, user `01a2cd96-8baf-7023-b0c1-f7fd6ac53ce7`: adopted the bounded CF-0066 documents and two guide fixes, authorized normal Canonical publication then formal successor Handoff, not product coding/phase02. |
+| Date and capture | Hong Kong publication-record date; historical CF-0066 source dates remain unchanged. This follows the real C1 only, not a future records/merge SHA. |
+
+**Files Changed**
+
+Exactly three formal source paths in C1:
+
+| Source | Delivered version | Status retained |
+| --- | --- | --- |
+| `docs/06-engineering/doc-16-technical-architecture-spec.md` | 0.11.0 → 0.12.0 | Draft |
+| `docs/08-qa-release-operations/doc-20-testing-uat-golive-checklist.md` | 2.9.0 → 2.10.0 | Founder Working Baseline |
+| `docs/01-product/doc-06b-navigation-ia-route-taxonomy.md` | 8.2.0 → 8.3.0 | Founder Working Baseline |
+
+**Material Changes**
+
+- Per-use instance/record/parent binding, original-target valid activation and current-scope responsibilities remain with the existing architecture; latest lawful reads do not replace confirmation/consent/history or unknown-operation recovery.
+- Independent cross-time visible-control→intent→effect evidence preserves legal neighbors, isolated rejection/restoration, safe waiting/private inputs, query/return lifetimes and build/load consistency without new product ACs or implementation syntax in Canonical.
+- Carousel rotation starts a fresh complete existing interval after the final pause cause clears; timing/configuration and business/presentation policy remain unchanged.
+- Current metadata/adoption expressions reflect actual Founder authority without Approved promotion. Every historical row/source date remains; concrete guide fixes are outside the three-path source commit.
+
+**Checks Performed**
+
+The complete CF-0066 accepted draft has its actual three Specialist reviews and bounded correction closure, separate WDR and independent Primary. Step7 preserves those verified unchanged bodies while separately comparing the two exact guide fixes and every publication-label/date change. Exact raw postimages, YAML/control mirrors, historical-row preservation and accepted-to-publication deltas are recorded for source/staged verification. Original 566 criteria, supplements, trace homes, diagrams, UI-01–12, seven protections, Common R01–R06/two rounds and same-version review/signing/four-check requirements remain.
+
+These documentary checks do not rerun engineering tests or prove native/product/6C/hosted effectiveness. Only the two existing registers form the immediate records scope; old records and unrelated WIP remain intact.
+
+**Remaining Open Items**
+
+Existing Reconfirm/review, fixed Design/200%/native/provider/business and other Open remain. Local 665/51 evidence and B-interrupted/D-replay are not a merged program or five final signatures. Normal records commit, non-force push, actual final-head Documentation validation, PR/merge/main sync and formal successor Handoff require their real identities. Coding Manager alone owns later engineering/Library-asset binding and outer two-edition/receiver validation; this record grants no private-repo/Figma access or outward distribution.

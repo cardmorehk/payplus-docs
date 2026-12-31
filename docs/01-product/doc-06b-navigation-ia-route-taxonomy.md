@@ -1,7 +1,7 @@
 ---
 document_id: DOC-06B
 title: Navigation, IA & Route Taxonomy
-version: 8.2.0
+version: 8.3.0
 status: Founder Working Baseline
 owner: Product / Founder
 reviewers:
@@ -14,7 +14,7 @@ reviewers:
 approvers:
   - Project Owner
   - Product Lead
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 classification: Internal
 related_documents:
   - DOC-06 User Journey, UX Flow & Service Blueprint
@@ -45,12 +45,12 @@ related_documents:
 | --- | --- |
 | **Document ID** | `DOC-06B` |
 | **Title** | Navigation, IA & Route Taxonomy |
-| **Version** | `8.2.0` |
+| **Version** | `8.3.0` |
 | **Status** | Founder Working Baseline |
 | **Owner** | Product / Founder |
 | **Reviewers** | Product Lead<br>Design Lead<br>Engineering Lead<br>Growth Lead<br>Privacy Lead<br>Operations Lead |
 | **Approvers** | Project Owner<br>Product Lead |
-| **Last Updated** | `2026-12-29` |
+| **Last Updated** | `2027-01-01` |
 | **Classification** | Internal |
 | **Related Documents** | DOC-06 User Journey, UX Flow & Service Blueprint<br>DOC-06A Core User Journeys & Service Blueprint<br>DOC-06C Bills, Rent & Tenancy UX Module<br>DOC-06D UX Requirements, Acceptance Criteria & Test Matrix<br>DOC-07 Content, Disclosure & User Authorization Specification<br>DOC-08 Notification, Receipt & Communication Rules<br>DOC-09 Payment Domain Architecture<br>DOC-10 Payout & Reconciliation<br>DOC-11 Refund, Cancellation & Chargeback<br>DOC-12 Bill Category, Document AI/OCR & Payee Verification Specification<br>DOC-13 Promotion Engine, Coupon, Voucher, Referral & Membership Specification<br>DOC-14 AML, Anti-Cashout, Fraud & Risk Controls<br>DOC-15 Privacy, Data Protection & Record Retention<br>DOC-16 Technical Architecture Specification<br>DOC-17 API & Third-party Integration Specification<br>DOC-18 Data Model, Transaction State, Audit Event & Reporting Specification<br>DOC-19 Security, Tokenization & Authentication<br>DOC-20 Testing, UAT & Release Readiness<br>DOC-21 Monitoring, Incident Response & Operational SOPs<br>DOC-22 Admin Management Dashboard Operations Workflow |
 
@@ -690,6 +690,8 @@ Any canonical Offer status may be displayed, including not-started, active, expi
 The carousel displays a maximum of five cards and is hidden when no owner-approved, Admin-selected candidates are available for presentation. DOC-22 may execute the approved fixed or random ordering configuration; random ordering may reshuffle on each fresh Home entry. Auto-rotation defaults to five seconds and is Admin-configurable within the approved presentation policy.
 
 Rotation stops while keyboard focus is inside the carousel, pointer hover is active, touch/swipe/drag/manual navigation is occurring, or assistive/accessibility interaction is active. Rotation may resume only after the interaction ends. After manual interaction, one complete five-second interval must elapse before rotation resumes. A separate visible Pause/Play control is not required unless the adopted platform accessibility standard requires one. Reduced motion removes transition animation but may continue rotation under the same non-disruption rules. Normal platform component practices govern accessible naming, position information, focus, and announcements.
+
+Each interaction clears only its own pause condition. After the final applicable pause condition ends, start a fresh complete already-required interval; automatic rotation may resume only after that fresh interval expires. Loss or replacement of a visible control must not release a still-active interaction prematurely. Background data and mandatory masking/revocation continue under their existing owners. This clarification changes neither the interval/configuration, Offer truth, detail destination nor permitted manual interaction.
 
 DOC-06B does not validate Offer-content completeness. Empty fields render blank and are not a HOME-ROOT Error. DOC-13 owns canonical Offer content, status, validity, eligibility, and business truth. DOC-22 executes only owner-approved selection, publication workflow, ordering, interval and administrative quality controls. Retrieval, source, session, and bootstrap failures retain their owning-domain classification.
 
@@ -2608,10 +2610,11 @@ An issued coupon, direct discount code, automatic Card Offer and business-invite
 
 ## 8. Version History
 
-Version-history rows record authoring-time status and scope. The original 8.2.0 unpublished-candidate row remains capture-time history; the bounded pagination amendment now has its independent-review and Founder-adoption evidence. The formal document remains Founder Working Baseline, not Approved; actual publication identities are recorded through the governed records.
+Version-history rows record authoring-time status and scope. The original 8.2.0 and 8.3.0 unpublished-candidate rows and source dates remain capture-time history; the bounded pagination and Instance Binding pause amendments have their respective independent-review and Founder-adoption evidence. The formal document remains Founder Working Baseline, not Approved; actual publication identities and the current publication date are recorded through the governed records.
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 8.3.0 | 2026-12-31 | Unpublished CF-0066 Step 6 candidate: clarifies aggregate Hot Offer pause release and the existing complete interval without changing timing/configuration, Offer policy, destination, motion or product scope. |
 | 8.2.0 | 2026-12-29 | Unpublished Library Step 4A candidate: Offer/Referral pagination permits page-number/arrows and tappable dots/active pill, preferring applicable Figma Design page-number/arrows while preserving zero/one/multiple, context return and accessibility. Entrance, Home/S14, routes and business rules unchanged; no new Design pin. |
 | 8.1.0 | 2026-12-21 | CF-0054: clarified alternative one-prompt Fast Login, silent eligible renewal versus login/trust expiry and retained recovery limits; no new route, App Lock substitution or payment shortcut. |
 | 8.0.0 | 2026-12-16 | 4C candidate: retire grid/More active requirements and callers, retain stable historical text/IDs and valid independent entries; qualify obsolete SVG region. |
